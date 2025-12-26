@@ -8,7 +8,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import VoidLogo from '@/components/VoidLogo';
 import ThemeSelector from '@/components/admin/ThemeSelector';
-import { LinkTheme } from '@/types/database';
+import type { LinkTheme } from '@/types/database';
 import { ArrowRight, ArrowLeft, Loader2, Check } from 'lucide-react';
 import { toast } from '@/hooks/use-toast';
 
