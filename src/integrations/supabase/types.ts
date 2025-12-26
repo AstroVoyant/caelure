@@ -58,6 +58,7 @@ export type Database = {
           theme: Database["public"]["Enums"]["link_theme"]
           updated_at: string
           user_id: string
+          username: string | null
           video_background_url: string | null
         }
         Insert: {
@@ -71,6 +72,7 @@ export type Database = {
           theme?: Database["public"]["Enums"]["link_theme"]
           updated_at?: string
           user_id: string
+          username?: string | null
           video_background_url?: string | null
         }
         Update: {
@@ -84,6 +86,7 @@ export type Database = {
           theme?: Database["public"]["Enums"]["link_theme"]
           updated_at?: string
           user_id?: string
+          username?: string | null
           video_background_url?: string | null
         }
         Relationships: []

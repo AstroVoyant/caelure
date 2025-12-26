@@ -14,6 +14,7 @@ import {
   type LucideIcon
 } from 'lucide-react';
 import { LinkTheme } from '@/types/database';
+import { sanitizeUrl } from '@/lib/validators';
 
 interface SocialLinkProps {
   platform: string;
@@ -65,6 +66,16 @@ const platformConfig: Record<string, { icon: LucideIcon; gradient: string; hover
     gradient: 'from-[#9146FF]/20 to-[#9146FF]/5',
     hoverGlow: 'hover:shadow-[0_0_30px_rgba(145,70,255,0.3)]'
   },
+  pinterest: { 
+    icon: Globe, 
+    gradient: 'from-[#E60023]/20 to-[#E60023]/5',
+    hoverGlow: 'hover:shadow-[0_0_30px_rgba(230,0,35,0.3)]'
+  },
+  patreon: { 
+    icon: Globe, 
+    gradient: 'from-[#FF424D]/20 to-[#FF424D]/5',
+    hoverGlow: 'hover:shadow-[0_0_30px_rgba(255,66,77,0.3)]'
+  },
   facebook: { 
     icon: Facebook, 
     gradient: 'from-[#1877F2]/20 to-[#1877F2]/5',
@@ -79,6 +90,46 @@ const platformConfig: Record<string, { icon: LucideIcon; gradient: string; hover
     icon: Music, 
     gradient: 'from-foreground/10 to-foreground/5',
     hoverGlow: 'hover:shadow-[0_0_30px_rgba(255,255,255,0.2)]'
+  },
+  snapchat: { 
+    icon: MessageCircle, 
+    gradient: 'from-[#FFFC00]/20 to-[#FFFC00]/5',
+    hoverGlow: 'hover:shadow-[0_0_30px_rgba(255,252,0,0.3)]'
+  },
+  reddit: { 
+    icon: MessageCircle, 
+    gradient: 'from-[#FF4500]/20 to-[#FF4500]/5',
+    hoverGlow: 'hover:shadow-[0_0_30px_rgba(255,69,0,0.3)]'
+  },
+  telegram: { 
+    icon: MessageCircle, 
+    gradient: 'from-[#0088cc]/20 to-[#0088cc]/5',
+    hoverGlow: 'hover:shadow-[0_0_30px_rgba(0,136,204,0.3)]'
+  },
+  whatsapp: { 
+    icon: MessageCircle, 
+    gradient: 'from-[#25D366]/20 to-[#25D366]/5',
+    hoverGlow: 'hover:shadow-[0_0_30px_rgba(37,211,102,0.3)]'
+  },
+  medium: { 
+    icon: Globe, 
+    gradient: 'from-foreground/10 to-foreground/5',
+    hoverGlow: 'hover:shadow-[0_0_30px_rgba(255,255,255,0.2)]'
+  },
+  substack: { 
+    icon: Mail, 
+    gradient: 'from-[#FF6719]/20 to-[#FF6719]/5',
+    hoverGlow: 'hover:shadow-[0_0_30px_rgba(255,103,25,0.3)]'
+  },
+  behance: { 
+    icon: Globe, 
+    gradient: 'from-[#1769FF]/20 to-[#1769FF]/5',
+    hoverGlow: 'hover:shadow-[0_0_30px_rgba(23,105,255,0.3)]'
+  },
+  dribbble: { 
+    icon: Globe, 
+    gradient: 'from-[#EA4C89]/20 to-[#EA4C89]/5',
+    hoverGlow: 'hover:shadow-[0_0_30px_rgba(234,76,137,0.3)]'
   },
   email: { 
     icon: Mail, 
@@ -119,8 +170,13 @@ const SocialLink = ({ platform, url, label, customIcon, theme = 'void', onClick 
   const config = platformConfig[platform.toLowerCase()] || platformConfig.other;
   const Icon = customIcon || config.icon;
   const displayLabel = label || platform.charAt(0).toUpperCase() + platform.slice(1);
+  const safeUrl = sanitizeUrl(url);
 
   const handleClick = (e: React.MouseEvent) => {
+    if (!safeUrl) {
+      e.preventDefault();
+      return;
+    }
     if (onClick) {
       onClick();
     }
@@ -131,7 +187,7 @@ const SocialLink = ({ platform, url, label, customIcon, theme = 'void', onClick 
     const styles = getMinimalistStyles();
     return (
       <a
-        href={url}
+        href={safeUrl || '#'}
         target="_blank"
         rel="noopener noreferrer"
         onClick={handleClick}
@@ -153,7 +209,7 @@ const SocialLink = ({ platform, url, label, customIcon, theme = 'void', onClick 
     const styles = getNeonStyles();
     return (
       <a
-        href={url}
+        href={safeUrl || '#'}
         target="_blank"
         rel="noopener noreferrer"
         onClick={handleClick}
@@ -175,7 +231,7 @@ const SocialLink = ({ platform, url, label, customIcon, theme = 'void', onClick 
     const styles = getGradientStyles();
     return (
       <a
-        href={url}
+        href={safeUrl || '#'}
         target="_blank"
         rel="noopener noreferrer"
         onClick={handleClick}
@@ -196,7 +252,7 @@ const SocialLink = ({ platform, url, label, customIcon, theme = 'void', onClick 
   // Default void theme
   return (
     <a
-      href={url}
+      href={safeUrl || '#'}
       target="_blank"
       rel="noopener noreferrer"
       onClick={handleClick}

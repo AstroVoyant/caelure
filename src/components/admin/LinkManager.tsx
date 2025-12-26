@@ -6,6 +6,8 @@ import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Plus, GripVertical, Trash2, Edit2, X, Check } from 'lucide-react';
+import { validateUrl } from '@/lib/validators';
+import { toast } from '@/hooks/use-toast';
 
 interface LinkManagerProps {
   links: SocialLink[];
@@ -17,7 +19,9 @@ interface LinkManagerProps {
 
 const platforms = [
   'twitter', 'instagram', 'youtube', 'github', 'linkedin', 
-  'spotify', 'twitch', 'facebook', 'discord', 'tiktok',
+  'spotify', 'twitch', 'pinterest', 'patreon', 'facebook', 
+  'discord', 'tiktok', 'snapchat', 'reddit', 'telegram',
+  'whatsapp', 'medium', 'substack', 'behance', 'dribbble',
   'website', 'email', 'other'
 ];
 
@@ -28,7 +32,16 @@ const LinkManager = ({ links, onAdd, onUpdate, onDelete, onReorder }: LinkManage
   const [editLink, setEditLink] = useState({ platform: '', url: '', label: '' });
 
   const handleAdd = () => {
-    if (!newLink.platform || !newLink.url) return;
+    if (!newLink.platform || !newLink.url) {
+      toast({ title: 'Please fill in platform and URL', variant: 'destructive' });
+      return;
+    }
+
+    const validation = validateUrl(newLink.url);
+    if (!validation.isValid) {
+      toast({ title: validation.error || 'Invalid URL', variant: 'destructive' });
+      return;
+    }
     
     onAdd({
       platform: newLink.platform,
@@ -48,6 +61,12 @@ const LinkManager = ({ links, onAdd, onUpdate, onDelete, onReorder }: LinkManage
   };
 
   const handleSaveEdit = (id: string) => {
+    const validation = validateUrl(editLink.url);
+    if (!validation.isValid) {
+      toast({ title: validation.error || 'Invalid URL', variant: 'destructive' });
+      return;
+    }
+
     onUpdate(id, {
       platform: editLink.platform,
       url: editLink.url,

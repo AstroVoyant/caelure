@@ -4,6 +4,7 @@ export interface Profile {
   id: string;
   user_id: string;
   display_name: string;
+  username: string | null;
   bio: string | null;
   avatar_url: string | null;
   video_background_url: string | null;
