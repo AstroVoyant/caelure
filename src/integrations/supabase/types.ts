@@ -54,6 +54,7 @@ export type Database = {
           display_name: string
           id: string
           music_url: string | null
+          onboarding_completed: boolean | null
           theme: Database["public"]["Enums"]["link_theme"]
           updated_at: string
           user_id: string
@@ -66,6 +67,7 @@ export type Database = {
           display_name?: string
           id?: string
           music_url?: string | null
+          onboarding_completed?: boolean | null
           theme?: Database["public"]["Enums"]["link_theme"]
           updated_at?: string
           user_id: string
@@ -78,6 +80,7 @@ export type Database = {
           display_name?: string
           id?: string
           music_url?: string | null
+          onboarding_completed?: boolean | null
           theme?: Database["public"]["Enums"]["link_theme"]
           updated_at?: string
           user_id?: string

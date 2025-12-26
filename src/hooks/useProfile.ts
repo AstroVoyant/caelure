@@ -3,6 +3,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
 import { Profile, SocialLink, LinkTheme } from '@/types/database';
 import { toast } from '@/hooks/use-toast';
+import { validateUrl, sanitizeUrl } from '@/lib/validators';
 
 export function useProfile() {
   const { user } = useAuth();
@@ -91,11 +92,21 @@ export function useProfile() {
   const addLink = async (link: Omit<SocialLink, 'id' | 'profile_id' | 'created_at' | 'updated_at'>) => {
     if (!profile) return;
 
+    // Validate URL before inserting
+    const validation = validateUrl(link.url);
+    if (!validation.isValid) {
+      toast({ title: validation.error || 'Invalid URL', variant: 'destructive' });
+      return;
+    }
+
+    const sanitizedUrl = sanitizeUrl(link.url);
+
     try {
       const { data, error } = await supabase
         .from('social_links')
         .insert({
           ...link,
+          url: sanitizedUrl,
           profile_id: profile.id,
         })
         .select()
