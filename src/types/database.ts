@@ -9,6 +9,7 @@ export interface Profile {
   video_background_url: string | null;
   music_url: string | null;
   theme: LinkTheme;
+  onboarding_completed: boolean;
   created_at: string;
   updated_at: string;
 }

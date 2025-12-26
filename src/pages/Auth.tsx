@@ -26,7 +26,8 @@ const Auth = () => {
 
   useEffect(() => {
     if (user) {
-      navigate('/admin');
+      // Redirect new users to onboarding, existing users to admin
+      navigate('/onboarding');
     }
   }, [user, navigate]);
 
