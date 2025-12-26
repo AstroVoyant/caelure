@@ -1,0 +1,293 @@
+import { useState, useRef } from 'react';
+import { Profile } from '@/types/database';
+import { useMediaUpload } from '@/hooks/useMediaUpload';
+import { Button } from '@/components/ui/button';
+import { Label } from '@/components/ui/label';
+import { Upload, X, Play, Pause, Loader2 } from 'lucide-react';
+
+interface MediaUploaderProps {
+  profile: Profile;
+  onUpdateProfile: (updates: Partial<Profile>) => void;
+}
+
+const MediaUploader = ({ profile, onUpdateProfile }: MediaUploaderProps) => {
+  const { uploadFile, uploading } = useMediaUpload();
+  
+  // Avatar
+  const [avatarPreview, setAvatarPreview] = useState<string | null>(null);
+  const [avatarFile, setAvatarFile] = useState<File | null>(null);
+  
+  // Video background
+  const [videoPreview, setVideoPreview] = useState<string | null>(null);
+  const [videoFile, setVideoFile] = useState<File | null>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [isVideoPlaying, setIsVideoPlaying] = useState(false);
+  
+  // Music
+  const [musicPreview, setMusicPreview] = useState<string | null>(null);
+  const [musicFile, setMusicFile] = useState<File | null>(null);
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const [isMusicPlaying, setIsMusicPlaying] = useState(false);
+
+  const handleFileSelect = (
+    e: React.ChangeEvent<HTMLInputElement>,
+    setPreview: (url: string | null) => void,
+    setFile: (file: File | null) => void
+  ) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      setPreview(URL.createObjectURL(file));
+      setFile(file);
+    }
+  };
+
+  const handleSaveAvatar = async () => {
+    if (!avatarFile) return;
+    const url = await uploadFile(avatarFile, 'avatars');
+    if (url) {
+      onUpdateProfile({ avatar_url: url });
+      setAvatarPreview(null);
+      setAvatarFile(null);
+    }
+  };
+
+  const handleSaveVideo = async () => {
+    if (!videoFile) return;
+    const url = await uploadFile(videoFile, 'backgrounds');
+    if (url) {
+      onUpdateProfile({ video_background_url: url });
+      setVideoPreview(null);
+      setVideoFile(null);
+    }
+  };
+
+  const handleSaveMusic = async () => {
+    if (!musicFile) return;
+    const url = await uploadFile(musicFile, 'music');
+    if (url) {
+      onUpdateProfile({ music_url: url });
+      setMusicPreview(null);
+      setMusicFile(null);
+    }
+  };
+
+  const toggleVideoPreview = () => {
+    if (videoRef.current) {
+      if (isVideoPlaying) {
+        videoRef.current.pause();
+      } else {
+        videoRef.current.play();
+      }
+      setIsVideoPlaying(!isVideoPlaying);
+    }
+  };
+
+  const toggleMusicPreview = () => {
+    if (audioRef.current) {
+      if (isMusicPlaying) {
+        audioRef.current.pause();
+      } else {
+        audioRef.current.play();
+      }
+      setIsMusicPlaying(!isMusicPlaying);
+    }
+  };
+
+  const clearPreview = (
+    setPreview: (url: string | null) => void,
+    setFile: (file: File | null) => void
+  ) => {
+    setPreview(null);
+    setFile(null);
+  };
+
+  return (
+    <div className="space-y-8">
+      {/* Avatar Upload */}
+      <div className="glass-card p-6">
+        <h3 className="text-lg font-display font-semibold text-foreground mb-4">Profile Picture</h3>
+        
+        <div className="flex items-start gap-6">
+          <div className="relative h-24 w-24 rounded-full overflow-hidden bg-secondary">
+            {(avatarPreview || profile.avatar_url) ? (
+              <img 
+                src={avatarPreview || profile.avatar_url || ''} 
+                alt="Avatar" 
+                className="h-full w-full object-cover"
+              />
+            ) : (
+              <div className="h-full w-full flex items-center justify-center text-muted-foreground">
+                <Upload className="h-8 w-8" />
+              </div>
+            )}
+          </div>
+          
+          <div className="flex-1 space-y-4">
+            <div>
+              <Label htmlFor="avatar" className="cursor-pointer">
+                <div className="inline-flex items-center gap-2 px-4 py-2 bg-secondary rounded-lg hover:bg-secondary/80 transition-colors">
+                  <Upload className="h-4 w-4" />
+                  Choose Image
+                </div>
+              </Label>
+              <input
+                id="avatar"
+                type="file"
+                accept="image/*"
+                onChange={(e) => handleFileSelect(e, setAvatarPreview, setAvatarFile)}
+                className="hidden"
+              />
+            </div>
+            
+            {avatarPreview && (
+              <div className="flex gap-2">
+                <Button onClick={handleSaveAvatar} disabled={uploading} className="bg-gradient-glow">
+                  {uploading ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Save'}
+                </Button>
+                <Button variant="ghost" onClick={() => clearPreview(setAvatarPreview, setAvatarFile)}>
+                  Cancel
+                </Button>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Video Background Upload */}
+      <div className="glass-card p-6">
+        <h3 className="text-lg font-display font-semibold text-foreground mb-4">Video Background</h3>
+        
+        <div className="space-y-4">
+          {(videoPreview || profile.video_background_url) && (
+            <div className="relative aspect-video rounded-lg overflow-hidden bg-secondary">
+              <video
+                ref={videoRef}
+                src={videoPreview || profile.video_background_url || ''}
+                className="h-full w-full object-cover"
+                loop
+                muted
+              />
+              <button
+                onClick={toggleVideoPreview}
+                className="absolute inset-0 flex items-center justify-center bg-background/30 hover:bg-background/40 transition-colors"
+              >
+                {isVideoPlaying ? (
+                  <Pause className="h-12 w-12 text-foreground" />
+                ) : (
+                  <Play className="h-12 w-12 text-foreground" />
+                )}
+              </button>
+            </div>
+          )}
+          
+          <div className="flex items-center gap-4">
+            <Label htmlFor="video" className="cursor-pointer">
+              <div className="inline-flex items-center gap-2 px-4 py-2 bg-secondary rounded-lg hover:bg-secondary/80 transition-colors">
+                <Upload className="h-4 w-4" />
+                Choose Video
+              </div>
+            </Label>
+            <input
+              id="video"
+              type="file"
+              accept="video/*"
+              onChange={(e) => handleFileSelect(e, setVideoPreview, setVideoFile)}
+              className="hidden"
+            />
+            
+            {videoPreview && (
+              <>
+                <Button onClick={handleSaveVideo} disabled={uploading} className="bg-gradient-glow">
+                  {uploading ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Save'}
+                </Button>
+                <Button variant="ghost" onClick={() => clearPreview(setVideoPreview, setVideoFile)}>
+                  Cancel
+                </Button>
+              </>
+            )}
+            
+            {profile.video_background_url && !videoPreview && (
+              <Button 
+                variant="ghost" 
+                onClick={() => onUpdateProfile({ video_background_url: null })}
+                className="text-destructive"
+              >
+                Remove Video
+              </Button>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Music Upload */}
+      <div className="glass-card p-6">
+        <h3 className="text-lg font-display font-semibold text-foreground mb-4">Background Music</h3>
+        
+        <div className="space-y-4">
+          {(musicPreview || profile.music_url) && (
+            <div className="flex items-center gap-4 p-4 bg-secondary rounded-lg">
+              <audio ref={audioRef} src={musicPreview || profile.music_url || ''} />
+              <button
+                onClick={toggleMusicPreview}
+                className="h-12 w-12 rounded-full bg-primary flex items-center justify-center hover:opacity-90 transition-opacity"
+              >
+                {isMusicPlaying ? (
+                  <Pause className="h-6 w-6 text-primary-foreground" />
+                ) : (
+                  <Play className="h-6 w-6 text-primary-foreground ml-1" />
+                )}
+              </button>
+              <div className="flex-1">
+                <p className="text-sm text-foreground">
+                  {musicFile?.name || 'Current track'}
+                </p>
+                <p className="text-xs text-muted-foreground">
+                  Click to preview
+                </p>
+              </div>
+            </div>
+          )}
+          
+          <div className="flex items-center gap-4">
+            <Label htmlFor="music" className="cursor-pointer">
+              <div className="inline-flex items-center gap-2 px-4 py-2 bg-secondary rounded-lg hover:bg-secondary/80 transition-colors">
+                <Upload className="h-4 w-4" />
+                Choose Audio
+              </div>
+            </Label>
+            <input
+              id="music"
+              type="file"
+              accept="audio/*"
+              onChange={(e) => handleFileSelect(e, setMusicPreview, setMusicFile)}
+              className="hidden"
+            />
+            
+            {musicPreview && (
+              <>
+                <Button onClick={handleSaveMusic} disabled={uploading} className="bg-gradient-glow">
+                  {uploading ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Save'}
+                </Button>
+                <Button variant="ghost" onClick={() => clearPreview(setMusicPreview, setMusicFile)}>
+                  Cancel
+                </Button>
+              </>
+            )}
+            
+            {profile.music_url && !musicPreview && (
+              <Button 
+                variant="ghost" 
+                onClick={() => onUpdateProfile({ music_url: null })}
+                className="text-destructive"
+              >
+                Remove Music
+              </Button>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default MediaUploader;

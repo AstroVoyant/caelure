@@ -13,12 +13,15 @@ import {
   ExternalLink,
   type LucideIcon
 } from 'lucide-react';
+import { LinkTheme } from '@/types/database';
 
 interface SocialLinkProps {
   platform: string;
   url: string;
   label?: string;
   customIcon?: LucideIcon;
+  theme?: LinkTheme;
+  onClick?: () => void;
 }
 
 const platformConfig: Record<string, { icon: LucideIcon; gradient: string; hoverGlow: string }> = {
@@ -72,6 +75,11 @@ const platformConfig: Record<string, { icon: LucideIcon; gradient: string; hover
     gradient: 'from-[#5865F2]/20 to-[#5865F2]/5',
     hoverGlow: 'hover:shadow-[0_0_30px_rgba(88,101,242,0.3)]'
   },
+  tiktok: { 
+    icon: Music, 
+    gradient: 'from-foreground/10 to-foreground/5',
+    hoverGlow: 'hover:shadow-[0_0_30px_rgba(255,255,255,0.2)]'
+  },
   email: { 
     icon: Mail, 
     gradient: 'from-primary/20 to-primary/5',
@@ -82,23 +90,116 @@ const platformConfig: Record<string, { icon: LucideIcon; gradient: string; hover
     gradient: 'from-accent/20 to-accent/5',
     hoverGlow: 'hover:shadow-[0_0_30px_hsl(var(--accent)/0.3)]'
   },
-};
-
-const SocialLink = ({ platform, url, label, customIcon }: SocialLinkProps) => {
-  const config = platformConfig[platform.toLowerCase()] || {
-    icon: ExternalLink,
+  other: { 
+    icon: ExternalLink, 
     gradient: 'from-muted to-muted/50',
     hoverGlow: 'hover:shadow-[0_0_30px_rgba(255,255,255,0.1)]'
-  };
-  
+  },
+};
+
+const getMinimalistStyles = () => ({
+  card: 'bg-card border border-border rounded-xl',
+  icon: 'bg-muted',
+  hover: 'hover:bg-muted/80',
+});
+
+const getNeonStyles = () => ({
+  card: 'bg-background/50 border border-[hsl(330,100%,60%,0.3)] rounded-xl',
+  icon: 'bg-[hsl(330,100%,60%,0.2)]',
+  hover: 'hover:border-[hsl(330,100%,60%,0.6)] hover:shadow-[0_0_30px_hsl(330,100%,60%,0.4)]',
+});
+
+const getGradientStyles = () => ({
+  card: 'bg-gradient-to-r from-purple-900/30 via-pink-900/20 to-orange-900/20 border border-purple-500/30 rounded-xl',
+  icon: 'bg-purple-500/20',
+  hover: 'hover:from-purple-900/40 hover:via-pink-900/30 hover:to-orange-900/30',
+});
+
+const SocialLink = ({ platform, url, label, customIcon, theme = 'void', onClick }: SocialLinkProps) => {
+  const config = platformConfig[platform.toLowerCase()] || platformConfig.other;
   const Icon = customIcon || config.icon;
   const displayLabel = label || platform.charAt(0).toUpperCase() + platform.slice(1);
 
+  const handleClick = (e: React.MouseEvent) => {
+    if (onClick) {
+      onClick();
+    }
+  };
+
+  // Theme-specific styling
+  if (theme === 'minimalist') {
+    const styles = getMinimalistStyles();
+    return (
+      <a
+        href={url}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={handleClick}
+        className={`
+          group flex items-center gap-4 p-4 transition-all duration-200
+          ${styles.card} ${styles.hover}
+        `}
+      >
+        <div className={`flex h-12 w-12 items-center justify-center rounded-lg ${styles.icon}`}>
+          <Icon className="h-6 w-6 text-foreground" />
+        </div>
+        <span className="flex-1 font-medium text-foreground text-lg">{displayLabel}</span>
+        <ExternalLink className="h-5 w-5 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity" />
+      </a>
+    );
+  }
+
+  if (theme === 'neon') {
+    const styles = getNeonStyles();
+    return (
+      <a
+        href={url}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={handleClick}
+        className={`
+          group flex items-center gap-4 p-4 transition-all duration-300
+          ${styles.card} ${styles.hover}
+        `}
+      >
+        <div className={`flex h-12 w-12 items-center justify-center rounded-lg ${styles.icon} border border-[hsl(330,100%,60%,0.3)]`}>
+          <Icon className="h-6 w-6 text-[hsl(330,100%,70%)]" />
+        </div>
+        <span className="flex-1 font-medium text-foreground text-lg">{displayLabel}</span>
+        <ExternalLink className="h-5 w-5 text-[hsl(180,100%,50%)] opacity-0 group-hover:opacity-100 transition-all duration-300 transform group-hover:translate-x-1" />
+      </a>
+    );
+  }
+
+  if (theme === 'gradient') {
+    const styles = getGradientStyles();
+    return (
+      <a
+        href={url}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={handleClick}
+        className={`
+          group flex items-center gap-4 p-4 transition-all duration-300
+          ${styles.card} ${styles.hover}
+        `}
+      >
+        <div className={`flex h-12 w-12 items-center justify-center rounded-lg ${styles.icon} border border-purple-500/30`}>
+          <Icon className="h-6 w-6 text-purple-300" />
+        </div>
+        <span className="flex-1 font-medium text-foreground text-lg">{displayLabel}</span>
+        <ExternalLink className="h-5 w-5 text-pink-400 opacity-0 group-hover:opacity-100 transition-all duration-300 transform group-hover:translate-x-1" />
+      </a>
+    );
+  }
+
+  // Default void theme
   return (
     <a
       href={url}
       target="_blank"
       rel="noopener noreferrer"
+      onClick={handleClick}
       className={`
         social-link glass-card group flex items-center gap-4 p-4
         bg-gradient-to-r ${config.gradient}
@@ -106,17 +207,10 @@ const SocialLink = ({ platform, url, label, customIcon }: SocialLinkProps) => {
         border border-border/30 hover:border-border/60
       `}
     >
-      {/* Icon container */}
       <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-secondary/50 text-foreground transition-all duration-300 group-hover:scale-110 group-hover:bg-secondary">
         <Icon className="h-6 w-6" />
       </div>
-
-      {/* Label */}
-      <span className="flex-1 font-medium text-foreground text-lg">
-        {displayLabel}
-      </span>
-
-      {/* Arrow indicator */}
+      <span className="flex-1 font-medium text-foreground text-lg">{displayLabel}</span>
       <ExternalLink className="h-5 w-5 text-muted-foreground opacity-0 group-hover:opacity-100 transition-all duration-300 transform group-hover:translate-x-1" />
     </a>
   );

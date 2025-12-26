@@ -1,0 +1,222 @@
+import { useState } from 'react';
+import { SocialLink } from '@/types/database';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Switch } from '@/components/ui/switch';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Plus, GripVertical, Trash2, Edit2, X, Check } from 'lucide-react';
+
+interface LinkManagerProps {
+  links: SocialLink[];
+  onAdd: (link: Omit<SocialLink, 'id' | 'profile_id' | 'created_at' | 'updated_at'>) => void;
+  onUpdate: (id: string, updates: Partial<SocialLink>) => void;
+  onDelete: (id: string) => void;
+  onReorder: (links: SocialLink[]) => void;
+}
+
+const platforms = [
+  'twitter', 'instagram', 'youtube', 'github', 'linkedin', 
+  'spotify', 'twitch', 'facebook', 'discord', 'tiktok',
+  'website', 'email', 'other'
+];
+
+const LinkManager = ({ links, onAdd, onUpdate, onDelete, onReorder }: LinkManagerProps) => {
+  const [isAdding, setIsAdding] = useState(false);
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [newLink, setNewLink] = useState({ platform: '', url: '', label: '' });
+  const [editLink, setEditLink] = useState({ platform: '', url: '', label: '' });
+
+  const handleAdd = () => {
+    if (!newLink.platform || !newLink.url) return;
+    
+    onAdd({
+      platform: newLink.platform,
+      url: newLink.url,
+      label: newLink.label || null,
+      display_order: links.length,
+      is_active: true,
+    });
+    
+    setNewLink({ platform: '', url: '', label: '' });
+    setIsAdding(false);
+  };
+
+  const handleEdit = (link: SocialLink) => {
+    setEditingId(link.id);
+    setEditLink({ platform: link.platform, url: link.url, label: link.label || '' });
+  };
+
+  const handleSaveEdit = (id: string) => {
+    onUpdate(id, {
+      platform: editLink.platform,
+      url: editLink.url,
+      label: editLink.label || null,
+    });
+    setEditingId(null);
+  };
+
+  const handleMoveUp = (index: number) => {
+    if (index === 0) return;
+    const newLinks = [...links];
+    [newLinks[index - 1], newLinks[index]] = [newLinks[index], newLinks[index - 1]];
+    onReorder(newLinks);
+  };
+
+  const handleMoveDown = (index: number) => {
+    if (index === links.length - 1) return;
+    const newLinks = [...links];
+    [newLinks[index], newLinks[index + 1]] = [newLinks[index + 1], newLinks[index]];
+    onReorder(newLinks);
+  };
+
+  return (
+    <div className="space-y-4">
+      <div className="flex items-center justify-between">
+        <h2 className="text-xl font-display font-semibold text-foreground">Manage Links</h2>
+        <Button onClick={() => setIsAdding(true)} disabled={isAdding} className="gap-2">
+          <Plus className="h-4 w-4" />
+          Add Link
+        </Button>
+      </div>
+
+      {/* Add new link form */}
+      {isAdding && (
+        <div className="glass-card p-4 space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="space-y-2">
+              <Label>Platform</Label>
+              <Select value={newLink.platform} onValueChange={(v) => setNewLink({ ...newLink, platform: v })}>
+                <SelectTrigger className="bg-secondary">
+                  <SelectValue placeholder="Select platform" />
+                </SelectTrigger>
+                <SelectContent>
+                  {platforms.map((p) => (
+                    <SelectItem key={p} value={p}>
+                      {p.charAt(0).toUpperCase() + p.slice(1)}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="space-y-2">
+              <Label>URL</Label>
+              <Input
+                value={newLink.url}
+                onChange={(e) => setNewLink({ ...newLink, url: e.target.value })}
+                placeholder="https://..."
+                className="bg-secondary"
+              />
+            </div>
+            <div className="space-y-2">
+              <Label>Label (optional)</Label>
+              <Input
+                value={newLink.label}
+                onChange={(e) => setNewLink({ ...newLink, label: e.target.value })}
+                placeholder="Custom label"
+                className="bg-secondary"
+              />
+            </div>
+          </div>
+          <div className="flex gap-2">
+            <Button onClick={handleAdd} className="bg-gradient-glow">Save</Button>
+            <Button variant="ghost" onClick={() => setIsAdding(false)}>Cancel</Button>
+          </div>
+        </div>
+      )}
+
+      {/* Links list */}
+      <div className="space-y-2">
+        {links.map((link, index) => (
+          <div key={link.id} className="glass-card p-4 flex items-center gap-4">
+            <div className="flex flex-col gap-1">
+              <button
+                onClick={() => handleMoveUp(index)}
+                disabled={index === 0}
+                className="text-muted-foreground hover:text-foreground disabled:opacity-30"
+              >
+                ▲
+              </button>
+              <button
+                onClick={() => handleMoveDown(index)}
+                disabled={index === links.length - 1}
+                className="text-muted-foreground hover:text-foreground disabled:opacity-30"
+              >
+                ▼
+              </button>
+            </div>
+
+            {editingId === link.id ? (
+              <div className="flex-1 grid grid-cols-1 md:grid-cols-3 gap-4">
+                <Select value={editLink.platform} onValueChange={(v) => setEditLink({ ...editLink, platform: v })}>
+                  <SelectTrigger className="bg-secondary">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {platforms.map((p) => (
+                      <SelectItem key={p} value={p}>
+                        {p.charAt(0).toUpperCase() + p.slice(1)}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+                <Input
+                  value={editLink.url}
+                  onChange={(e) => setEditLink({ ...editLink, url: e.target.value })}
+                  className="bg-secondary"
+                />
+                <Input
+                  value={editLink.label}
+                  onChange={(e) => setEditLink({ ...editLink, label: e.target.value })}
+                  className="bg-secondary"
+                />
+              </div>
+            ) : (
+              <div className="flex-1">
+                <p className="font-medium text-foreground">
+                  {link.label || link.platform.charAt(0).toUpperCase() + link.platform.slice(1)}
+                </p>
+                <p className="text-sm text-muted-foreground truncate">{link.url}</p>
+              </div>
+            )}
+
+            <div className="flex items-center gap-2">
+              <Switch
+                checked={link.is_active}
+                onCheckedChange={(checked) => onUpdate(link.id, { is_active: checked })}
+              />
+              
+              {editingId === link.id ? (
+                <>
+                  <Button size="icon" variant="ghost" onClick={() => handleSaveEdit(link.id)}>
+                    <Check className="h-4 w-4" />
+                  </Button>
+                  <Button size="icon" variant="ghost" onClick={() => setEditingId(null)}>
+                    <X className="h-4 w-4" />
+                  </Button>
+                </>
+              ) : (
+                <>
+                  <Button size="icon" variant="ghost" onClick={() => handleEdit(link)}>
+                    <Edit2 className="h-4 w-4" />
+                  </Button>
+                  <Button size="icon" variant="ghost" onClick={() => onDelete(link.id)} className="text-destructive">
+                    <Trash2 className="h-4 w-4" />
+                  </Button>
+                </>
+              )}
+            </div>
+          </div>
+        ))}
+
+        {links.length === 0 && (
+          <div className="glass-card p-8 text-center">
+            <p className="text-muted-foreground">No links yet. Add your first link!</p>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
+
+export default LinkManager;

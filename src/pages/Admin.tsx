@@ -1,0 +1,181 @@
+import { useEffect, useState } from 'react';
+import { useNavigate, Link } from 'react-router-dom';
+import { useAuth } from '@/contexts/AuthContext';
+import { useProfile } from '@/hooks/useProfile';
+import { useAnalytics } from '@/hooks/useAnalytics';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
+import { Switch } from '@/components/ui/switch';
+import VoidLogo from '@/components/VoidLogo';
+import ThemeSelector from '@/components/admin/ThemeSelector';
+import LinkManager from '@/components/admin/LinkManager';
+import MediaUploader from '@/components/admin/MediaUploader';
+import AnalyticsDashboard from '@/components/admin/AnalyticsDashboard';
+import { LogOut, ExternalLink, Loader2 } from 'lucide-react';
+
+const Admin = () => {
+  const navigate = useNavigate();
+  const { user, loading: authLoading, signOut } = useAuth();
+  const { profile, links, loading: profileLoading, updateProfile, updateTheme, addLink, updateLink, deleteLink, reorderLinks } = useProfile();
+  const { analytics, totalClicks, loading: analyticsLoading } = useAnalytics();
+  
+  const [displayName, setDisplayName] = useState('');
+  const [bio, setBio] = useState('');
+  const [activeTab, setActiveTab] = useState<'profile' | 'links' | 'media' | 'analytics'>('profile');
+
+  useEffect(() => {
+    if (!authLoading && !user) {
+      navigate('/auth');
+    }
+  }, [user, authLoading, navigate]);
+
+  useEffect(() => {
+    if (profile) {
+      setDisplayName(profile.display_name);
+      setBio(profile.bio || '');
+    }
+  }, [profile]);
+
+  const handleSaveProfile = () => {
+    updateProfile({ display_name: displayName, bio });
+  };
+
+  const handleSignOut = async () => {
+    await signOut();
+    navigate('/');
+  };
+
+  if (authLoading || profileLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center void-pattern">
+        <Loader2 className="h-8 w-8 animate-spin text-primary" />
+      </div>
+    );
+  }
+
+  if (!user || !profile) {
+    return null;
+  }
+
+  const tabs = [
+    { id: 'profile', label: 'Profile' },
+    { id: 'links', label: 'Links' },
+    { id: 'media', label: 'Media' },
+    { id: 'analytics', label: 'Analytics' },
+  ] as const;
+
+  return (
+    <div className="min-h-screen void-pattern">
+      {/* Header */}
+      <header className="border-b border-border/50 bg-background/80 backdrop-blur-sm sticky top-0 z-50">
+        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
+          <VoidLogo />
+          <div className="flex items-center gap-4">
+            <Link to="/" target="_blank">
+              <Button variant="ghost" size="sm" className="gap-2">
+                <ExternalLink className="h-4 w-4" />
+                View Page
+              </Button>
+            </Link>
+            <Button variant="ghost" size="sm" onClick={handleSignOut} className="gap-2">
+              <LogOut className="h-4 w-4" />
+              Sign Out
+            </Button>
+          </div>
+        </div>
+      </header>
+
+      <main className="container mx-auto px-4 py-8 max-w-4xl">
+        <h1 className="text-3xl font-display font-bold text-foreground mb-8">Admin Panel</h1>
+
+        {/* Tab Navigation */}
+        <div className="flex gap-2 mb-8 overflow-x-auto pb-2">
+          {tabs.map((tab) => (
+            <Button
+              key={tab.id}
+              variant={activeTab === tab.id ? 'default' : 'ghost'}
+              onClick={() => setActiveTab(tab.id)}
+              className={activeTab === tab.id ? 'bg-primary' : ''}
+            >
+              {tab.label}
+            </Button>
+          ))}
+        </div>
+
+        {/* Profile Tab */}
+        {activeTab === 'profile' && (
+          <div className="glass-card p-6 space-y-6">
+            <h2 className="text-xl font-display font-semibold text-foreground">Edit Profile</h2>
+            
+            <div className="space-y-4">
+              <div className="space-y-2">
+                <Label htmlFor="displayName">Display Name</Label>
+                <Input
+                  id="displayName"
+                  value={displayName}
+                  onChange={(e) => setDisplayName(e.target.value)}
+                  className="bg-secondary border-border"
+                />
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="bio">Bio</Label>
+                <Textarea
+                  id="bio"
+                  value={bio}
+                  onChange={(e) => setBio(e.target.value)}
+                  rows={3}
+                  className="bg-secondary border-border resize-none"
+                />
+              </div>
+
+              <Button onClick={handleSaveProfile} className="bg-gradient-glow">
+                Save Profile
+              </Button>
+            </div>
+
+            <div className="border-t border-border/50 pt-6">
+              <h3 className="text-lg font-display font-semibold text-foreground mb-4">Theme</h3>
+              <ThemeSelector 
+                currentTheme={profile.theme} 
+                onThemeChange={updateTheme}
+              />
+            </div>
+          </div>
+        )}
+
+        {/* Links Tab */}
+        {activeTab === 'links' && (
+          <LinkManager
+            links={links}
+            onAdd={addLink}
+            onUpdate={updateLink}
+            onDelete={deleteLink}
+            onReorder={reorderLinks}
+          />
+        )}
+
+        {/* Media Tab */}
+        {activeTab === 'media' && (
+          <MediaUploader
+            profile={profile}
+            onUpdateProfile={updateProfile}
+          />
+        )}
+
+        {/* Analytics Tab */}
+        {activeTab === 'analytics' && (
+          <AnalyticsDashboard
+            analytics={analytics}
+            totalClicks={totalClicks}
+            loading={analyticsLoading}
+          />
+        )}
+      </main>
+    </div>
+  );
+};
+
+export default Admin;
