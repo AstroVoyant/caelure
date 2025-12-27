@@ -7,13 +7,15 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
-import { Switch } from '@/components/ui/switch';
 import VoidLogo from '@/components/VoidLogo';
 import ThemeSelector from '@/components/admin/ThemeSelector';
 import LinkManager from '@/components/admin/LinkManager';
 import MediaUploader from '@/components/admin/MediaUploader';
 import AnalyticsDashboard from '@/components/admin/AnalyticsDashboard';
+import UsernameSettings from '@/components/admin/UsernameSettings';
+import DecorationSelector from '@/components/admin/DecorationSelector';
 import { LogOut, ExternalLink, Loader2 } from 'lucide-react';
+import type { NameDecoration, AvatarDecoration } from '@/types/database';
 
 const Admin = () => {
   const navigate = useNavigate();
@@ -23,7 +25,7 @@ const Admin = () => {
   
   const [displayName, setDisplayName] = useState('');
   const [bio, setBio] = useState('');
-  const [activeTab, setActiveTab] = useState<'profile' | 'links' | 'media' | 'analytics'>('profile');
+  const [activeTab, setActiveTab] = useState<'profile' | 'username' | 'links' | 'media' | 'analytics'>('profile');
 
   useEffect(() => {
     if (!authLoading && !user) {
@@ -59,8 +61,13 @@ const Admin = () => {
     return null;
   }
 
+  const profileUrl = profile.username 
+    ? `/voidlinks/${profile.username}` 
+    : '/demo';
+
   const tabs = [
     { id: 'profile', label: 'Profile' },
+    { id: 'username', label: 'Username' },
     { id: 'links', label: 'Links' },
     { id: 'media', label: 'Media' },
     { id: 'analytics', label: 'Analytics' },
@@ -73,7 +80,7 @@ const Admin = () => {
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <VoidLogo />
           <div className="flex items-center gap-4">
-            <Link to="/" target="_blank">
+            <Link to={profileUrl} target="_blank">
               <Button variant="ghost" size="sm" className="gap-2">
                 <ExternalLink className="h-4 w-4" />
                 View Page
@@ -143,7 +150,22 @@ const Admin = () => {
                 onThemeChange={updateTheme}
               />
             </div>
+
+            <DecorationSelector
+              nameDecoration={profile.name_decoration}
+              avatarDecoration={profile.avatar_decoration}
+              onNameDecorationChange={(decoration: NameDecoration) => updateProfile({ name_decoration: decoration })}
+              onAvatarDecorationChange={(decoration: AvatarDecoration) => updateProfile({ avatar_decoration: decoration })}
+            />
           </div>
+        )}
+
+        {/* Username Tab */}
+        {activeTab === 'username' && (
+          <UsernameSettings
+            profile={profile}
+            onUpdateProfile={updateProfile}
+          />
         )}
 
         {/* Links Tab */}

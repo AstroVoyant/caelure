@@ -1,4 +1,6 @@
 export type LinkTheme = 'void' | 'minimalist' | 'neon' | 'gradient';
+export type NameDecoration = 'none' | 'sparkle' | 'fire' | 'rainbow' | 'glitch' | 'crown' | 'verified';
+export type AvatarDecoration = 'none' | 'glow' | 'ring' | 'hearts' | 'stars' | 'lightning' | 'crown';
 
 export interface Profile {
   id: string;
@@ -10,6 +12,10 @@ export interface Profile {
   video_background_url: string | null;
   music_url: string | null;
   theme: LinkTheme;
+  name_decoration: NameDecoration | null;
+  avatar_decoration: AvatarDecoration | null;
+  image_background_url: string | null;
+  use_video_audio: boolean;
   onboarding_completed: boolean;
   created_at: string;
   updated_at: string;

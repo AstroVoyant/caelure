@@ -255,6 +255,80 @@
   .animate-scale-in {
     animation: scale-in 0.5s ease-out forwards;
   }
+
+  /* Decoration animations */
+  .animate-sparkle {
+    animation: sparkle 2s ease-in-out infinite;
+  }
+
+  .animate-rainbow {
+    animation: rainbow 3s linear infinite;
+  }
+
+  .animate-glitch {
+    animation: glitch 0.5s ease-in-out infinite;
+  }
+
+  .animate-bounce-slow {
+    animation: bounce-slow 2s ease-in-out infinite;
+  }
+
+  .animate-float-heart {
+    animation: float-heart 3s ease-in-out infinite;
+  }
+
+  .animate-float-heart-delayed {
+    animation: float-heart 3s ease-in-out infinite 1.5s;
+  }
+
+  .animate-twinkle {
+    animation: twinkle 1.5s ease-in-out infinite;
+  }
+
+  .animate-twinkle-delayed {
+    animation: twinkle 1.5s ease-in-out infinite 0.5s;
+  }
+
+  .animate-flash {
+    animation: flash 0.8s ease-in-out infinite;
+  }
+
+  .animate-flash-delayed {
+    animation: flash 0.8s ease-in-out infinite 0.4s;
+  }
+
+  .animate-spin-slow {
+    animation: spin 8s linear infinite;
+  }
+
+  .animate-flicker {
+    animation: flicker 0.3s ease-in-out infinite;
+  }
+
+  .text-gradient-fire {
+    background: linear-gradient(to right, #ff8c00, #ff0000, #ff8c00);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    background-size: 200% 100%;
+    animation: fire-gradient 2s linear infinite;
+  }
+
+  .text-gradient-rainbow {
+    background: linear-gradient(90deg, 
+      hsl(0, 100%, 50%), 
+      hsl(60, 100%, 50%), 
+      hsl(120, 100%, 50%), 
+      hsl(180, 100%, 50%), 
+      hsl(240, 100%, 50%), 
+      hsl(300, 100%, 50%), 
+      hsl(360, 100%, 50%)
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    background-size: 200% 100%;
+  }
 }
 
 @keyframes float {
@@ -294,6 +368,99 @@
   to {
     opacity: 1;
     transform: scale(1);
+  }
+}
+
+@keyframes sparkle {
+  0%, 100% {
+    text-shadow: 0 0 10px hsl(var(--primary) / 0.5);
+  }
+  50% {
+    text-shadow: 0 0 30px hsl(var(--primary) / 0.8), 0 0 60px hsl(var(--primary) / 0.4);
+  }
+}
+
+@keyframes rainbow {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+@keyframes glitch {
+  0%, 100% {
+    transform: translateX(0);
+    text-shadow: 2px 0 hsl(var(--destructive)), -2px 0 hsl(var(--accent));
+  }
+  25% {
+    transform: translateX(-2px);
+  }
+  50% {
+    transform: translateX(2px);
+    text-shadow: -2px 0 hsl(var(--destructive)), 2px 0 hsl(var(--accent));
+  }
+  75% {
+    transform: translateX(-1px);
+  }
+}
+
+@keyframes bounce-slow {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes float-heart {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(-8px) scale(1.1);
+    opacity: 0.8;
+  }
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(0.8);
+  }
+}
+
+@keyframes flash {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@keyframes flicker {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes fire-gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
   }
 }
 

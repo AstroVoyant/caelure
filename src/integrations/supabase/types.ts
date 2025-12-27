@@ -48,43 +48,55 @@ export type Database = {
       }
       profiles: {
         Row: {
+          avatar_decoration: string | null
           avatar_url: string | null
           bio: string | null
           created_at: string
           display_name: string
           id: string
+          image_background_url: string | null
           music_url: string | null
+          name_decoration: string | null
           onboarding_completed: boolean | null
           theme: Database["public"]["Enums"]["link_theme"]
           updated_at: string
+          use_video_audio: boolean | null
           user_id: string
           username: string | null
           video_background_url: string | null
         }
         Insert: {
+          avatar_decoration?: string | null
           avatar_url?: string | null
           bio?: string | null
           created_at?: string
           display_name?: string
           id?: string
+          image_background_url?: string | null
           music_url?: string | null
+          name_decoration?: string | null
           onboarding_completed?: boolean | null
           theme?: Database["public"]["Enums"]["link_theme"]
           updated_at?: string
+          use_video_audio?: boolean | null
           user_id: string
           username?: string | null
           video_background_url?: string | null
         }
         Update: {
+          avatar_decoration?: string | null
           avatar_url?: string | null
           bio?: string | null
           created_at?: string
           display_name?: string
           id?: string
+          image_background_url?: string | null
           music_url?: string | null
+          name_decoration?: string | null
           onboarding_completed?: boolean | null
           theme?: Database["public"]["Enums"]["link_theme"]
           updated_at?: string
+          use_video_audio?: boolean | null
           user_id?: string
           username?: string | null
           video_background_url?: string | null

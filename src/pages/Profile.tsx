@@ -1,15 +1,16 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import VideoBackground from '@/components/VideoBackground';
 import MusicPlayer from '@/components/MusicPlayer';
-import ProfileCard from '@/components/ProfileCard';
 import SocialLink from '@/components/SocialLink';
 import VoidLogo from '@/components/VoidLogo';
 import Footer from '@/components/Footer';
+import AnimatedName from '@/components/AnimatedName';
+import DecoratedAvatar from '@/components/DecoratedAvatar';
 import { Button } from '@/components/ui/button';
 import { Loader2 } from 'lucide-react';
-import type { Profile, SocialLink as SocialLinkType, LinkTheme } from '@/types/database';
+import type { Profile, SocialLink as SocialLinkType, LinkTheme, NameDecoration, AvatarDecoration } from '@/types/database';
 
 const PublicProfile = () => {
   const { username } = useParams<{ username: string }>();
@@ -17,6 +18,7 @@ const PublicProfile = () => {
   const [links, setLinks] = useState<SocialLinkType[]>([]);
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
     if (username) {
@@ -26,7 +28,6 @@ const PublicProfile = () => {
 
   const fetchProfile = async () => {
     try {
-      // Fetch profile by username
       const { data: profileData, error: profileError } = await supabase
         .from('profiles')
         .select('*')
@@ -43,7 +44,6 @@ const PublicProfile = () => {
 
       setProfile(profileData as Profile);
 
-      // Fetch active links for this profile
       const { data: linksData, error: linksError } = await supabase
         .from('social_links')
         .select('*')
@@ -71,6 +71,17 @@ const PublicProfile = () => {
     } catch (error) {
       console.error('Error tracking click:', error);
     }
+  };
+
+  // Get audio from video when use_video_audio is true and no music_url
+  const getAudioSource = () => {
+    if (profile?.music_url) {
+      return profile.music_url;
+    }
+    if (profile?.use_video_audio && profile?.video_background_url) {
+      return profile.video_background_url;
+    }
+    return undefined;
   };
 
   if (loading) {
@@ -102,11 +113,14 @@ const PublicProfile = () => {
 
   const theme: LinkTheme = profile.theme || 'void';
   const themeClass = `theme-${theme}`;
+  const audioSource = getAudioSource();
 
   return (
     <div className={`relative min-h-screen flex flex-col ${themeClass}`}>
       <VideoBackground 
         videoUrl={profile.video_background_url || undefined}
+        imageUrl={profile.image_background_url || undefined}
+        muted={!profile.use_video_audio || !!profile.music_url}
       />
 
       <main className="relative z-10 flex-1 flex flex-col items-center px-4 py-8 md:py-12">
@@ -115,20 +129,33 @@ const PublicProfile = () => {
             <VoidLogo />
           </div>
 
-          <div className="mb-8">
-            <ProfileCard 
+          <div className="flex flex-col items-center text-center animate-scale-in mb-8">
+            <div className="mb-6">
+              <DecoratedAvatar
+                url={profile.avatar_url}
+                name={profile.display_name}
+                decoration={profile.avatar_decoration as AvatarDecoration}
+              />
+            </div>
+            
+            <AnimatedName 
               name={profile.display_name}
-              bio={profile.bio || ''}
-              avatarUrl={profile.avatar_url || ''}
-              editable={false}
+              decoration={profile.name_decoration as NameDecoration}
+              className="mb-2"
             />
+
+            {profile.bio && (
+              <p className="text-muted-foreground text-lg max-w-xs leading-relaxed">
+                {profile.bio}
+              </p>
+            )}
           </div>
 
-          {profile.music_url && (
+          {audioSource && (
             <div className="mb-6">
               <MusicPlayer 
-                audioUrl={profile.music_url}
-                trackName="Background Music"
+                audioUrl={audioSource}
+                trackName={profile.use_video_audio && !profile.music_url ? "Video Audio" : "Background Music"}
                 artistName={profile.display_name}
               />
             </div>
