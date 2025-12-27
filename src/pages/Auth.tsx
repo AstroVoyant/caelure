@@ -1,72 +1,152 @@
 import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
+import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import VoidLogo from '@/components/VoidLogo';
-import { Eye, EyeOff, Loader2 } from 'lucide-react';
+import { Eye, EyeOff, Loader2, ArrowLeft, Mail } from 'lucide-react';
 import { toast } from '@/hooks/use-toast';
 import { z } from 'zod';
 
 const emailSchema = z.string().email('Please enter a valid email address');
 const passwordSchema = z.string().min(6, 'Password must be at least 6 characters');
 
+type AuthMode = 'login' | 'signup' | 'forgot-password' | 'reset-password';
+
 const Auth = () => {
-  const [isLogin, setIsLogin] = useState(true);
+  const [searchParams] = useSearchParams();
+  const [mode, setMode] = useState<AuthMode>('login');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
   const [displayName, setDisplayName] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [errors, setErrors] = useState<{ email?: string; password?: string }>({});
+  const [errors, setErrors] = useState<{ email?: string; password?: string; confirmPassword?: string }>({});
+  const [resetEmailSent, setResetEmailSent] = useState(false);
   
   const { signIn, signUp, user } = useAuth();
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (user) {
-      // Redirect new users to onboarding, existing users to admin
+    // Check if this is a password reset flow
+    const type = searchParams.get('type');
+    const accessToken = searchParams.get('access_token');
+    
+    if (type === 'recovery' || accessToken) {
+      setMode('reset-password');
+    }
+  }, [searchParams]);
+
+  useEffect(() => {
+    if (user && mode !== 'reset-password') {
       navigate('/onboarding');
     }
-  }, [user, navigate]);
+  }, [user, navigate, mode]);
 
   const validateForm = () => {
-    const newErrors: { email?: string; password?: string } = {};
+    const newErrors: { email?: string; password?: string; confirmPassword?: string } = {};
     
-    try {
-      emailSchema.parse(email);
-    } catch (e) {
-      if (e instanceof z.ZodError) {
-        newErrors.email = e.errors[0].message;
+    if (mode !== 'reset-password') {
+      try {
+        emailSchema.parse(email);
+      } catch (e) {
+        if (e instanceof z.ZodError) {
+          newErrors.email = e.errors[0].message;
+        }
       }
     }
 
-    try {
-      passwordSchema.parse(password);
-    } catch (e) {
-      if (e instanceof z.ZodError) {
-        newErrors.password = e.errors[0].message;
+    if (mode !== 'forgot-password') {
+      try {
+        passwordSchema.parse(password);
+      } catch (e) {
+        if (e instanceof z.ZodError) {
+          newErrors.password = e.errors[0].message;
+        }
       }
+    }
+
+    if (mode === 'reset-password' && password !== confirmPassword) {
+      newErrors.confirmPassword = 'Passwords do not match';
     }
 
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
 
+  const handleForgotPassword = async () => {
+    try {
+      emailSchema.parse(email);
+    } catch (e) {
+      if (e instanceof z.ZodError) {
+        setErrors({ email: e.errors[0].message });
+        return;
+      }
+    }
+
+    setLoading(true);
+    try {
+      const { error } = await supabase.auth.resetPasswordForEmail(email, {
+        redirectTo: `${window.location.origin}/auth?type=recovery`,
+      });
+
+      if (error) throw error;
+
+      setResetEmailSent(true);
+      toast({ title: 'Password reset email sent! Check your inbox.' });
+    } catch (error: any) {
+      toast({ title: error.message || 'Failed to send reset email', variant: 'destructive' });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleResetPassword = async () => {
+    if (!validateForm()) return;
+
+    setLoading(true);
+    try {
+      const { error } = await supabase.auth.updateUser({ password });
+
+      if (error) throw error;
+
+      toast({ title: 'Password updated successfully!' });
+      navigate('/admin');
+    } catch (error: any) {
+      toast({ title: error.message || 'Failed to update password', variant: 'destructive' });
+    } finally {
+      setLoading(false);
+    }
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
+    if (mode === 'forgot-password') {
+      await handleForgotPassword();
+      return;
+    }
+
+    if (mode === 'reset-password') {
+      await handleResetPassword();
+      return;
+    }
+
     if (!validateForm()) return;
     
     setLoading(true);
 
     try {
-      if (isLogin) {
+      if (mode === 'login') {
         const { error } = await signIn(email, password);
         if (error) {
           if (error.message.includes('Invalid login credentials')) {
             toast({ title: 'Invalid email or password', variant: 'destructive' });
+          } else if (error.message.includes('Email not confirmed')) {
+            toast({ title: 'Please verify your email before signing in', variant: 'destructive' });
           } else {
             toast({ title: error.message, variant: 'destructive' });
           }
@@ -83,8 +163,10 @@ const Auth = () => {
             toast({ title: error.message, variant: 'destructive' });
           }
         } else {
-          toast({ title: 'Account created successfully!' });
-          navigate('/admin');
+          toast({ 
+            title: 'Account created!',
+            description: 'Please check your email to verify your account.',
+          });
         }
       }
     } catch (error) {
@@ -94,33 +176,43 @@ const Auth = () => {
     }
   };
 
-  return (
-    <div className="min-h-screen flex items-center justify-center p-4 void-pattern">
-      <div className="w-full max-w-md">
-        <div className="flex justify-center mb-8">
-          <VoidLogo />
-        </div>
+  const renderContent = () => {
+    if (mode === 'forgot-password') {
+      if (resetEmailSent) {
+        return (
+          <div className="text-center space-y-4">
+            <div className="h-16 w-16 mx-auto bg-primary/20 rounded-full flex items-center justify-center">
+              <Mail className="h-8 w-8 text-primary" />
+            </div>
+            <h2 className="text-xl font-display font-semibold text-foreground">Check your email</h2>
+            <p className="text-muted-foreground text-sm">
+              We've sent a password reset link to <strong>{email}</strong>
+            </p>
+            <Button
+              variant="ghost"
+              onClick={() => {
+                setMode('login');
+                setResetEmailSent(false);
+              }}
+              className="mt-4"
+            >
+              <ArrowLeft className="h-4 w-4 mr-2" />
+              Back to sign in
+            </Button>
+          </div>
+        );
+      }
 
-        <div className="glass-card p-8">
-          <h1 className="text-2xl font-display font-bold text-center text-foreground mb-6">
-            {isLogin ? 'Welcome Back' : 'Create Account'}
+      return (
+        <>
+          <h1 className="text-2xl font-display font-bold text-center text-foreground mb-2">
+            Reset Password
           </h1>
+          <p className="text-center text-muted-foreground text-sm mb-6">
+            Enter your email and we'll send you a reset link
+          </p>
 
           <form onSubmit={handleSubmit} className="space-y-4">
-            {!isLogin && (
-              <div className="space-y-2">
-                <Label htmlFor="displayName">Display Name</Label>
-                <Input
-                  id="displayName"
-                  type="text"
-                  value={displayName}
-                  onChange={(e) => setDisplayName(e.target.value)}
-                  placeholder="Your name"
-                  className="bg-secondary border-border"
-                />
-              </div>
-            )}
-
             <div className="space-y-2">
               <Label htmlFor="email">Email</Label>
               <Input
@@ -139,8 +231,36 @@ const Auth = () => {
               )}
             </div>
 
+            <Button
+              type="submit"
+              className="w-full bg-gradient-glow hover:opacity-90 transition-opacity"
+              disabled={loading}
+            >
+              {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Send Reset Link'}
+            </Button>
+          </form>
+
+          <button
+            onClick={() => setMode('login')}
+            className="mt-4 flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors mx-auto"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            Back to sign in
+          </button>
+        </>
+      );
+    }
+
+    if (mode === 'reset-password') {
+      return (
+        <>
+          <h1 className="text-2xl font-display font-bold text-center text-foreground mb-6">
+            Set New Password
+          </h1>
+
+          <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="password">Password</Label>
+              <Label htmlFor="password">New Password</Label>
               <div className="relative">
                 <Input
                   id="password"
@@ -166,32 +286,151 @@ const Auth = () => {
               )}
             </div>
 
+            <div className="space-y-2">
+              <Label htmlFor="confirmPassword">Confirm Password</Label>
+              <Input
+                id="confirmPassword"
+                type="password"
+                value={confirmPassword}
+                onChange={(e) => {
+                  setConfirmPassword(e.target.value);
+                  setErrors({ ...errors, confirmPassword: undefined });
+                }}
+                placeholder="••••••••"
+                className={`bg-secondary border-border ${errors.confirmPassword ? 'border-destructive' : ''}`}
+              />
+              {errors.confirmPassword && (
+                <p className="text-sm text-destructive">{errors.confirmPassword}</p>
+              )}
+            </div>
+
             <Button
               type="submit"
               className="w-full bg-gradient-glow hover:opacity-90 transition-opacity"
               disabled={loading}
             >
-              {loading ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
-              ) : isLogin ? (
-                'Sign In'
-              ) : (
-                'Create Account'
-              )}
+              {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Update Password'}
             </Button>
           </form>
+        </>
+      );
+    }
 
-          <div className="mt-6 text-center">
-            <button
-              onClick={() => {
-                setIsLogin(!isLogin);
-                setErrors({});
+    return (
+      <>
+        <h1 className="text-2xl font-display font-bold text-center text-foreground mb-6">
+          {mode === 'login' ? 'Welcome Back' : 'Create Account'}
+        </h1>
+
+        <form onSubmit={handleSubmit} className="space-y-4">
+          {mode === 'signup' && (
+            <div className="space-y-2">
+              <Label htmlFor="displayName">Display Name</Label>
+              <Input
+                id="displayName"
+                type="text"
+                value={displayName}
+                onChange={(e) => setDisplayName(e.target.value)}
+                placeholder="Your name"
+                className="bg-secondary border-border"
+              />
+            </div>
+          )}
+
+          <div className="space-y-2">
+            <Label htmlFor="email">Email</Label>
+            <Input
+              id="email"
+              type="email"
+              value={email}
+              onChange={(e) => {
+                setEmail(e.target.value);
+                setErrors({ ...errors, email: undefined });
               }}
-              className="text-muted-foreground hover:text-foreground transition-colors"
-            >
-              {isLogin ? "Don't have an account? Sign up" : 'Already have an account? Sign in'}
-            </button>
+              placeholder="you@example.com"
+              className={`bg-secondary border-border ${errors.email ? 'border-destructive' : ''}`}
+            />
+            {errors.email && (
+              <p className="text-sm text-destructive">{errors.email}</p>
+            )}
           </div>
+
+          <div className="space-y-2">
+            <Label htmlFor="password">Password</Label>
+            <div className="relative">
+              <Input
+                id="password"
+                type={showPassword ? 'text' : 'password'}
+                value={password}
+                onChange={(e) => {
+                  setPassword(e.target.value);
+                  setErrors({ ...errors, password: undefined });
+                }}
+                placeholder="••••••••"
+                className={`bg-secondary border-border pr-10 ${errors.password ? 'border-destructive' : ''}`}
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+              >
+                {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+              </button>
+            </div>
+            {errors.password && (
+              <p className="text-sm text-destructive">{errors.password}</p>
+            )}
+          </div>
+
+          {mode === 'login' && (
+            <button
+              type="button"
+              onClick={() => setMode('forgot-password')}
+              className="text-sm text-muted-foreground hover:text-primary transition-colors"
+            >
+              Forgot password?
+            </button>
+          )}
+
+          <Button
+            type="submit"
+            className="w-full bg-gradient-glow hover:opacity-90 transition-opacity"
+            disabled={loading}
+          >
+            {loading ? (
+              <Loader2 className="h-4 w-4 animate-spin" />
+            ) : mode === 'login' ? (
+              'Sign In'
+            ) : (
+              'Create Account'
+            )}
+          </Button>
+        </form>
+
+        <div className="mt-6 text-center">
+          <button
+            onClick={() => {
+              setMode(mode === 'login' ? 'signup' : 'login');
+              setErrors({});
+            }}
+            className="text-muted-foreground hover:text-foreground transition-colors"
+          >
+            {mode === 'login' ? "Don't have an account? Sign up" : 'Already have an account? Sign in'}
+          </button>
+        </div>
+      </>
+    );
+  };
+
+  return (
+    <div className="min-h-screen flex items-center justify-center p-4 void-pattern">
+      <div className="w-full max-w-md">
+        <div className="flex justify-center mb-8">
+          <VoidLogo />
+        </div>
+
+        <div className="glass-card p-8">
+          {renderContent()}
         </div>
       </div>
     </div>

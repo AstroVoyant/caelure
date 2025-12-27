@@ -2,10 +2,12 @@ import { useRef, useState, useEffect } from 'react';
 
 interface VideoBackgroundProps {
   videoUrl?: string;
+  imageUrl?: string;
   fallbackImage?: string;
+  muted?: boolean;
 }
 
-const VideoBackground = ({ videoUrl, fallbackImage }: VideoBackgroundProps) => {
+const VideoBackground = ({ videoUrl, imageUrl, fallbackImage, muted = true }: VideoBackgroundProps) => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isLoaded, setIsLoaded] = useState(false);
 
@@ -15,17 +17,27 @@ const VideoBackground = ({ videoUrl, fallbackImage }: VideoBackgroundProps) => {
     }
   }, []);
 
+  const hasImageBg = imageUrl && !videoUrl;
+
   return (
     <div className="fixed inset-0 -z-10 overflow-hidden">
       {/* Base dark gradient */}
       <div className="absolute inset-0 bg-background" />
       
+      {/* Image background */}
+      {hasImageBg && (
+        <div 
+          className="absolute inset-0 bg-cover bg-center transition-opacity duration-1000 opacity-40"
+          style={{ backgroundImage: `url(${imageUrl})` }}
+        />
+      )}
+
       {/* Video layer */}
       {videoUrl && (
         <video
           ref={videoRef}
           autoPlay
-          muted
+          muted={muted}
           loop
           playsInline
           onLoadedData={() => setIsLoaded(true)}
@@ -38,7 +50,7 @@ const VideoBackground = ({ videoUrl, fallbackImage }: VideoBackgroundProps) => {
       )}
 
       {/* Fallback gradient pattern */}
-      {!videoUrl && (
+      {!videoUrl && !hasImageBg && (
         <div 
           className="absolute inset-0 void-pattern opacity-60"
           style={{

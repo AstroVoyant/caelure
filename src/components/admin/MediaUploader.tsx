@@ -3,7 +3,10 @@ import { Profile } from '@/types/database';
 import { useMediaUpload } from '@/hooks/useMediaUpload';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
-import { Upload, X, Play, Pause, Loader2 } from 'lucide-react';
+import { Input } from '@/components/ui/input';
+import { Switch } from '@/components/ui/switch';
+import { Upload, X, Play, Pause, Loader2, Music, Link } from 'lucide-react';
+import { toast } from '@/hooks/use-toast';
 
 interface MediaUploaderProps {
   profile: Profile;
@@ -23,9 +26,14 @@ const MediaUploader = ({ profile, onUpdateProfile }: MediaUploaderProps) => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isVideoPlaying, setIsVideoPlaying] = useState(false);
   
+  // Image background
+  const [imagePreview, setImagePreview] = useState<string | null>(null);
+  const [imageFile, setImageFile] = useState<File | null>(null);
+  
   // Music
   const [musicPreview, setMusicPreview] = useState<string | null>(null);
   const [musicFile, setMusicFile] = useState<File | null>(null);
+  const [musicUrl, setMusicUrl] = useState(profile.music_url || '');
   const audioRef = useRef<HTMLAudioElement>(null);
   const [isMusicPlaying, setIsMusicPlaying] = useState(false);
 
@@ -55,9 +63,19 @@ const MediaUploader = ({ profile, onUpdateProfile }: MediaUploaderProps) => {
     if (!videoFile) return;
     const url = await uploadFile(videoFile, 'backgrounds');
     if (url) {
-      onUpdateProfile({ video_background_url: url });
+      onUpdateProfile({ video_background_url: url, image_background_url: null });
       setVideoPreview(null);
       setVideoFile(null);
+    }
+  };
+
+  const handleSaveImage = async () => {
+    if (!imageFile) return;
+    const url = await uploadFile(imageFile, 'backgrounds');
+    if (url) {
+      onUpdateProfile({ image_background_url: url, video_background_url: null });
+      setImagePreview(null);
+      setImageFile(null);
     }
   };
 
@@ -68,6 +86,22 @@ const MediaUploader = ({ profile, onUpdateProfile }: MediaUploaderProps) => {
       onUpdateProfile({ music_url: url });
       setMusicPreview(null);
       setMusicFile(null);
+      setMusicUrl(url);
+    }
+  };
+
+  const handleSaveMusicUrl = () => {
+    if (!musicUrl.trim()) {
+      toast({ title: 'Please enter a music URL', variant: 'destructive' });
+      return;
+    }
+    // Basic URL validation
+    try {
+      new URL(musicUrl);
+      onUpdateProfile({ music_url: musicUrl });
+      toast({ title: 'Music URL saved!' });
+    } catch {
+      toast({ title: 'Please enter a valid URL', variant: 'destructive' });
     }
   };
 
