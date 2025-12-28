@@ -249,7 +249,7 @@ const SocialLink = ({ platform, url, label, customIcon, theme = 'void', onClick 
     );
   }
 
-  // Default void theme
+  // Default void theme with animations
   return (
     <a
       href={safeUrl || '#'}
@@ -261,13 +261,14 @@ const SocialLink = ({ platform, url, label, customIcon, theme = 'void', onClick 
         bg-gradient-to-r ${config.gradient}
         ${config.hoverGlow}
         border border-border/30 hover:border-border/60
+        animate-link-card
       `}
     >
-      <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-secondary/50 text-foreground transition-all duration-300 group-hover:scale-110 group-hover:bg-secondary">
-        <Icon className="h-6 w-6" />
+      <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-secondary/50 text-foreground transition-all duration-300 group-hover:scale-110 group-hover:rotate-3 group-hover:bg-secondary">
+        <Icon className="h-6 w-6 transition-transform duration-300 group-hover:scale-110" />
       </div>
-      <span className="flex-1 font-medium text-foreground text-lg">{displayLabel}</span>
-      <ExternalLink className="h-5 w-5 text-muted-foreground opacity-0 group-hover:opacity-100 transition-all duration-300 transform group-hover:translate-x-1" />
+      <span className="flex-1 font-medium text-foreground text-lg transition-all duration-300 group-hover:translate-x-1">{displayLabel}</span>
+      <ExternalLink className="h-5 w-5 text-muted-foreground opacity-0 group-hover:opacity-100 transition-all duration-300 transform group-hover:translate-x-1 group-hover:rotate-12" />
     </a>
   );
 };
