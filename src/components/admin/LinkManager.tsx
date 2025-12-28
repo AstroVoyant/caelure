@@ -8,6 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Plus, GripVertical, Trash2, Edit2, X, Check } from 'lucide-react';
 import { validateUrl } from '@/lib/validators';
 import { toast } from '@/hooks/use-toast';
+import { useGeoLocation } from '@/hooks/useGeoLocation';
 
 interface LinkManagerProps {
   links: SocialLink[];
@@ -17,7 +18,7 @@ interface LinkManagerProps {
   onReorder: (links: SocialLink[]) => void;
 }
 
-const platforms = [
+const allPlatforms = [
   'twitter', 'instagram', 'youtube', 'github', 'linkedin', 
   'spotify', 'twitch', 'pinterest', 'patreon', 'facebook', 
   'discord', 'tiktok', 'snapchat', 'reddit', 'telegram',
@@ -26,10 +27,16 @@ const platforms = [
 ];
 
 const LinkManager = ({ links, onAdd, onUpdate, onDelete, onReorder }: LinkManagerProps) => {
+  const { isIndia } = useGeoLocation();
   const [isAdding, setIsAdding] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [newLink, setNewLink] = useState({ platform: '', url: '', label: '' });
   const [editLink, setEditLink] = useState({ platform: '', url: '', label: '' });
+
+  // Filter out TikTok for Indian users
+  const platforms = isIndia 
+    ? allPlatforms.filter(p => p !== 'tiktok')
+    : allPlatforms;
 
   const handleAdd = () => {
     if (!newLink.platform || !newLink.url) {
