@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import VideoBackground from '@/components/VideoBackground';
@@ -17,7 +17,6 @@ const PublicProfile = () => {
   const { username } = useParams<{ username: string }>();
   const [profile, setProfile] = useState<Profile | null>(null);
   const { isIndia } = useGeoLocation();
-  const [links, setLinks] = useState<SocialLinkType[]>([]);
   const [links, setLinks] = useState<SocialLinkType[]>([]);
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
