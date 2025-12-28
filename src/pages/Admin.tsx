@@ -165,9 +165,11 @@ const Admin = () => {
               fontFamily={profile.font_family}
               fontColor={profile.font_color}
               bioFontColor={profile.bio_font_color}
+              customFontUrl={profile.custom_font_url}
               onFontFamilyChange={(font: FontFamily) => updateProfile({ font_family: font })}
               onFontColorChange={(color: string) => updateProfile({ font_color: color })}
               onBioFontColorChange={(color: string) => updateProfile({ bio_font_color: color })}
+              onCustomFontUrlChange={(url: string | null) => updateProfile({ custom_font_url: url })}
             />
           </div>
         )}

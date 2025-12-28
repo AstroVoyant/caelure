@@ -1,14 +1,20 @@
+import { useState } from 'react';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
+import { Button } from '@/components/ui/button';
+import { toast } from '@/hooks/use-toast';
 import type { FontFamily } from '@/types/database';
+import { ExternalLink } from 'lucide-react';
 
 interface FontCustomizerProps {
   fontFamily: FontFamily;
   fontColor: string | null;
   bioFontColor: string | null;
+  customFontUrl?: string | null;
   onFontFamilyChange: (font: FontFamily) => void;
   onFontColorChange: (color: string | null) => void;
   onBioFontColorChange: (color: string | null) => void;
+  onCustomFontUrlChange?: (url: string | null) => void;
 }
 
 const fonts: { value: FontFamily; label: string; preview: string; className: string }[] = [
@@ -21,6 +27,18 @@ const fonts: { value: FontFamily; label: string; preview: string; className: str
   { value: 'elegant', label: 'Elegant', preview: 'Aa', className: 'font-elegant' },
   { value: 'bold', label: 'Bold', preview: 'Aa', className: 'font-bold-display' },
   { value: 'minimal', label: 'Minimal', preview: 'Aa', className: 'font-minimal' },
+  { value: 'custom', label: 'Custom', preview: '✎', className: '' },
+];
+
+const popularGoogleFonts = [
+  { name: 'Playfair Display', url: 'https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap' },
+  { name: 'Poppins', url: 'https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap' },
+  { name: 'Roboto Slab', url: 'https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;700&display=swap' },
+  { name: 'Dancing Script', url: 'https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap' },
+  { name: 'Bebas Neue', url: 'https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap' },
+  { name: 'Pacifico', url: 'https://fonts.googleapis.com/css2?family=Pacifico&display=swap' },
+  { name: 'Oswald', url: 'https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&display=swap' },
+  { name: 'Raleway', url: 'https://fonts.googleapis.com/css2?family=Raleway:wght@400;700&display=swap' },
 ];
 
 const presetColors = [
@@ -33,10 +51,31 @@ const FontCustomizer = ({
   fontFamily,
   fontColor,
   bioFontColor,
+  customFontUrl,
   onFontFamilyChange,
   onFontColorChange,
   onBioFontColorChange,
+  onCustomFontUrlChange,
 }: FontCustomizerProps) => {
+  const [customUrl, setCustomUrl] = useState(customFontUrl || '');
+
+  const handleApplyCustomFont = () => {
+    if (!customUrl.trim()) {
+      toast({ title: 'Please enter a font URL', variant: 'destructive' });
+      return;
+    }
+    onCustomFontUrlChange?.(customUrl);
+    onFontFamilyChange('custom');
+    toast({ title: 'Custom font applied!' });
+  };
+
+  const handleQuickFont = (font: typeof popularGoogleFonts[0]) => {
+    setCustomUrl(font.url);
+    onCustomFontUrlChange?.(font.url);
+    onFontFamilyChange('custom');
+    toast({ title: `${font.name} font applied!` });
+  };
+
   return (
     <div className="glass-card p-6 space-y-6">
       <h3 className="text-lg font-display font-semibold text-foreground">Typography</h3>
@@ -61,6 +100,52 @@ const FontCustomizer = ({
           ))}
         </div>
       </div>
+
+      {/* Custom Font Section */}
+      {fontFamily === 'custom' && (
+        <div className="space-y-4 p-4 bg-secondary/30 rounded-lg border border-border">
+          <div className="flex items-center gap-2">
+            <Label>Custom Font URL</Label>
+            <a 
+              href="https://fonts.google.com" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="text-xs text-primary hover:underline flex items-center gap-1"
+            >
+              Browse Google Fonts <ExternalLink className="h-3 w-3" />
+            </a>
+          </div>
+          
+          <div className="flex gap-2">
+            <Input
+              value={customUrl}
+              onChange={(e) => setCustomUrl(e.target.value)}
+              placeholder="https://fonts.googleapis.com/css2?family=..."
+              className="bg-secondary flex-1"
+            />
+            <Button onClick={handleApplyCustomFont} size="sm">
+              Apply
+            </Button>
+          </div>
+
+          <div className="space-y-2">
+            <Label className="text-xs text-muted-foreground">Quick Pick Popular Fonts</Label>
+            <div className="flex flex-wrap gap-2">
+              {popularGoogleFonts.map((font) => (
+                <Button
+                  key={font.name}
+                  variant="outline"
+                  size="sm"
+                  onClick={() => handleQuickFont(font)}
+                  className="text-xs"
+                >
+                  {font.name}
+                </Button>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Name Color */}
       <div className="space-y-3">

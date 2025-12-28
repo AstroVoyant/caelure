@@ -21,6 +21,14 @@ const nameDecorations: { value: NameDecoration; label: string; preview: string }
   { value: 'neon-flicker', label: 'Neon', preview: '💡 Name' },
   { value: 'bounce', label: 'Bounce', preview: '⬆️ Name' },
   { value: 'shake', label: 'Shake', preview: '📳 Name' },
+  { value: 'fade-in', label: 'Fade In', preview: '🌟 Name' },
+  { value: 'slide-up', label: 'Slide Up', preview: '⬆ Name' },
+  { value: 'rotate-3d', label: '3D Rotate', preview: '🔄 Name' },
+  { value: 'gradient-shift', label: 'Gradient', preview: '🎨 Name' },
+  { value: 'outline', label: 'Outline', preview: '📝 Name' },
+  { value: 'shadow-pop', label: 'Shadow Pop', preview: '🖤 Name' },
+  { value: 'letter-space', label: 'Spacing', preview: 'N a m e' },
+  { value: 'blur-focus', label: 'Blur Focus', preview: '👁 Name' },
 ];
 
 const avatarDecorations: { value: AvatarDecoration; label: string; icon: string }[] = [
@@ -37,6 +45,11 @@ const avatarDecorations: { value: AvatarDecoration; label: string; icon: string 
   { value: 'snowflakes', label: 'Snow', icon: '❄️' },
   { value: 'bubbles', label: 'Bubbles', icon: '🫧' },
   { value: 'music-notes', label: 'Music', icon: '🎵' },
+  { value: 'hexagon', label: 'Hexagon', icon: '⬡' },
+  { value: 'diamond', label: 'Diamond', icon: '💎' },
+  { value: 'orbit', label: 'Orbit', icon: '🪐' },
+  { value: 'glitch-border', label: 'Glitch', icon: '📺' },
+  { value: 'neon-border', label: 'Neon', icon: '💡' },
 ];
 
 const DecorationSelector = ({

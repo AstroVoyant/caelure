@@ -28,6 +28,22 @@ const AnimatedName = ({ name, decoration = 'none', className = '', style }: Anim
         return 'animate-bounce-text';
       case 'shake':
         return 'animate-shake';
+      case 'fade-in':
+        return 'animate-fade-in-name';
+      case 'slide-up':
+        return 'animate-slide-up-name';
+      case 'rotate-3d':
+        return 'animate-rotate-3d';
+      case 'gradient-shift':
+        return 'animate-gradient-shift';
+      case 'outline':
+        return 'text-outline';
+      case 'shadow-pop':
+        return 'animate-shadow-pop';
+      case 'letter-space':
+        return 'animate-letter-space';
+      case 'blur-focus':
+        return 'animate-blur-focus';
       case 'crown':
       case 'verified':
       default:
@@ -55,7 +71,7 @@ const AnimatedName = ({ name, decoration = 'none', className = '', style }: Anim
     return null;
   };
 
-  // For typewriter effect, render character by character
+  // For typewriter effect
   if (decoration === 'typewriter') {
     return (
       <h1 className={`font-display text-3xl font-bold text-foreground glow-text flex items-center justify-center ${className}`} style={style}>
@@ -66,7 +82,7 @@ const AnimatedName = ({ name, decoration = 'none', className = '', style }: Anim
     );
   }
 
-  // For wave effect, render each letter with staggered animation
+  // For wave effect
   if (decoration === 'wave') {
     return (
       <h1 className={`font-display text-3xl font-bold text-foreground glow-text flex items-center justify-center ${className}`} style={style}>
@@ -83,7 +99,7 @@ const AnimatedName = ({ name, decoration = 'none', className = '', style }: Anim
     );
   }
 
-  // For bounce effect, render each letter with staggered animation
+  // For bounce effect
   if (decoration === 'bounce') {
     return (
       <h1 className={`font-display text-3xl font-bold text-foreground glow-text flex items-center justify-center ${className}`} style={style}>
@@ -92,6 +108,34 @@ const AnimatedName = ({ name, decoration = 'none', className = '', style }: Anim
             key={index}
             className="inline-block animate-bounce-letter"
             style={{ animationDelay: `${index * 0.05}s` }}
+          >
+            {char === ' ' ? '\u00A0' : char}
+          </span>
+        ))}
+      </h1>
+    );
+  }
+
+  // For letter spacing animation
+  if (decoration === 'letter-space') {
+    return (
+      <h1 className={`font-display text-3xl font-bold text-foreground glow-text flex items-center justify-center ${className}`} style={style}>
+        <span className="inline-block animate-letter-space tracking-widest">
+          {name}
+        </span>
+      </h1>
+    );
+  }
+
+  // For blur focus effect
+  if (decoration === 'blur-focus') {
+    return (
+      <h1 className={`font-display text-3xl font-bold text-foreground glow-text flex items-center justify-center ${className}`} style={style}>
+        {name.split('').map((char, index) => (
+          <span
+            key={index}
+            className="inline-block animate-blur-focus"
+            style={{ animationDelay: `${index * 0.15}s` }}
           >
             {char === ' ' ? '\u00A0' : char}
           </span>

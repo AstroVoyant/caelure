@@ -14,6 +14,106 @@ interface TemplateManagerProps {
   onApplyTemplate: (template: Partial<Profile>) => void;
 }
 
+// Pre-built template presets
+const presetTemplates = [
+  {
+    name: 'Cyber Neon',
+    theme: 'cyberpunk',
+    name_decoration: 'neon-flicker',
+    avatar_decoration: 'neon-border',
+    font_family: 'display',
+    preview: 'bg-gradient-to-br from-yellow-400/30 to-cyan-500/30',
+  },
+  {
+    name: 'Dreamy Pastel',
+    theme: 'pastel',
+    name_decoration: 'fade-in',
+    avatar_decoration: 'hearts',
+    font_family: 'elegant',
+    preview: 'bg-gradient-to-br from-pink-200/50 to-blue-200/50',
+  },
+  {
+    name: 'Dark Void',
+    theme: 'void',
+    name_decoration: 'glitch',
+    avatar_decoration: 'glow',
+    font_family: 'mono',
+    preview: 'bg-gradient-to-br from-purple-900/50 to-cyan-900/30',
+  },
+  {
+    name: 'Ocean Wave',
+    theme: 'ocean',
+    name_decoration: 'wave',
+    avatar_decoration: 'bubbles',
+    font_family: 'default',
+    preview: 'bg-gradient-to-br from-blue-600/40 to-teal-500/30',
+  },
+  {
+    name: 'Sunset Glow',
+    theme: 'sunset',
+    name_decoration: 'fire',
+    avatar_decoration: 'fire-ring',
+    font_family: 'bold',
+    preview: 'bg-gradient-to-br from-orange-500/40 to-pink-500/30',
+  },
+  {
+    name: 'Forest Zen',
+    theme: 'forest',
+    name_decoration: 'fade-in',
+    avatar_decoration: 'ring',
+    font_family: 'serif',
+    preview: 'bg-gradient-to-br from-green-700/40 to-emerald-500/30',
+  },
+  {
+    name: 'Rainbow Party',
+    theme: 'gradient',
+    name_decoration: 'rainbow',
+    avatar_decoration: 'rainbow-ring',
+    font_family: 'cursive',
+    preview: 'bg-gradient-to-r from-violet-500 via-fuchsia-500 to-pink-500',
+  },
+  {
+    name: 'Minimalist Pro',
+    theme: 'minimalist',
+    name_decoration: 'none',
+    avatar_decoration: 'none',
+    font_family: 'minimal',
+    preview: 'bg-neutral-800',
+  },
+  {
+    name: 'Gaming Elite',
+    theme: 'neon',
+    name_decoration: 'glitch',
+    avatar_decoration: 'lightning',
+    font_family: 'display',
+    preview: 'bg-black border-2 border-pink-500',
+  },
+  {
+    name: 'Royal Crown',
+    theme: 'void',
+    name_decoration: 'crown',
+    avatar_decoration: 'crown',
+    font_family: 'elegant',
+    preview: 'bg-gradient-to-br from-purple-800/50 to-yellow-600/20',
+  },
+  {
+    name: 'Tech Glitch',
+    theme: 'cyberpunk',
+    name_decoration: 'glitch',
+    avatar_decoration: 'glitch-border',
+    font_family: 'mono',
+    preview: 'bg-gradient-to-br from-green-500/20 to-black',
+  },
+  {
+    name: 'Music Vibes',
+    theme: 'neon',
+    name_decoration: 'bounce',
+    avatar_decoration: 'music-notes',
+    font_family: 'display',
+    preview: 'bg-gradient-to-br from-pink-600/40 to-purple-600/40',
+  },
+];
+
 const TemplateManager = ({ profile, onApplyTemplate }: TemplateManagerProps) => {
   const [templates, setTemplates] = useState<ProfileTemplate[]>([]);
   const [publicTemplates, setPublicTemplates] = useState<ProfileTemplate[]>([]);
@@ -21,7 +121,7 @@ const TemplateManager = ({ profile, onApplyTemplate }: TemplateManagerProps) => 
   const [saving, setSaving] = useState(false);
   const [templateName, setTemplateName] = useState('');
   const [templateDescription, setTemplateDescription] = useState('');
-  const [activeTab, setActiveTab] = useState<'my' | 'browse'>('my');
+  const [activeTab, setActiveTab] = useState<'presets' | 'my' | 'browse'>('presets');
 
   useEffect(() => {
     fetchTemplates();
@@ -229,6 +329,12 @@ const TemplateManager = ({ profile, onApplyTemplate }: TemplateManagerProps) => 
       {/* Template Tabs */}
       <div className="flex gap-2">
         <Button
+          variant={activeTab === 'presets' ? 'default' : 'ghost'}
+          onClick={() => setActiveTab('presets')}
+        >
+          Presets
+        </Button>
+        <Button
           variant={activeTab === 'my' ? 'default' : 'ghost'}
           onClick={() => setActiveTab('my')}
         >
@@ -238,12 +344,36 @@ const TemplateManager = ({ profile, onApplyTemplate }: TemplateManagerProps) => 
           variant={activeTab === 'browse' ? 'default' : 'ghost'}
           onClick={() => setActiveTab('browse')}
         >
-          Browse Templates
+          Browse
         </Button>
       </div>
 
+      {/* Presets */}
+      {activeTab === 'presets' && (
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {presetTemplates.map((preset) => (
+            <button
+              key={preset.name}
+              onClick={() => onApplyTemplate({
+                theme: preset.theme as Profile['theme'],
+                name_decoration: preset.name_decoration as Profile['name_decoration'],
+                avatar_decoration: preset.avatar_decoration as Profile['avatar_decoration'],
+                font_family: preset.font_family as Profile['font_family'],
+              })}
+              className={`p-4 rounded-xl border border-border text-left transition-all hover:scale-105 hover:border-primary ${preset.preview}`}
+            >
+              <h4 className="font-semibold text-foreground mb-1">{preset.name}</h4>
+              <div className="flex flex-wrap gap-1 text-xs">
+                <span className="px-2 py-0.5 bg-background/50 rounded">{preset.theme}</span>
+                <span className="px-2 py-0.5 bg-background/50 rounded">{preset.name_decoration}</span>
+              </div>
+            </button>
+          ))}
+        </div>
+      )}
+
       {/* Templates List */}
-      {loading ? (
+      {loading && activeTab !== 'presets' ? (
         <div className="flex justify-center py-8">
           <Loader2 className="h-8 w-8 animate-spin text-primary" />
         </div>
@@ -260,7 +390,7 @@ const TemplateManager = ({ profile, onApplyTemplate }: TemplateManagerProps) => 
             ))
           )}
         </div>
-      ) : (
+      ) : activeTab === 'browse' ? (
         <div className="grid gap-4 sm:grid-cols-2">
           {publicTemplates.length === 0 ? (
             <div className="col-span-2 text-center py-8 text-muted-foreground">
@@ -272,7 +402,7 @@ const TemplateManager = ({ profile, onApplyTemplate }: TemplateManagerProps) => 
             ))
           )}
         </div>
-      )}
+      ) : null}
     </div>
   );
 };
