@@ -46,15 +46,87 @@ export type Database = {
           },
         ]
       }
+      profile_templates: {
+        Row: {
+          avatar_decoration: string | null
+          bio_font_color: string | null
+          created_at: string
+          description: string | null
+          font_color: string | null
+          font_family: string | null
+          id: string
+          image_background_url: string | null
+          music_url: string | null
+          name: string
+          name_decoration: string | null
+          profile_id: string
+          theme: string
+          updated_at: string
+          use_video_audio: boolean | null
+          uses_count: number | null
+          video_background_url: string | null
+        }
+        Insert: {
+          avatar_decoration?: string | null
+          bio_font_color?: string | null
+          created_at?: string
+          description?: string | null
+          font_color?: string | null
+          font_family?: string | null
+          id?: string
+          image_background_url?: string | null
+          music_url?: string | null
+          name: string
+          name_decoration?: string | null
+          profile_id: string
+          theme?: string
+          updated_at?: string
+          use_video_audio?: boolean | null
+          uses_count?: number | null
+          video_background_url?: string | null
+        }
+        Update: {
+          avatar_decoration?: string | null
+          bio_font_color?: string | null
+          created_at?: string
+          description?: string | null
+          font_color?: string | null
+          font_family?: string | null
+          id?: string
+          image_background_url?: string | null
+          music_url?: string | null
+          name?: string
+          name_decoration?: string | null
+          profile_id?: string
+          theme?: string
+          updated_at?: string
+          use_video_audio?: boolean | null
+          uses_count?: number | null
+          video_background_url?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "profile_templates_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           avatar_decoration: string | null
           avatar_url: string | null
           bio: string | null
+          bio_font_color: string | null
           created_at: string
           display_name: string
+          font_color: string | null
+          font_family: string | null
           id: string
           image_background_url: string | null
+          is_template_public: boolean | null
           music_url: string | null
           name_decoration: string | null
           onboarding_completed: boolean | null
@@ -69,10 +141,14 @@ export type Database = {
           avatar_decoration?: string | null
           avatar_url?: string | null
           bio?: string | null
+          bio_font_color?: string | null
           created_at?: string
           display_name?: string
+          font_color?: string | null
+          font_family?: string | null
           id?: string
           image_background_url?: string | null
+          is_template_public?: boolean | null
           music_url?: string | null
           name_decoration?: string | null
           onboarding_completed?: boolean | null
@@ -87,10 +163,14 @@ export type Database = {
           avatar_decoration?: string | null
           avatar_url?: string | null
           bio?: string | null
+          bio_font_color?: string | null
           created_at?: string
           display_name?: string
+          font_color?: string | null
+          font_family?: string | null
           id?: string
           image_background_url?: string | null
+          is_template_public?: boolean | null
           music_url?: string | null
           name_decoration?: string | null
           onboarding_completed?: boolean | null

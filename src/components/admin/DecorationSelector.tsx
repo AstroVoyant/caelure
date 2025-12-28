@@ -16,6 +16,11 @@ const nameDecorations: { value: NameDecoration; label: string; preview: string }
   { value: 'glitch', label: 'Glitch', preview: '̷N̷a̷m̷e̷' },
   { value: 'crown', label: 'Crown', preview: '👑 Name' },
   { value: 'verified', label: 'Verified', preview: 'Name ✓' },
+  { value: 'wave', label: 'Wave', preview: '〰️ Name' },
+  { value: 'typewriter', label: 'Typewriter', preview: 'Na|me' },
+  { value: 'neon-flicker', label: 'Neon', preview: '💡 Name' },
+  { value: 'bounce', label: 'Bounce', preview: '⬆️ Name' },
+  { value: 'shake', label: 'Shake', preview: '📳 Name' },
 ];
 
 const avatarDecorations: { value: AvatarDecoration; label: string; icon: string }[] = [
@@ -26,6 +31,12 @@ const avatarDecorations: { value: AvatarDecoration; label: string; icon: string 
   { value: 'stars', label: 'Stars', icon: '⭐' },
   { value: 'lightning', label: 'Lightning', icon: '⚡' },
   { value: 'crown', label: 'Crown', icon: '👑' },
+  { value: 'fire-ring', label: 'Fire Ring', icon: '🔥' },
+  { value: 'rainbow-ring', label: 'Rainbow', icon: '🌈' },
+  { value: 'pulse', label: 'Pulse', icon: '💫' },
+  { value: 'snowflakes', label: 'Snow', icon: '❄️' },
+  { value: 'bubbles', label: 'Bubbles', icon: '🫧' },
+  { value: 'music-notes', label: 'Music', icon: '🎵' },
 ];
 
 const DecorationSelector = ({
