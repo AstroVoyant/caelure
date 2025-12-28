@@ -14,8 +14,10 @@ import MediaUploader from '@/components/admin/MediaUploader';
 import AnalyticsDashboard from '@/components/admin/AnalyticsDashboard';
 import UsernameSettings from '@/components/admin/UsernameSettings';
 import DecorationSelector from '@/components/admin/DecorationSelector';
+import FontCustomizer from '@/components/admin/FontCustomizer';
+import TemplateManager from '@/components/admin/TemplateManager';
 import { LogOut, ExternalLink, Loader2 } from 'lucide-react';
-import type { NameDecoration, AvatarDecoration } from '@/types/database';
+import type { NameDecoration, AvatarDecoration, FontFamily } from '@/types/database';
 
 const Admin = () => {
   const navigate = useNavigate();
@@ -25,7 +27,7 @@ const Admin = () => {
   
   const [displayName, setDisplayName] = useState('');
   const [bio, setBio] = useState('');
-  const [activeTab, setActiveTab] = useState<'profile' | 'username' | 'links' | 'media' | 'analytics'>('profile');
+  const [activeTab, setActiveTab] = useState<'profile' | 'username' | 'links' | 'media' | 'templates' | 'analytics'>('profile');
 
   useEffect(() => {
     if (!authLoading && !user) {
@@ -70,6 +72,7 @@ const Admin = () => {
     { id: 'username', label: 'Username' },
     { id: 'links', label: 'Links' },
     { id: 'media', label: 'Media' },
+    { id: 'templates', label: 'Templates' },
     { id: 'analytics', label: 'Analytics' },
   ] as const;
 
@@ -157,6 +160,15 @@ const Admin = () => {
               onNameDecorationChange={(decoration: NameDecoration) => updateProfile({ name_decoration: decoration })}
               onAvatarDecorationChange={(decoration: AvatarDecoration) => updateProfile({ avatar_decoration: decoration })}
             />
+
+            <FontCustomizer
+              fontFamily={profile.font_family}
+              fontColor={profile.font_color}
+              bioFontColor={profile.bio_font_color}
+              onFontFamilyChange={(font: FontFamily) => updateProfile({ font_family: font })}
+              onFontColorChange={(color: string) => updateProfile({ font_color: color })}
+              onBioFontColorChange={(color: string) => updateProfile({ bio_font_color: color })}
+            />
           </div>
         )}
 
@@ -184,6 +196,14 @@ const Admin = () => {
           <MediaUploader
             profile={profile}
             onUpdateProfile={updateProfile}
+          />
+        )}
+
+        {/* Templates Tab */}
+        {activeTab === 'templates' && (
+          <TemplateManager
+            profile={profile}
+            onApplyTemplate={(templateData) => updateProfile(templateData)}
           />
         )}
 

@@ -31,6 +31,36 @@ const themes: { id: LinkTheme; name: string; description: string; preview: strin
     description: 'Colorful flowing gradients',
     preview: 'bg-gradient-to-r from-violet-600 via-fuchsia-500 to-pink-500 border-transparent',
   },
+  {
+    id: 'cyberpunk',
+    name: 'Cyberpunk',
+    description: 'Futuristic neon city vibes',
+    preview: 'bg-gradient-to-br from-yellow-400/30 to-cyan-500/30 border-yellow-400/50',
+  },
+  {
+    id: 'pastel',
+    name: 'Pastel',
+    description: 'Soft, dreamy colors',
+    preview: 'bg-gradient-to-br from-pink-200/30 to-blue-200/30 border-pink-300/50',
+  },
+  {
+    id: 'ocean',
+    name: 'Ocean',
+    description: 'Deep blue sea waves',
+    preview: 'bg-gradient-to-br from-blue-900/50 to-teal-600/30 border-blue-400/30',
+  },
+  {
+    id: 'sunset',
+    name: 'Sunset',
+    description: 'Warm orange and pink hues',
+    preview: 'bg-gradient-to-br from-orange-500/40 to-pink-500/30 border-orange-400/50',
+  },
+  {
+    id: 'forest',
+    name: 'Forest',
+    description: 'Natural earthy greens',
+    preview: 'bg-gradient-to-br from-green-800/40 to-emerald-600/30 border-green-500/30',
+  },
 ];
 
 const ThemeSelector = ({ currentTheme, onThemeChange }: ThemeSelectorProps) => {

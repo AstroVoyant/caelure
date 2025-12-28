@@ -235,7 +235,16 @@ export type Database = {
       [_ in never]: never
     }
     Enums: {
-      link_theme: "void" | "minimalist" | "neon" | "gradient"
+      link_theme:
+        | "void"
+        | "minimalist"
+        | "neon"
+        | "gradient"
+        | "cyberpunk"
+        | "pastel"
+        | "ocean"
+        | "sunset"
+        | "forest"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -363,7 +372,17 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
-      link_theme: ["void", "minimalist", "neon", "gradient"],
+      link_theme: [
+        "void",
+        "minimalist",
+        "neon",
+        "gradient",
+        "cyberpunk",
+        "pastel",
+        "ocean",
+        "sunset",
+        "forest",
+      ],
     },
   },
 } as const
