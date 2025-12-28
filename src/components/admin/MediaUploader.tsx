@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { Switch } from '@/components/ui/switch';
-import { Upload, X, Play, Pause, Loader2, Music, Link } from 'lucide-react';
+import { Upload, X, Play, Pause, Loader2, Music, Link, Image, Video } from 'lucide-react';
 import { toast } from '@/hooks/use-toast';
 
 interface MediaUploaderProps {
@@ -95,7 +95,6 @@ const MediaUploader = ({ profile, onUpdateProfile }: MediaUploaderProps) => {
       toast({ title: 'Please enter a music URL', variant: 'destructive' });
       return;
     }
-    // Basic URL validation
     try {
       new URL(musicUrl);
       onUpdateProfile({ music_url: musicUrl });
@@ -187,11 +186,42 @@ const MediaUploader = ({ profile, onUpdateProfile }: MediaUploaderProps) => {
         </div>
       </div>
 
-      {/* Video Background Upload */}
+      {/* Background Type Selector */}
       <div className="glass-card p-6">
-        <h3 className="text-lg font-display font-semibold text-foreground mb-4">Video Background</h3>
+        <h3 className="text-lg font-display font-semibold text-foreground mb-4">Background</h3>
         
-        <div className="space-y-4">
+        <div className="grid grid-cols-2 gap-4 mb-6">
+          <button
+            onClick={() => {/* Switch to video mode */}}
+            className={`p-4 rounded-lg border-2 transition-all flex flex-col items-center gap-2 ${
+              profile.video_background_url && !profile.image_background_url
+                ? 'border-primary bg-primary/10'
+                : 'border-border hover:border-primary/50'
+            }`}
+          >
+            <Video className="h-8 w-8" />
+            <span className="text-sm">Video/GIF</span>
+          </button>
+          <button
+            onClick={() => {/* Switch to image mode */}}
+            className={`p-4 rounded-lg border-2 transition-all flex flex-col items-center gap-2 ${
+              profile.image_background_url && !profile.video_background_url
+                ? 'border-primary bg-primary/10'
+                : 'border-border hover:border-primary/50'
+            }`}
+          >
+            <Image className="h-8 w-8" />
+            <span className="text-sm">Image</span>
+          </button>
+        </div>
+
+        {/* Video Background */}
+        <div className="space-y-4 mb-6">
+          <Label className="flex items-center gap-2">
+            <Video className="h-4 w-4" />
+            Video/GIF Background
+          </Label>
+          
           {(videoPreview || profile.video_background_url) && (
             <div className="relative aspect-video rounded-lg overflow-hidden bg-secondary">
               <video
@@ -218,13 +248,13 @@ const MediaUploader = ({ profile, onUpdateProfile }: MediaUploaderProps) => {
             <Label htmlFor="video" className="cursor-pointer">
               <div className="inline-flex items-center gap-2 px-4 py-2 bg-secondary rounded-lg hover:bg-secondary/80 transition-colors">
                 <Upload className="h-4 w-4" />
-                Choose Video
+                Upload Video/GIF
               </div>
             </Label>
             <input
               id="video"
               type="file"
-              accept="video/*"
+              accept="video/*,.gif"
               onChange={(e) => handleFileSelect(e, setVideoPreview, setVideoFile)}
               className="hidden"
             />
@@ -246,19 +276,122 @@ const MediaUploader = ({ profile, onUpdateProfile }: MediaUploaderProps) => {
                 onClick={() => onUpdateProfile({ video_background_url: null })}
                 className="text-destructive"
               >
-                Remove Video
+                <X className="h-4 w-4 mr-1" />
+                Remove
+              </Button>
+            )}
+          </div>
+        </div>
+
+        {/* Image Background */}
+        <div className="space-y-4 border-t border-border/50 pt-6">
+          <Label className="flex items-center gap-2">
+            <Image className="h-4 w-4" />
+            Image Background
+          </Label>
+          
+          {(imagePreview || profile.image_background_url) && (
+            <div className="relative aspect-video rounded-lg overflow-hidden bg-secondary">
+              <img
+                src={imagePreview || profile.image_background_url || ''}
+                alt="Background"
+                className="h-full w-full object-cover"
+              />
+            </div>
+          )}
+          
+          <div className="flex items-center gap-4">
+            <Label htmlFor="image-bg" className="cursor-pointer">
+              <div className="inline-flex items-center gap-2 px-4 py-2 bg-secondary rounded-lg hover:bg-secondary/80 transition-colors">
+                <Upload className="h-4 w-4" />
+                Upload Image
+              </div>
+            </Label>
+            <input
+              id="image-bg"
+              type="file"
+              accept="image/*"
+              onChange={(e) => handleFileSelect(e, setImagePreview, setImageFile)}
+              className="hidden"
+            />
+            
+            {imagePreview && (
+              <>
+                <Button onClick={handleSaveImage} disabled={uploading} className="bg-gradient-glow">
+                  {uploading ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Save'}
+                </Button>
+                <Button variant="ghost" onClick={() => clearPreview(setImagePreview, setImageFile)}>
+                  Cancel
+                </Button>
+              </>
+            )}
+            
+            {profile.image_background_url && !imagePreview && (
+              <Button 
+                variant="ghost" 
+                onClick={() => onUpdateProfile({ image_background_url: null })}
+                className="text-destructive"
+              >
+                <X className="h-4 w-4 mr-1" />
+                Remove
               </Button>
             )}
           </div>
         </div>
       </div>
 
-      {/* Music Upload */}
+      {/* Music Section */}
       <div className="glass-card p-6">
         <h3 className="text-lg font-display font-semibold text-foreground mb-4">Background Music</h3>
         
-        <div className="space-y-4">
-          {(musicPreview || profile.music_url) && (
+        {/* Video Audio Toggle */}
+        {profile.video_background_url && (
+          <div className="flex items-center justify-between p-4 bg-secondary/50 rounded-lg mb-6">
+            <div>
+              <Label className="text-foreground">Use Video Audio</Label>
+              <p className="text-sm text-muted-foreground">Play audio from your background video</p>
+            </div>
+            <Switch
+              checked={profile.use_video_audio}
+              onCheckedChange={(checked) => onUpdateProfile({ use_video_audio: checked })}
+            />
+          </div>
+        )}
+
+        {/* Music URL Input */}
+        <div className="space-y-4 mb-6">
+          <Label className="flex items-center gap-2">
+            <Link className="h-4 w-4" />
+            Music URL
+          </Label>
+          <div className="flex gap-2">
+            <Input
+              value={musicUrl}
+              onChange={(e) => setMusicUrl(e.target.value)}
+              placeholder="https://example.com/music.mp3"
+              className="bg-secondary flex-1"
+            />
+            <Button onClick={handleSaveMusicUrl} variant="secondary">
+              Save URL
+            </Button>
+          </div>
+          <p className="text-xs text-muted-foreground">
+            Enter a direct link to an audio file (MP3, WAV, etc.)
+          </p>
+        </div>
+        
+        {/* Or Upload */}
+        <div className="relative">
+          <div className="absolute inset-0 flex items-center">
+            <span className="w-full border-t border-border" />
+          </div>
+          <div className="relative flex justify-center text-xs uppercase">
+            <span className="bg-card px-2 text-muted-foreground">Or upload a file</span>
+          </div>
+        </div>
+
+        <div className="space-y-4 mt-6">
+          {(musicPreview || (profile.music_url && !profile.use_video_audio)) && (
             <div className="flex items-center gap-4 p-4 bg-secondary rounded-lg">
               <audio ref={audioRef} src={musicPreview || profile.music_url || ''} />
               <button
@@ -285,8 +418,8 @@ const MediaUploader = ({ profile, onUpdateProfile }: MediaUploaderProps) => {
           <div className="flex items-center gap-4">
             <Label htmlFor="music" className="cursor-pointer">
               <div className="inline-flex items-center gap-2 px-4 py-2 bg-secondary rounded-lg hover:bg-secondary/80 transition-colors">
-                <Upload className="h-4 w-4" />
-                Choose Audio
+                <Music className="h-4 w-4" />
+                Upload Audio
               </div>
             </Label>
             <input
@@ -311,9 +444,13 @@ const MediaUploader = ({ profile, onUpdateProfile }: MediaUploaderProps) => {
             {profile.music_url && !musicPreview && (
               <Button 
                 variant="ghost" 
-                onClick={() => onUpdateProfile({ music_url: null })}
+                onClick={() => {
+                  onUpdateProfile({ music_url: null });
+                  setMusicUrl('');
+                }}
                 className="text-destructive"
               >
+                <X className="h-4 w-4 mr-1" />
                 Remove Music
               </Button>
             )}

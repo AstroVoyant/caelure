@@ -1,8 +1,8 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import VideoBackground from '@/components/VideoBackground';
-import MusicPlayer from '@/components/MusicPlayer';
+import MiniMusicPlayer from '@/components/MiniMusicPlayer';
 import SocialLink from '@/components/SocialLink';
 import VoidLogo from '@/components/VoidLogo';
 import Footer from '@/components/Footer';
@@ -10,11 +10,14 @@ import AnimatedName from '@/components/AnimatedName';
 import DecoratedAvatar from '@/components/DecoratedAvatar';
 import { Button } from '@/components/ui/button';
 import { Loader2 } from 'lucide-react';
-import type { Profile, SocialLink as SocialLinkType, LinkTheme, NameDecoration, AvatarDecoration } from '@/types/database';
+import { useGeoLocation } from '@/hooks/useGeoLocation';
+import type { Profile, SocialLink as SocialLinkType, LinkTheme, NameDecoration, AvatarDecoration, FontFamily } from '@/types/database';
 
 const PublicProfile = () => {
   const { username } = useParams<{ username: string }>();
   const [profile, setProfile] = useState<Profile | null>(null);
+  const { isIndia } = useGeoLocation();
+  const [links, setLinks] = useState<SocialLinkType[]>([]);
   const [links, setLinks] = useState<SocialLinkType[]>([]);
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
@@ -114,14 +117,44 @@ const PublicProfile = () => {
   const theme: LinkTheme = profile.theme || 'void';
   const themeClass = `theme-${theme}`;
   const audioSource = getAudioSource();
+  const fontFamily = profile.font_family || 'default';
+
+  // Filter out TikTok for Indian users
+  const filteredLinks = isIndia 
+    ? links.filter(link => link.platform.toLowerCase() !== 'tiktok')
+    : links;
+
+  const getFontClass = (font: FontFamily) => {
+    const fontMap: Record<FontFamily, string> = {
+      default: '',
+      serif: 'font-serif',
+      mono: 'font-mono',
+      cursive: 'font-cursive',
+      display: 'font-display',
+      retro: 'font-retro',
+      elegant: 'font-elegant',
+      bold: 'font-bold-display',
+      minimal: 'font-minimal',
+    };
+    return fontMap[font] || '';
+  };
 
   return (
-    <div className={`relative min-h-screen flex flex-col ${themeClass}`}>
+    <div className={`relative min-h-screen flex flex-col ${themeClass} ${getFontClass(fontFamily)}`}>
       <VideoBackground 
         videoUrl={profile.video_background_url || undefined}
         imageUrl={profile.image_background_url || undefined}
         muted={!profile.use_video_audio || !!profile.music_url}
       />
+
+      {/* Mini Music Player - Top Left with Autoplay */}
+      {audioSource && (
+        <MiniMusicPlayer 
+          audioUrl={audioSource}
+          trackName={profile.use_video_audio && !profile.music_url ? "Video Audio" : "♪"}
+          autoPlay={true}
+        />
+      )}
 
       <main className="relative z-10 flex-1 flex flex-col items-center px-4 py-8 md:py-12">
         <div className="w-full max-w-md mx-auto">
@@ -142,27 +175,21 @@ const PublicProfile = () => {
               name={profile.display_name}
               decoration={profile.name_decoration as NameDecoration}
               className="mb-2"
+              style={profile.font_color ? { color: profile.font_color } : undefined}
             />
 
             {profile.bio && (
-              <p className="text-muted-foreground text-lg max-w-xs leading-relaxed">
+              <p 
+                className="text-muted-foreground text-lg max-w-xs leading-relaxed"
+                style={profile.bio_font_color ? { color: profile.bio_font_color } : undefined}
+              >
                 {profile.bio}
               </p>
             )}
           </div>
 
-          {audioSource && (
-            <div className="mb-6">
-              <MusicPlayer 
-                audioUrl={audioSource}
-                trackName={profile.use_video_audio && !profile.music_url ? "Video Audio" : "Background Music"}
-                artistName={profile.display_name}
-              />
-            </div>
-          )}
-
           <div className="space-y-3 stagger-children">
-            {links.map((link) => (
+            {filteredLinks.map((link) => (
               <SocialLink
                 key={link.id}
                 platform={link.platform}

@@ -1,0 +1,280 @@
+import { useState, useEffect } from 'react';
+import { supabase } from '@/integrations/supabase/client';
+import { Profile, ProfileTemplate } from '@/types/database';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
+import { Switch } from '@/components/ui/switch';
+import { toast } from '@/hooks/use-toast';
+import { Copy, Download, Upload, Trash2, Share2, Loader2 } from 'lucide-react';
+
+interface TemplateManagerProps {
+  profile: Profile;
+  onApplyTemplate: (template: Partial<Profile>) => void;
+}
+
+const TemplateManager = ({ profile, onApplyTemplate }: TemplateManagerProps) => {
+  const [templates, setTemplates] = useState<ProfileTemplate[]>([]);
+  const [publicTemplates, setPublicTemplates] = useState<ProfileTemplate[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [templateName, setTemplateName] = useState('');
+  const [templateDescription, setTemplateDescription] = useState('');
+  const [activeTab, setActiveTab] = useState<'my' | 'browse'>('my');
+
+  useEffect(() => {
+    fetchTemplates();
+    fetchPublicTemplates();
+  }, [profile.id]);
+
+  const fetchTemplates = async () => {
+    try {
+      const { data, error } = await supabase
+        .from('profile_templates')
+        .select('*')
+        .eq('profile_id', profile.id)
+        .order('created_at', { ascending: false });
+
+      if (error) throw error;
+      setTemplates(data as ProfileTemplate[]);
+    } catch (error) {
+      console.error('Error fetching templates:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const fetchPublicTemplates = async () => {
+    try {
+      const { data, error } = await supabase
+        .from('profile_templates')
+        .select('*')
+        .neq('profile_id', profile.id)
+        .order('uses_count', { ascending: false })
+        .limit(20);
+
+      if (error) throw error;
+      setPublicTemplates(data as ProfileTemplate[]);
+    } catch (error) {
+      console.error('Error fetching public templates:', error);
+    }
+  };
+
+  const saveAsTemplate = async () => {
+    if (!templateName.trim()) {
+      toast({ title: 'Please enter a template name', variant: 'destructive' });
+      return;
+    }
+
+    setSaving(true);
+    try {
+      const { error } = await supabase
+        .from('profile_templates')
+        .insert({
+          profile_id: profile.id,
+          name: templateName,
+          description: templateDescription || null,
+          theme: profile.theme,
+          name_decoration: profile.name_decoration,
+          avatar_decoration: profile.avatar_decoration,
+          font_family: profile.font_family,
+          font_color: profile.font_color,
+          bio_font_color: profile.bio_font_color,
+          video_background_url: profile.video_background_url,
+          image_background_url: profile.image_background_url,
+          music_url: profile.music_url,
+          use_video_audio: profile.use_video_audio,
+        });
+
+      if (error) throw error;
+
+      toast({ title: 'Template saved!' });
+      setTemplateName('');
+      setTemplateDescription('');
+      fetchTemplates();
+    } catch (error) {
+      console.error('Error saving template:', error);
+      toast({ title: 'Failed to save template', variant: 'destructive' });
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const applyTemplate = async (template: ProfileTemplate) => {
+    onApplyTemplate({
+      theme: template.theme as Profile['theme'],
+      name_decoration: template.name_decoration as Profile['name_decoration'],
+      avatar_decoration: template.avatar_decoration as Profile['avatar_decoration'],
+      font_family: template.font_family as Profile['font_family'],
+      font_color: template.font_color,
+      bio_font_color: template.bio_font_color,
+      video_background_url: template.video_background_url,
+      image_background_url: template.image_background_url,
+      music_url: template.music_url,
+      use_video_audio: template.use_video_audio,
+    });
+
+    // Increment uses count for public templates
+    if (template.profile_id !== profile.id) {
+      await supabase
+        .from('profile_templates')
+        .update({ uses_count: template.uses_count + 1 })
+        .eq('id', template.id);
+    }
+
+    toast({ title: 'Template applied!' });
+  };
+
+  const deleteTemplate = async (templateId: string) => {
+    try {
+      const { error } = await supabase
+        .from('profile_templates')
+        .delete()
+        .eq('id', templateId);
+
+      if (error) throw error;
+
+      setTemplates(templates.filter(t => t.id !== templateId));
+      toast({ title: 'Template deleted!' });
+    } catch (error) {
+      console.error('Error deleting template:', error);
+      toast({ title: 'Failed to delete template', variant: 'destructive' });
+    }
+  };
+
+  const TemplateCard = ({ template, isOwn = false }: { template: ProfileTemplate; isOwn?: boolean }) => (
+    <div className="glass-card p-4 space-y-3">
+      <div className="flex items-start justify-between">
+        <div>
+          <h4 className="font-semibold text-foreground">{template.name}</h4>
+          {template.description && (
+            <p className="text-sm text-muted-foreground mt-1">{template.description}</p>
+          )}
+        </div>
+        {!isOwn && (
+          <span className="text-xs text-muted-foreground flex items-center gap-1">
+            <Download className="h-3 w-3" />
+            {template.uses_count}
+          </span>
+        )}
+      </div>
+
+      <div className="flex flex-wrap gap-2 text-xs">
+        <span className="px-2 py-1 bg-secondary rounded">{template.theme}</span>
+        {template.name_decoration && template.name_decoration !== 'none' && (
+          <span className="px-2 py-1 bg-secondary rounded">{template.name_decoration}</span>
+        )}
+        {template.avatar_decoration && template.avatar_decoration !== 'none' && (
+          <span className="px-2 py-1 bg-secondary rounded">{template.avatar_decoration}</span>
+        )}
+        {template.music_url && (
+          <span className="px-2 py-1 bg-secondary rounded">🎵 Music</span>
+        )}
+        {(template.video_background_url || template.image_background_url) && (
+          <span className="px-2 py-1 bg-secondary rounded">🖼 Background</span>
+        )}
+      </div>
+
+      <div className="flex gap-2">
+        <Button size="sm" onClick={() => applyTemplate(template)} className="flex-1">
+          <Copy className="h-3 w-3 mr-1" />
+          Apply
+        </Button>
+        {isOwn && (
+          <Button size="sm" variant="ghost" onClick={() => deleteTemplate(template.id)}>
+            <Trash2 className="h-3 w-3 text-destructive" />
+          </Button>
+        )}
+      </div>
+    </div>
+  );
+
+  return (
+    <div className="space-y-6">
+      {/* Save Current as Template */}
+      <div className="glass-card p-6 space-y-4">
+        <h3 className="text-lg font-display font-semibold text-foreground">Save Current Style</h3>
+        <p className="text-sm text-muted-foreground">
+          Save your current profile style as a template to reuse or share with others.
+        </p>
+
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div className="space-y-2">
+            <Label>Template Name</Label>
+            <Input
+              value={templateName}
+              onChange={(e) => setTemplateName(e.target.value)}
+              placeholder="My Awesome Style"
+              className="bg-secondary"
+            />
+          </div>
+          <div className="space-y-2">
+            <Label>Description (optional)</Label>
+            <Input
+              value={templateDescription}
+              onChange={(e) => setTemplateDescription(e.target.value)}
+              placeholder="Dark theme with neon effects"
+              className="bg-secondary"
+            />
+          </div>
+        </div>
+
+        <Button onClick={saveAsTemplate} disabled={saving} className="bg-gradient-glow">
+          {saving ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <Share2 className="h-4 w-4 mr-2" />}
+          Save as Template
+        </Button>
+      </div>
+
+      {/* Template Tabs */}
+      <div className="flex gap-2">
+        <Button
+          variant={activeTab === 'my' ? 'default' : 'ghost'}
+          onClick={() => setActiveTab('my')}
+        >
+          My Templates
+        </Button>
+        <Button
+          variant={activeTab === 'browse' ? 'default' : 'ghost'}
+          onClick={() => setActiveTab('browse')}
+        >
+          Browse Templates
+        </Button>
+      </div>
+
+      {/* Templates List */}
+      {loading ? (
+        <div className="flex justify-center py-8">
+          <Loader2 className="h-8 w-8 animate-spin text-primary" />
+        </div>
+      ) : activeTab === 'my' ? (
+        <div className="grid gap-4 sm:grid-cols-2">
+          {templates.length === 0 ? (
+            <div className="col-span-2 text-center py-8 text-muted-foreground">
+              <Upload className="h-12 w-12 mx-auto mb-4 opacity-50" />
+              <p>No templates yet. Save your current style to create one!</p>
+            </div>
+          ) : (
+            templates.map((template) => (
+              <TemplateCard key={template.id} template={template} isOwn />
+            ))
+          )}
+        </div>
+      ) : (
+        <div className="grid gap-4 sm:grid-cols-2">
+          {publicTemplates.length === 0 ? (
+            <div className="col-span-2 text-center py-8 text-muted-foreground">
+              <p>No public templates available yet.</p>
+            </div>
+          ) : (
+            publicTemplates.map((template) => (
+              <TemplateCard key={template.id} template={template} />
+            ))
+          )}
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default TemplateManager;
