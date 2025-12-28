@@ -134,9 +134,15 @@ const PublicProfile = () => {
       elegant: 'font-elegant',
       bold: 'font-bold-display',
       minimal: 'font-minimal',
+      custom: '',
     };
     return fontMap[font] || '';
   };
+
+  // Apply custom font if specified
+  const customFontStyle = profile.font_family === 'custom' && profile.custom_font_url 
+    ? { fontFamily: `"CustomFont", sans-serif` } 
+    : {};
 
   return (
     <div className={`relative min-h-screen flex flex-col ${themeClass} ${getFontClass(fontFamily)}`}>

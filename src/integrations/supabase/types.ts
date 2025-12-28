@@ -51,6 +51,8 @@ export type Database = {
           avatar_decoration: string | null
           bio_font_color: string | null
           created_at: string
+          custom_font_url: string | null
+          custom_gradient: string | null
           description: string | null
           font_color: string | null
           font_family: string | null
@@ -70,6 +72,8 @@ export type Database = {
           avatar_decoration?: string | null
           bio_font_color?: string | null
           created_at?: string
+          custom_font_url?: string | null
+          custom_gradient?: string | null
           description?: string | null
           font_color?: string | null
           font_family?: string | null
@@ -89,6 +93,8 @@ export type Database = {
           avatar_decoration?: string | null
           bio_font_color?: string | null
           created_at?: string
+          custom_font_url?: string | null
+          custom_gradient?: string | null
           description?: string | null
           font_color?: string | null
           font_family?: string | null
@@ -121,6 +127,8 @@ export type Database = {
           bio: string | null
           bio_font_color: string | null
           created_at: string
+          custom_font_url: string | null
+          custom_gradient: string | null
           display_name: string
           font_color: string | null
           font_family: string | null
@@ -143,6 +151,8 @@ export type Database = {
           bio?: string | null
           bio_font_color?: string | null
           created_at?: string
+          custom_font_url?: string | null
+          custom_gradient?: string | null
           display_name?: string
           font_color?: string | null
           font_family?: string | null
@@ -165,6 +175,8 @@ export type Database = {
           bio?: string | null
           bio_font_color?: string | null
           created_at?: string
+          custom_font_url?: string | null
+          custom_gradient?: string | null
           display_name?: string
           font_color?: string | null
           font_family?: string | null
