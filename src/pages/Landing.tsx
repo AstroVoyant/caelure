@@ -105,7 +105,7 @@ const Landing = () => {
       <footer className="relative z-10 px-6 py-8 border-t border-border">
         <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-muted-foreground text-sm">
-            © 2024 Void Links. All rights reserved.
+            © 2025 Void Links. All rights reserved.
           </p>
           <div className="flex items-center gap-6">
             <Link to="/auth" className="text-muted-foreground hover:text-foreground text-sm transition-colors">
