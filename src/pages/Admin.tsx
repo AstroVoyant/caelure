@@ -16,7 +16,9 @@ import UsernameSettings from '@/components/admin/UsernameSettings';
 import DecorationSelector from '@/components/admin/DecorationSelector';
 import FontCustomizer from '@/components/admin/FontCustomizer';
 import TemplateManager from '@/components/admin/TemplateManager';
-import { LogOut, ExternalLink, Loader2 } from 'lucide-react';
+import LivePreview from '@/components/admin/LivePreview';
+import QRCodeShare from '@/components/admin/QRCodeShare';
+import { LogOut, ExternalLink, Loader2, Eye, EyeOff } from 'lucide-react';
 import type { NameDecoration, AvatarDecoration, FontFamily } from '@/types/database';
 
 const Admin = () => {
@@ -27,7 +29,8 @@ const Admin = () => {
   
   const [displayName, setDisplayName] = useState('');
   const [bio, setBio] = useState('');
-  const [activeTab, setActiveTab] = useState<'profile' | 'username' | 'links' | 'media' | 'templates' | 'analytics'>('profile');
+  const [activeTab, setActiveTab] = useState<'profile' | 'username' | 'links' | 'media' | 'templates' | 'share' | 'analytics'>('profile');
+  const [showPreview, setShowPreview] = useState(true);
 
   useEffect(() => {
     if (!authLoading && !user) {
@@ -73,6 +76,7 @@ const Admin = () => {
     { id: 'links', label: 'Links' },
     { id: 'media', label: 'Media' },
     { id: 'templates', label: 'Templates' },
+    { id: 'share', label: 'Share' },
     { id: 'analytics', label: 'Analytics' },
   ] as const;
 
@@ -97,8 +101,19 @@ const Admin = () => {
         </div>
       </header>
 
-      <main className="container mx-auto px-4 py-8 max-w-4xl">
-        <h1 className="text-3xl font-display font-bold text-foreground mb-8">Admin Panel</h1>
+      <main className="container mx-auto px-4 py-8">
+        <div className="flex items-center justify-between mb-8">
+          <h1 className="text-3xl font-display font-bold text-foreground">Admin Panel</h1>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => setShowPreview(!showPreview)}
+            className="gap-2"
+          >
+            {showPreview ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+            {showPreview ? 'Hide Preview' : 'Show Preview'}
+          </Button>
+        </div>
 
         {/* Tab Navigation */}
         <div className="flex gap-2 mb-8 overflow-x-auto pb-2">
@@ -113,6 +128,10 @@ const Admin = () => {
             </Button>
           ))}
         </div>
+
+        {/* Main Content with Preview */}
+        <div className={`grid gap-6 ${showPreview ? 'lg:grid-cols-[1fr,350px]' : ''}`}>
+          <div className="space-y-6">
 
         {/* Profile Tab */}
         {activeTab === 'profile' && (
@@ -209,6 +228,11 @@ const Admin = () => {
           />
         )}
 
+        {/* Share Tab */}
+        {activeTab === 'share' && (
+          <QRCodeShare profile={profile} />
+        )}
+
         {/* Analytics Tab */}
         {activeTab === 'analytics' && (
           <AnalyticsDashboard
@@ -217,6 +241,15 @@ const Admin = () => {
             loading={analyticsLoading}
           />
         )}
+          </div>
+
+          {/* Live Preview Sidebar */}
+          {showPreview && (
+            <div className="hidden lg:block sticky top-24 self-start">
+              <LivePreview profile={profile} links={links} />
+            </div>
+          )}
+        </div>
       </main>
     </div>
   );
