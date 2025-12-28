@@ -1,4 +1,4 @@
-export type LinkTheme = 'void' | 'minimalist' | 'neon' | 'gradient';
+export type LinkTheme = 'void' | 'minimalist' | 'neon' | 'gradient' | 'cyberpunk' | 'pastel' | 'ocean' | 'sunset' | 'forest';
 export type NameDecoration = 'none' | 'sparkle' | 'fire' | 'rainbow' | 'glitch' | 'crown' | 'verified' | 'wave' | 'typewriter' | 'neon-flicker' | 'bounce' | 'shake';
 export type AvatarDecoration = 'none' | 'glow' | 'ring' | 'hearts' | 'stars' | 'lightning' | 'crown' | 'fire-ring' | 'rainbow-ring' | 'pulse' | 'snowflakes' | 'bubbles' | 'music-notes';
 export type FontFamily = 'default' | 'serif' | 'mono' | 'cursive' | 'display' | 'retro' | 'elegant' | 'bold' | 'minimal';

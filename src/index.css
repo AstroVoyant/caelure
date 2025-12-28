@@ -239,6 +239,135 @@
   background-clip: text;
 }
 
+/* Theme: Cyberpunk */
+.theme-cyberpunk {
+  --background: 240 30% 5%;
+  --primary: 50 100% 50%;
+  --accent: 180 100% 50%;
+  --void-glow: 50 100% 50%;
+  --void-accent: 180 100% 50%;
+}
+
+.theme-cyberpunk .glass-card {
+  background: linear-gradient(135deg, hsl(50 100% 20% / 0.2), hsl(180 100% 20% / 0.15));
+  border: 1px solid hsl(50 100% 50% / 0.4);
+  box-shadow: 0 0 20px hsl(50 100% 50% / 0.2), inset 0 0 20px hsl(50 100% 50% / 0.05);
+}
+
+.theme-cyberpunk .social-link:hover {
+  box-shadow: 0 0 30px hsl(50 100% 50% / 0.5), 0 0 60px hsl(180 100% 50% / 0.3);
+}
+
+.theme-cyberpunk .glow-text {
+  text-shadow: 0 0 20px hsl(50 100% 50% / 0.8), 0 0 40px hsl(50 100% 50% / 0.4);
+}
+
+/* Theme: Pastel */
+.theme-pastel {
+  --background: 300 20% 95%;
+  --foreground: 300 30% 20%;
+  --primary: 330 70% 70%;
+  --accent: 200 70% 70%;
+  --muted: 300 20% 90%;
+  --muted-foreground: 300 20% 40%;
+  --card: 300 20% 92%;
+  --border: 300 20% 80%;
+}
+
+.theme-pastel .glass-card {
+  background: linear-gradient(135deg, hsl(330 70% 90% / 0.8), hsl(200 70% 90% / 0.8));
+  border: 1px solid hsl(330 70% 70% / 0.3);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 32px hsl(330 70% 50% / 0.1);
+}
+
+.theme-pastel .social-link {
+  background: hsl(0 0% 100% / 0.7) !important;
+  border: 1px solid hsl(330 70% 80% / 0.5) !important;
+}
+
+.theme-pastel .social-link:hover {
+  background: hsl(330 70% 95% / 0.9) !important;
+  box-shadow: 0 4px 20px hsl(330 70% 50% / 0.2);
+}
+
+.theme-pastel .glow-text {
+  text-shadow: none;
+  color: hsl(330 50% 40%);
+}
+
+/* Theme: Ocean */
+.theme-ocean {
+  --background: 200 80% 5%;
+  --primary: 200 100% 50%;
+  --accent: 170 100% 50%;
+  --void-glow: 200 100% 50%;
+  --void-accent: 170 100% 50%;
+}
+
+.theme-ocean .glass-card {
+  background: linear-gradient(135deg, hsl(200 80% 15% / 0.5), hsl(170 80% 15% / 0.3));
+  border: 1px solid hsl(200 100% 50% / 0.3);
+  box-shadow: 0 0 30px hsl(200 100% 50% / 0.15);
+}
+
+.theme-ocean .social-link:hover {
+  box-shadow: 0 0 30px hsl(200 100% 50% / 0.5);
+}
+
+.theme-ocean .glow-text {
+  text-shadow: 0 0 20px hsl(200 100% 50% / 0.6);
+}
+
+/* Theme: Sunset */
+.theme-sunset {
+  --background: 20 50% 5%;
+  --primary: 30 100% 55%;
+  --accent: 340 100% 60%;
+  --void-glow: 30 100% 55%;
+  --void-accent: 340 100% 60%;
+}
+
+.theme-sunset .glass-card {
+  background: linear-gradient(135deg, hsl(30 80% 20% / 0.4), hsl(340 80% 20% / 0.3));
+  border: 1px solid hsl(30 100% 50% / 0.3);
+  box-shadow: 0 0 30px hsl(30 100% 50% / 0.15);
+}
+
+.theme-sunset .social-link:hover {
+  box-shadow: 0 0 30px hsl(30 100% 55% / 0.5), 0 0 50px hsl(340 100% 60% / 0.3);
+}
+
+.theme-sunset .glow-text {
+  background: linear-gradient(135deg, hsl(30 100% 60%), hsl(340 100% 60%));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Theme: Forest */
+.theme-forest {
+  --background: 140 40% 5%;
+  --primary: 140 60% 45%;
+  --accent: 80 60% 50%;
+  --void-glow: 140 60% 45%;
+  --void-accent: 80 60% 50%;
+}
+
+.theme-forest .glass-card {
+  background: linear-gradient(135deg, hsl(140 50% 15% / 0.5), hsl(80 50% 15% / 0.3));
+  border: 1px solid hsl(140 60% 40% / 0.3);
+  box-shadow: 0 0 30px hsl(140 60% 40% / 0.15);
+}
+
+.theme-forest .social-link:hover {
+  box-shadow: 0 0 30px hsl(140 60% 45% / 0.5);
+}
+
+.theme-forest .glow-text {
+  text-shadow: 0 0 20px hsl(140 60% 45% / 0.6);
+}
+
 @layer utilities {
   .animate-float {
     animation: float 6s ease-in-out infinite;
