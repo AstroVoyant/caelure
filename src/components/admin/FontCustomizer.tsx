@@ -1,10 +1,11 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { toast } from '@/hooks/use-toast';
+import { supabase } from '@/integrations/supabase/client';
 import type { FontFamily } from '@/types/database';
-import { ExternalLink } from 'lucide-react';
+import { ExternalLink, Upload, Loader2 } from 'lucide-react';
 
 interface FontCustomizerProps {
   fontFamily: FontFamily;
@@ -39,6 +40,8 @@ const popularGoogleFonts = [
   { name: 'Pacifico', url: 'https://fonts.googleapis.com/css2?family=Pacifico&display=swap' },
   { name: 'Oswald', url: 'https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&display=swap' },
   { name: 'Raleway', url: 'https://fonts.googleapis.com/css2?family=Raleway:wght@400;700&display=swap' },
+  { name: 'Montserrat', url: 'https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap' },
+  { name: 'Lora', url: 'https://fonts.googleapis.com/css2?family=Lora:wght@400;700&display=swap' },
 ];
 
 const presetColors = [
@@ -58,6 +61,8 @@ const FontCustomizer = ({
   onCustomFontUrlChange,
 }: FontCustomizerProps) => {
   const [customUrl, setCustomUrl] = useState(customFontUrl || '');
+  const [isUploading, setIsUploading] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleApplyCustomFont = () => {
     if (!customUrl.trim()) {
@@ -74,6 +79,69 @@ const FontCustomizer = ({
     onCustomFontUrlChange?.(font.url);
     onFontFamilyChange('custom');
     toast({ title: `${font.name} font applied!` });
+  };
+
+  const handleFontFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    const allowedTypes = ['.woff', '.woff2', '.ttf', '.otf'];
+    const extension = file.name.substring(file.name.lastIndexOf('.')).toLowerCase();
+    
+    if (!allowedTypes.includes(extension)) {
+      toast({ 
+        title: 'Invalid file type', 
+        description: 'Please upload a .woff, .woff2, .ttf, or .otf file',
+        variant: 'destructive' 
+      });
+      return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+      toast({ 
+        title: 'File too large', 
+        description: 'Maximum file size is 5MB',
+        variant: 'destructive' 
+      });
+      return;
+    }
+
+    setIsUploading(true);
+
+    try {
+      const fileName = `fonts/${Date.now()}-${file.name}`;
+      
+      const { data, error } = await supabase.storage
+        .from('backgrounds')
+        .upload(fileName, file, {
+          cacheControl: '3600',
+          upsert: false,
+        });
+
+      if (error) throw error;
+
+      const { data: urlData } = supabase.storage
+        .from('backgrounds')
+        .getPublicUrl(data.path);
+
+      // Create a @font-face compatible URL format
+      // For font files, we need to use the raw URL
+      const fontUrl = urlData.publicUrl;
+      
+      setCustomUrl(fontUrl);
+      onCustomFontUrlChange?.(fontUrl);
+      onFontFamilyChange('custom');
+      
+      toast({ title: 'Font uploaded and applied!' });
+    } catch (error) {
+      console.error('Error uploading font:', error);
+      toast({ title: 'Failed to upload font', variant: 'destructive' });
+    } finally {
+      setIsUploading(false);
+      if (fileInputRef.current) {
+        fileInputRef.current.value = '';
+      }
+    }
   };
 
   return (
@@ -104,6 +172,51 @@ const FontCustomizer = ({
       {/* Custom Font Section */}
       {fontFamily === 'custom' && (
         <div className="space-y-4 p-4 bg-secondary/30 rounded-lg border border-border">
+          {/* Upload Font File */}
+          <div className="space-y-2">
+            <Label>Upload Font File</Label>
+            <div className="flex gap-2">
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept=".woff,.woff2,.ttf,.otf"
+                onChange={handleFontFileUpload}
+                className="hidden"
+              />
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => fileInputRef.current?.click()}
+                disabled={isUploading}
+                className="gap-2"
+              >
+                {isUploading ? (
+                  <>
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                    Uploading...
+                  </>
+                ) : (
+                  <>
+                    <Upload className="h-4 w-4" />
+                    Upload Font
+                  </>
+                )}
+              </Button>
+              <span className="text-xs text-muted-foreground self-center">
+                .woff, .woff2, .ttf, .otf (max 5MB)
+              </span>
+            </div>
+          </div>
+
+          <div className="relative">
+            <div className="absolute inset-0 flex items-center">
+              <span className="w-full border-t border-border" />
+            </div>
+            <div className="relative flex justify-center text-xs uppercase">
+              <span className="bg-secondary/30 px-2 text-muted-foreground">or use URL</span>
+            </div>
+          </div>
+
           <div className="flex items-center gap-2">
             <Label>Custom Font URL</Label>
             <a 

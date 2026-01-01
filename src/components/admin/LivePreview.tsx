@@ -1,8 +1,9 @@
-import { Profile, SocialLink as SocialLinkType } from '@/types/database';
+import { Profile, SocialLink as SocialLinkType, FontFamily } from '@/types/database';
 import AnimatedName from '@/components/AnimatedName';
 import DecoratedAvatar from '@/components/DecoratedAvatar';
 import SocialLink from '@/components/SocialLink';
-import { useEffect } from 'react';
+import { useCustomFont } from '@/hooks/useCustomFont';
+import { Video, Music } from 'lucide-react';
 
 interface LivePreviewProps {
   profile: Profile;
@@ -12,24 +13,15 @@ interface LivePreviewProps {
 const LivePreview = ({ profile, links }: LivePreviewProps) => {
   const theme = profile.theme || 'void';
   const themeClass = `theme-${theme}`;
+  const fontFamily = profile.font_family || 'default';
 
-  // Inject custom font if specified
-  useEffect(() => {
-    if (profile.font_family === 'custom' && profile.custom_font_url) {
-      const linkId = 'custom-font-preview';
-      let link = document.getElementById(linkId) as HTMLLinkElement;
-      if (!link) {
-        link = document.createElement('link');
-        link.id = linkId;
-        link.rel = 'stylesheet';
-        document.head.appendChild(link);
-      }
-      link.href = profile.custom_font_url;
-    }
-  }, [profile.custom_font_url, profile.font_family]);
+  // Use the custom font hook for dynamic loading
+  const { fontLoaded, fontFamily: loadedFontFamily } = useCustomFont(
+    fontFamily === 'custom' ? profile.custom_font_url : null
+  );
 
-  const getFontClass = () => {
-    const fontMap: Record<string, string> = {
+  const getFontClass = (font: FontFamily) => {
+    const fontMap: Record<FontFamily, string> = {
       default: '',
       serif: 'font-serif',
       mono: 'font-mono',
@@ -41,14 +33,13 @@ const LivePreview = ({ profile, links }: LivePreviewProps) => {
       minimal: 'font-minimal',
       custom: '',
     };
-    return fontMap[profile.font_family] || '';
+    return fontMap[font] || '';
   };
 
-  const customFontStyle = profile.font_family === 'custom' && profile.custom_font_url 
-    ? { fontFamily: '"CustomFont", sans-serif' } 
+  const customFontStyle = fontFamily === 'custom' && fontLoaded && loadedFontFamily
+    ? { fontFamily: `"${loadedFontFamily}", sans-serif` }
     : {};
 
-  // Get background style
   const getBackgroundStyle = () => {
     if (profile.custom_gradient) {
       return { background: profile.custom_gradient };
@@ -57,118 +48,114 @@ const LivePreview = ({ profile, links }: LivePreviewProps) => {
       return { 
         backgroundImage: `url(${profile.image_background_url})`,
         backgroundSize: 'cover',
-        backgroundPosition: 'center'
+        backgroundPosition: 'center',
       };
     }
     return {};
   };
 
+  const activeLinks = links.filter(link => link.is_active);
+  const displayLinks = activeLinks.slice(0, 4);
+  const remainingCount = activeLinks.length - 4;
+
   return (
-    <div className="glass-card p-4 space-y-4">
-      <div className="flex items-center justify-between">
-        <h3 className="text-lg font-display font-semibold text-foreground">Live Preview</h3>
-        <span className="text-xs text-muted-foreground bg-secondary px-2 py-1 rounded">Real-time</span>
+    <div className="glass-card overflow-hidden">
+      <div className="p-3 border-b border-border/50 flex items-center justify-between">
+        <span className="text-sm font-medium text-foreground">Live Preview</span>
+        <div className="flex gap-1">
+          <div className="w-3 h-3 rounded-full bg-destructive/60" />
+          <div className="w-3 h-3 rounded-full bg-yellow-500/60" />
+          <div className="w-3 h-3 rounded-full bg-green-500/60" />
+        </div>
       </div>
-
-      {/* Preview Frame */}
+      
+      {/* Phone Frame */}
       <div 
-        className={`relative rounded-2xl overflow-hidden border border-border ${themeClass} ${getFontClass()}`}
-        style={{ 
-          height: '500px',
-          ...customFontStyle
-        }}
+        className={`relative aspect-[9/16] w-full max-h-[500px] ${themeClass} ${getFontClass(fontFamily)} overflow-hidden`}
+        style={{ ...getBackgroundStyle(), ...customFontStyle }}
       >
-        {/* Background */}
-        <div 
-          className="absolute inset-0 void-pattern"
-          style={getBackgroundStyle()}
-        />
+        {/* Overlay for readability */}
+        <div className="absolute inset-0 bg-background/60 backdrop-blur-sm" />
         
-        {/* Video Background Indicator */}
-        {profile.video_background_url && !profile.image_background_url && (
-          <div className="absolute inset-0 bg-gradient-to-b from-purple-900/30 to-cyan-900/20 flex items-center justify-center">
-            <span className="text-xs text-muted-foreground bg-background/50 px-2 py-1 rounded">
-              🎬 Video BG Active
-            </span>
-          </div>
-        )}
-
         {/* Content */}
-        <div className="relative z-10 h-full overflow-y-auto p-4">
-          <div className="flex flex-col items-center text-center space-y-4">
-            {/* Avatar */}
-            <DecoratedAvatar
-              url={profile.avatar_url}
-              name={profile.display_name}
-              decoration={profile.avatar_decoration}
-              size="md"
-            />
-
-            {/* Name */}
-            <AnimatedName
+        <div className="relative z-10 p-4 flex flex-col items-center justify-start h-full overflow-y-auto">
+          <div className="flex flex-col items-center text-center mb-4">
+            <div className="mb-3 scale-75">
+              <DecoratedAvatar
+                url={profile.avatar_url}
+                name={profile.display_name}
+                decoration={profile.avatar_decoration}
+              />
+            </div>
+            
+            <AnimatedName 
               name={profile.display_name}
               decoration={profile.name_decoration}
-              className="text-xl"
+              className="text-sm mb-1"
               style={profile.font_color ? { color: profile.font_color } : undefined}
             />
 
-            {/* Bio */}
             {profile.bio && (
               <p 
-                className="text-sm text-muted-foreground max-w-xs"
+                className="text-xs text-muted-foreground max-w-[180px] leading-relaxed line-clamp-2"
                 style={profile.bio_font_color ? { color: profile.bio_font_color } : undefined}
               >
                 {profile.bio}
               </p>
             )}
+          </div>
 
-            {/* Music Indicator */}
-            {(profile.music_url || profile.use_video_audio) && (
-              <div className="flex items-center gap-1 text-xs text-muted-foreground">
-                <span className="animate-pulse">🎵</span>
-                <span>Music enabled</span>
+          {/* Links */}
+          <div className="w-full space-y-2">
+            {displayLinks.map((link) => (
+              <div key={link.id} className="transform scale-90 origin-center pointer-events-none">
+                <SocialLink
+                  platform={link.platform}
+                  url={link.url}
+                  label={link.label || undefined}
+                  theme={theme}
+                />
+              </div>
+            ))}
+            {remainingCount > 0 && (
+              <div className="text-center text-xs text-muted-foreground">
+                +{remainingCount} more link{remainingCount > 1 ? 's' : ''}
               </div>
             )}
+          </div>
 
-            {/* Links Preview */}
-            <div className="w-full space-y-2 mt-4">
-              {links.filter(l => l.is_active).slice(0, 4).map((link) => (
-                <div key={link.id} className="transform scale-90 origin-center pointer-events-none">
-                  <SocialLink
-                    platform={link.platform}
-                    url={link.url}
-                    label={link.label || undefined}
-                    theme={theme}
-                  />
-                </div>
-              ))}
-              {links.filter(l => l.is_active).length > 4 && (
-                <p className="text-xs text-muted-foreground text-center">
-                  +{links.filter(l => l.is_active).length - 4} more links
-                </p>
-              )}
-              {links.filter(l => l.is_active).length === 0 && (
-                <p className="text-xs text-muted-foreground text-center py-4">
-                  No active links
-                </p>
-              )}
-            </div>
+          {/* Indicators */}
+          <div className="mt-auto pt-4 flex gap-3 text-muted-foreground">
+            {profile.video_background_url && (
+              <div className="flex items-center gap-1 text-xs">
+                <Video className="h-3 w-3" />
+                <span>Video</span>
+              </div>
+            )}
+            {profile.music_url && (
+              <div className="flex items-center gap-1 text-xs">
+                <Music className="h-3 w-3" />
+                <span>Music</span>
+              </div>
+            )}
           </div>
         </div>
       </div>
 
-      {/* Preview Info */}
-      <div className="flex flex-wrap gap-2 text-xs">
-        <span className="px-2 py-1 bg-secondary rounded">{profile.theme}</span>
-        {profile.name_decoration && profile.name_decoration !== 'none' && (
-          <span className="px-2 py-1 bg-secondary rounded">{profile.name_decoration}</span>
-        )}
-        {profile.avatar_decoration && profile.avatar_decoration !== 'none' && (
-          <span className="px-2 py-1 bg-secondary rounded">{profile.avatar_decoration}</span>
-        )}
-        {profile.font_family !== 'default' && (
-          <span className="px-2 py-1 bg-secondary rounded">{profile.font_family}</span>
-        )}
+      {/* Preview Meta */}
+      <div className="p-3 border-t border-border/50 space-y-1">
+        <div className="flex flex-wrap gap-2 text-xs text-muted-foreground">
+          <span className="px-2 py-0.5 rounded bg-secondary/50">Theme: {theme}</span>
+          {profile.name_decoration && profile.name_decoration !== 'none' && (
+            <span className="px-2 py-0.5 rounded bg-secondary/50">Name: {profile.name_decoration}</span>
+          )}
+          {profile.avatar_decoration && profile.avatar_decoration !== 'none' && (
+            <span className="px-2 py-0.5 rounded bg-secondary/50">Avatar: {profile.avatar_decoration}</span>
+          )}
+          {fontFamily !== 'default' && (
+            <span className="px-2 py-0.5 rounded bg-secondary/50">Font: {fontFamily}</span>
+          )}
+        </div>
       </div>
     </div>
   );

@@ -2,6 +2,7 @@ export type LinkTheme = 'void' | 'minimalist' | 'neon' | 'gradient' | 'cyberpunk
 export type NameDecoration = 'none' | 'sparkle' | 'fire' | 'rainbow' | 'glitch' | 'crown' | 'verified' | 'wave' | 'typewriter' | 'neon-flicker' | 'bounce' | 'shake' | 'fade-in' | 'slide-up' | 'rotate-3d' | 'gradient-shift' | 'outline' | 'shadow-pop' | 'letter-space' | 'blur-focus';
 export type AvatarDecoration = 'none' | 'glow' | 'ring' | 'hearts' | 'stars' | 'lightning' | 'crown' | 'fire-ring' | 'rainbow-ring' | 'pulse' | 'snowflakes' | 'bubbles' | 'music-notes' | 'hexagon' | 'diamond' | 'orbit' | 'glitch-border' | 'neon-border';
 export type FontFamily = 'default' | 'serif' | 'mono' | 'cursive' | 'display' | 'retro' | 'elegant' | 'bold' | 'minimal' | 'custom';
+export type UserTier = 'free' | 'premium' | 'premium_plus' | 'owner';
 
 export interface Profile {
   id: string;
@@ -24,8 +25,27 @@ export interface Profile {
   custom_gradient: string | null;
   is_template_public: boolean;
   onboarding_completed: boolean;
+  tier: UserTier;
   created_at: string;
   updated_at: string;
+}
+
+export interface Badge {
+  id: string;
+  name: string;
+  display_name: string;
+  icon: string;
+  color: string;
+  description: string | null;
+  created_at: string;
+}
+
+export interface ProfileBadge {
+  id: string;
+  profile_id: string;
+  badge_id: string;
+  awarded_at: string;
+  awarded_by: string | null;
 }
 
 export interface ProfileTemplate {
@@ -67,3 +87,72 @@ export interface LinkClick {
   user_agent: string | null;
   referrer: string | null;
 }
+
+export interface ProfileView {
+  id: string;
+  profile_id: string;
+  viewed_at: string;
+  user_agent: string | null;
+  referrer: string | null;
+}
+
+export interface Report {
+  id: string;
+  profile_id: string;
+  reporter_email: string;
+  reason: string;
+  description: string | null;
+  status: string;
+  resolution_notes: string | null;
+  resolved_at: string | null;
+  created_at: string;
+}
+
+// Tier limits configuration
+export const TIER_LIMITS = {
+  free: {
+    maxLinks: 5,
+    hideVoidBranding: false,
+    customHtmlTitle: false,
+    advancedAnalytics: false,
+    premiumBadge: false,
+    prioritySupport: false,
+    extraGradients: false,
+  },
+  premium: {
+    maxLinks: 20,
+    hideVoidBranding: true,
+    customHtmlTitle: true,
+    advancedAnalytics: true,
+    premiumBadge: true,
+    prioritySupport: true,
+    extraGradients: true,
+  },
+  premium_plus: {
+    maxLinks: Infinity,
+    hideVoidBranding: true,
+    customHtmlTitle: true,
+    advancedAnalytics: true,
+    premiumBadge: true,
+    prioritySupport: true,
+    extraGradients: true,
+    customTag: true,
+    customLayout: true,
+    htmlTitleAnimation: true,
+    premiumPlusBadge: true,
+  },
+  owner: {
+    maxLinks: Infinity,
+    hideVoidBranding: true,
+    customHtmlTitle: true,
+    advancedAnalytics: true,
+    premiumBadge: true,
+    prioritySupport: true,
+    extraGradients: true,
+    customTag: true,
+    customLayout: true,
+    htmlTitleAnimation: true,
+    ownerBadge: true,
+    adminPowers: true,
+  },
+} as const;
