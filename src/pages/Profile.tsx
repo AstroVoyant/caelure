@@ -8,10 +8,15 @@ import VoidLogo from '@/components/VoidLogo';
 import Footer from '@/components/Footer';
 import AnimatedName from '@/components/AnimatedName';
 import DecoratedAvatar from '@/components/DecoratedAvatar';
+import ProfileBadges from '@/components/ProfileBadges';
+import ViewerCount from '@/components/ViewerCount';
+import ReportButton from '@/components/ReportButton';
 import { Button } from '@/components/ui/button';
 import { Loader2 } from 'lucide-react';
 import { useGeoLocation } from '@/hooks/useGeoLocation';
-import type { Profile, SocialLink as SocialLinkType, LinkTheme, NameDecoration, AvatarDecoration, FontFamily } from '@/types/database';
+import { useCustomFont } from '@/hooks/useCustomFont';
+import { TIER_LIMITS } from '@/types/database';
+import type { Profile, SocialLink as SocialLinkType, LinkTheme, NameDecoration, AvatarDecoration, FontFamily, UserTier } from '@/types/database';
 
 const PublicProfile = () => {
   const { username } = useParams<{ username: string }>();
@@ -21,6 +26,11 @@ const PublicProfile = () => {
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
+
+  // Custom font loading
+  const { fontLoaded, fontFamily: loadedFontFamily } = useCustomFont(
+    profile?.font_family === 'custom' ? profile?.custom_font_url : null
+  );
 
   useEffect(() => {
     if (username) {
@@ -116,7 +126,9 @@ const PublicProfile = () => {
   const theme: LinkTheme = profile.theme || 'void';
   const themeClass = `theme-${theme}`;
   const audioSource = getAudioSource();
-  const fontFamily = profile.font_family || 'default';
+  const fontFamilySetting = profile.font_family || 'default';
+  const tier = (profile.tier as UserTier) || 'free';
+  const tierLimits = TIER_LIMITS[tier];
 
   // Filter out TikTok for Indian users
   const filteredLinks = isIndia 
@@ -139,13 +151,16 @@ const PublicProfile = () => {
     return fontMap[font] || '';
   };
 
-  // Apply custom font if specified
-  const customFontStyle = profile.font_family === 'custom' && profile.custom_font_url 
-    ? { fontFamily: `"CustomFont", sans-serif` } 
+  // Build custom font style
+  const customFontStyle = fontFamilySetting === 'custom' && fontLoaded && loadedFontFamily
+    ? { fontFamily: `"${loadedFontFamily}", sans-serif` }
     : {};
 
   return (
-    <div className={`relative min-h-screen flex flex-col ${themeClass} ${getFontClass(fontFamily)}`}>
+    <div 
+      className={`relative min-h-screen flex flex-col ${themeClass} ${getFontClass(fontFamilySetting)}`}
+      style={customFontStyle}
+    >
       <VideoBackground 
         videoUrl={profile.video_background_url || undefined}
         imageUrl={profile.image_background_url || undefined}
@@ -176,12 +191,17 @@ const PublicProfile = () => {
               />
             </div>
             
-            <AnimatedName 
-              name={profile.display_name}
-              decoration={profile.name_decoration as NameDecoration}
-              className="mb-2"
-              style={profile.font_color ? { color: profile.font_color } : undefined}
-            />
+            <div className="flex items-center gap-2 mb-2">
+              <AnimatedName 
+                name={profile.display_name}
+                decoration={profile.name_decoration as NameDecoration}
+                style={profile.font_color ? { color: profile.font_color } : undefined}
+              />
+              <ProfileBadges profileId={profile.id} />
+            </div>
+
+            {/* Viewer count */}
+            <ViewerCount profileId={profile.id} className="mb-2" />
 
             {profile.bio && (
               <p 
@@ -212,12 +232,20 @@ const PublicProfile = () => {
             </div>
           )}
 
-          <div className="mt-8 text-center">
-            <Link to="/">
-              <Button variant="ghost" className="text-muted-foreground hover:text-foreground">
-                Create your own Void Links page
-              </Button>
-            </Link>
+          {/* Hide "Create your own" if premium+ */}
+          {!tierLimits.hideVoidBranding && (
+            <div className="mt-8 text-center">
+              <Link to="/">
+                <Button variant="ghost" className="text-muted-foreground hover:text-foreground">
+                  Create your own Void Links page
+                </Button>
+              </Link>
+            </div>
+          )}
+
+          {/* Report button */}
+          <div className="mt-4 text-center">
+            <ReportButton profileId={profile.id} />
           </div>
         </div>
       </main>

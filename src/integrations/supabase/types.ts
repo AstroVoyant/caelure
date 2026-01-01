@@ -240,6 +240,7 @@ export type Database = {
           name_decoration: string | null
           onboarding_completed: boolean | null
           theme: Database["public"]["Enums"]["link_theme"]
+          tier: Database["public"]["Enums"]["user_tier"]
           updated_at: string
           use_video_audio: boolean | null
           user_id: string
@@ -264,6 +265,7 @@ export type Database = {
           name_decoration?: string | null
           onboarding_completed?: boolean | null
           theme?: Database["public"]["Enums"]["link_theme"]
+          tier?: Database["public"]["Enums"]["user_tier"]
           updated_at?: string
           use_video_audio?: boolean | null
           user_id: string
@@ -288,6 +290,7 @@ export type Database = {
           name_decoration?: string | null
           onboarding_completed?: boolean | null
           theme?: Database["public"]["Enums"]["link_theme"]
+          tier?: Database["public"]["Enums"]["user_tier"]
           updated_at?: string
           use_video_audio?: boolean | null
           user_id?: string
@@ -402,6 +405,7 @@ export type Database = {
         | "ocean"
         | "sunset"
         | "forest"
+      user_tier: "free" | "premium" | "premium_plus" | "owner"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -540,6 +544,7 @@ export const Constants = {
         "sunset",
         "forest",
       ],
+      user_tier: ["free", "premium", "premium_plus", "owner"],
     },
   },
 } as const
