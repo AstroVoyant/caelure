@@ -1,7 +1,10 @@
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import VoidLogo from '@/components/VoidLogo';
-import { ArrowRight, Sparkles, Palette, BarChart3, Music, Video, Link as LinkIcon } from 'lucide-react';
+import { 
+  ArrowRight, Sparkles, Palette, BarChart3, Music, Video, Link as LinkIcon,
+  Crown, Gem, Shield, Award, Zap, Type, Lock, Eye
+} from 'lucide-react';
 
 const Landing = () => {
   return (
@@ -11,6 +14,12 @@ const Landing = () => {
         <nav className="max-w-6xl mx-auto flex items-center justify-between">
           <VoidLogo />
           <div className="flex items-center gap-4">
+            <Link to="/upgrade">
+              <Button variant="ghost" className="text-primary hover:text-primary/80 gap-1">
+                <Crown className="h-4 w-4" />
+                Pricing
+              </Button>
+            </Link>
             <Link to="/auth">
               <Button variant="ghost" className="text-muted-foreground hover:text-foreground">
                 Sign In
@@ -42,7 +51,7 @@ const Landing = () => {
           
           <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10 animate-fade-up" style={{ animationDelay: '0.2s' }}>
             Create a stunning link-in-bio page with custom themes, video backgrounds, 
-            music, and powerful analytics. Stand out from the crowd.
+            music, premium badges, and powerful analytics. Stand out from the crowd.
           </p>
           
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-up" style={{ animationDelay: '0.3s' }}>
@@ -58,14 +67,30 @@ const Landing = () => {
               </Button>
             </Link>
           </div>
+
+          {/* Trust badges */}
+          <div className="flex items-center justify-center gap-6 mt-8 text-muted-foreground text-sm animate-fade-up" style={{ animationDelay: '0.35s' }}>
+            <span className="flex items-center gap-1">
+              <Shield className="h-4 w-4" />
+              Secure & Private
+            </span>
+            <span className="flex items-center gap-1">
+              <Zap className="h-4 w-4" />
+              Instant Setup
+            </span>
+            <span className="flex items-center gap-1">
+              <Eye className="h-4 w-4" />
+              Real-time Analytics
+            </span>
+          </div>
         </div>
 
         {/* Features Grid */}
         <div className="max-w-5xl mx-auto mt-24 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 px-4">
           <FeatureCard
             icon={<Palette className="h-6 w-6" />}
-            title="Custom Themes"
-            description="Choose from Void, Minimalist, Neon, or Gradient themes to match your style."
+            title="9+ Custom Themes"
+            description="Choose from Void, Minimalist, Neon, Cyberpunk, Ocean, Sunset, and more."
             delay="0.4s"
           />
           <FeatureCard
@@ -81,23 +106,90 @@ const Landing = () => {
             delay="0.6s"
           />
           <FeatureCard
-            icon={<LinkIcon className="h-6 w-6" />}
-            title="Unlimited Links"
-            description="Add all your social profiles, websites, and content in one place."
+            icon={<Award className="h-6 w-6" />}
+            title="Premium Badges"
+            description="Show off your status with exclusive Premium and Premium Plus badges."
             delay="0.7s"
-          />
-          <FeatureCard
-            icon={<BarChart3 className="h-6 w-6" />}
-            title="Analytics"
-            description="Track clicks and engagement to understand your audience."
-            delay="0.8s"
+            badge="NEW"
           />
           <FeatureCard
             icon={<Sparkles className="h-6 w-6" />}
-            title="Easy Setup"
-            description="Get your page live in minutes with our intuitive editor."
-            delay="0.9s"
+            title="20+ Decorations"
+            description="Animate your name and avatar with glitch, sparkle, fire, rainbow effects."
+            delay="0.8s"
+            badge="NEW"
           />
+          <FeatureCard
+            icon={<Type className="h-6 w-6" />}
+            title="Custom Fonts"
+            description="Upload your own fonts or choose from popular Google Fonts."
+            delay="0.9s"
+            badge="NEW"
+          />
+          <FeatureCard
+            icon={<BarChart3 className="h-6 w-6" />}
+            title="Advanced Analytics"
+            description="Track views, clicks, top links, and daily engagement stats."
+            delay="1.0s"
+          />
+          <FeatureCard
+            icon={<LinkIcon className="h-6 w-6" />}
+            title="Up to Unlimited Links"
+            description="Free tier: 5 links. Premium: 20 links. Premium Plus: Unlimited."
+            delay="1.1s"
+          />
+          <FeatureCard
+            icon={<Lock className="h-6 w-6" />}
+            title="Hide Branding"
+            description="Premium users can hide the 'Create your own' link for a cleaner look."
+            delay="1.2s"
+          />
+        </div>
+
+        {/* Pricing Preview Section */}
+        <div className="max-w-4xl mx-auto mt-24 text-center px-4">
+          <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-4 animate-fade-up">
+            Choose Your Plan
+          </h2>
+          <p className="text-muted-foreground mb-8 animate-fade-up" style={{ animationDelay: '0.1s' }}>
+            Start for free, upgrade when you're ready
+          </p>
+
+          <div className="grid md:grid-cols-3 gap-6 animate-fade-up" style={{ animationDelay: '0.2s' }}>
+            <PricingCard
+              name="Free"
+              price="$0"
+              period="forever"
+              features={['5 links', 'Basic themes', 'Basic analytics', 'Music & video background']}
+              icon={<Sparkles className="h-6 w-6" />}
+              color="hsl(var(--muted-foreground))"
+            />
+            <PricingCard
+              name="Premium"
+              price="$4.99"
+              period="/month"
+              features={['20 links', 'All themes', 'Premium badge', 'Hide branding', 'Advanced analytics']}
+              icon={<Gem className="h-6 w-6" />}
+              color="#E91E63"
+              popular
+            />
+            <PricingCard
+              name="Premium Plus"
+              price="$9.99"
+              period="/month"
+              features={['Unlimited links', 'Exclusive decorations', 'Premium Plus badge', 'Custom layout', 'Priority support']}
+              icon={<Crown className="h-6 w-6" />}
+              color="#FFD700"
+              comingSoon
+            />
+          </div>
+
+          <Link to="/upgrade">
+            <Button size="lg" variant="outline" className="mt-8">
+              View Full Pricing
+              <ArrowRight className="ml-2 h-4 w-4" />
+            </Button>
+          </Link>
         </div>
       </main>
 
@@ -108,6 +200,9 @@ const Landing = () => {
             © 2025 Void Links. All rights reserved.
           </p>
           <div className="flex items-center gap-6">
+            <Link to="/upgrade" className="text-muted-foreground hover:text-foreground text-sm transition-colors">
+              Pricing
+            </Link>
             <Link to="/auth" className="text-muted-foreground hover:text-foreground text-sm transition-colors">
               Sign In
             </Link>
@@ -126,18 +221,69 @@ interface FeatureCardProps {
   title: string;
   description: string;
   delay: string;
+  badge?: string;
 }
 
-const FeatureCard = ({ icon, title, description, delay }: FeatureCardProps) => (
+const FeatureCard = ({ icon, title, description, delay, badge }: FeatureCardProps) => (
   <div 
-    className="glass-card p-6 animate-fade-up"
+    className="glass-card p-6 animate-fade-up relative"
     style={{ animationDelay: delay }}
   >
+    {badge && (
+      <span className="absolute top-3 right-3 text-[10px] font-bold px-2 py-0.5 rounded-full bg-primary/20 text-primary">
+        {badge}
+      </span>
+    )}
     <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary mb-4">
       {icon}
     </div>
     <h3 className="text-lg font-display font-semibold text-foreground mb-2">{title}</h3>
     <p className="text-muted-foreground text-sm">{description}</p>
+  </div>
+);
+
+interface PricingCardProps {
+  name: string;
+  price: string;
+  period: string;
+  features: string[];
+  icon: React.ReactNode;
+  color: string;
+  popular?: boolean;
+  comingSoon?: boolean;
+}
+
+const PricingCard = ({ name, price, period, features, icon, color, popular, comingSoon }: PricingCardProps) => (
+  <div className={`glass-card p-6 relative ${popular ? 'border-2 border-primary' : ''}`}>
+    {popular && (
+      <span className="absolute -top-3 left-1/2 -translate-x-1/2 text-xs font-bold px-3 py-1 rounded-full bg-primary text-primary-foreground">
+        MOST POPULAR
+      </span>
+    )}
+    {comingSoon && (
+      <span className="absolute -top-3 left-1/2 -translate-x-1/2 text-xs font-bold px-3 py-1 rounded-full bg-amber-500 text-black">
+        COMING SOON
+      </span>
+    )}
+    <div 
+      className="w-12 h-12 mx-auto rounded-full flex items-center justify-center mb-4"
+      style={{ backgroundColor: `${color}20`, color }}
+    >
+      {icon}
+    </div>
+    <h3 className="text-xl font-bold text-foreground">{name}</h3>
+    <div className="mt-2 mb-4">
+      <span className="text-3xl font-bold">{price}</span>
+      <span className="text-muted-foreground">{period}</span>
+    </div>
+    <ul className="text-sm text-muted-foreground space-y-2">
+      {features.map((feature, idx) => (
+        <li key={idx} className="flex items-center gap-2">
+          <Sparkles className="h-3 w-3 text-primary shrink-0" />
+          {feature}
+        </li>
+      ))}
+    </ul>
   </div>
 );
 
