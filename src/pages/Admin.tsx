@@ -18,8 +18,8 @@ import FontCustomizer from '@/components/admin/FontCustomizer';
 import TemplateManager from '@/components/admin/TemplateManager';
 import LivePreview from '@/components/admin/LivePreview';
 import QRCodeShare from '@/components/admin/QRCodeShare';
-import { LogOut, ExternalLink, Loader2, Eye, EyeOff } from 'lucide-react';
-import type { NameDecoration, AvatarDecoration, FontFamily } from '@/types/database';
+import { LogOut, ExternalLink, Loader2, Eye, EyeOff, Crown } from 'lucide-react';
+import type { NameDecoration, AvatarDecoration, FontFamily, UserTier } from '@/types/database';
 
 const Admin = () => {
   const navigate = useNavigate();
@@ -70,6 +70,8 @@ const Admin = () => {
     ? `/voidlinks/${profile.username}` 
     : '/demo';
 
+  const userTier = (profile.tier as UserTier) || 'free';
+
   const tabs = [
     { id: 'profile', label: 'Profile' },
     { id: 'username', label: 'Username' },
@@ -103,7 +105,15 @@ const Admin = () => {
 
       <main className="container mx-auto px-4 py-8">
         <div className="flex items-center justify-between mb-8">
-          <h1 className="text-3xl font-display font-bold text-foreground">Admin Panel</h1>
+          <div>
+            <h1 className="text-3xl font-display font-bold text-foreground">Admin Panel</h1>
+            {userTier === 'free' && (
+              <Link to="/upgrade" className="inline-flex items-center gap-1 text-sm text-primary hover:underline mt-1">
+                <Crown className="h-3 w-3" />
+                Upgrade to Premium
+              </Link>
+            )}
+          </div>
           <Button
             variant="outline"
             size="sm"
@@ -170,6 +180,7 @@ const Admin = () => {
               <ThemeSelector 
                 currentTheme={profile.theme} 
                 onThemeChange={updateTheme}
+                userTier={userTier}
               />
             </div>
 
@@ -178,6 +189,7 @@ const Admin = () => {
               avatarDecoration={profile.avatar_decoration}
               onNameDecorationChange={(decoration: NameDecoration) => updateProfile({ name_decoration: decoration })}
               onAvatarDecorationChange={(decoration: AvatarDecoration) => updateProfile({ avatar_decoration: decoration })}
+              userTier={userTier}
             />
 
             <FontCustomizer

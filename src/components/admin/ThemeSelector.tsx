@@ -1,91 +1,168 @@
-import { LinkTheme } from '@/types/database';
-import { Check } from 'lucide-react';
+import { LinkTheme, UserTier } from '@/types/database';
+import { Check, Lock } from 'lucide-react';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
+import { Link } from 'react-router-dom';
 
 interface ThemeSelectorProps {
   currentTheme: LinkTheme;
   onThemeChange: (theme: LinkTheme) => void;
+  userTier?: UserTier;
 }
 
-const themes: { id: LinkTheme; name: string; description: string; preview: string }[] = [
+interface ThemeOption {
+  id: LinkTheme;
+  name: string;
+  description: string;
+  preview: string;
+  tier: 'free' | 'premium' | 'premium_plus';
+}
+
+const themes: ThemeOption[] = [
   {
     id: 'void',
     name: 'Void',
     description: 'Dark ethereal with purple glow',
     preview: 'bg-gradient-to-br from-purple-900/50 to-cyan-900/30 border-purple-500/30',
+    tier: 'free',
   },
   {
     id: 'minimalist',
     name: 'Minimalist',
     description: 'Clean, simple, no distractions',
     preview: 'bg-neutral-900 border-neutral-700',
+    tier: 'free',
   },
   {
     id: 'neon',
     name: 'Neon',
     description: 'Vibrant cyberpunk glow',
     preview: 'bg-black border-pink-500 shadow-[0_0_20px_rgba(236,72,153,0.5)]',
+    tier: 'free',
   },
   {
     id: 'gradient',
     name: 'Gradient',
     description: 'Colorful flowing gradients',
     preview: 'bg-gradient-to-r from-violet-600 via-fuchsia-500 to-pink-500 border-transparent',
+    tier: 'premium',
   },
   {
     id: 'cyberpunk',
     name: 'Cyberpunk',
     description: 'Futuristic neon city vibes',
     preview: 'bg-gradient-to-br from-yellow-400/30 to-cyan-500/30 border-yellow-400/50',
+    tier: 'premium',
   },
   {
     id: 'pastel',
     name: 'Pastel',
     description: 'Soft, dreamy colors',
     preview: 'bg-gradient-to-br from-pink-200/30 to-blue-200/30 border-pink-300/50',
+    tier: 'premium',
   },
   {
     id: 'ocean',
     name: 'Ocean',
     description: 'Deep blue sea waves',
     preview: 'bg-gradient-to-br from-blue-900/50 to-teal-600/30 border-blue-400/30',
+    tier: 'premium',
   },
   {
     id: 'sunset',
     name: 'Sunset',
     description: 'Warm orange and pink hues',
     preview: 'bg-gradient-to-br from-orange-500/40 to-pink-500/30 border-orange-400/50',
+    tier: 'premium_plus',
   },
   {
     id: 'forest',
     name: 'Forest',
     description: 'Natural earthy greens',
     preview: 'bg-gradient-to-br from-green-800/40 to-emerald-600/30 border-green-500/30',
+    tier: 'premium_plus',
   },
 ];
 
-const ThemeSelector = ({ currentTheme, onThemeChange }: ThemeSelectorProps) => {
+const tierHierarchy: Record<UserTier, number> = {
+  free: 0,
+  premium: 1,
+  premium_plus: 2,
+  owner: 3,
+};
+
+const ThemeSelector = ({ currentTheme, onThemeChange, userTier = 'free' }: ThemeSelectorProps) => {
+  
+  const canAccess = (requiredTier: 'free' | 'premium' | 'premium_plus'): boolean => {
+    return tierHierarchy[userTier] >= tierHierarchy[requiredTier];
+  };
+
+  const getTierLabel = (tier: 'free' | 'premium' | 'premium_plus'): string => {
+    switch (tier) {
+      case 'premium': return 'Premium';
+      case 'premium_plus': return 'Premium+';
+      default: return '';
+    }
+  };
+
   return (
-    <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-      {themes.map((theme) => (
-        <button
-          key={theme.id}
-          onClick={() => onThemeChange(theme.id)}
-          className={`
-            relative p-4 rounded-xl border-2 transition-all duration-300
-            ${theme.preview}
-            ${currentTheme === theme.id ? 'ring-2 ring-primary ring-offset-2 ring-offset-background' : 'hover:scale-105'}
-          `}
-        >
-          {currentTheme === theme.id && (
-            <div className="absolute top-2 right-2 h-5 w-5 bg-primary rounded-full flex items-center justify-center">
-              <Check className="h-3 w-3 text-primary-foreground" />
-            </div>
-          )}
-          <div className="h-16 mb-3 rounded-lg bg-foreground/10" />
-          <p className="text-sm font-medium text-foreground">{theme.name}</p>
-          <p className="text-xs text-muted-foreground">{theme.description}</p>
-        </button>
-      ))}
+    <div className="space-y-4">
+      <div className="flex items-center justify-between">
+        <h3 className="text-sm font-medium text-muted-foreground">Select Theme</h3>
+        {userTier === 'free' && (
+          <Link to="/upgrade" className="text-xs text-primary hover:underline">
+            Unlock more →
+          </Link>
+        )}
+      </div>
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        {themes.map((theme) => {
+          const isLocked = !canAccess(theme.tier);
+          const isSelected = currentTheme === theme.id;
+          
+          return (
+            <Tooltip key={theme.id}>
+              <TooltipTrigger asChild>
+                <button
+                  onClick={() => !isLocked && onThemeChange(theme.id)}
+                  disabled={isLocked}
+                  className={`
+                    relative p-4 rounded-xl border-2 transition-all duration-300
+                    ${theme.preview}
+                    ${isSelected ? 'ring-2 ring-primary ring-offset-2 ring-offset-background' : ''}
+                    ${isLocked ? 'opacity-60 cursor-not-allowed' : 'hover:scale-105'}
+                  `}
+                >
+                  {isSelected && (
+                    <div className="absolute top-2 right-2 h-5 w-5 bg-primary rounded-full flex items-center justify-center">
+                      <Check className="h-3 w-3 text-primary-foreground" />
+                    </div>
+                  )}
+                  {isLocked && (
+                    <div className="absolute top-2 right-2 h-5 w-5 bg-muted rounded-full flex items-center justify-center">
+                      <Lock className="h-3 w-3 text-muted-foreground" />
+                    </div>
+                  )}
+                  <div className="h-16 mb-3 rounded-lg bg-foreground/10" />
+                  <p className="text-sm font-medium text-foreground">{theme.name}</p>
+                  <p className="text-xs text-muted-foreground">{theme.description}</p>
+                  {theme.tier !== 'free' && (
+                    <p className={`text-[10px] mt-1 font-medium ${
+                      theme.tier === 'premium_plus' ? 'text-amber-400' : 'text-pink-400'
+                    }`}>
+                      {getTierLabel(theme.tier)}
+                    </p>
+                  )}
+                </button>
+              </TooltipTrigger>
+              {isLocked && (
+                <TooltipContent>
+                  <p>Upgrade to {getTierLabel(theme.tier)} to unlock</p>
+                </TooltipContent>
+              )}
+            </Tooltip>
+          );
+        })}
+      </div>
     </div>
   );
 };

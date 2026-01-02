@@ -1,7 +1,9 @@
 import { useState, useEffect } from 'react';
 import { supabase } from '@/integrations/supabase/client';
-import { Crown, CheckCircle, Star, Palette, Gem } from 'lucide-react';
+import { Crown, CheckCircle, Star, Palette, Gem, Heart, Trophy, Code, Megaphone, Handshake, Bug, FlaskConical } from 'lucide-react';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
+import type { UserTier } from '@/types/database';
 
 interface Badge {
   id: string;
@@ -14,6 +16,7 @@ interface Badge {
 
 interface ProfileBadgesProps {
   profileId: string;
+  tier?: UserTier;
   className?: string;
 }
 
@@ -23,11 +26,43 @@ const iconMap: Record<string, React.ComponentType<{ className?: string; style?: 
   star: Star,
   palette: Palette,
   gem: Gem,
+  heart: Heart,
+  trophy: Trophy,
+  code: Code,
+  megaphone: Megaphone,
+  handshake: Handshake,
+  bug: Bug,
+  flask: FlaskConical,
 };
 
-const ProfileBadges = ({ profileId, className = '' }: ProfileBadgesProps) => {
+// Tier badge configuration
+const tierBadges: Record<UserTier, { name: string; icon: string; color: string; description: string } | null> = {
+  free: null,
+  premium: {
+    name: 'Premium',
+    icon: 'gem',
+    color: '#E91E63',
+    description: 'Premium subscriber with enhanced features and customization options.',
+  },
+  premium_plus: {
+    name: 'Premium Plus',
+    icon: 'gem',
+    color: '#FFD700',
+    description: 'Premium Plus member with unlimited features and exclusive customization.',
+  },
+  owner: {
+    name: 'Owner',
+    icon: 'crown',
+    color: '#FFD700',
+    description: 'Platform owner with all features unlocked and admin powers.',
+  },
+};
+
+const ProfileBadges = ({ profileId, tier, className = '' }: ProfileBadgesProps) => {
   const [badges, setBadges] = useState<Badge[]>([]);
   const [loading, setLoading] = useState(true);
+  const [selectedBadge, setSelectedBadge] = useState<Badge | null>(null);
+  const [dialogOpen, setDialogOpen] = useState(false);
 
   useEffect(() => {
     fetchBadges();
@@ -61,35 +96,106 @@ const ProfileBadges = ({ profileId, className = '' }: ProfileBadgesProps) => {
     }
   };
 
-  if (loading || badges.length === 0) return null;
+  const handleBadgeClick = (badge: Badge) => {
+    setSelectedBadge(badge);
+    setDialogOpen(true);
+  };
+
+  // Create tier badge if applicable
+  const tierBadge = tier && tierBadges[tier] ? {
+    id: `tier-${tier}`,
+    name: tier,
+    display_name: tierBadges[tier]!.name,
+    icon: tierBadges[tier]!.icon,
+    color: tierBadges[tier]!.color,
+    description: tierBadges[tier]!.description,
+  } : null;
+
+  // Combine tier badge with profile badges, avoiding duplicates
+  const allBadges = tierBadge 
+    ? [tierBadge, ...badges.filter(b => b.name !== tier)]
+    : badges;
+
+  if (loading || allBadges.length === 0) return null;
+
+  const getTierLabel = (badgeName: string): string | null => {
+    if (badgeName === 'owner') return 'Owner Tier';
+    if (badgeName === 'premium_plus') return 'Premium Plus Tier';
+    if (badgeName === 'premium') return 'Premium Tier';
+    return null;
+  };
 
   return (
-    <div className={`flex items-center gap-1.5 ${className}`}>
-      {badges.map((badge) => {
-        const IconComponent = iconMap[badge.icon] || Star;
-        return (
-          <Tooltip key={badge.id}>
-            <TooltipTrigger asChild>
-              <div 
-                className="p-1 rounded-full transition-transform hover:scale-110"
-                style={{ backgroundColor: `${badge.color}20` }}
-              >
-                <IconComponent 
-                  className="h-4 w-4" 
-                  style={{ color: badge.color }}
-                />
-              </div>
-            </TooltipTrigger>
-            <TooltipContent>
-              <p className="font-medium">{badge.display_name}</p>
-              {badge.description && (
-                <p className="text-xs text-muted-foreground">{badge.description}</p>
+    <>
+      <div className={`flex items-center gap-1.5 ${className}`}>
+        {allBadges.map((badge) => {
+          const IconComponent = iconMap[badge.icon] || Star;
+          return (
+            <Tooltip key={badge.id}>
+              <TooltipTrigger asChild>
+                <button
+                  onClick={() => handleBadgeClick(badge)}
+                  className="p-1 rounded-full transition-all hover:scale-125 cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary/50"
+                  style={{ backgroundColor: `${badge.color}20` }}
+                >
+                  <IconComponent 
+                    className="h-4 w-4" 
+                    style={{ color: badge.color }}
+                  />
+                </button>
+              </TooltipTrigger>
+              <TooltipContent>
+                <p className="font-medium">{badge.display_name}</p>
+              </TooltipContent>
+            </Tooltip>
+          );
+        })}
+      </div>
+
+      <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <div className="flex items-center gap-3">
+              {selectedBadge && (
+                <div 
+                  className="p-3 rounded-full"
+                  style={{ backgroundColor: `${selectedBadge.color}20` }}
+                >
+                  {(() => {
+                    const IconComponent = iconMap[selectedBadge.icon] || Star;
+                    return (
+                      <IconComponent 
+                        className="h-8 w-8" 
+                        style={{ color: selectedBadge.color }}
+                      />
+                    );
+                  })()}
+                </div>
               )}
-            </TooltipContent>
-          </Tooltip>
-        );
-      })}
-    </div>
+              <div>
+                <DialogTitle className="text-xl">
+                  {selectedBadge?.display_name}
+                </DialogTitle>
+                {selectedBadge && getTierLabel(selectedBadge.name) && (
+                  <span 
+                    className="text-xs font-medium px-2 py-0.5 rounded-full"
+                    style={{ 
+                      backgroundColor: `${selectedBadge.color}20`,
+                      color: selectedBadge.color
+                    }}
+                  >
+                    {getTierLabel(selectedBadge.name)}
+                  </span>
+                )}
+              </div>
+            </div>
+          </DialogHeader>
+          <DialogDescription className="text-base text-muted-foreground pt-2">
+            {selectedBadge?.description || 'This badge represents a special achievement or status.'}
+          </DialogDescription>
+        </DialogContent>
+      </Dialog>
+    </>
   );
 };
 

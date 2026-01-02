@@ -1,0 +1,252 @@
+import { useNavigate, Link } from 'react-router-dom';
+import { useAuth } from '@/contexts/AuthContext';
+import VoidLogo from '@/components/VoidLogo';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Check, X, Crown, Gem, Sparkles, ArrowLeft, Loader2 } from 'lucide-react';
+import { useState } from 'react';
+import { toast } from '@/hooks/use-toast';
+
+const tiers = [
+  {
+    id: 'free',
+    name: 'Free',
+    price: '$0',
+    period: 'forever',
+    description: 'Get started with VoidLinks',
+    icon: Sparkles,
+    color: 'hsl(var(--muted-foreground))',
+    features: [
+      { name: 'VoidLinks branding visible', included: true },
+      { name: 'Basic themes & gradients', included: true },
+      { name: 'Basic fonts', included: true },
+      { name: 'Default page title', included: true },
+      { name: 'Max 5 links', included: true },
+      { name: 'Basic analytics (views, clicks)', included: true },
+      { name: 'Music & video background', included: true },
+      { name: 'Hide VoidLinks branding', included: false },
+      { name: 'Premium badge', included: false },
+      { name: 'Custom HTML title', included: false },
+      { name: 'Advanced analytics', included: false },
+      { name: 'Priority support', included: false },
+    ],
+    cta: 'Current Plan',
+    disabled: true,
+  },
+  {
+    id: 'premium',
+    name: 'Premium',
+    price: '$4.99',
+    period: '/month',
+    description: 'For creators who want more',
+    icon: Gem,
+    color: '#E91E63',
+    popular: true,
+    features: [
+      { name: 'Everything in Free', included: true },
+      { name: 'Premium badge ✨', included: true },
+      { name: 'Priority support', included: true },
+      { name: 'Extra gradients & themes', included: true },
+      { name: 'Custom HTML page title', included: true },
+      { name: 'Hide "Make Your Own" link', included: true },
+      { name: 'Max 20 links', included: true },
+      { name: 'Advanced analytics', included: true },
+      { name: 'All decorations unlocked', included: true },
+      { name: 'Custom fonts', included: true },
+      { name: 'Unlimited links', included: false },
+      { name: 'Premium Plus badge', included: false },
+    ],
+    cta: 'Upgrade to Premium',
+    disabled: false,
+  },
+  {
+    id: 'premium_plus',
+    name: 'Premium Plus',
+    price: '$9.99',
+    period: '/month',
+    description: 'For power users & influencers',
+    icon: Crown,
+    color: '#FFD700',
+    comingSoon: true,
+    features: [
+      { name: 'Everything in Premium', included: true },
+      { name: 'Premium Plus badge 👑', included: true },
+      { name: 'Custom tag (Creator/Pro)', included: true },
+      { name: 'Fully changeable layout', included: true },
+      { name: 'Unlimited links', included: true },
+      { name: 'HTML title animation', included: true },
+      { name: 'Exclusive decorations', included: true },
+      { name: 'Early access to features', included: true },
+      { name: 'Custom CSS support', included: true },
+      { name: 'API access', included: true },
+      { name: 'White-label option', included: true },
+      { name: 'Dedicated support', included: true },
+    ],
+    cta: 'Coming Soon',
+    disabled: true,
+  },
+];
+
+const Upgrade = () => {
+  const navigate = useNavigate();
+  const { user, loading } = useAuth();
+  const [upgrading, setUpgrading] = useState<string | null>(null);
+
+  const handleUpgrade = async (tierId: string) => {
+    if (!user) {
+      navigate('/auth');
+      return;
+    }
+
+    setUpgrading(tierId);
+    
+    // Simulate upgrade process - in production, this would integrate with Stripe
+    setTimeout(() => {
+      toast({
+        title: 'Coming Soon!',
+        description: 'Payment integration is coming soon. Stay tuned!',
+      });
+      setUpgrading(null);
+    }, 1500);
+  };
+
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center void-pattern">
+        <Loader2 className="h-8 w-8 animate-spin text-primary" />
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen void-pattern">
+      <div className="container mx-auto px-4 py-8">
+        {/* Header */}
+        <div className="flex items-center justify-between mb-12">
+          <Link to={user ? '/admin' : '/'}>
+            <Button variant="ghost" size="sm" className="gap-2">
+              <ArrowLeft className="h-4 w-4" />
+              Back
+            </Button>
+          </Link>
+          <VoidLogo />
+          <div className="w-20" /> {/* Spacer for centering */}
+        </div>
+
+        {/* Title */}
+        <div className="text-center mb-12">
+          <h1 className="text-4xl md:text-5xl font-display font-bold mb-4 bg-gradient-to-r from-primary via-purple-400 to-cyan-400 bg-clip-text text-transparent">
+            Upgrade Your VoidLinks
+          </h1>
+          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+            Unlock premium features, customization options, and stand out with exclusive badges.
+          </p>
+        </div>
+
+        {/* Pricing Cards */}
+        <div className="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+          {tiers.map((tier) => {
+            const Icon = tier.icon;
+            return (
+              <Card 
+                key={tier.id}
+                className={`relative overflow-hidden transition-all duration-300 hover:scale-105 ${
+                  tier.popular 
+                    ? 'border-2 border-primary shadow-lg shadow-primary/20' 
+                    : 'border-border/50'
+                }`}
+              >
+                {tier.popular && (
+                  <div className="absolute top-0 right-0 bg-primary text-primary-foreground text-xs font-bold px-3 py-1 rounded-bl-lg">
+                    MOST POPULAR
+                  </div>
+                )}
+                {tier.comingSoon && (
+                  <div className="absolute top-0 right-0 bg-amber-500 text-black text-xs font-bold px-3 py-1 rounded-bl-lg">
+                    COMING SOON
+                  </div>
+                )}
+                
+                <CardHeader className="text-center pb-2">
+                  <div 
+                    className="w-16 h-16 mx-auto mb-4 rounded-full flex items-center justify-center"
+                    style={{ backgroundColor: `${tier.color}20` }}
+                  >
+                    <Icon className="h-8 w-8" style={{ color: tier.color }} />
+                  </div>
+                  <CardTitle className="text-2xl">{tier.name}</CardTitle>
+                  <CardDescription>{tier.description}</CardDescription>
+                  <div className="mt-4">
+                    <span className="text-4xl font-bold text-foreground">{tier.price}</span>
+                    <span className="text-muted-foreground">{tier.period}</span>
+                  </div>
+                </CardHeader>
+
+                <CardContent className="pt-4">
+                  <ul className="space-y-3">
+                    {tier.features.map((feature, idx) => (
+                      <li key={idx} className="flex items-center gap-2">
+                        {feature.included ? (
+                          <Check className="h-4 w-4 text-green-500 shrink-0" />
+                        ) : (
+                          <X className="h-4 w-4 text-muted-foreground/50 shrink-0" />
+                        )}
+                        <span className={feature.included ? 'text-foreground' : 'text-muted-foreground/50'}>
+                          {feature.name}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </CardContent>
+
+                <CardFooter>
+                  <Button
+                    className="w-full"
+                    variant={tier.popular ? 'default' : 'outline'}
+                    disabled={tier.disabled || upgrading === tier.id}
+                    onClick={() => handleUpgrade(tier.id)}
+                    style={tier.popular ? { background: `linear-gradient(135deg, ${tier.color}, hsl(var(--primary)))` } : {}}
+                  >
+                    {upgrading === tier.id ? (
+                      <Loader2 className="h-4 w-4 animate-spin mr-2" />
+                    ) : null}
+                    {tier.cta}
+                  </Button>
+                </CardFooter>
+              </Card>
+            );
+          })}
+        </div>
+
+        {/* FAQ Section */}
+        <div className="max-w-3xl mx-auto mt-16">
+          <h2 className="text-2xl font-display font-bold text-center mb-8">
+            Frequently Asked Questions
+          </h2>
+          <div className="space-y-4">
+            <div className="glass-card p-4">
+              <h3 className="font-semibold text-foreground mb-2">Can I cancel anytime?</h3>
+              <p className="text-muted-foreground text-sm">
+                Yes! You can cancel your subscription at any time. Your premium features will remain active until the end of your billing period.
+              </p>
+            </div>
+            <div className="glass-card p-4">
+              <h3 className="font-semibold text-foreground mb-2">What payment methods do you accept?</h3>
+              <p className="text-muted-foreground text-sm">
+                We accept all major credit cards, debit cards, and PayPal through our secure payment partner Stripe.
+              </p>
+            </div>
+            <div className="glass-card p-4">
+              <h3 className="font-semibold text-foreground mb-2">Can I upgrade or downgrade later?</h3>
+              <p className="text-muted-foreground text-sm">
+                Absolutely! You can change your plan at any time. When upgrading, you'll be charged the prorated difference. When downgrading, your new rate applies at the next billing cycle.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Upgrade;
