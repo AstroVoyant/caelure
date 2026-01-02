@@ -197,7 +197,7 @@ const PublicProfile = () => {
                 decoration={profile.name_decoration as NameDecoration}
                 style={profile.font_color ? { color: profile.font_color } : undefined}
               />
-              <ProfileBadges profileId={profile.id} />
+              <ProfileBadges profileId={profile.id} tier={tier} />
             </div>
 
             {/* Viewer count */}
