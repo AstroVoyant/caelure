@@ -11,6 +11,7 @@ import Admin from "./pages/Admin";
 import Onboarding from "./pages/Onboarding";
 import Profile from "./pages/Profile";
 import Upgrade from "./pages/Upgrade";
+import OwnerDashboard from "./pages/OwnerDashboard";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -29,6 +30,7 @@ const App = () => (
             <Route path="/reset-password" element={<Auth />} />
             <Route path="/onboarding" element={<Onboarding />} />
             <Route path="/admin" element={<Admin />} />
+            <Route path="/owner" element={<OwnerDashboard />} />
             <Route path="/upgrade" element={<Upgrade />} />
             <Route path="/voidlinks/:username" element={<Profile />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}

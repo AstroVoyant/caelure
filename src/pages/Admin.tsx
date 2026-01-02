@@ -89,6 +89,14 @@ const Admin = () => {
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <VoidLogo />
           <div className="flex items-center gap-4">
+            {userTier === 'owner' && (
+              <Link to="/owner">
+                <Button variant="outline" size="sm" className="gap-2 border-amber-400/50 text-amber-400 hover:bg-amber-400/10">
+                  <Crown className="h-4 w-4" />
+                  Owner Dashboard
+                </Button>
+              </Link>
+            )}
             <Link to={profileUrl} target="_blank">
               <Button variant="ghost" size="sm" className="gap-2">
                 <ExternalLink className="h-4 w-4" />
