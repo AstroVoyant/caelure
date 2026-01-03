@@ -40,6 +40,13 @@ const themes: ThemeOption[] = [
     tier: 'free',
   },
   {
+    id: 'ocean',
+    name: 'Ocean',
+    description: 'Deep blue sea waves',
+    preview: 'bg-gradient-to-br from-blue-900/50 to-teal-600/30 border-blue-400/30',
+    tier: 'free',
+  },
+  {
     id: 'gradient',
     name: 'Gradient',
     description: 'Colorful flowing gradients',
@@ -58,13 +65,6 @@ const themes: ThemeOption[] = [
     name: 'Pastel',
     description: 'Soft, dreamy colors',
     preview: 'bg-gradient-to-br from-pink-200/30 to-blue-200/30 border-pink-300/50',
-    tier: 'premium',
-  },
-  {
-    id: 'ocean',
-    name: 'Ocean',
-    description: 'Deep blue sea waves',
-    preview: 'bg-gradient-to-br from-blue-900/50 to-teal-600/30 border-blue-400/30',
     tier: 'premium',
   },
   {

@@ -16,9 +16,14 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { toast } from '@/hooks/use-toast';
 import { 
   ArrowLeft, Users, Shield, AlertTriangle, Award, Loader2, Search, 
-  Crown, Gem, User, CheckCircle, XCircle, Clock, Trash2, Plus
+  Crown, Gem, User, CheckCircle, XCircle, Clock, Trash2, Plus,
+  TrendingUp, BarChart3, Calendar, UserPlus, Activity, ShieldCheck
 } from 'lucide-react';
+import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart';
+import { AreaChart, Area, XAxis, YAxis, ResponsiveContainer, BarChart, Bar } from 'recharts';
+import ModeratorActions from '@/components/admin/ModeratorActions';
 import type { UserTier } from '@/types/database';
+import type { AppRole } from '@/hooks/useModeratorRole';
 
 interface UserProfile {
   id: string;
@@ -58,12 +63,33 @@ interface ProfileBadge {
   badges: BadgeData;
 }
 
+interface UserRole {
+  id: string;
+  user_id: string;
+  role: AppRole;
+  assigned_at: string;
+}
+
+interface DailySignup {
+  date: string;
+  signups: number;
+}
+
+interface ModeratorAction {
+  id: string;
+  moderator_id: string;
+  target_profile_id: string;
+  action_type: string;
+  reason: string | null;
+  created_at: string;
+}
+
 const OwnerDashboard = () => {
   const navigate = useNavigate();
   const { user, loading: authLoading } = useAuth();
   const [isOwner, setIsOwner] = useState(false);
   const [loading, setLoading] = useState(true);
-  const [activeTab, setActiveTab] = useState('users');
+  const [activeTab, setActiveTab] = useState('analytics');
   
   // Users state
   const [users, setUsers] = useState<UserProfile[]>([]);
@@ -82,6 +108,18 @@ const OwnerDashboard = () => {
   const [reportDialogOpen, setReportDialogOpen] = useState(false);
   const [resolutionNotes, setResolutionNotes] = useState('');
   const [reportStatus, setReportStatus] = useState('pending');
+
+  // Analytics state
+  const [dailySignups, setDailySignups] = useState<DailySignup[]>([]);
+  const [totalViews, setTotalViews] = useState(0);
+  const [totalClicks, setTotalClicks] = useState(0);
+  const [recentActions, setRecentActions] = useState<ModeratorAction[]>([]);
+
+  // Roles state
+  const [userRoles, setUserRoles] = useState<UserRole[]>([]);
+  const [roleDialogOpen, setRoleDialogOpen] = useState(false);
+  const [selectedRoleUser, setSelectedRoleUser] = useState<UserProfile | null>(null);
+  const [selectedRole, setSelectedRole] = useState<AppRole | ''>('');
 
   useEffect(() => {
     if (!authLoading && user) {
@@ -117,7 +155,95 @@ const OwnerDashboard = () => {
   };
 
   const fetchAllData = async () => {
-    await Promise.all([fetchUsers(), fetchReports(), fetchBadges()]);
+    await Promise.all([
+      fetchUsers(), 
+      fetchReports(), 
+      fetchBadges(), 
+      fetchAnalytics(),
+      fetchUserRoles(),
+      fetchModeratorActions()
+    ]);
+  };
+
+  const fetchAnalytics = async () => {
+    try {
+      // Fetch daily signups for the last 30 days
+      const thirtyDaysAgo = new Date();
+      thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+
+      const { data: profiles, error: profilesError } = await supabase
+        .from('profiles')
+        .select('created_at')
+        .gte('created_at', thirtyDaysAgo.toISOString());
+
+      if (!profilesError && profiles) {
+        // Group by date
+        const signupsByDate: Record<string, number> = {};
+        profiles.forEach(p => {
+          const date = new Date(p.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+          signupsByDate[date] = (signupsByDate[date] || 0) + 1;
+        });
+
+        // Generate last 14 days for chart
+        const chartData: DailySignup[] = [];
+        for (let i = 13; i >= 0; i--) {
+          const d = new Date();
+          d.setDate(d.getDate() - i);
+          const dateStr = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+          chartData.push({
+            date: dateStr,
+            signups: signupsByDate[dateStr] || 0,
+          });
+        }
+        setDailySignups(chartData);
+      }
+
+      // Fetch total views
+      const { count: viewsCount } = await supabase
+        .from('profile_views')
+        .select('*', { count: 'exact', head: true });
+      setTotalViews(viewsCount || 0);
+
+      // Fetch total clicks
+      const { count: clicksCount } = await supabase
+        .from('link_clicks')
+        .select('*', { count: 'exact', head: true });
+      setTotalClicks(clicksCount || 0);
+
+    } catch (error) {
+      console.error('Error fetching analytics:', error);
+    }
+  };
+
+  const fetchModeratorActions = async () => {
+    try {
+      const { data, error } = await supabase
+        .from('moderator_actions')
+        .select('*')
+        .order('created_at', { ascending: false })
+        .limit(10);
+
+      if (!error && data) {
+        setRecentActions(data as ModeratorAction[]);
+      }
+    } catch (error) {
+      console.error('Error fetching moderator actions:', error);
+    }
+  };
+
+  const fetchUserRoles = async () => {
+    try {
+      const { data, error } = await supabase
+        .from('user_roles')
+        .select('*')
+        .order('assigned_at', { ascending: false });
+
+      if (!error && data) {
+        setUserRoles(data as UserRole[]);
+      }
+    } catch (error) {
+      console.error('Error fetching user roles:', error);
+    }
   };
 
   const fetchUsers = async () => {
@@ -331,6 +457,47 @@ const OwnerDashboard = () => {
     }
   };
 
+  const handleAssignRole = async () => {
+    if (!selectedRoleUser || !selectedRole) return;
+
+    try {
+      const { error } = await supabase
+        .from('user_roles')
+        .insert({
+          user_id: selectedRoleUser.user_id,
+          role: selectedRole,
+          assigned_by: user?.id,
+        });
+
+      if (error) throw error;
+
+      await fetchUserRoles();
+      setRoleDialogOpen(false);
+      setSelectedRole('');
+      toast({ title: 'Role assigned successfully!' });
+    } catch (error) {
+      console.error('Error assigning role:', error);
+      toast({ title: 'Failed to assign role', variant: 'destructive' });
+    }
+  };
+
+  const handleRemoveRole = async (roleId: string) => {
+    try {
+      const { error } = await supabase
+        .from('user_roles')
+        .delete()
+        .eq('id', roleId);
+
+      if (error) throw error;
+
+      await fetchUserRoles();
+      toast({ title: 'Role removed successfully!' });
+    } catch (error) {
+      console.error('Error removing role:', error);
+      toast({ title: 'Failed to remove role', variant: 'destructive' });
+    }
+  };
+
   const filteredUsers = users.filter(u => 
     u.display_name.toLowerCase().includes(userSearch.toLowerCase()) ||
     u.username?.toLowerCase().includes(userSearch.toLowerCase())
@@ -353,6 +520,17 @@ const OwnerDashboard = () => {
     }
   };
 
+  const getUserFromRole = (userId: string) => {
+    return users.find(u => u.user_id === userId);
+  };
+
+  const chartConfig = {
+    signups: {
+      label: "Signups",
+      color: "hsl(var(--primary))",
+    },
+  };
+
   if (authLoading || loading) {
     return (
       <div className="min-h-screen flex items-center justify-center void-pattern">
@@ -364,6 +542,16 @@ const OwnerDashboard = () => {
   if (!isOwner) {
     return null;
   }
+
+  const todaySignups = users.filter(u => 
+    new Date(u.created_at).toDateString() === new Date().toDateString()
+  ).length;
+
+  const weekSignups = users.filter(u => {
+    const weekAgo = new Date();
+    weekAgo.setDate(weekAgo.getDate() - 7);
+    return new Date(u.created_at) >= weekAgo;
+  }).length;
 
   return (
     <div className="min-h-screen void-pattern">
@@ -389,41 +577,59 @@ const OwnerDashboard = () => {
       <main className="container mx-auto px-4 py-8">
         <h1 className="text-3xl font-display font-bold text-foreground mb-8">Owner Dashboard</h1>
 
-        {/* Stats Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+        {/* Enhanced Stats Cards */}
+        <div className="grid grid-cols-2 md:grid-cols-6 gap-4 mb-8">
           <Card>
             <CardHeader className="pb-2">
               <CardDescription>Total Users</CardDescription>
-              <CardTitle className="text-3xl flex items-center gap-2">
-                <Users className="h-6 w-6 text-primary" />
+              <CardTitle className="text-2xl flex items-center gap-2">
+                <Users className="h-5 w-5 text-primary" />
                 {users.length}
               </CardTitle>
             </CardHeader>
           </Card>
           <Card>
             <CardHeader className="pb-2">
-              <CardDescription>Premium Users</CardDescription>
-              <CardTitle className="text-3xl flex items-center gap-2">
-                <Gem className="h-6 w-6 text-pink-400" />
-                {users.filter(u => u.tier === 'premium' || u.tier === 'premium_plus').length}
+              <CardDescription>Today</CardDescription>
+              <CardTitle className="text-2xl flex items-center gap-2">
+                <UserPlus className="h-5 w-5 text-green-500" />
+                +{todaySignups}
+              </CardTitle>
+            </CardHeader>
+          </Card>
+          <Card>
+            <CardHeader className="pb-2">
+              <CardDescription>This Week</CardDescription>
+              <CardTitle className="text-2xl flex items-center gap-2">
+                <TrendingUp className="h-5 w-5 text-blue-500" />
+                +{weekSignups}
+              </CardTitle>
+            </CardHeader>
+          </Card>
+          <Card>
+            <CardHeader className="pb-2">
+              <CardDescription>Total Views</CardDescription>
+              <CardTitle className="text-2xl flex items-center gap-2">
+                <Activity className="h-5 w-5 text-cyan-500" />
+                {totalViews.toLocaleString()}
+              </CardTitle>
+            </CardHeader>
+          </Card>
+          <Card>
+            <CardHeader className="pb-2">
+              <CardDescription>Total Clicks</CardDescription>
+              <CardTitle className="text-2xl flex items-center gap-2">
+                <BarChart3 className="h-5 w-5 text-purple-500" />
+                {totalClicks.toLocaleString()}
               </CardTitle>
             </CardHeader>
           </Card>
           <Card>
             <CardHeader className="pb-2">
               <CardDescription>Pending Reports</CardDescription>
-              <CardTitle className="text-3xl flex items-center gap-2">
-                <AlertTriangle className="h-6 w-6 text-amber-400" />
+              <CardTitle className="text-2xl flex items-center gap-2">
+                <AlertTriangle className="h-5 w-5 text-amber-400" />
                 {reports.filter(r => r.status === 'pending').length}
-              </CardTitle>
-            </CardHeader>
-          </Card>
-          <Card>
-            <CardHeader className="pb-2">
-              <CardDescription>Available Badges</CardDescription>
-              <CardTitle className="text-3xl flex items-center gap-2">
-                <Award className="h-6 w-6 text-cyan-400" />
-                {allBadges.length}
               </CardTitle>
             </CardHeader>
           </Card>
@@ -432,9 +638,17 @@ const OwnerDashboard = () => {
         {/* Tabs */}
         <Tabs value={activeTab} onValueChange={setActiveTab}>
           <TabsList className="mb-6">
+            <TabsTrigger value="analytics" className="gap-2">
+              <BarChart3 className="h-4 w-4" />
+              Analytics
+            </TabsTrigger>
             <TabsTrigger value="users" className="gap-2">
               <Users className="h-4 w-4" />
               Users
+            </TabsTrigger>
+            <TabsTrigger value="roles" className="gap-2">
+              <ShieldCheck className="h-4 w-4" />
+              Roles
             </TabsTrigger>
             <TabsTrigger value="reports" className="gap-2">
               <AlertTriangle className="h-4 w-4" />
@@ -450,6 +664,112 @@ const OwnerDashboard = () => {
               Badges
             </TabsTrigger>
           </TabsList>
+
+          {/* Analytics Tab */}
+          <TabsContent value="analytics">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              {/* Daily Signups Chart */}
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Calendar className="h-5 w-5" />
+                    Daily Signups (Last 14 Days)
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <ChartContainer config={chartConfig} className="h-[300px]">
+                    <AreaChart data={dailySignups}>
+                      <defs>
+                        <linearGradient id="colorSignups" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="5%" stopColor="hsl(var(--primary))" stopOpacity={0.8}/>
+                          <stop offset="95%" stopColor="hsl(var(--primary))" stopOpacity={0}/>
+                        </linearGradient>
+                      </defs>
+                      <XAxis dataKey="date" fontSize={12} tickLine={false} axisLine={false} />
+                      <YAxis fontSize={12} tickLine={false} axisLine={false} />
+                      <ChartTooltip content={<ChartTooltipContent />} />
+                      <Area 
+                        type="monotone" 
+                        dataKey="signups" 
+                        stroke="hsl(var(--primary))" 
+                        fillOpacity={1} 
+                        fill="url(#colorSignups)" 
+                      />
+                    </AreaChart>
+                  </ChartContainer>
+                </CardContent>
+              </Card>
+
+              {/* Tier Distribution */}
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Gem className="h-5 w-5" />
+                    User Tier Distribution
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-4">
+                    {(['free', 'premium', 'premium_plus', 'owner'] as UserTier[]).map(tier => {
+                      const count = users.filter(u => u.tier === tier).length;
+                      const percentage = users.length > 0 ? (count / users.length) * 100 : 0;
+                      return (
+                        <div key={tier} className="space-y-2">
+                          <div className="flex justify-between items-center">
+                            <div className="flex items-center gap-2">
+                              {getTierIcon(tier)}
+                              <span className="capitalize">{tier.replace('_', ' ')}</span>
+                            </div>
+                            <span className="text-muted-foreground">{count} ({percentage.toFixed(1)}%)</span>
+                          </div>
+                          <div className="h-2 bg-secondary rounded-full overflow-hidden">
+                            <div 
+                              className={`h-full transition-all ${
+                                tier === 'owner' ? 'bg-amber-500' :
+                                tier === 'premium_plus' ? 'bg-amber-400' :
+                                tier === 'premium' ? 'bg-pink-500' :
+                                'bg-muted-foreground'
+                              }`}
+                              style={{ width: `${percentage}%` }}
+                            />
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Recent Moderator Actions */}
+              <Card className="lg:col-span-2">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Shield className="h-5 w-5" />
+                    Recent Moderator Actions
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  {recentActions.length === 0 ? (
+                    <p className="text-muted-foreground text-center py-4">No moderator actions yet</p>
+                  ) : (
+                    <div className="space-y-3">
+                      {recentActions.map(action => (
+                        <div key={action.id} className="flex items-center justify-between p-3 rounded-lg bg-secondary/30">
+                          <div className="flex items-center gap-3">
+                            <Badge variant="outline" className="capitalize">{action.action_type}</Badge>
+                            <span className="text-sm text-muted-foreground">{action.reason || 'No reason provided'}</span>
+                          </div>
+                          <span className="text-xs text-muted-foreground">
+                            {new Date(action.created_at).toLocaleDateString()}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </CardContent>
+              </Card>
+            </div>
+          </TabsContent>
 
           {/* Users Tab */}
           <TabsContent value="users">
@@ -508,12 +828,85 @@ const OwnerDashboard = () => {
                               <Shield className="h-4 w-4 mr-1" />
                               Tier
                             </Button>
+                            <ModeratorActions 
+                              profileId={userProfile.id} 
+                              profileName={userProfile.display_name}
+                              onActionComplete={fetchModeratorActions}
+                            />
                           </div>
                         </TableCell>
                       </TableRow>
                     ))}
                   </TableBody>
                 </Table>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          {/* Roles Tab */}
+          <TabsContent value="roles">
+            <Card>
+              <CardHeader>
+                <div className="flex items-center justify-between">
+                  <div>
+                    <CardTitle>Role Management</CardTitle>
+                    <CardDescription>Assign moderator and platform roles</CardDescription>
+                  </div>
+                  <Button onClick={() => { setSelectedRoleUser(null); setRoleDialogOpen(true); }}>
+                    <Plus className="h-4 w-4 mr-2" />
+                    Assign Role
+                  </Button>
+                </div>
+              </CardHeader>
+              <CardContent>
+                {userRoles.length === 0 ? (
+                  <p className="text-muted-foreground text-center py-8">No roles assigned yet</p>
+                ) : (
+                  <Table>
+                    <TableHeader>
+                      <TableRow>
+                        <TableHead>User</TableHead>
+                        <TableHead>Role</TableHead>
+                        <TableHead>Assigned</TableHead>
+                        <TableHead>Actions</TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      {userRoles.map((role) => {
+                        const roleUser = getUserFromRole(role.user_id);
+                        return (
+                          <TableRow key={role.id}>
+                            <TableCell className="font-medium">
+                              {roleUser?.display_name || 'Unknown User'}
+                            </TableCell>
+                            <TableCell>
+                              <Badge variant="outline" className={
+                                role.role === 'owner' ? 'border-amber-400 text-amber-400' :
+                                role.role === 'platform_moderator' ? 'border-purple-400 text-purple-400' :
+                                'border-blue-400 text-blue-400'
+                              }>
+                                <ShieldCheck className="h-3 w-3 mr-1" />
+                                {role.role.replace('_', ' ')}
+                              </Badge>
+                            </TableCell>
+                            <TableCell className="text-muted-foreground">
+                              {new Date(role.assigned_at).toLocaleDateString()}
+                            </TableCell>
+                            <TableCell>
+                              <Button 
+                                size="sm" 
+                                variant="destructive" 
+                                onClick={() => handleRemoveRole(role.id)}
+                              >
+                                <Trash2 className="h-4 w-4" />
+                              </Button>
+                            </TableCell>
+                          </TableRow>
+                        );
+                      })}
+                    </TableBody>
+                  </Table>
+                )}
               </CardContent>
             </Card>
           </TabsContent>
@@ -749,6 +1142,60 @@ const OwnerDashboard = () => {
           <DialogFooter>
             <Button variant="outline" onClick={() => setReportDialogOpen(false)}>Cancel</Button>
             <Button onClick={handleReportUpdate}>Update Report</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* Role Assignment Dialog */}
+      <Dialog open={roleDialogOpen} onOpenChange={setRoleDialogOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Assign Role</DialogTitle>
+            <DialogDescription>
+              Assign a moderator role to a user
+            </DialogDescription>
+          </DialogHeader>
+          
+          <div className="space-y-4">
+            <div className="space-y-2">
+              <Label>Select User</Label>
+              <Select 
+                value={selectedRoleUser?.user_id || ''} 
+                onValueChange={(v) => setSelectedRoleUser(users.find(u => u.user_id === v) || null)}
+              >
+                <SelectTrigger>
+                  <SelectValue placeholder="Select a user" />
+                </SelectTrigger>
+                <SelectContent>
+                  {users.map((u) => (
+                    <SelectItem key={u.user_id} value={u.user_id}>
+                      {u.display_name} {u.username && `(@${u.username})`}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+
+            <div className="space-y-2">
+              <Label>Select Role</Label>
+              <Select value={selectedRole} onValueChange={(v) => setSelectedRole(v as AppRole)}>
+                <SelectTrigger>
+                  <SelectValue placeholder="Select a role" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="moderator">Moderator</SelectItem>
+                  <SelectItem value="platform_moderator">Platform Moderator</SelectItem>
+                  <SelectItem value="owner">Owner</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
+
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setRoleDialogOpen(false)}>Cancel</Button>
+            <Button onClick={handleAssignRole} disabled={!selectedRoleUser || !selectedRole}>
+              Assign Role
+            </Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
