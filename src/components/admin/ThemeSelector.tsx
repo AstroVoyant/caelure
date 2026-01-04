@@ -47,6 +47,13 @@ const themes: ThemeOption[] = [
     tier: 'free',
   },
   {
+    id: 'retro',
+    name: 'Retro',
+    description: '80s nostalgic vibes',
+    preview: 'bg-gradient-to-br from-amber-600/40 to-orange-800/30 border-amber-500/50 shadow-[0_0_15px_rgba(245,158,11,0.3)]',
+    tier: 'free',
+  },
+  {
     id: 'gradient',
     name: 'Gradient',
     description: 'Colorful flowing gradients',
@@ -68,6 +75,13 @@ const themes: ThemeOption[] = [
     tier: 'premium',
   },
   {
+    id: 'vaporwave',
+    name: 'Vaporwave',
+    description: 'Retro-futuristic aesthetics',
+    preview: 'bg-gradient-to-br from-pink-500/40 via-purple-500/30 to-cyan-400/40 border-pink-400/50 shadow-[0_0_25px_rgba(236,72,153,0.4)]',
+    tier: 'premium',
+  },
+  {
     id: 'sunset',
     name: 'Sunset',
     description: 'Warm orange and pink hues',
@@ -79,6 +93,13 @@ const themes: ThemeOption[] = [
     name: 'Forest',
     description: 'Natural earthy greens',
     preview: 'bg-gradient-to-br from-green-800/40 to-emerald-600/30 border-green-500/30',
+    tier: 'premium_plus',
+  },
+  {
+    id: 'aurora',
+    name: 'Aurora',
+    description: 'Northern lights magic',
+    preview: 'bg-gradient-to-br from-emerald-500/30 via-cyan-400/40 to-purple-600/30 border-emerald-400/40 shadow-[0_0_30px_rgba(52,211,153,0.3)]',
     tier: 'premium_plus',
   },
 ];

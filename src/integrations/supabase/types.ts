@@ -476,6 +476,9 @@ export type Database = {
         | "ocean"
         | "sunset"
         | "forest"
+        | "retro"
+        | "vaporwave"
+        | "aurora"
       user_tier: "free" | "premium" | "premium_plus" | "owner"
     }
     CompositeTypes: {
@@ -615,6 +618,9 @@ export const Constants = {
         "ocean",
         "sunset",
         "forest",
+        "retro",
+        "vaporwave",
+        "aurora",
       ],
       user_tier: ["free", "premium", "premium_plus", "owner"],
     },
