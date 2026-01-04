@@ -44,6 +44,16 @@ const AnimatedName = ({ name, decoration = 'none', className = '', style }: Anim
         return 'animate-letter-space';
       case 'blur-focus':
         return 'animate-blur-focus';
+      case 'cyber':
+        return 'animate-cyber text-cyber';
+      case 'matrix':
+        return 'animate-matrix text-matrix';
+      case 'hologram':
+        return 'animate-hologram text-hologram';
+      case 'electric':
+        return 'animate-electric text-electric';
+      case 'plasma':
+        return 'animate-plasma text-plasma';
       case 'crown':
       case 'verified':
       default:
@@ -67,6 +77,9 @@ const AnimatedName = ({ name, decoration = 'none', className = '', style }: Anim
     }
     if (decoration === 'fire') {
       return <span className="ml-2 animate-flicker">🔥</span>;
+    }
+    if (decoration === 'electric') {
+      return <span className="ml-2 animate-flash">⚡</span>;
     }
     return null;
   };
@@ -140,6 +153,45 @@ const AnimatedName = ({ name, decoration = 'none', className = '', style }: Anim
             {char === ' ' ? '\u00A0' : char}
           </span>
         ))}
+      </h1>
+    );
+  }
+
+  // For matrix effect
+  if (decoration === 'matrix') {
+    return (
+      <h1 className={`font-display text-3xl font-bold glow-text flex items-center justify-center ${className}`} style={style}>
+        {name.split('').map((char, index) => (
+          <span
+            key={index}
+            className="inline-block animate-matrix-letter text-matrix"
+            style={{ animationDelay: `${index * 0.1}s` }}
+          >
+            {char === ' ' ? '\u00A0' : char}
+          </span>
+        ))}
+      </h1>
+    );
+  }
+
+  // For hologram effect
+  if (decoration === 'hologram') {
+    return (
+      <h1 className={`font-display text-3xl font-bold glow-text flex items-center justify-center ${className}`} style={style}>
+        <span className="inline-block animate-hologram text-hologram">
+          {name}
+        </span>
+      </h1>
+    );
+  }
+
+  // For plasma effect
+  if (decoration === 'plasma') {
+    return (
+      <h1 className={`font-display text-3xl font-bold glow-text flex items-center justify-center ${className}`} style={style}>
+        <span className="inline-block animate-plasma text-plasma">
+          {name}
+        </span>
       </h1>
     );
   }

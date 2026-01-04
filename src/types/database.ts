@@ -1,6 +1,6 @@
 export type LinkTheme = 'void' | 'minimalist' | 'neon' | 'gradient' | 'cyberpunk' | 'pastel' | 'ocean' | 'sunset' | 'forest';
-export type NameDecoration = 'none' | 'sparkle' | 'fire' | 'rainbow' | 'glitch' | 'crown' | 'verified' | 'wave' | 'typewriter' | 'neon-flicker' | 'bounce' | 'shake' | 'fade-in' | 'slide-up' | 'rotate-3d' | 'gradient-shift' | 'outline' | 'shadow-pop' | 'letter-space' | 'blur-focus';
-export type AvatarDecoration = 'none' | 'glow' | 'ring' | 'hearts' | 'stars' | 'lightning' | 'crown' | 'fire-ring' | 'rainbow-ring' | 'pulse' | 'snowflakes' | 'bubbles' | 'music-notes' | 'hexagon' | 'diamond' | 'orbit' | 'glitch-border' | 'neon-border';
+export type NameDecoration = 'none' | 'sparkle' | 'fire' | 'rainbow' | 'glitch' | 'crown' | 'verified' | 'wave' | 'typewriter' | 'neon-flicker' | 'bounce' | 'shake' | 'fade-in' | 'slide-up' | 'rotate-3d' | 'gradient-shift' | 'outline' | 'shadow-pop' | 'letter-space' | 'blur-focus' | 'cyber' | 'matrix' | 'hologram' | 'electric' | 'plasma';
+export type AvatarDecoration = 'none' | 'glow' | 'ring' | 'hearts' | 'stars' | 'lightning' | 'crown' | 'fire-ring' | 'rainbow-ring' | 'pulse' | 'snowflakes' | 'bubbles' | 'music-notes' | 'hexagon' | 'diamond' | 'orbit' | 'glitch-border' | 'neon-border' | 'particle-ring' | 'cyber-ring' | 'plasma-ring' | 'hologram-ring' | 'electric-arc';
 export type FontFamily = 'default' | 'serif' | 'mono' | 'cursive' | 'display' | 'retro' | 'elegant' | 'bold' | 'minimal' | 'custom';
 export type UserTier = 'free' | 'premium' | 'premium_plus' | 'owner';
 
