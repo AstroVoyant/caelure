@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import VideoBackground from '@/components/VideoBackground';
@@ -11,10 +11,11 @@ import DecoratedAvatar from '@/components/DecoratedAvatar';
 import ProfileBadges from '@/components/ProfileBadges';
 import ViewerCount from '@/components/ViewerCount';
 import ReportButton from '@/components/ReportButton';
+import PageLoadingAnimation from '@/components/PageLoadingAnimation';
 import { Button } from '@/components/ui/button';
-import { Loader2 } from 'lucide-react';
 import { useGeoLocation } from '@/hooks/useGeoLocation';
 import { useCustomFont } from '@/hooks/useCustomFont';
+import { useTiltEffect } from '@/hooks/useTiltEffect';
 import { TIER_LIMITS } from '@/types/database';
 import type { Profile, SocialLink as SocialLinkType, LinkTheme, NameDecoration, AvatarDecoration, FontFamily, UserTier } from '@/types/database';
 
@@ -23,9 +24,12 @@ const PublicProfile = () => {
   const [profile, setProfile] = useState<Profile | null>(null);
   const { isIndia } = useGeoLocation();
   const [links, setLinks] = useState<SocialLinkType[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [dataLoading, setDataLoading] = useState(true);
+  const [showLoading, setShowLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
-  const videoRef = useRef<HTMLVideoElement>(null);
+  
+  // Tilt effect hook
+  const { containerRef, tiltStyle } = useTiltEffect(8);
 
   // Custom font loading
   const { fontLoaded, fontFamily: loadedFontFamily } = useCustomFont(
@@ -50,7 +54,7 @@ const PublicProfile = () => {
       
       if (!profileData) {
         setNotFound(true);
-        setLoading(false);
+        setDataLoading(false);
         return;
       }
 
@@ -69,7 +73,7 @@ const PublicProfile = () => {
       console.error('Error fetching profile:', error);
       setNotFound(true);
     } finally {
-      setLoading(false);
+      setDataLoading(false);
     }
   };
 
@@ -85,22 +89,30 @@ const PublicProfile = () => {
     }
   };
 
-  // Get audio from video when use_video_audio is true and no music_url
+  // Handle loading complete
+  const handleLoadingComplete = useCallback(() => {
+    setShowLoading(false);
+  }, []);
+
+  // Get audio source - only from music_url, never from video to avoid duplicate audio
   const getAudioSource = () => {
     if (profile?.music_url) {
       return profile.music_url;
     }
-    if (profile?.use_video_audio && profile?.video_background_url) {
+    // Only use video audio if explicitly enabled AND there's no separate music
+    if (profile?.use_video_audio && profile?.video_background_url && !profile?.music_url) {
       return profile.video_background_url;
     }
     return undefined;
   };
 
-  if (loading) {
+  // Show loading animation while data is loading
+  if (showLoading || dataLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center void-pattern">
-        <Loader2 className="h-8 w-8 animate-spin text-primary" />
-      </div>
+      <PageLoadingAnimation 
+        onComplete={handleLoadingComplete}
+        minDuration={dataLoading ? 2000 : 1500}
+      />
     );
   }
 
@@ -130,6 +142,9 @@ const PublicProfile = () => {
   const tier = (profile.tier as UserTier) || 'free';
   const tierLimits = TIER_LIMITS[tier];
 
+  // Determine if video should be muted - mute if we're playing audio separately
+  const shouldMuteVideo = !!audioSource || !profile.use_video_audio;
+
   // Filter out TikTok for Indian users
   const filteredLinks = isIndia 
     ? links.filter(link => link.platform.toLowerCase() !== 'tiktok')
@@ -158,13 +173,14 @@ const PublicProfile = () => {
 
   return (
     <div 
+      ref={containerRef}
       className={`relative min-h-screen flex flex-col ${themeClass} ${getFontClass(fontFamilySetting)}`}
-      style={customFontStyle}
+      style={{ ...customFontStyle, ...tiltStyle }}
     >
       <VideoBackground 
         videoUrl={profile.video_background_url || undefined}
         imageUrl={profile.image_background_url || undefined}
-        muted={!profile.use_video_audio || !!profile.music_url}
+        muted={shouldMuteVideo}
       />
 
       {/* Mini Music Player - Top Left with Autoplay */}
@@ -178,12 +194,13 @@ const PublicProfile = () => {
 
       <main className="relative z-10 flex-1 flex flex-col items-center px-4 py-8 md:py-12">
         <div className="w-full max-w-md mx-auto">
-          <div className="flex justify-center mb-8">
+          <div className="flex justify-center mb-8 animate-fade-in">
             <VoidLogo />
           </div>
 
           <div className="flex flex-col items-center text-center animate-scale-in mb-8">
-            <div className="mb-6">
+            {/* Avatar */}
+            <div className="mb-6 tilt-element">
               <DecoratedAvatar
                 url={profile.avatar_url}
                 name={profile.display_name}
@@ -191,13 +208,19 @@ const PublicProfile = () => {
               />
             </div>
             
-            <div className="flex items-center gap-2 mb-2">
+            {/* Name - Always centered */}
+            <div className="flex flex-col items-center justify-center mb-2 tilt-element">
               <AnimatedName 
                 name={profile.display_name}
                 decoration={profile.name_decoration as NameDecoration}
                 style={profile.font_color ? { color: profile.font_color } : undefined}
+                className="justify-center"
               />
-              <ProfileBadges profileId={profile.id} tier={tier} />
+              
+              {/* Badges - Below the name */}
+              <div className="mt-2">
+                <ProfileBadges profileId={profile.id} tier={tier} />
+              </div>
             </div>
 
             {/* Viewer count */}
@@ -205,7 +228,7 @@ const PublicProfile = () => {
 
             {profile.bio && (
               <p 
-                className="text-muted-foreground text-lg max-w-xs leading-relaxed"
+                className="text-muted-foreground text-lg max-w-xs leading-relaxed tilt-element"
                 style={profile.bio_font_color ? { color: profile.bio_font_color } : undefined}
               >
                 {profile.bio}
@@ -214,15 +237,20 @@ const PublicProfile = () => {
           </div>
 
           <div className="space-y-3 stagger-children">
-            {filteredLinks.map((link) => (
-              <SocialLink
-                key={link.id}
-                platform={link.platform}
-                url={link.url}
-                label={link.label || undefined}
-                theme={theme}
-                onClick={() => trackClick(link.id)}
-              />
+            {filteredLinks.map((link, index) => (
+              <div 
+                key={link.id} 
+                className="tilt-element"
+                style={{ animationDelay: `${index * 0.1}s` }}
+              >
+                <SocialLink
+                  platform={link.platform}
+                  url={link.url}
+                  label={link.label || undefined}
+                  theme={theme}
+                  onClick={() => trackClick(link.id)}
+                />
+              </div>
             ))}
           </div>
 

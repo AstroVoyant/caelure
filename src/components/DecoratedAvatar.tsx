@@ -103,6 +103,93 @@ const DecoratedAvatar = ({ url, name, decoration = 'none', size = 'lg' }: Decora
             <span className="absolute -bottom-1 right-0 text-xs animate-music-float" style={{ animationDelay: '0.6s' }}>🎵</span>
           </>
         );
+      case 'particle-ring':
+        return (
+          <div className="absolute -inset-4">
+            {Array.from({ length: 8 }).map((_, i) => (
+              <span
+                key={i}
+                className="absolute w-2 h-2 bg-primary rounded-full animate-orbit"
+                style={{
+                  top: '50%',
+                  left: '50%',
+                  transformOrigin: '0 0',
+                  animation: `orbit 3s linear infinite`,
+                  animationDelay: `${i * 0.375}s`,
+                }}
+              />
+            ))}
+          </div>
+        );
+      case 'cyber-ring':
+        return (
+          <>
+            <div className="absolute -inset-3 rounded-full border-2 border-cyan-400 animate-pulse opacity-60" />
+            <div className="absolute -inset-4 rounded-full border border-cyan-300 animate-ping opacity-30" />
+            <div className="absolute -inset-2 rounded-full border border-cyan-500 animate-spin-slow opacity-40" style={{ borderStyle: 'dotted' }} />
+          </>
+        );
+      case 'plasma-ring':
+        return (
+          <div className="absolute -inset-3 rounded-full animate-pulse-glow"
+            style={{
+              background: 'radial-gradient(circle, transparent 60%, rgba(147, 51, 234, 0.4) 70%, rgba(236, 72, 153, 0.3) 80%, transparent 90%)',
+            }}
+          />
+        );
+      case 'hologram-ring':
+        return (
+          <>
+            <div className="absolute -inset-2 rounded-full animate-hologram-ring opacity-60"
+              style={{
+                background: 'linear-gradient(135deg, rgba(59, 130, 246, 0.3), rgba(147, 51, 234, 0.3), rgba(236, 72, 153, 0.3))',
+              }}
+            />
+            <div className="absolute inset-0 rounded-full animate-scan-line overflow-hidden">
+              <div className="w-full h-1 bg-gradient-to-r from-transparent via-cyan-400/50 to-transparent animate-scan" />
+            </div>
+          </>
+        );
+      case 'electric-arc':
+        return (
+          <>
+            <span className="absolute -top-3 left-0 text-xl animate-flash">⚡</span>
+            <span className="absolute -top-1 -right-3 text-lg animate-flash" style={{ animationDelay: '0.1s' }}>⚡</span>
+            <span className="absolute -bottom-2 right-2 text-xl animate-flash" style={{ animationDelay: '0.2s' }}>⚡</span>
+            <span className="absolute bottom-0 -left-3 text-lg animate-flash" style={{ animationDelay: '0.3s' }}>⚡</span>
+            <div className="absolute -inset-2 rounded-full border-2 border-yellow-400/50 animate-pulse" />
+          </>
+        );
+      case 'hexagon':
+        return (
+          <div className="absolute -inset-3 avatar-hexagon border-4 border-primary/50 animate-spin-slow" />
+        );
+      case 'diamond':
+        return (
+          <div className="absolute -inset-4 avatar-diamond bg-gradient-glow opacity-30 animate-pulse" />
+        );
+      case 'orbit':
+        return (
+          <div className="absolute -inset-6">
+            <span className="absolute animate-orbit-planet" style={{ animationDuration: '4s' }}>🪐</span>
+            <span className="absolute animate-orbit-planet" style={{ animationDuration: '4s', animationDelay: '2s' }}>✨</span>
+          </div>
+        );
+      case 'glitch-border':
+        return (
+          <div className="absolute -inset-1 rounded-full animate-glitch-border">
+            <div className="absolute inset-0 rounded-full border-2 border-red-500/50" style={{ transform: 'translate(-2px, 0)' }} />
+            <div className="absolute inset-0 rounded-full border-2 border-cyan-500/50" style={{ transform: 'translate(2px, 0)' }} />
+            <div className="absolute inset-0 rounded-full border-2 border-foreground/50" />
+          </div>
+        );
+      case 'neon-border':
+        return (
+          <>
+            <div className="absolute -inset-2 rounded-full bg-pink-500/30 blur-md animate-pulse" />
+            <div className="absolute -inset-1 rounded-full border-2 border-pink-400 shadow-neon" />
+          </>
+        );
       default:
         return null;
     }
