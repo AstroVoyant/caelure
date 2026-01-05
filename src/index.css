@@ -1236,3 +1236,35 @@
   border-bottom: 1px solid hsl(var(--border) / 0.3);
   border-radius: 0;
 }
+
+/* Visitor Greeting Animation */
+@keyframes greeting-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-greeting-enter {
+  animation: greeting-enter 0.5s ease-out forwards;
+}
+
+/* Sparkle fade for cursor trail */
+@keyframes sparkle-fade {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+}
+
+.animate-sparkle-fade {
+  animation: sparkle-fade 0.5s ease-out forwards;
+}
