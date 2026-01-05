@@ -18,8 +18,11 @@ import FontCustomizer from '@/components/admin/FontCustomizer';
 import TemplateManager from '@/components/admin/TemplateManager';
 import LivePreview from '@/components/admin/LivePreview';
 import QRCodeShare from '@/components/admin/QRCodeShare';
+import LinkCardStyleSelector from '@/components/admin/LinkCardStyleSelector';
+import CursorSelector from '@/components/admin/CursorSelector';
+import GreetingSettings from '@/components/admin/GreetingSettings';
 import { LogOut, ExternalLink, Loader2, Eye, EyeOff, Crown } from 'lucide-react';
-import type { NameDecoration, AvatarDecoration, FontFamily, UserTier } from '@/types/database';
+import type { NameDecoration, AvatarDecoration, FontFamily, UserTier, LinkCardStyle, CursorStyle } from '@/types/database';
 
 const Admin = () => {
   const navigate = useNavigate();
@@ -209,6 +212,28 @@ const Admin = () => {
               onFontColorChange={(color: string) => updateProfile({ font_color: color })}
               onBioFontColorChange={(color: string) => updateProfile({ bio_font_color: color })}
               onCustomFontUrlChange={(url: string | null) => updateProfile({ custom_font_url: url })}
+            />
+
+            {/* Link Card Style */}
+            <LinkCardStyleSelector
+              selectedStyle={(profile.link_card_style as LinkCardStyle) || 'default'}
+              onStyleChange={(style: LinkCardStyle) => updateProfile({ link_card_style: style })}
+              userTier={userTier}
+            />
+
+            {/* Custom Cursor */}
+            <CursorSelector
+              selectedCursor={(profile.custom_cursor as CursorStyle) || 'default'}
+              onCursorChange={(cursor: CursorStyle) => updateProfile({ custom_cursor: cursor })}
+              userTier={userTier}
+            />
+
+            {/* Visitor Greeting */}
+            <GreetingSettings
+              greetingMessage={profile.greeting_message}
+              greetingEnabled={profile.greeting_enabled || false}
+              onSave={(message, enabled) => updateProfile({ greeting_message: message, greeting_enabled: enabled })}
+              userTier={userTier}
             />
           </div>
         )}
