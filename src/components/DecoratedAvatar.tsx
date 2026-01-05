@@ -190,6 +190,94 @@ const DecoratedAvatar = ({ url, name, decoration = 'none', size = 'lg' }: Decora
             <div className="absolute -inset-1 rounded-full border-2 border-pink-400 shadow-neon" />
           </>
         );
+      case 'autumn-leaves':
+        return (
+          <>
+            <span className="absolute -top-2 -right-1 text-lg animate-fall-leaf">🍂</span>
+            <span className="absolute -top-1 -left-2 text-sm animate-fall-leaf" style={{ animationDelay: '0.5s' }}>🍁</span>
+            <span className="absolute top-1/3 -right-4 text-xs animate-fall-leaf" style={{ animationDelay: '1s' }}>🍂</span>
+            <span className="absolute top-1/2 -left-3 text-sm animate-fall-leaf" style={{ animationDelay: '1.5s' }}>🍁</span>
+          </>
+        );
+      case 'spring-blossoms':
+        return (
+          <>
+            <span className="absolute -top-2 -right-1 text-lg animate-float-blossom">🌸</span>
+            <span className="absolute -bottom-1 -left-2 text-sm animate-float-blossom" style={{ animationDelay: '0.3s' }}>🌷</span>
+            <span className="absolute top-1/2 -right-4 text-xs animate-float-blossom" style={{ animationDelay: '0.6s' }}>🌺</span>
+            <span className="absolute -top-1 left-0 text-sm animate-float-blossom" style={{ animationDelay: '0.9s' }}>🌼</span>
+          </>
+        );
+      case 'summer-sun':
+        return (
+          <>
+            <div className="absolute -inset-4 rounded-full bg-yellow-400/20 animate-pulse-glow" />
+            <span className="absolute -top-4 left-1/2 -translate-x-1/2 text-2xl animate-spin-slow" style={{ animationDuration: '10s' }}>☀️</span>
+          </>
+        );
+      case 'winter-frost':
+        return (
+          <>
+            <div className="absolute -inset-2 rounded-full border-2 border-cyan-300/50 animate-pulse" />
+            <span className="absolute -top-3 -right-2 text-lg animate-twinkle">❄️</span>
+            <span className="absolute -bottom-2 -left-1 text-sm animate-twinkle" style={{ animationDelay: '0.4s' }}>❄️</span>
+            <span className="absolute top-0 -left-3 text-xs animate-twinkle" style={{ animationDelay: '0.8s' }}>❄️</span>
+          </>
+        );
+      case 'animated-border':
+        return (
+          <div className="absolute -inset-2 rounded-full animate-border-spin">
+            <div className="absolute inset-0 rounded-full border-4 border-transparent"
+              style={{
+                borderTopColor: 'hsl(var(--primary))',
+                borderRightColor: 'hsl(var(--accent))',
+                animation: 'spin 2s linear infinite'
+              }}
+            />
+          </div>
+        );
+      case 'sparkle-trail':
+        return (
+          <>
+            {Array.from({ length: 6 }).map((_, i) => (
+              <span
+                key={i}
+                className="absolute text-sm animate-sparkle-trail"
+                style={{
+                  top: `${20 + Math.random() * 60}%`,
+                  left: `${-10 + Math.random() * 120}%`,
+                  animationDelay: `${i * 0.3}s`,
+                }}
+              >
+                ✦
+              </span>
+            ))}
+          </>
+        );
+      case 'galaxy-ring':
+        return (
+          <>
+            <div className="absolute -inset-4 rounded-full animate-spin-slow"
+              style={{
+                background: 'conic-gradient(from 0deg, transparent, rgba(147, 51, 234, 0.3), transparent, rgba(59, 130, 246, 0.3), transparent)',
+                animationDuration: '6s',
+              }}
+            />
+            {Array.from({ length: 4 }).map((_, i) => (
+              <span
+                key={i}
+                className="absolute text-xs animate-twinkle"
+                style={{
+                  top: `${Math.random() * 100}%`,
+                  left: `${Math.random() * 100}%`,
+                  animationDelay: `${i * 0.5}s`,
+                }}
+              >
+                ⭐
+              </span>
+            ))}
+          </>
+        );
       default:
         return null;
     }
