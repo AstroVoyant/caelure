@@ -60,6 +60,7 @@ const avatarDecorations: DecorationOption<AvatarDecoration>[] = [
   { value: 'stars', label: 'Stars', icon: '⭐', tier: 'free' },
   { value: 'pulse', label: 'Pulse', icon: '💫', tier: 'free' },
   { value: 'snowflakes', label: 'Snow', icon: '❄️', tier: 'free' },
+  { value: 'sparkle-trail', label: 'Sparkle', icon: '✦', tier: 'free' },
   // Premium decorations
   { value: 'lightning', label: 'Lightning', icon: '⚡', tier: 'premium' },
   { value: 'crown', label: 'Crown', icon: '👑', tier: 'premium' },
@@ -68,6 +69,12 @@ const avatarDecorations: DecorationOption<AvatarDecoration>[] = [
   { value: 'bubbles', label: 'Bubbles', icon: '🫧', tier: 'premium' },
   { value: 'music-notes', label: 'Music', icon: '🎵', tier: 'premium' },
   { value: 'particle-ring', label: 'Particles', icon: '✴️', tier: 'premium' },
+  { value: 'animated-border', label: 'Animated', icon: '◉', tier: 'premium' },
+  // Seasonal themes
+  { value: 'autumn-leaves', label: 'Autumn', icon: '🍂', tier: 'premium' },
+  { value: 'spring-blossoms', label: 'Spring', icon: '🌸', tier: 'premium' },
+  { value: 'summer-sun', label: 'Summer', icon: '☀️', tier: 'premium' },
+  { value: 'winter-frost', label: 'Winter', icon: '❄️', tier: 'premium' },
   // Premium Plus decorations
   { value: 'hexagon', label: 'Hexagon', icon: '⬡', tier: 'premium_plus' },
   { value: 'diamond', label: 'Diamond', icon: '💎', tier: 'premium_plus' },
@@ -78,6 +85,7 @@ const avatarDecorations: DecorationOption<AvatarDecoration>[] = [
   { value: 'plasma-ring', label: 'Plasma', icon: '🟣', tier: 'premium_plus' },
   { value: 'hologram-ring', label: 'Hologram', icon: '🔮', tier: 'premium_plus' },
   { value: 'electric-arc', label: 'Electric', icon: '⚡', tier: 'premium_plus' },
+  { value: 'galaxy-ring', label: 'Galaxy', icon: '🌌', tier: 'premium_plus' },
 ];
 
 const tierHierarchy: Record<UserTier, number> = {

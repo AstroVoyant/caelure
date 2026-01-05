@@ -1129,3 +1129,110 @@
 .social-link:hover {
   animation: link-card-bounce 0.4s ease-in-out;
 }
+
+/* Seasonal Avatar Decorations */
+@keyframes fall-leaf {
+  0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+  50% { transform: translateY(15px) rotate(180deg); opacity: 0.8; }
+  100% { transform: translateY(30px) rotate(360deg); opacity: 0; }
+}
+
+@keyframes float-blossom {
+  0%, 100% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  50% { transform: translateY(-10px) rotate(15deg); opacity: 0.8; }
+}
+
+@keyframes sparkle-trail {
+  0% { opacity: 0; transform: scale(0); }
+  50% { opacity: 1; transform: scale(1.2); }
+  100% { opacity: 0; transform: scale(0); }
+}
+
+@keyframes border-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.animate-fall-leaf { animation: fall-leaf 3s ease-in-out infinite; }
+.animate-float-blossom { animation: float-blossom 2.5s ease-in-out infinite; }
+.animate-sparkle-trail { animation: sparkle-trail 1.5s ease-in-out infinite; }
+.animate-border-spin { animation: border-spin 3s linear infinite; }
+
+/* Enhanced Loading Animation */
+@keyframes wave-letter {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes float-particle-enhanced {
+  0%, 100% { 
+    transform: translateY(0) translateX(0) scale(1); 
+    opacity: 0.4; 
+  }
+  25% { 
+    transform: translateY(-20px) translateX(10px) scale(1.1); 
+    opacity: 0.8; 
+  }
+  50% { 
+    transform: translateY(-30px) translateX(-5px) scale(0.9); 
+    opacity: 0.6; 
+  }
+  75% { 
+    transform: translateY(-15px) translateX(-10px) scale(1.2); 
+    opacity: 1; 
+  }
+}
+
+.animate-wave-letter { 
+  display: inline-block;
+  animation: wave-letter 1.2s ease-in-out infinite; 
+}
+
+.animate-shimmer {
+  animation: shimmer 2s linear infinite;
+}
+
+.animate-float-particle-enhanced {
+  animation: float-particle-enhanced 4s ease-in-out infinite;
+}
+
+/* Link Card Style Classes */
+.link-card-rounded {
+  border-radius: 1rem;
+}
+
+.link-card-pill {
+  border-radius: 9999px;
+}
+
+.link-card-outlined {
+  background: transparent;
+  border: 2px solid hsl(var(--primary) / 0.5);
+}
+
+.link-card-gradient {
+  background: linear-gradient(135deg, hsl(var(--primary) / 0.3), hsl(var(--accent) / 0.3));
+}
+
+.link-card-glass {
+  background: hsl(var(--background) / 0.3);
+  backdrop-filter: blur(12px);
+  border: 1px solid hsl(var(--border) / 0.5);
+}
+
+.link-card-neon-glow {
+  border: 1px solid hsl(var(--primary));
+  box-shadow: 0 0 15px hsl(var(--primary) / 0.5), inset 0 0 15px hsl(var(--primary) / 0.1);
+}
+
+.link-card-minimal {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid hsl(var(--border) / 0.3);
+  border-radius: 0;
+}

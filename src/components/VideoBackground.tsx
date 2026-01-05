@@ -1,21 +1,55 @@
-import { useRef, useState, useEffect } from 'react';
+import { useRef, useState, useEffect, useCallback } from 'react';
 
 interface VideoBackgroundProps {
   videoUrl?: string;
   imageUrl?: string;
   fallbackImage?: string;
   muted?: boolean;
+  onVideoReady?: () => void;
 }
 
-const VideoBackground = ({ videoUrl, imageUrl, fallbackImage, muted = true }: VideoBackgroundProps) => {
+const VideoBackground = ({ videoUrl, imageUrl, fallbackImage, muted = true, onVideoReady }: VideoBackgroundProps) => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isLoaded, setIsLoaded] = useState(false);
 
-  useEffect(() => {
-    if (videoRef.current) {
-      videoRef.current.playbackRate = 0.75;
+  // Handle video load and sync
+  const handleVideoLoaded = useCallback(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    
+    // Ensure video starts from beginning
+    video.currentTime = 0;
+    video.playbackRate = 0.75;
+    
+    // Wait a brief moment for the video to be ready
+    const playPromise = video.play();
+    
+    if (playPromise !== undefined) {
+      playPromise
+        .then(() => {
+          setIsLoaded(true);
+          onVideoReady?.();
+        })
+        .catch((error) => {
+          // Auto-play was prevented, video will still show
+          console.log('Video autoplay prevented:', error);
+          setIsLoaded(true);
+          onVideoReady?.();
+        });
+    } else {
+      setIsLoaded(true);
+      onVideoReady?.();
     }
-  }, []);
+  }, [onVideoReady]);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || !videoUrl) return;
+
+    // Reset video state when URL changes
+    setIsLoaded(false);
+    video.load();
+  }, [videoUrl]);
 
   const hasImageBg = imageUrl && !videoUrl;
 
@@ -40,7 +74,8 @@ const VideoBackground = ({ videoUrl, imageUrl, fallbackImage, muted = true }: Vi
           muted={muted}
           loop
           playsInline
-          onLoadedData={() => setIsLoaded(true)}
+          preload="auto"
+          onCanPlayThrough={handleVideoLoaded}
           className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${
             isLoaded ? 'opacity-40' : 'opacity-0'
           }`}

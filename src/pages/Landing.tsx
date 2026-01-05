@@ -3,7 +3,7 @@ import { Button } from '@/components/ui/button';
 import VoidLogo from '@/components/VoidLogo';
 import { 
   ArrowRight, Sparkles, Palette, BarChart3, Music, Video, Link as LinkIcon,
-  Crown, Gem, Shield, Award, Zap, Type, Lock, Eye
+  Crown, Gem, Shield, Award, Zap, Type, Lock, Eye, MessageCircle
 } from 'lucide-react';
 
 const Landing = () => {
@@ -200,14 +200,29 @@ const Landing = () => {
             © 2025 Void Links. All rights reserved.
           </p>
           <div className="flex items-center gap-6">
+            <a 
+              href="https://discord.gg/B2Cx2n6TYN" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="text-[#5865F2] hover:text-[#5865F2]/80 text-sm transition-colors flex items-center gap-1"
+            >
+              <MessageCircle className="h-4 w-4" />
+              Discord
+            </a>
+            <Link to="/privacy-policy" className="text-muted-foreground hover:text-foreground text-sm transition-colors">
+              Privacy
+            </Link>
+            <Link to="/terms-of-service" className="text-muted-foreground hover:text-foreground text-sm transition-colors">
+              Terms
+            </Link>
+            <Link to="/refund-policy" className="text-muted-foreground hover:text-foreground text-sm transition-colors">
+              Refunds
+            </Link>
             <Link to="/upgrade" className="text-muted-foreground hover:text-foreground text-sm transition-colors">
               Pricing
             </Link>
             <Link to="/auth" className="text-muted-foreground hover:text-foreground text-sm transition-colors">
               Sign In
-            </Link>
-            <Link to="/auth" className="text-muted-foreground hover:text-foreground text-sm transition-colors">
-              Sign Up
             </Link>
           </div>
         </div>

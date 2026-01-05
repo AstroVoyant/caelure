@@ -1,6 +1,7 @@
 export type LinkTheme = 'void' | 'minimalist' | 'neon' | 'gradient' | 'cyberpunk' | 'pastel' | 'ocean' | 'sunset' | 'forest' | 'retro' | 'vaporwave' | 'aurora';
 export type NameDecoration = 'none' | 'sparkle' | 'fire' | 'rainbow' | 'glitch' | 'crown' | 'verified' | 'wave' | 'typewriter' | 'neon-flicker' | 'bounce' | 'shake' | 'fade-in' | 'slide-up' | 'rotate-3d' | 'gradient-shift' | 'outline' | 'shadow-pop' | 'letter-space' | 'blur-focus' | 'cyber' | 'matrix' | 'hologram' | 'electric' | 'plasma';
-export type AvatarDecoration = 'none' | 'glow' | 'ring' | 'hearts' | 'stars' | 'lightning' | 'crown' | 'fire-ring' | 'rainbow-ring' | 'pulse' | 'snowflakes' | 'bubbles' | 'music-notes' | 'hexagon' | 'diamond' | 'orbit' | 'glitch-border' | 'neon-border' | 'particle-ring' | 'cyber-ring' | 'plasma-ring' | 'hologram-ring' | 'electric-arc';
+export type AvatarDecoration = 'none' | 'glow' | 'ring' | 'hearts' | 'stars' | 'lightning' | 'crown' | 'fire-ring' | 'rainbow-ring' | 'pulse' | 'snowflakes' | 'bubbles' | 'music-notes' | 'hexagon' | 'diamond' | 'orbit' | 'glitch-border' | 'neon-border' | 'particle-ring' | 'cyber-ring' | 'plasma-ring' | 'hologram-ring' | 'electric-arc' | 'autumn-leaves' | 'spring-blossoms' | 'summer-sun' | 'winter-frost' | 'animated-border' | 'sparkle-trail' | 'galaxy-ring';
+export type LinkCardStyle = 'default' | 'rounded' | 'pill' | 'outlined' | 'gradient' | 'glass' | 'neon-glow' | 'minimal';
 export type FontFamily = 'default' | 'serif' | 'mono' | 'cursive' | 'display' | 'retro' | 'elegant' | 'bold' | 'minimal' | 'custom';
 export type UserTier = 'free' | 'premium' | 'premium_plus' | 'owner';
 
@@ -108,6 +109,18 @@ export interface Report {
   created_at: string;
 }
 
+// Link card style tiers
+export const LINK_CARD_STYLE_TIERS: Record<string, 'free' | 'premium' | 'premium_plus'> = {
+  default: 'free',
+  rounded: 'free',
+  pill: 'free',
+  outlined: 'premium',
+  gradient: 'premium',
+  glass: 'premium',
+  'neon-glow': 'premium_plus',
+  minimal: 'premium_plus',
+};
+
 // Tier limits configuration
 export const TIER_LIMITS = {
   free: {
@@ -118,6 +131,7 @@ export const TIER_LIMITS = {
     premiumBadge: false,
     prioritySupport: false,
     extraGradients: false,
+    linkCardStyles: ['default', 'rounded', 'pill'],
   },
   premium: {
     maxLinks: 20,
@@ -127,6 +141,7 @@ export const TIER_LIMITS = {
     premiumBadge: true,
     prioritySupport: true,
     extraGradients: true,
+    linkCardStyles: ['default', 'rounded', 'pill', 'outlined', 'gradient', 'glass'],
   },
   premium_plus: {
     maxLinks: Infinity,
@@ -140,6 +155,7 @@ export const TIER_LIMITS = {
     customLayout: true,
     htmlTitleAnimation: true,
     premiumPlusBadge: true,
+    linkCardStyles: ['default', 'rounded', 'pill', 'outlined', 'gradient', 'glass', 'neon-glow', 'minimal'],
   },
   owner: {
     maxLinks: Infinity,
@@ -154,5 +170,6 @@ export const TIER_LIMITS = {
     htmlTitleAnimation: true,
     ownerBadge: true,
     adminPowers: true,
+    linkCardStyles: ['default', 'rounded', 'pill', 'outlined', 'gradient', 'glass', 'neon-glow', 'minimal'],
   },
 } as const;
