@@ -6,7 +6,7 @@ export type FontFamily = 'default' | 'serif' | 'mono' | 'cursive' | 'display' | 
 export type UserTier = 'free' | 'premium' | 'premium_plus' | 'owner';
 export type AppRole = 'owner' | 'admin' | 'moderator' | 'platform_moderator';
 export type CursorStyle = 'default' | 'crosshair' | 'pointer' | 'sparkle' | 'circle' | 'dot' | 'trail';
-
+export type PageEffect = 'none' | 'snow' | 'rain' | 'confetti' | 'particles' | 'fireflies' | 'stars' | 'bubbles';
 export interface Profile {
   id: string;
   user_id: string;
@@ -33,6 +33,7 @@ export interface Profile {
   greeting_message: string | null;
   greeting_enabled: boolean;
   custom_cursor: CursorStyle;
+  page_effect: PageEffect;
   created_at: string;
   updated_at: string;
 }

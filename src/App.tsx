@@ -12,6 +12,8 @@ import Onboarding from "./pages/Onboarding";
 import Profile from "./pages/Profile";
 import Upgrade from "./pages/Upgrade";
 import OwnerDashboard from "./pages/OwnerDashboard";
+import AdminDashboard from "./pages/AdminDashboard";
+import ModeratorDashboard from "./pages/ModeratorDashboard";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import TermsOfService from "./pages/TermsOfService";
 import RefundPolicy from "./pages/RefundPolicy";
@@ -34,6 +36,8 @@ const App = () => (
             <Route path="/onboarding" element={<Onboarding />} />
             <Route path="/admin" element={<Admin />} />
             <Route path="/owner" element={<OwnerDashboard />} />
+            <Route path="/admin-dashboard" element={<AdminDashboard />} />
+            <Route path="/moderator-dashboard" element={<ModeratorDashboard />} />
             <Route path="/upgrade" element={<Upgrade />} />
             <Route path="/privacy-policy" element={<PrivacyPolicy />} />
             <Route path="/terms-of-service" element={<TermsOfService />} />

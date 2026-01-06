@@ -15,12 +15,13 @@ import PageLoadingAnimation from '@/components/PageLoadingAnimation';
 import PageTransition from '@/components/PageTransition';
 import CustomCursor from '@/components/CustomCursor';
 import VisitorGreeting from '@/components/VisitorGreeting';
+import PageEffects from '@/components/PageEffects';
 import { Button } from '@/components/ui/button';
 import { useGeoLocation } from '@/hooks/useGeoLocation';
 import { useCustomFont } from '@/hooks/useCustomFont';
 import { useTiltEffect } from '@/hooks/useTiltEffect';
 import { TIER_LIMITS } from '@/types/database';
-import type { Profile, SocialLink as SocialLinkType, LinkTheme, NameDecoration, AvatarDecoration, FontFamily, UserTier, CursorStyle, LinkCardStyle } from '@/types/database';
+import type { Profile, SocialLink as SocialLinkType, LinkTheme, NameDecoration, AvatarDecoration, FontFamily, UserTier, CursorStyle, LinkCardStyle, PageEffect } from '@/types/database';
 
 const PublicProfile = () => {
   const { username } = useParams<{ username: string }>();
@@ -146,6 +147,7 @@ const PublicProfile = () => {
   const tierLimits = TIER_LIMITS[tier];
   const cursorStyle = (profile.custom_cursor as CursorStyle) || 'default';
   const linkCardStyle = (profile.link_card_style as LinkCardStyle) || 'default';
+  const pageEffect = (profile.page_effect as PageEffect) || 'none';
   const greetingEnabled = profile.greeting_enabled && !!profile.greeting_message;
 
   // Determine if video should be muted - mute if we're playing audio separately
@@ -215,6 +217,9 @@ const PublicProfile = () => {
             imageUrl={profile.image_background_url || undefined}
             muted={shouldMuteVideo}
           />
+
+          {/* Page Effects - Premium Background Animations */}
+          <PageEffects effect={pageEffect} />
 
           {/* Mini Music Player - Top Left with Autoplay */}
           {audioSource && (

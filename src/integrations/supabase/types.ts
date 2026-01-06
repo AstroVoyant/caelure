@@ -169,6 +169,7 @@ export type Database = {
           music_url: string | null
           name: string
           name_decoration: string | null
+          page_effect: string | null
           profile_id: string
           theme: string
           updated_at: string
@@ -191,6 +192,7 @@ export type Database = {
           music_url?: string | null
           name: string
           name_decoration?: string | null
+          page_effect?: string | null
           profile_id: string
           theme?: string
           updated_at?: string
@@ -213,6 +215,7 @@ export type Database = {
           music_url?: string | null
           name?: string
           name_decoration?: string | null
+          page_effect?: string | null
           profile_id?: string
           theme?: string
           updated_at?: string
@@ -284,6 +287,7 @@ export type Database = {
           music_url: string | null
           name_decoration: string | null
           onboarding_completed: boolean | null
+          page_effect: string | null
           theme: Database["public"]["Enums"]["link_theme"]
           tier: Database["public"]["Enums"]["user_tier"]
           updated_at: string
@@ -313,6 +317,7 @@ export type Database = {
           music_url?: string | null
           name_decoration?: string | null
           onboarding_completed?: boolean | null
+          page_effect?: string | null
           theme?: Database["public"]["Enums"]["link_theme"]
           tier?: Database["public"]["Enums"]["user_tier"]
           updated_at?: string
@@ -342,6 +347,7 @@ export type Database = {
           music_url?: string | null
           name_decoration?: string | null
           onboarding_completed?: boolean | null
+          page_effect?: string | null
           theme?: Database["public"]["Enums"]["link_theme"]
           tier?: Database["public"]["Enums"]["user_tier"]
           updated_at?: string
