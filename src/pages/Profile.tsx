@@ -12,16 +12,12 @@ import ProfileBadges from '@/components/ProfileBadges';
 import ViewerCount from '@/components/ViewerCount';
 import ReportButton from '@/components/ReportButton';
 import PageLoadingAnimation from '@/components/PageLoadingAnimation';
-import PageTransition from '@/components/PageTransition';
-import CustomCursor from '@/components/CustomCursor';
-import VisitorGreeting from '@/components/VisitorGreeting';
-import PageEffects from '@/components/PageEffects';
 import { Button } from '@/components/ui/button';
 import { useGeoLocation } from '@/hooks/useGeoLocation';
 import { useCustomFont } from '@/hooks/useCustomFont';
 import { useTiltEffect } from '@/hooks/useTiltEffect';
 import { TIER_LIMITS } from '@/types/database';
-import type { Profile, SocialLink as SocialLinkType, LinkTheme, NameDecoration, AvatarDecoration, FontFamily, UserTier, CursorStyle, LinkCardStyle, PageEffect } from '@/types/database';
+import type { Profile, SocialLink as SocialLinkType, LinkTheme, NameDecoration, AvatarDecoration, FontFamily, UserTier } from '@/types/database';
 
 const PublicProfile = () => {
   const { username } = useParams<{ username: string }>();
@@ -145,10 +141,6 @@ const PublicProfile = () => {
   const fontFamilySetting = profile.font_family || 'default';
   const tier = (profile.tier as UserTier) || 'free';
   const tierLimits = TIER_LIMITS[tier];
-  const cursorStyle = (profile.custom_cursor as CursorStyle) || 'default';
-  const linkCardStyle = (profile.link_card_style as LinkCardStyle) || 'default';
-  const pageEffect = (profile.page_effect as PageEffect) || 'none';
-  const greetingEnabled = profile.greeting_enabled && !!profile.greeting_message;
 
   // Determine if video should be muted - mute if we're playing audio separately
   const shouldMuteVideo = !!audioSource || !profile.use_video_audio;
@@ -157,21 +149,6 @@ const PublicProfile = () => {
   const filteredLinks = isIndia 
     ? links.filter(link => link.platform.toLowerCase() !== 'tiktok')
     : links;
-
-  // Get link card style class
-  const getLinkCardStyleClass = (style: LinkCardStyle) => {
-    const styleMap: Record<LinkCardStyle, string> = {
-      default: '',
-      rounded: 'link-card-rounded',
-      pill: 'link-card-pill',
-      outlined: 'link-card-outlined',
-      gradient: 'link-card-gradient',
-      glass: 'link-card-glass',
-      'neon-glow': 'link-card-neon-glow',
-      minimal: 'link-card-minimal',
-    };
-    return styleMap[style] || '';
-  };
 
   const getFontClass = (font: FontFamily) => {
     const fontMap: Record<FontFamily, string> = {
@@ -195,131 +172,114 @@ const PublicProfile = () => {
     : {};
 
   return (
-    <>
-      {/* Custom Cursor - Premium Feature */}
-      <CustomCursor style={cursorStyle} enabled={cursorStyle !== 'default'} />
-
-      {/* Visitor Greeting - Premium Feature */}
-      <VisitorGreeting 
-        message={profile.greeting_message || ''} 
-        displayName={profile.display_name}
-        enabled={greetingEnabled}
+    <div 
+      ref={containerRef}
+      className={`relative min-h-screen flex flex-col ${themeClass} ${getFontClass(fontFamilySetting)}`}
+      style={{ ...customFontStyle, ...tiltStyle }}
+    >
+      <VideoBackground 
+        videoUrl={profile.video_background_url || undefined}
+        imageUrl={profile.image_background_url || undefined}
+        muted={shouldMuteVideo}
       />
 
-      <PageTransition type="slide">
-        <div 
-          ref={containerRef}
-          className={`relative min-h-screen flex flex-col ${themeClass} ${getFontClass(fontFamilySetting)}`}
-          style={{ ...customFontStyle, ...tiltStyle }}
-        >
-          <VideoBackground 
-            videoUrl={profile.video_background_url || undefined}
-            imageUrl={profile.image_background_url || undefined}
-            muted={shouldMuteVideo}
-          />
+      {/* Mini Music Player - Top Left with Autoplay */}
+      {audioSource && (
+        <MiniMusicPlayer 
+          audioUrl={audioSource}
+          trackName={profile.use_video_audio && !profile.music_url ? "Video Audio" : "♪"}
+          autoPlay={true}
+        />
+      )}
 
-          {/* Page Effects - Premium Background Animations */}
-          <PageEffects effect={pageEffect} />
+      <main className="relative z-10 flex-1 flex flex-col items-center px-4 py-8 md:py-12">
+        <div className="w-full max-w-md mx-auto">
+          <div className="flex justify-center mb-8 animate-fade-in">
+            <VoidLogo />
+          </div>
 
-          {/* Mini Music Player - Top Left with Autoplay */}
-          {audioSource && (
-            <MiniMusicPlayer 
-              audioUrl={audioSource}
-              trackName={profile.use_video_audio && !profile.music_url ? "Video Audio" : "♪"}
-              autoPlay={true}
-            />
-          )}
-
-          <main className="relative z-10 flex-1 flex flex-col items-center px-4 py-8 md:py-12">
-            <div className="w-full max-w-md mx-auto">
-              <div className="flex justify-center mb-8 animate-fade-in">
-                <VoidLogo />
-              </div>
-
-              <div className="flex flex-col items-center text-center animate-scale-in mb-8">
-                {/* Avatar */}
-                <div className="mb-6 tilt-element">
-                  <DecoratedAvatar
-                    url={profile.avatar_url}
-                    name={profile.display_name}
-                    decoration={profile.avatar_decoration as AvatarDecoration}
-                  />
-                </div>
-                
-                {/* Name - Always centered */}
-                <div className="flex flex-col items-center justify-center mb-2 tilt-element">
-                  <AnimatedName 
-                    name={profile.display_name}
-                    decoration={profile.name_decoration as NameDecoration}
-                    style={profile.font_color ? { color: profile.font_color } : undefined}
-                    className="justify-center"
-                  />
-                  
-                  {/* Badges - Below the name */}
-                  <div className="mt-2">
-                    <ProfileBadges profileId={profile.id} tier={tier} />
-                  </div>
-                </div>
-
-                {/* Viewer count */}
-                <ViewerCount profileId={profile.id} className="mb-2" />
-
-                {profile.bio && (
-                  <p 
-                    className="text-muted-foreground text-lg max-w-xs leading-relaxed tilt-element"
-                    style={profile.bio_font_color ? { color: profile.bio_font_color } : undefined}
-                  >
-                    {profile.bio}
-                  </p>
-                )}
-              </div>
-
-              <div className="space-y-3 stagger-children">
-                {filteredLinks.map((link, index) => (
-                  <div 
-                    key={link.id} 
-                    className={`tilt-element ${getLinkCardStyleClass(linkCardStyle)}`}
-                    style={{ animationDelay: `${index * 0.1}s` }}
-                  >
-                    <SocialLink
-                      platform={link.platform}
-                      url={link.url}
-                      label={link.label || undefined}
-                      theme={theme}
-                      onClick={() => trackClick(link.id)}
-                    />
-                  </div>
-                ))}
-              </div>
-
-              {links.length === 0 && (
-                <div className="text-center py-8">
-                  <p className="text-muted-foreground">No links yet.</p>
-                </div>
-              )}
-
-              {/* Hide "Create your own" if premium+ */}
-              {!tierLimits.hideVoidBranding && (
-                <div className="mt-8 text-center">
-                  <Link to="/">
-                    <Button variant="ghost" className="text-muted-foreground hover:text-foreground">
-                      Create your own Void Links page
-                    </Button>
-                  </Link>
-                </div>
-              )}
-
-              {/* Report button */}
-              <div className="mt-4 text-center">
-                <ReportButton profileId={profile.id} />
+          <div className="flex flex-col items-center text-center animate-scale-in mb-8">
+            {/* Avatar */}
+            <div className="mb-6 tilt-element">
+              <DecoratedAvatar
+                url={profile.avatar_url}
+                name={profile.display_name}
+                decoration={profile.avatar_decoration as AvatarDecoration}
+              />
+            </div>
+            
+            {/* Name - Always centered */}
+            <div className="flex flex-col items-center justify-center mb-2 tilt-element">
+              <AnimatedName 
+                name={profile.display_name}
+                decoration={profile.name_decoration as NameDecoration}
+                style={profile.font_color ? { color: profile.font_color } : undefined}
+                className="justify-center"
+              />
+              
+              {/* Badges - Below the name */}
+              <div className="mt-2">
+                <ProfileBadges profileId={profile.id} tier={tier} />
               </div>
             </div>
-          </main>
 
-          <Footer />
+            {/* Viewer count */}
+            <ViewerCount profileId={profile.id} className="mb-2" />
+
+            {profile.bio && (
+              <p 
+                className="text-muted-foreground text-lg max-w-xs leading-relaxed tilt-element"
+                style={profile.bio_font_color ? { color: profile.bio_font_color } : undefined}
+              >
+                {profile.bio}
+              </p>
+            )}
+          </div>
+
+          <div className="space-y-3 stagger-children">
+            {filteredLinks.map((link, index) => (
+              <div 
+                key={link.id} 
+                className="tilt-element"
+                style={{ animationDelay: `${index * 0.1}s` }}
+              >
+                <SocialLink
+                  platform={link.platform}
+                  url={link.url}
+                  label={link.label || undefined}
+                  theme={theme}
+                  onClick={() => trackClick(link.id)}
+                />
+              </div>
+            ))}
+          </div>
+
+          {links.length === 0 && (
+            <div className="text-center py-8">
+              <p className="text-muted-foreground">No links yet.</p>
+            </div>
+          )}
+
+          {/* Hide "Create your own" if premium+ */}
+          {!tierLimits.hideVoidBranding && (
+            <div className="mt-8 text-center">
+              <Link to="/">
+                <Button variant="ghost" className="text-muted-foreground hover:text-foreground">
+                  Create your own Void Links page
+                </Button>
+              </Link>
+            </div>
+          )}
+
+          {/* Report button */}
+          <div className="mt-4 text-center">
+            <ReportButton profileId={profile.id} />
+          </div>
         </div>
-      </PageTransition>
-    </>
+      </main>
+
+      <Footer />
+    </div>
   );
 };
 

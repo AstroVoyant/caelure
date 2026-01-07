@@ -4,9 +4,7 @@ export type AvatarDecoration = 'none' | 'glow' | 'ring' | 'hearts' | 'stars' | '
 export type LinkCardStyle = 'default' | 'rounded' | 'pill' | 'outlined' | 'gradient' | 'glass' | 'neon-glow' | 'minimal';
 export type FontFamily = 'default' | 'serif' | 'mono' | 'cursive' | 'display' | 'retro' | 'elegant' | 'bold' | 'minimal' | 'custom';
 export type UserTier = 'free' | 'premium' | 'premium_plus' | 'owner';
-export type AppRole = 'owner' | 'admin' | 'moderator' | 'platform_moderator';
-export type CursorStyle = 'default' | 'crosshair' | 'pointer' | 'sparkle' | 'circle' | 'dot' | 'trail';
-export type PageEffect = 'none' | 'snow' | 'rain' | 'confetti' | 'particles' | 'fireflies' | 'stars' | 'bubbles';
+
 export interface Profile {
   id: string;
   user_id: string;
@@ -29,11 +27,6 @@ export interface Profile {
   is_template_public: boolean;
   onboarding_completed: boolean;
   tier: UserTier;
-  link_card_style: LinkCardStyle;
-  greeting_message: string | null;
-  greeting_enabled: boolean;
-  custom_cursor: CursorStyle;
-  page_effect: PageEffect;
   created_at: string;
   updated_at: string;
 }

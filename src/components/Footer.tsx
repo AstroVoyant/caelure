@@ -3,22 +3,14 @@ import { MessageCircle } from 'lucide-react';
 
 interface FooterProps {
   showLegalLinks?: boolean;
-  showDiscord?: boolean;
 }
 
-const Footer = ({ showLegalLinks = false, showDiscord }: FooterProps) => {
+const Footer = ({ showLegalLinks = false }: FooterProps) => {
   const location = useLocation();
   const isLandingPage = location.pathname === '/';
-  const isAdminPage = location.pathname === '/admin' || 
-                      location.pathname === '/admin-dashboard' || 
-                      location.pathname === '/moderator-dashboard' ||
-                      location.pathname === '/owner';
   
   // Show legal links on landing page or when explicitly requested
   const displayLegalLinks = showLegalLinks || isLandingPage;
-  
-  // Show Discord on landing page, admin pages, or when explicitly requested
-  const displayDiscord = showDiscord ?? (isLandingPage || isAdminPage);
 
   return (
     <footer className="mt-auto py-8 text-center animate-fade-up" style={{ animationDelay: '0.8s' }}>
@@ -40,18 +32,16 @@ const Footer = ({ showLegalLinks = false, showDiscord }: FooterProps) => {
           </div>
         )}
 
-        {/* Discord Support Link - Only on Landing and Admin pages */}
-        {displayDiscord && (
-          <a 
-            href="https://discord.gg/B2Cx2n6TYN" 
-            target="_blank" 
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#5865F2]/10 border border-[#5865F2]/30 text-[#5865F2] hover:bg-[#5865F2]/20 transition-all text-sm"
-          >
-            <MessageCircle className="h-4 w-4" />
-            <span>Join our Discord</span>
-          </a>
-        )}
+        {/* Discord Support Link */}
+        <a 
+          href="https://discord.gg/B2Cx2n6TYN" 
+          target="_blank" 
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#5865F2]/10 border border-[#5865F2]/30 text-[#5865F2] hover:bg-[#5865F2]/20 transition-all text-sm"
+        >
+          <MessageCircle className="h-4 w-4" />
+          <span>Join our Discord</span>
+        </a>
 
         {/* Powered by badge */}
         <div className="glass-card px-4 py-2 inline-flex items-center gap-2">

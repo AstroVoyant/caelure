@@ -11,7 +11,6 @@ interface VideoBackgroundProps {
 const VideoBackground = ({ videoUrl, imageUrl, fallbackImage, muted = true, onVideoReady }: VideoBackgroundProps) => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isLoaded, setIsLoaded] = useState(false);
-  const [hasError, setHasError] = useState(false);
 
   // Handle video load and sync
   const handleVideoLoaded = useCallback(() => {
@@ -43,39 +42,16 @@ const VideoBackground = ({ videoUrl, imageUrl, fallbackImage, muted = true, onVi
     }
   }, [onVideoReady]);
 
-  const handleVideoError = useCallback(() => {
-    console.error('Video failed to load');
-    setHasError(true);
-    setIsLoaded(false);
-  }, []);
-
   useEffect(() => {
     const video = videoRef.current;
     if (!video || !videoUrl) return;
 
     // Reset video state when URL changes
     setIsLoaded(false);
-    setHasError(false);
-    
-    // Set video source and load
-    video.src = videoUrl;
     video.load();
+  }, [videoUrl]);
 
-    // Try to play the video when it's ready
-    const handleCanPlay = () => {
-      handleVideoLoaded();
-    };
-
-    video.addEventListener('canplay', handleCanPlay);
-    video.addEventListener('error', handleVideoError);
-
-    return () => {
-      video.removeEventListener('canplay', handleCanPlay);
-      video.removeEventListener('error', handleVideoError);
-    };
-  }, [videoUrl, handleVideoLoaded, handleVideoError]);
-
-  const hasImageBg = imageUrl && (!videoUrl || hasError);
+  const hasImageBg = imageUrl && !videoUrl;
 
   return (
     <div className="fixed inset-0 -z-10 overflow-hidden">
@@ -91,7 +67,7 @@ const VideoBackground = ({ videoUrl, imageUrl, fallbackImage, muted = true, onVi
       )}
 
       {/* Video layer */}
-      {videoUrl && !hasError && (
+      {videoUrl && (
         <video
           ref={videoRef}
           autoPlay
@@ -99,10 +75,13 @@ const VideoBackground = ({ videoUrl, imageUrl, fallbackImage, muted = true, onVi
           loop
           playsInline
           preload="auto"
+          onCanPlayThrough={handleVideoLoaded}
           className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${
             isLoaded ? 'opacity-40' : 'opacity-0'
           }`}
-        />
+        >
+          <source src={videoUrl} type="video/mp4" />
+        </video>
       )}
 
       {/* Fallback gradient pattern */}

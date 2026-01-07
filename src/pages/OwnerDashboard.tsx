@@ -882,7 +882,6 @@ const OwnerDashboard = () => {
                             <TableCell>
                               <Badge variant="outline" className={
                                 role.role === 'owner' ? 'border-amber-400 text-amber-400' :
-                                role.role === 'admin' ? 'border-red-400 text-red-400' :
                                 role.role === 'platform_moderator' ? 'border-purple-400 text-purple-400' :
                                 'border-blue-400 text-blue-400'
                               }>
@@ -1184,9 +1183,8 @@ const OwnerDashboard = () => {
                   <SelectValue placeholder="Select a role" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="platform_moderator">Platform Moderator</SelectItem>
                   <SelectItem value="moderator">Moderator</SelectItem>
-                  <SelectItem value="admin">Admin</SelectItem>
+                  <SelectItem value="platform_moderator">Platform Moderator</SelectItem>
                   <SelectItem value="owner">Owner</SelectItem>
                 </SelectContent>
               </Select>

@@ -3,13 +3,11 @@ import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { useProfile } from '@/hooks/useProfile';
 import { useAnalytics } from '@/hooks/useAnalytics';
-import { useModeratorRole } from '@/hooks/useModeratorRole';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import VoidLogo from '@/components/VoidLogo';
-import Footer from '@/components/Footer';
 import ThemeSelector from '@/components/admin/ThemeSelector';
 import LinkManager from '@/components/admin/LinkManager';
 import MediaUploader from '@/components/admin/MediaUploader';
@@ -20,19 +18,14 @@ import FontCustomizer from '@/components/admin/FontCustomizer';
 import TemplateManager from '@/components/admin/TemplateManager';
 import LivePreview from '@/components/admin/LivePreview';
 import QRCodeShare from '@/components/admin/QRCodeShare';
-import LinkCardStyleSelector from '@/components/admin/LinkCardStyleSelector';
-import CursorSelector from '@/components/admin/CursorSelector';
-import GreetingSettings from '@/components/admin/GreetingSettings';
-import PageEffectSelector from '@/components/admin/PageEffectSelector';
-import { LogOut, ExternalLink, Loader2, Eye, EyeOff, Crown, Shield, ShieldCheck } from 'lucide-react';
-import type { NameDecoration, AvatarDecoration, FontFamily, UserTier, LinkCardStyle, CursorStyle, PageEffect } from '@/types/database';
+import { LogOut, ExternalLink, Loader2, Eye, EyeOff, Crown } from 'lucide-react';
+import type { NameDecoration, AvatarDecoration, FontFamily, UserTier } from '@/types/database';
 
 const Admin = () => {
   const navigate = useNavigate();
   const { user, loading: authLoading, signOut } = useAuth();
   const { profile, links, loading: profileLoading, updateProfile, updateTheme, addLink, updateLink, deleteLink, reorderLinks } = useProfile();
   const { analytics, totalClicks, loading: analyticsLoading } = useAnalytics();
-  const { hasAnyModRole, isAdmin, isOwner, isModerator, isPlatformModerator } = useModeratorRole();
   
   const [displayName, setDisplayName] = useState('');
   const [bio, setBio] = useState('');
@@ -90,29 +83,12 @@ const Admin = () => {
   ] as const;
 
   return (
-    <div className="min-h-screen void-pattern flex flex-col">
+    <div className="min-h-screen void-pattern">
       {/* Header */}
       <header className="border-b border-border/50 bg-background/80 backdrop-blur-sm sticky top-0 z-50">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <VoidLogo />
           <div className="flex items-center gap-4">
-            {/* Role-based dashboard links */}
-            {(isModerator || isPlatformModerator) && !isAdmin && !isOwner && (
-              <Link to="/moderator-dashboard">
-                <Button variant="outline" size="sm" className="gap-2 border-blue-400/50 text-blue-400 hover:bg-blue-400/10">
-                  <Shield className="h-4 w-4" />
-                  Moderator
-                </Button>
-              </Link>
-            )}
-            {isAdmin && !isOwner && (
-              <Link to="/admin-dashboard">
-                <Button variant="outline" size="sm" className="gap-2 border-purple-400/50 text-purple-400 hover:bg-purple-400/10">
-                  <ShieldCheck className="h-4 w-4" />
-                  Admin Dashboard
-                </Button>
-              </Link>
-            )}
             {userTier === 'owner' && (
               <Link to="/owner">
                 <Button variant="outline" size="sm" className="gap-2 border-amber-400/50 text-amber-400 hover:bg-amber-400/10">
@@ -234,35 +210,6 @@ const Admin = () => {
               onBioFontColorChange={(color: string) => updateProfile({ bio_font_color: color })}
               onCustomFontUrlChange={(url: string | null) => updateProfile({ custom_font_url: url })}
             />
-
-            {/* Link Card Style */}
-            <LinkCardStyleSelector
-              selectedStyle={(profile.link_card_style as LinkCardStyle) || 'default'}
-              onStyleChange={(style: LinkCardStyle) => updateProfile({ link_card_style: style })}
-              userTier={userTier}
-            />
-
-            {/* Custom Cursor */}
-            <CursorSelector
-              selectedCursor={(profile.custom_cursor as CursorStyle) || 'default'}
-              onCursorChange={(cursor: CursorStyle) => updateProfile({ custom_cursor: cursor })}
-              userTier={userTier}
-            />
-
-            {/* Visitor Greeting */}
-            <GreetingSettings
-              greetingMessage={profile.greeting_message}
-              greetingEnabled={profile.greeting_enabled || false}
-              onSave={(message, enabled) => updateProfile({ greeting_message: message, greeting_enabled: enabled })}
-              userTier={userTier}
-            />
-
-            {/* Page Effects */}
-            <PageEffectSelector
-              selectedEffect={(profile.page_effect as PageEffect) || 'none'}
-              onEffectChange={(effect: PageEffect) => updateProfile({ page_effect: effect })}
-              userTier={userTier}
-            />
           </div>
         )}
 
@@ -324,8 +271,6 @@ const Admin = () => {
           )}
         </div>
       </main>
-
-      <Footer />
     </div>
   );
 };
