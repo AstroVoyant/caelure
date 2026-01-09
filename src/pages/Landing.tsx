@@ -197,17 +197,20 @@ const Landing = () => {
       <footer className="relative z-10 px-6 py-8 border-t border-border">
         <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-muted-foreground text-sm">
-            © 2025 Void Links. All rights reserved.
+            © 2026 Void Links. All rights reserved.
           </p>
           <div className="flex items-center gap-6">
-            <Link to="/upgrade" className="text-muted-foreground hover:text-foreground text-sm transition-colors">
-              Pricing
+            <a href="https://discord.gg/xqvJ7ZhSDz" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground text-sm transition-colors">
+              Discord
+            </a>
+            <Link to="/privacy-policy" className="text-muted-foreground hover:text-foreground text-sm transition-colors">
+              Privacy Policy
             </Link>
-            <Link to="/auth" className="text-muted-foreground hover:text-foreground text-sm transition-colors">
-              Sign In
+            <Link to="/terms-of-service" className="text-muted-foreground hover:text-foreground text-sm transition-colors">
+              Terms of Service
             </Link>
-            <Link to="/auth" className="text-muted-foreground hover:text-foreground text-sm transition-colors">
-              Sign Up
+            <Link to="/refund-policy" className="text-muted-foreground hover:text-foreground text-sm transition-colors">
+              Refund Policy
             </Link>
           </div>
         </div>

@@ -18,14 +18,19 @@ import FontCustomizer from '@/components/admin/FontCustomizer';
 import TemplateManager from '@/components/admin/TemplateManager';
 import LivePreview from '@/components/admin/LivePreview';
 import QRCodeShare from '@/components/admin/QRCodeShare';
-import { LogOut, ExternalLink, Loader2, Eye, EyeOff, Crown } from 'lucide-react';
+import GreetingSettings from '@/components/admin/GreetingSettings';
+import LinkCardStyleSelector from '@/components/admin/LinkCardStyleSelector';
+import { LogOut, ExternalLink, Loader2, Eye, EyeOff, Crown, Shield } from 'lucide-react';
+import { useModeratorRole } from '@/hooks/useModeratorRole';
 import type { NameDecoration, AvatarDecoration, FontFamily, UserTier } from '@/types/database';
+import type { LinkCardStyle } from '@/components/admin/LinkCardStyleSelector';
 
 const Admin = () => {
   const navigate = useNavigate();
   const { user, loading: authLoading, signOut } = useAuth();
   const { profile, links, loading: profileLoading, updateProfile, updateTheme, addLink, updateLink, deleteLink, reorderLinks } = useProfile();
   const { analytics, totalClicks, loading: analyticsLoading } = useAnalytics();
+  const { hasAnyModRole } = useModeratorRole();
   
   const [displayName, setDisplayName] = useState('');
   const [bio, setBio] = useState('');
@@ -89,6 +94,14 @@ const Admin = () => {
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <VoidLogo />
           <div className="flex items-center gap-4">
+            {hasAnyModRole && (
+              <Link to="/moderator">
+                <Button variant="outline" size="sm" className="gap-2 border-blue-400/50 text-blue-400 hover:bg-blue-400/10">
+                  <Shield className="h-4 w-4" />
+                  Moderator
+                </Button>
+              </Link>
+            )}
             {userTier === 'owner' && (
               <Link to="/owner">
                 <Button variant="outline" size="sm" className="gap-2 border-amber-400/50 text-amber-400 hover:bg-amber-400/10">
@@ -209,6 +222,18 @@ const Admin = () => {
               onFontColorChange={(color: string) => updateProfile({ font_color: color })}
               onBioFontColorChange={(color: string) => updateProfile({ bio_font_color: color })}
               onCustomFontUrlChange={(url: string | null) => updateProfile({ custom_font_url: url })}
+            />
+
+            <LinkCardStyleSelector
+              currentStyle={profile.link_card_style}
+              onStyleChange={(style: LinkCardStyle) => updateProfile({ link_card_style: style })}
+              userTier={userTier}
+            />
+
+            <GreetingSettings
+              greetingEnabled={profile.greeting_enabled || false}
+              greetingMessage={profile.greeting_message}
+              onUpdate={updateProfile}
             />
           </div>
         )}

@@ -26,6 +26,9 @@ export interface Profile {
   is_template_public: boolean;
   onboarding_completed: boolean;
   tier: UserTier;
+  link_card_style: string | null;
+  greeting_enabled: boolean;
+  greeting_message: string | null;
   created_at: string;
   updated_at: string;
 }

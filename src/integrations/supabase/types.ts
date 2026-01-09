@@ -165,9 +165,11 @@ export type Database = {
           font_family: string | null
           id: string
           image_background_url: string | null
+          link_card_style: string | null
           music_url: string | null
           name: string
           name_decoration: string | null
+          page_effect: string | null
           profile_id: string
           theme: string
           updated_at: string
@@ -186,9 +188,11 @@ export type Database = {
           font_family?: string | null
           id?: string
           image_background_url?: string | null
+          link_card_style?: string | null
           music_url?: string | null
           name: string
           name_decoration?: string | null
+          page_effect?: string | null
           profile_id: string
           theme?: string
           updated_at?: string
@@ -207,9 +211,11 @@ export type Database = {
           font_family?: string | null
           id?: string
           image_background_url?: string | null
+          link_card_style?: string | null
           music_url?: string | null
           name?: string
           name_decoration?: string | null
+          page_effect?: string | null
           profile_id?: string
           theme?: string
           updated_at?: string
@@ -266,17 +272,22 @@ export type Database = {
           bio: string | null
           bio_font_color: string | null
           created_at: string
+          custom_cursor: string | null
           custom_font_url: string | null
           custom_gradient: string | null
           display_name: string
           font_color: string | null
           font_family: string | null
+          greeting_enabled: boolean | null
+          greeting_message: string | null
           id: string
           image_background_url: string | null
           is_template_public: boolean | null
+          link_card_style: string | null
           music_url: string | null
           name_decoration: string | null
           onboarding_completed: boolean | null
+          page_effect: string | null
           theme: Database["public"]["Enums"]["link_theme"]
           tier: Database["public"]["Enums"]["user_tier"]
           updated_at: string
@@ -291,17 +302,22 @@ export type Database = {
           bio?: string | null
           bio_font_color?: string | null
           created_at?: string
+          custom_cursor?: string | null
           custom_font_url?: string | null
           custom_gradient?: string | null
           display_name?: string
           font_color?: string | null
           font_family?: string | null
+          greeting_enabled?: boolean | null
+          greeting_message?: string | null
           id?: string
           image_background_url?: string | null
           is_template_public?: boolean | null
+          link_card_style?: string | null
           music_url?: string | null
           name_decoration?: string | null
           onboarding_completed?: boolean | null
+          page_effect?: string | null
           theme?: Database["public"]["Enums"]["link_theme"]
           tier?: Database["public"]["Enums"]["user_tier"]
           updated_at?: string
@@ -316,17 +332,22 @@ export type Database = {
           bio?: string | null
           bio_font_color?: string | null
           created_at?: string
+          custom_cursor?: string | null
           custom_font_url?: string | null
           custom_gradient?: string | null
           display_name?: string
           font_color?: string | null
           font_family?: string | null
+          greeting_enabled?: boolean | null
+          greeting_message?: string | null
           id?: string
           image_background_url?: string | null
           is_template_public?: boolean | null
+          link_card_style?: string | null
           music_url?: string | null
           name_decoration?: string | null
           onboarding_completed?: boolean | null
+          page_effect?: string | null
           theme?: Database["public"]["Enums"]["link_theme"]
           tier?: Database["public"]["Enums"]["user_tier"]
           updated_at?: string
@@ -454,6 +475,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      get_role_level: { Args: { _user_id: string }; Returns: number }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -461,11 +483,12 @@ export type Database = {
         }
         Returns: boolean
       }
+      is_admin_or_owner: { Args: { _user_id: string }; Returns: boolean }
       is_moderator_or_owner: { Args: { _user_id: string }; Returns: boolean }
       is_owner: { Args: { _user_id: string }; Returns: boolean }
     }
     Enums: {
-      app_role: "owner" | "moderator" | "platform_moderator"
+      app_role: "owner" | "moderator" | "platform_moderator" | "admin"
       link_theme:
         | "void"
         | "minimalist"
@@ -607,7 +630,7 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
-      app_role: ["owner", "moderator", "platform_moderator"],
+      app_role: ["owner", "moderator", "platform_moderator", "admin"],
       link_theme: [
         "void",
         "minimalist",

@@ -12,12 +12,14 @@ import ProfileBadges from '@/components/ProfileBadges';
 import ViewerCount from '@/components/ViewerCount';
 import ReportButton from '@/components/ReportButton';
 import PageLoadingAnimation from '@/components/PageLoadingAnimation';
+import GreetingOverlay from '@/components/GreetingOverlay';
 import { Button } from '@/components/ui/button';
 import { useGeoLocation } from '@/hooks/useGeoLocation';
 import { useCustomFont } from '@/hooks/useCustomFont';
 import { useTiltEffect } from '@/hooks/useTiltEffect';
 import { TIER_LIMITS } from '@/types/database';
 import type { Profile, SocialLink as SocialLinkType, LinkTheme, NameDecoration, AvatarDecoration, FontFamily, UserTier } from '@/types/database';
+import type { LinkCardStyle } from '@/components/admin/LinkCardStyleSelector';
 
 const PublicProfile = () => {
   const { username } = useParams<{ username: string }>();
@@ -26,6 +28,7 @@ const PublicProfile = () => {
   const [links, setLinks] = useState<SocialLinkType[]>([]);
   const [dataLoading, setDataLoading] = useState(true);
   const [showLoading, setShowLoading] = useState(true);
+  const [showGreeting, setShowGreeting] = useState(false);
   const [notFound, setNotFound] = useState(false);
   
   // Tilt effect hook
@@ -89,9 +92,18 @@ const PublicProfile = () => {
     }
   };
 
-  // Handle loading complete
+  // Handle loading complete - show greeting if enabled, otherwise show profile
   const handleLoadingComplete = useCallback(() => {
     setShowLoading(false);
+    // If greeting is enabled, show greeting overlay
+    if (profile?.greeting_enabled && profile?.greeting_message) {
+      setShowGreeting(true);
+    }
+  }, [profile?.greeting_enabled, profile?.greeting_message]);
+
+  // Handle greeting enter
+  const handleGreetingEnter = useCallback(() => {
+    setShowGreeting(false);
   }, []);
 
   // Get audio source - only from music_url, never from video to avoid duplicate audio
@@ -106,12 +118,24 @@ const PublicProfile = () => {
     return undefined;
   };
 
-  // Show loading animation while data is loading
+  // Show loading animation while data is loading (skip if greeting will be shown)
   if (showLoading || dataLoading) {
+    // If greeting is enabled, use shorter loading time
+    const hasGreeting = profile?.greeting_enabled && profile?.greeting_message;
     return (
       <PageLoadingAnimation 
         onComplete={handleLoadingComplete}
-        minDuration={dataLoading ? 2000 : 1500}
+        minDuration={hasGreeting ? 500 : (dataLoading ? 2000 : 1500)}
+      />
+    );
+  }
+
+  // Show greeting overlay if enabled
+  if (showGreeting && profile?.greeting_message) {
+    return (
+      <GreetingOverlay 
+        message={profile.greeting_message}
+        onEnter={handleGreetingEnter}
       />
     );
   }
