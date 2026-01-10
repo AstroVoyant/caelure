@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
 
-export type AppRole = 'owner' | 'moderator' | 'platform_moderator';
+export type AppRole = 'owner' | 'moderator' | 'platform_moderator' | 'admin';
 
 interface UserRole {
   id: string;
@@ -19,6 +19,7 @@ export function useModeratorRole() {
   const [isOwner, setIsOwner] = useState(false);
   const [isModerator, setIsModerator] = useState(false);
   const [isPlatformModerator, setIsPlatformModerator] = useState(false);
+  const [isAdmin, setIsAdmin] = useState(false);
   const [hasAnyModRole, setHasAnyModRole] = useState(false);
 
   useEffect(() => {
@@ -30,6 +31,7 @@ export function useModeratorRole() {
       setIsOwner(false);
       setIsModerator(false);
       setIsPlatformModerator(false);
+      setIsAdmin(false);
       setHasAnyModRole(false);
       setLoading(false);
     }
@@ -71,6 +73,7 @@ export function useModeratorRole() {
       setIsOwner(roleNames.includes('owner'));
       setIsModerator(roleNames.includes('moderator'));
       setIsPlatformModerator(roleNames.includes('platform_moderator'));
+      setIsAdmin(roleNames.includes('admin'));
       setHasAnyModRole(roleNames.length > 0);
     } catch (error) {
       console.error('Error fetching user roles:', error);
@@ -89,6 +92,7 @@ export function useModeratorRole() {
     isOwner,
     isModerator,
     isPlatformModerator,
+    isAdmin,
     hasAnyModRole,
     hasRole,
     refetch: fetchRoles,

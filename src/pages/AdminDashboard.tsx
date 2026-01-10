@@ -22,7 +22,7 @@ interface UserRole {
 const AdminDashboard = () => {
   const navigate = useNavigate();
   const { user, loading: authLoading, signOut } = useAuth();
-  const { isOwner, loading: roleLoading } = useModeratorRole();
+  const { isOwner, isAdmin, loading: roleLoading } = useModeratorRole();
   
   const [userRoles, setUserRoles] = useState<UserRole[]>([]);
   const [newUserId, setNewUserId] = useState('');
@@ -33,23 +33,26 @@ const AdminDashboard = () => {
     totalAdmins: 0,
   });
 
+  // Only owners and admins can access this dashboard
+  const hasAdminAccess = isOwner || isAdmin;
+
   useEffect(() => {
     if (!authLoading && !roleLoading) {
       if (!user) {
         navigate('/auth');
-      } else if (!isOwner) {
+      } else if (!hasAdminAccess) {
         navigate('/admin');
         toast.error('Access denied. Admin privileges required.');
       }
     }
-  }, [user, authLoading, roleLoading, isOwner, navigate]);
+  }, [user, authLoading, roleLoading, hasAdminAccess, navigate]);
 
   useEffect(() => {
-    if (isOwner) {
+    if (hasAdminAccess) {
       fetchUserRoles();
       fetchStats();
     }
-  }, [isOwner]);
+  }, [hasAdminAccess]);
 
   const fetchUserRoles = async () => {
     try {
@@ -146,7 +149,7 @@ const AdminDashboard = () => {
     );
   }
 
-  if (!user || !isOwner) {
+  if (!user || !hasAdminAccess) {
     return null;
   }
 
