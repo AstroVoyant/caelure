@@ -1,13 +1,13 @@
-import { useEffect, useState, useRef } from 'react';
-import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
+import { useEffect, useState } from 'react';
+import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import VoidLogo from '@/components/VoidLogo';
 import { Button } from '@/components/ui/button';
 import { 
-  Sparkles, Palette, Shield, Users, Zap, 
+  Sparkles, Palette, Shield, Users, 
   Star, Crown, Music, Image, Video, 
   Link as LinkIcon, Eye, Settings, ArrowRight,
-  ChevronDown, Globe, Layers, Wand2
+  ChevronDown, Wand2
 } from 'lucide-react';
 
 const features = [
@@ -74,9 +74,6 @@ const GlowingOrb = ({ color, size, left, top, delay }: { color: string; size: nu
 const Showcase = () => {
   const [activeFeature, setActiveFeature] = useState(0);
   const [activeTheme, setActiveTheme] = useState(0);
-  const containerRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: containerRef });
-  const backgroundY = useTransform(scrollYProgress, [0, 1], ['0%', '50%']);
 
   useEffect(() => {
     const featureInterval = setInterval(() => {
@@ -94,7 +91,7 @@ const Showcase = () => {
   }, []);
 
   return (
-    <div ref={containerRef} className="min-h-screen bg-black text-white overflow-x-hidden">
+    <div className="min-h-screen bg-black text-white overflow-x-hidden">
       {/* Animated background */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden">
         <GlowingOrb color="bg-purple-600" size={400} left="10%" top="10%" delay={0} />
