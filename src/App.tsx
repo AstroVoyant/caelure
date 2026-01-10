@@ -14,6 +14,7 @@ import Upgrade from "./pages/Upgrade";
 import OwnerDashboard from "./pages/OwnerDashboard";
 import ModeratorDashboard from "./pages/ModeratorDashboard";
 import AdminDashboard from "./pages/AdminDashboard";
+import Showcase from "./pages/Showcase";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import TermsOfService from "./pages/TermsOfService";
 import RefundPolicy from "./pages/RefundPolicy";
@@ -31,6 +32,7 @@ const App = () => (
           <Routes>
             <Route path="/" element={<Landing />} />
             <Route path="/demo" element={<Demo />} />
+            <Route path="/showcase" element={<Showcase />} />
             <Route path="/auth" element={<Auth />} />
             <Route path="/reset-password" element={<Auth />} />
             <Route path="/onboarding" element={<Onboarding />} />

@@ -39,7 +39,7 @@ interface ReportData {
 const ModeratorDashboard = () => {
   const navigate = useNavigate();
   const { user, loading: authLoading, signOut } = useAuth();
-  const { hasAnyModRole, isOwner, isModerator, isPlatformModerator, loading: roleLoading } = useModeratorRole();
+  const { hasAnyModRole, isOwner, isModerator, isPlatformModerator, isAdmin, loading: roleLoading } = useModeratorRole();
   
   const [searchQuery, setSearchQuery] = useState('');
   const [searchResults, setSearchResults] = useState<ProfileResult[]>([]);
@@ -48,23 +48,26 @@ const ModeratorDashboard = () => {
   const [recentActions, setRecentActions] = useState<any[]>([]);
   const [searching, setSearching] = useState(false);
 
+  // Check if user has moderator-level access (moderator, platform_moderator, admin, or owner)
+  const hasModerationAccess = hasAnyModRole || isOwner || isAdmin || isModerator || isPlatformModerator;
+
   useEffect(() => {
     if (!authLoading && !roleLoading) {
       if (!user) {
         navigate('/auth');
-      } else if (!hasAnyModRole) {
+      } else if (!hasModerationAccess) {
         navigate('/admin');
         toast.error('Access denied. Moderator privileges required.');
       }
     }
-  }, [user, authLoading, roleLoading, hasAnyModRole, navigate]);
+  }, [user, authLoading, roleLoading, hasModerationAccess, navigate]);
 
   useEffect(() => {
-    if (hasAnyModRole) {
+    if (hasModerationAccess) {
       fetchReports();
       fetchRecentActions();
     }
-  }, [hasAnyModRole]);
+  }, [hasModerationAccess]);
 
   const fetchReports = async () => {
     try {
@@ -134,12 +137,12 @@ const ModeratorDashboard = () => {
     );
   }
 
-  if (!user || !hasAnyModRole) {
+  if (!user || !hasModerationAccess) {
     return null;
   }
 
-  const roleDisplay = isOwner ? 'Owner' : isPlatformModerator ? 'Platform Moderator' : 'Moderator';
-  const roleColor = isOwner ? 'bg-amber-500' : isPlatformModerator ? 'bg-purple-500' : 'bg-blue-500';
+  const roleDisplay = isOwner ? 'Owner' : isAdmin ? 'Admin' : isPlatformModerator ? 'Platform Moderator' : 'Moderator';
+  const roleColor = isOwner ? 'bg-amber-500' : isAdmin ? 'bg-red-500' : isPlatformModerator ? 'bg-purple-500' : 'bg-blue-500';
 
   return (
     <div className="min-h-screen void-pattern">
@@ -246,6 +249,7 @@ const ModeratorDashboard = () => {
               <ModeratorActions
                 profileId={selectedProfile.id}
                 profileName={selectedProfile.username || selectedProfile.display_name}
+                profileUserId={selectedProfile.user_id}
                 onActionComplete={() => {
                   fetchRecentActions();
                   toast.success('Action completed');
