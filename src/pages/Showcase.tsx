@@ -22,10 +22,9 @@ const features = [
 ];
 
 const tiers = [
-  { name: 'Free', color: 'from-gray-400 to-gray-600', features: ['Basic themes', '5 social links', 'Standard decorations'], available: true },
-  { name: 'Premium', color: 'from-purple-500 to-pink-500', features: ['All themes', '15 social links', 'Video backgrounds', 'Premium decorations'], available: true },
-  { name: 'Premium+', color: 'from-amber-400 to-orange-500', features: ['Everything in Premium', 'Priority support', 'Custom fonts', 'Page effects'], available: true },
-  { name: 'Owner', color: 'from-cyan-400 to-blue-500', features: ['All features unlocked', 'Admin dashboard', 'Platform control', 'Reserved - Not for sale'], available: false },
+  { name: 'Free', color: 'from-gray-400 to-gray-600', features: ['Basic themes', '5 social links', 'Standard decorations'] },
+  { name: 'Premium', color: 'from-purple-500 to-pink-500', features: ['All themes', '15 social links', 'Video backgrounds', 'Premium decorations'] },
+  { name: 'Premium+', color: 'from-amber-400 to-orange-500', features: ['Everything in Premium', 'Priority support', 'Custom fonts', 'Page effects'] },
 ];
 
 const themes = [
@@ -614,21 +613,8 @@ const Showcase = () => {
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.15, duration: 0.5, type: 'spring' }}
                 whileHover={{ y: -20, scale: 1.05 }}
-                className={`relative p-6 rounded-2xl bg-white/5 backdrop-blur-sm border overflow-hidden ${
-                  tier.available 
-                    ? 'border-white/10 hover:border-white/30' 
-                    : 'border-cyan-500/50'
-                }`}
+                className="relative p-6 rounded-2xl bg-white/5 backdrop-blur-sm border border-white/10 hover:border-white/30 overflow-hidden"
               >
-                {!tier.available && (
-                  <motion.div
-                    className="absolute top-3 right-3 px-2 py-1 rounded-full bg-cyan-500/20 border border-cyan-500/50"
-                    animate={{ opacity: [0.7, 1, 0.7] }}
-                    transition={{ duration: 2, repeat: Infinity }}
-                  >
-                    <span className="text-xs text-cyan-400 font-semibold">Reserved</span>
-                  </motion.div>
-                )}
                 <motion.div
                   className={`absolute inset-0 bg-gradient-to-br ${tier.color} opacity-0 hover:opacity-10 transition-opacity duration-500`}
                 />
