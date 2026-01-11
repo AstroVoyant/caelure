@@ -3,11 +3,13 @@ import { motion, useScroll, useSpring, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import VoidLogo from '@/components/VoidLogo';
 import { Button } from '@/components/ui/button';
+import { Slider } from '@/components/ui/slider';
 import { 
   Sparkles, Palette, Shield, Users, 
   Star, Crown, Music, Image, Video, 
   Link as LinkIcon, Eye, Settings, ArrowRight,
-  ChevronDown, Wand2, Play, Pause, RotateCcw
+  ChevronDown, Wand2, Play, Pause, RotateCcw,
+  Maximize, Minimize, Volume2, VolumeX
 } from 'lucide-react';
 
 const features = [
@@ -46,6 +48,9 @@ const sections = [
   { id: 'cta', label: 'Get Started' },
 ];
 
+// Royalty-free ambient music URL (you can replace with your own)
+const BACKGROUND_MUSIC_URL = 'https://assets.mixkit.co/music/preview/mixkit-tech-house-vibes-130.mp3';
+
 const FloatingElement = ({ children, delay = 0, duration = 3 }: { children: React.ReactNode; delay?: number; duration?: number }) => (
   <motion.div
     animate={{
@@ -83,52 +88,87 @@ const GlowingOrb = ({ color, size, left, top, delay }: { color: string; size: nu
 const Showcase = () => {
   const [activeFeature, setActiveFeature] = useState(0);
   const [activeTheme, setActiveTheme] = useState(0);
-  const [isAutoScrolling, setIsAutoScrolling] = useState(true);
+  const [isPlaying, setIsPlaying] = useState(false);
   const [currentSection, setCurrentSection] = useState(0);
   const [showControls, setShowControls] = useState(true);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [isMuted, setIsMuted] = useState(false);
+  const [volume, setVolume] = useState(50);
+  const [showVolumeSlider, setShowVolumeSlider] = useState(false);
+  
   const containerRef = useRef<HTMLDivElement>(null);
   const sectionRefs = useRef<(HTMLElement | null)[]>([]);
-  const autoScrollTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const scrollIntervalRef = useRef<NodeJS.Timeout | null>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
   
   const { scrollYProgress } = useScroll({ container: containerRef });
   const scaleX = useSpring(scrollYProgress, { stiffness: 100, damping: 30 });
 
-  // Auto-scroll through sections
-  const scrollToSection = useCallback((index: number) => {
-    const section = sectionRefs.current[index];
-    if (section && containerRef.current) {
-      section.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  }, []);
-
-  const startAutoScroll = useCallback(() => {
-    if (autoScrollTimeoutRef.current) {
-      clearTimeout(autoScrollTimeoutRef.current);
-    }
-    
-    autoScrollTimeoutRef.current = setTimeout(() => {
-      if (isAutoScrolling && currentSection < sections.length - 1) {
-        const nextSection = currentSection + 1;
-        setCurrentSection(nextSection);
-        scrollToSection(nextSection);
-      } else if (isAutoScrolling && currentSection === sections.length - 1) {
-        // Loop back to start
-        setCurrentSection(0);
-        scrollToSection(0);
-      }
-    }, 5000); // 5 seconds per section
-  }, [isAutoScrolling, currentSection, scrollToSection]);
-
+  // Initialize audio
   useEffect(() => {
-    if (isAutoScrolling) {
-      startAutoScroll();
-    }
+    audioRef.current = new Audio(BACKGROUND_MUSIC_URL);
+    audioRef.current.loop = true;
+    audioRef.current.volume = volume / 100;
+    
     return () => {
-      if (autoScrollTimeoutRef.current) {
-        clearTimeout(autoScrollTimeoutRef.current);
+      if (audioRef.current) {
+        audioRef.current.pause();
+        audioRef.current = null;
       }
     };
-  }, [isAutoScrolling, currentSection, startAutoScroll]);
+  }, []);
+
+  // Update volume
+  useEffect(() => {
+    if (audioRef.current) {
+      audioRef.current.volume = isMuted ? 0 : volume / 100;
+    }
+  }, [volume, isMuted]);
+
+  // Smooth continuous scroll like a video
+  const startContinuousScroll = useCallback(() => {
+    if (scrollIntervalRef.current) {
+      clearInterval(scrollIntervalRef.current);
+    }
+    
+    scrollIntervalRef.current = setInterval(() => {
+      if (containerRef.current && isPlaying) {
+        const container = containerRef.current;
+        const maxScroll = container.scrollHeight - container.clientHeight;
+        const currentScroll = container.scrollTop;
+        
+        if (currentScroll >= maxScroll - 5) {
+          // Reached the end, loop back to start
+          container.scrollTo({ top: 0, behavior: 'auto' });
+        } else {
+          // Smooth continuous scroll - 1px per frame for video-like effect
+          container.scrollTop += 1.5;
+        }
+      }
+    }, 16); // ~60fps
+  }, [isPlaying]);
+
+  useEffect(() => {
+    if (isPlaying) {
+      startContinuousScroll();
+      if (audioRef.current) {
+        audioRef.current.play().catch(console.error);
+      }
+    } else {
+      if (scrollIntervalRef.current) {
+        clearInterval(scrollIntervalRef.current);
+      }
+      if (audioRef.current) {
+        audioRef.current.pause();
+      }
+    }
+    
+    return () => {
+      if (scrollIntervalRef.current) {
+        clearInterval(scrollIntervalRef.current);
+      }
+    };
+  }, [isPlaying, startContinuousScroll]);
 
   // Feature and theme auto-rotation
   useEffect(() => {
@@ -189,21 +229,58 @@ const Showcase = () => {
     };
   }, []);
 
-  const toggleAutoScroll = () => {
-    setIsAutoScrolling(!isAutoScrolling);
+  // Fullscreen change listener
+  useEffect(() => {
+    const handleFullscreenChange = () => {
+      setIsFullscreen(!!document.fullscreenElement);
+    };
+    
+    document.addEventListener('fullscreenchange', handleFullscreenChange);
+    return () => document.removeEventListener('fullscreenchange', handleFullscreenChange);
+  }, []);
+
+  const togglePlay = () => {
+    setIsPlaying(!isPlaying);
   };
 
   const restartTrailer = () => {
+    if (containerRef.current) {
+      containerRef.current.scrollTo({ top: 0, behavior: 'auto' });
+    }
     setCurrentSection(0);
-    scrollToSection(0);
-    setIsAutoScrolling(true);
+    setIsPlaying(true);
+  };
+
+  const toggleFullscreen = async () => {
+    try {
+      if (!document.fullscreenElement) {
+        await containerRef.current?.requestFullscreen();
+      } else {
+        await document.exitFullscreen();
+      }
+    } catch (error) {
+      console.error('Fullscreen error:', error);
+    }
+  };
+
+  const toggleMute = () => {
+    setIsMuted(!isMuted);
+  };
+
+  const scrollToSection = (index: number) => {
+    const section = sectionRefs.current[index];
+    if (section && containerRef.current) {
+      section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    setCurrentSection(index);
+    setIsPlaying(false);
   };
 
   return (
     <div 
       ref={containerRef}
-      className="h-screen bg-black text-white overflow-y-auto overflow-x-hidden scroll-smooth"
-      style={{ scrollBehavior: 'smooth' }}
+      className="h-screen bg-black text-white overflow-y-auto overflow-x-hidden"
+      style={{ scrollBehavior: 'auto' }}
     >
       {/* Progress Bar */}
       <motion.div
@@ -218,16 +295,16 @@ const Showcase = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 20 }}
-            className="fixed bottom-8 left-1/2 -translate-x-1/2 z-50 flex items-center gap-4"
+            className="fixed bottom-8 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3 flex-wrap justify-center"
           >
-            {/* Trailer Controls */}
-            <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-black/80 backdrop-blur-md border border-white/20">
+            {/* Main Playback Controls */}
+            <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-black/90 backdrop-blur-md border border-white/20 shadow-2xl">
               <button
-                onClick={toggleAutoScroll}
-                className="p-2 rounded-full hover:bg-white/10 transition-colors"
-                title={isAutoScrolling ? 'Pause' : 'Play'}
+                onClick={togglePlay}
+                className="p-2.5 rounded-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 transition-all"
+                title={isPlaying ? 'Pause' : 'Play'}
               >
-                {isAutoScrolling ? <Pause className="h-5 w-5" /> : <Play className="h-5 w-5" />}
+                {isPlaying ? <Pause className="h-5 w-5" /> : <Play className="h-5 w-5 ml-0.5" />}
               </button>
               <button
                 onClick={restartTrailer}
@@ -236,22 +313,69 @@ const Showcase = () => {
               >
                 <RotateCcw className="h-5 w-5" />
               </button>
+              
               <div className="w-px h-6 bg-white/20" />
-              <span className="text-sm text-gray-400">
+              
+              {/* Volume Controls */}
+              <div 
+                className="relative flex items-center"
+                onMouseEnter={() => setShowVolumeSlider(true)}
+                onMouseLeave={() => setShowVolumeSlider(false)}
+              >
+                <button
+                  onClick={toggleMute}
+                  className="p-2 rounded-full hover:bg-white/10 transition-colors"
+                  title={isMuted ? 'Unmute' : 'Mute'}
+                >
+                  {isMuted ? <VolumeX className="h-5 w-5" /> : <Volume2 className="h-5 w-5" />}
+                </button>
+                
+                <AnimatePresence>
+                  {showVolumeSlider && (
+                    <motion.div
+                      initial={{ opacity: 0, width: 0 }}
+                      animate={{ opacity: 1, width: 80 }}
+                      exit={{ opacity: 0, width: 0 }}
+                      className="overflow-hidden"
+                    >
+                      <Slider
+                        value={[isMuted ? 0 : volume]}
+                        onValueChange={([val]) => {
+                          setVolume(val);
+                          if (val > 0) setIsMuted(false);
+                        }}
+                        max={100}
+                        step={1}
+                        className="w-20 mx-2"
+                      />
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+              
+              <div className="w-px h-6 bg-white/20" />
+              
+              <button
+                onClick={toggleFullscreen}
+                className="p-2 rounded-full hover:bg-white/10 transition-colors"
+                title={isFullscreen ? 'Exit Fullscreen' : 'Fullscreen'}
+              >
+                {isFullscreen ? <Minimize className="h-5 w-5" /> : <Maximize className="h-5 w-5" />}
+              </button>
+              
+              <div className="w-px h-6 bg-white/20" />
+              
+              <span className="text-sm text-gray-400 font-mono min-w-[3rem] text-center">
                 {currentSection + 1}/{sections.length}
               </span>
             </div>
 
             {/* Section Navigation */}
-            <div className="flex items-center gap-1 px-4 py-2 rounded-full bg-black/80 backdrop-blur-md border border-white/20">
+            <div className="flex items-center gap-1 px-3 py-2 rounded-full bg-black/90 backdrop-blur-md border border-white/20 shadow-2xl">
               {sections.map((section, index) => (
                 <button
                   key={section.id}
-                  onClick={() => {
-                    setCurrentSection(index);
-                    scrollToSection(index);
-                    setIsAutoScrolling(false);
-                  }}
+                  onClick={() => scrollToSection(index)}
                   className={`relative px-3 py-1 rounded-full text-xs font-medium transition-all ${
                     currentSection === index
                       ? 'text-white'
@@ -269,6 +393,39 @@ const Showcase = () => {
                 </button>
               ))}
             </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Fullscreen indicator */}
+      <AnimatePresence>
+        {isFullscreen && showControls && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed top-4 right-4 z-50 px-3 py-1.5 rounded-full bg-green-500/20 border border-green-500/50 text-green-400 text-xs font-medium"
+          >
+            Fullscreen Mode • Press ESC to exit
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Playing indicator */}
+      <AnimatePresence>
+        {isPlaying && showControls && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed top-4 left-4 z-50 flex items-center gap-2 px-3 py-1.5 rounded-full bg-red-500/20 border border-red-500/50"
+          >
+            <motion.div
+              className="w-2 h-2 rounded-full bg-red-500"
+              animate={{ opacity: [1, 0.3, 1] }}
+              transition={{ duration: 1, repeat: Infinity }}
+            />
+            <span className="text-red-400 text-xs font-medium">REC</span>
           </motion.div>
         )}
       </AnimatePresence>
@@ -604,7 +761,7 @@ const Showcase = () => {
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
             {tiers.map((tier, index) => (
               <motion.div
                 key={tier.name}
@@ -629,13 +786,9 @@ const Showcase = () => {
                       whileInView={{ opacity: 1, x: 0 }}
                       viewport={{ once: true }}
                       transition={{ delay: index * 0.15 + i * 0.1 }}
-                      className={`flex items-center gap-2 ${
-                        feature.includes('Not for sale') ? 'text-cyan-400' : 'text-gray-300'
-                      }`}
+                      className="flex items-center gap-2 text-gray-300"
                     >
-                      <Star className={`h-4 w-4 flex-shrink-0 ${
-                        feature.includes('Not for sale') ? 'text-cyan-400' : 'text-purple-400'
-                      }`} />
+                      <Star className="h-4 w-4 text-purple-400 flex-shrink-0" />
                       {feature}
                     </motion.li>
                   ))}
