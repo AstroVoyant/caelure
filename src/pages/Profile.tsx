@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import VideoBackground from '@/components/VideoBackground';
@@ -33,6 +33,9 @@ const PublicProfile = () => {
   
   // Tilt effect hook
   const { containerRef, tiltStyle } = useTiltEffect(8);
+  
+  // Audio element ref for video sync
+  const audioElementRef = useRef<HTMLAudioElement | null>(null);
 
   // Custom font loading
   const { fontLoaded, fontFamily: loadedFontFamily } = useCustomFont(
@@ -205,6 +208,7 @@ const PublicProfile = () => {
         videoUrl={profile.video_background_url || undefined}
         imageUrl={profile.image_background_url || undefined}
         muted={shouldMuteVideo}
+        syncWithAudio={audioElementRef.current}
       />
 
       {/* Mini Music Player - Top Left with Autoplay */}
@@ -213,6 +217,7 @@ const PublicProfile = () => {
           audioUrl={audioSource}
           trackName={profile.use_video_audio && !profile.music_url ? "Video Audio" : "♪"}
           autoPlay={true}
+          onAudioRef={(ref) => { audioElementRef.current = ref; }}
         />
       )}
 
