@@ -5,9 +5,10 @@ interface MiniMusicPlayerProps {
   audioUrl?: string;
   trackName?: string;
   autoPlay?: boolean;
+  onAudioRef?: (ref: HTMLAudioElement | null) => void;
 }
 
-const MiniMusicPlayer = ({ audioUrl, trackName = "♪", autoPlay = true }: MiniMusicPlayerProps) => {
+const MiniMusicPlayer = ({ audioUrl, trackName = "♪", autoPlay = true, onAudioRef }: MiniMusicPlayerProps) => {
   const audioRef = useRef<HTMLAudioElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
@@ -16,6 +17,11 @@ const MiniMusicPlayer = ({ audioUrl, trackName = "♪", autoPlay = true }: MiniM
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio || !audioUrl) return;
+    
+    // Expose audio ref to parent for video sync
+    if (onAudioRef) {
+      onAudioRef(audio);
+    }
 
     // Try to autoplay (may be blocked by browser)
     if (autoPlay) {
@@ -43,8 +49,12 @@ const MiniMusicPlayer = ({ audioUrl, trackName = "♪", autoPlay = true }: MiniM
     return () => {
       audio.removeEventListener('play', handlePlay);
       audio.removeEventListener('pause', handlePause);
+      // Clean up ref on unmount
+      if (onAudioRef) {
+        onAudioRef(null);
+      }
     };
-  }, [audioUrl, autoPlay]);
+  }, [audioUrl, autoPlay, onAudioRef]);
 
   // Listen for any user interaction to enable autoplay
   useEffect(() => {
