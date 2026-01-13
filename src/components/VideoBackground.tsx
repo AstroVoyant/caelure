@@ -5,9 +5,10 @@ interface VideoBackgroundProps {
   imageUrl?: string;
   fallbackImage?: string;
   muted?: boolean;
+  syncWithAudio?: HTMLAudioElement | null;
 }
 
-const VideoBackground = ({ videoUrl, imageUrl, fallbackImage, muted = true }: VideoBackgroundProps) => {
+const VideoBackground = ({ videoUrl, imageUrl, fallbackImage, muted = true, syncWithAudio }: VideoBackgroundProps) => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isLoaded, setIsLoaded] = useState(false);
 
@@ -16,6 +17,46 @@ const VideoBackground = ({ videoUrl, imageUrl, fallbackImage, muted = true }: Vi
       videoRef.current.playbackRate = 0.75;
     }
   }, []);
+
+  // Audio-Video sync effect
+  useEffect(() => {
+    if (!syncWithAudio || !videoRef.current) return;
+    
+    const video = videoRef.current;
+    const audio = syncWithAudio;
+    
+    const syncVideoToAudio = () => {
+      // Sync video time with audio time
+      const timeDiff = Math.abs(video.currentTime - audio.currentTime);
+      if (timeDiff > 0.3) {
+        video.currentTime = audio.currentTime;
+      }
+    };
+    
+    const handleAudioPlay = () => {
+      video.play().catch(console.error);
+    };
+    
+    const handleAudioPause = () => {
+      video.pause();
+    };
+    
+    const handleAudioSeeked = () => {
+      video.currentTime = audio.currentTime;
+    };
+    
+    audio.addEventListener('play', handleAudioPlay);
+    audio.addEventListener('pause', handleAudioPause);
+    audio.addEventListener('seeked', handleAudioSeeked);
+    audio.addEventListener('timeupdate', syncVideoToAudio);
+    
+    return () => {
+      audio.removeEventListener('play', handleAudioPlay);
+      audio.removeEventListener('pause', handleAudioPause);
+      audio.removeEventListener('seeked', handleAudioSeeked);
+      audio.removeEventListener('timeupdate', syncVideoToAudio);
+    };
+  }, [syncWithAudio]);
 
   const hasImageBg = imageUrl && !videoUrl;
 

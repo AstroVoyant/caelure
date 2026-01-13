@@ -102,18 +102,33 @@ const MiniMusicPlayer = ({ audioUrl, trackName = "♪", autoPlay = true }: MiniM
     <div className="fixed top-4 left-4 z-50 animate-fade-in">
       <audio ref={audioRef} src={audioUrl} loop preload="auto" />
       
-      <div className="glass-card p-2 flex items-center gap-2 group hover:pr-4 transition-all duration-300">
-        {/* Animated disc */}
+      <div 
+        className="flex items-center gap-2 group hover:pr-4 transition-all duration-300 rounded-2xl"
+        style={{
+          background: 'linear-gradient(135deg, hsl(240 20% 10% / 0.8), hsl(240 20% 8% / 0.9))',
+          backdropFilter: 'blur(20px)',
+          border: '1px solid hsl(240 15% 25% / 0.4)',
+          boxShadow: '0 8px 32px hsl(0 0% 0% / 0.4)',
+          padding: '0.5rem',
+        }}
+      >
+        {/* Animated disc - using inline styles to prevent black square */}
         <button
           onClick={togglePlay}
-          className={`relative h-10 w-10 rounded-full bg-gradient-glow flex items-center justify-center transition-all duration-300 hover:scale-105 ${isPlaying ? 'animate-spin-slow' : ''}`}
-          style={{ animationDuration: '3s' }}
+          className={`relative h-10 w-10 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-105 ${isPlaying ? 'animate-spin-slow' : ''}`}
+          style={{ 
+            background: 'linear-gradient(135deg, hsl(270 80% 60%), hsl(200 100% 60%))',
+            animationDuration: '3s',
+          }}
         >
-          <div className="absolute inset-1 rounded-full bg-background/80 flex items-center justify-center">
+          <div 
+            className="absolute inset-1 rounded-full flex items-center justify-center"
+            style={{ background: 'hsl(240 20% 8% / 0.85)' }}
+          >
             {isPlaying ? (
-              <Pause className="h-4 w-4 text-primary" />
+              <Pause className="h-4 w-4" style={{ color: 'hsl(270 80% 60%)' }} />
             ) : (
-              <Play className="h-4 w-4 text-primary ml-0.5" />
+              <Play className="h-4 w-4 ml-0.5" style={{ color: 'hsl(270 80% 60%)' }} />
             )}
           </div>
         </button>
@@ -125,7 +140,8 @@ const MiniMusicPlayer = ({ audioUrl, trackName = "♪", autoPlay = true }: MiniM
           </span>
           <button
             onClick={toggleMute}
-            className="h-6 w-6 rounded-full bg-secondary/80 flex items-center justify-center hover:bg-secondary transition-colors"
+            className="h-6 w-6 rounded-full flex items-center justify-center transition-colors"
+            style={{ background: 'hsl(240 15% 15% / 0.9)' }}
           >
             {isMuted ? (
               <VolumeX className="h-3 w-3 text-muted-foreground" />
@@ -138,9 +154,18 @@ const MiniMusicPlayer = ({ audioUrl, trackName = "♪", autoPlay = true }: MiniM
         {/* Playing indicator */}
         {isPlaying && !isMuted && (
           <div className="flex items-end gap-0.5 h-4 group-hover:hidden">
-            <div className="w-0.5 bg-primary animate-music-bar-1 rounded-full" />
-            <div className="w-0.5 bg-primary animate-music-bar-2 rounded-full" />
-            <div className="w-0.5 bg-primary animate-music-bar-3 rounded-full" />
+            <div 
+              className="w-0.5 rounded-full animate-music-bar-1" 
+              style={{ background: 'hsl(270 80% 60%)' }}
+            />
+            <div 
+              className="w-0.5 rounded-full animate-music-bar-2" 
+              style={{ background: 'hsl(270 80% 60%)' }}
+            />
+            <div 
+              className="w-0.5 rounded-full animate-music-bar-3" 
+              style={{ background: 'hsl(270 80% 60%)' }}
+            />
           </div>
         )}
       </div>
