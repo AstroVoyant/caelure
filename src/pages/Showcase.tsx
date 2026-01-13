@@ -51,36 +51,31 @@ const sections = [
 // Royalty-free ambient music URL (you can replace with your own)
 const BACKGROUND_MUSIC_URL = 'https://assets.mixkit.co/music/preview/mixkit-tech-house-vibes-130.mp3';
 
-const FloatingElement = ({ children, delay = 0, duration = 3 }: { children: React.ReactNode; delay?: number; duration?: number }) => (
-  <motion.div
-    animate={{
-      y: [0, -20, 0],
-      rotate: [0, 5, -5, 0],
-    }}
-    transition={{
-      duration,
-      repeat: Infinity,
-      delay,
-      ease: "easeInOut"
+// Performance-optimized floating element - uses CSS animation instead of JS
+const FloatingElement = ({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) => (
+  <div 
+    className="animate-float"
+    style={{ 
+      animationDelay: `${delay}s`,
+      willChange: 'transform',
     }}
   >
     {children}
-  </motion.div>
+  </div>
 );
 
-const GlowingOrb = ({ color, size, left, top, delay }: { color: string; size: number; left: string; top: string; delay: number }) => (
-  <motion.div
-    className={`absolute rounded-full blur-3xl opacity-30 ${color}`}
-    style={{ width: size, height: size, left, top }}
-    animate={{
-      scale: [1, 1.3, 1],
-      opacity: [0.2, 0.4, 0.2],
-    }}
-    transition={{
-      duration: 4,
-      repeat: Infinity,
-      delay,
-      ease: "easeInOut"
+// Static orbs - no animation for better performance
+const GlowingOrb = ({ color, size, left, top }: { color: string; size: number; left: string; top: string }) => (
+  <div
+    className={`absolute rounded-full ${color}`}
+    style={{ 
+      width: size, 
+      height: size, 
+      left, 
+      top,
+      filter: 'blur(80px)',
+      opacity: 0.25,
+      willChange: 'auto',
     }}
   />
 );
@@ -98,7 +93,6 @@ const Showcase = () => {
   
   const containerRef = useRef<HTMLDivElement>(null);
   const sectionRefs = useRef<(HTMLElement | null)[]>([]);
-  const scrollIntervalRef = useRef<NodeJS.Timeout | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   
   const { scrollYProgress } = useScroll({ container: containerRef });
@@ -125,48 +119,57 @@ const Showcase = () => {
     }
   }, [volume, isMuted]);
 
-  // Smooth continuous scroll like a video
+  // Smooth continuous scroll using requestAnimationFrame for better performance
   const startContinuousScroll = useCallback(() => {
-    if (scrollIntervalRef.current) {
-      clearInterval(scrollIntervalRef.current);
-    }
+    let animationFrameId: number;
+    let lastTime = performance.now();
     
-    scrollIntervalRef.current = setInterval(() => {
-      if (containerRef.current && isPlaying) {
-        const container = containerRef.current;
-        const maxScroll = container.scrollHeight - container.clientHeight;
-        const currentScroll = container.scrollTop;
-        
-        if (currentScroll >= maxScroll - 5) {
-          // Reached the end, loop back to start
-          container.scrollTo({ top: 0, behavior: 'auto' });
-        } else {
-          // Smooth continuous scroll - 1px per frame for video-like effect
-          container.scrollTop += 1.5;
-        }
+    const scroll = (currentTime: number) => {
+      if (!containerRef.current || !isPlaying) return;
+      
+      const deltaTime = currentTime - lastTime;
+      lastTime = currentTime;
+      
+      const container = containerRef.current;
+      const maxScroll = container.scrollHeight - container.clientHeight;
+      const currentScroll = container.scrollTop;
+      
+      if (currentScroll >= maxScroll - 5) {
+        // Reached the end, loop back to start
+        container.scrollTop = 0;
+      } else {
+        // Smooth continuous scroll - speed adjusted for 60fps (~0.09px per ms = 1.5px per 16ms)
+        container.scrollTop += (deltaTime * 0.09);
       }
-    }, 16); // ~60fps
+      
+      animationFrameId = requestAnimationFrame(scroll);
+    };
+    
+    animationFrameId = requestAnimationFrame(scroll);
+    
+    return () => {
+      if (animationFrameId) {
+        cancelAnimationFrame(animationFrameId);
+      }
+    };
   }, [isPlaying]);
 
   useEffect(() => {
+    let cleanup: (() => void) | undefined;
+    
     if (isPlaying) {
-      startContinuousScroll();
+      cleanup = startContinuousScroll();
       if (audioRef.current) {
         audioRef.current.play().catch(console.error);
       }
     } else {
-      if (scrollIntervalRef.current) {
-        clearInterval(scrollIntervalRef.current);
-      }
       if (audioRef.current) {
         audioRef.current.pause();
       }
     }
     
     return () => {
-      if (scrollIntervalRef.current) {
-        clearInterval(scrollIntervalRef.current);
-      }
+      if (cleanup) cleanup();
     };
   }, [isPlaying, startContinuousScroll]);
 
@@ -280,7 +283,10 @@ const Showcase = () => {
     <div 
       ref={containerRef}
       className="h-screen bg-black text-white overflow-y-auto overflow-x-hidden"
-      style={{ scrollBehavior: 'auto' }}
+      style={{ 
+        scrollBehavior: 'auto',
+        contain: 'layout style paint',
+      }}
     >
       {/* Progress Bar */}
       <motion.div
@@ -430,15 +436,15 @@ const Showcase = () => {
         )}
       </AnimatePresence>
 
-      {/* Animated background */}
-      <div className="fixed inset-0 pointer-events-none overflow-hidden">
-        <GlowingOrb color="bg-purple-600" size={400} left="10%" top="10%" delay={0} />
-        <GlowingOrb color="bg-cyan-600" size={300} left="70%" top="20%" delay={1} />
-        <GlowingOrb color="bg-pink-600" size={350} left="50%" top="60%" delay={2} />
-        <GlowingOrb color="bg-amber-600" size={280} left="20%" top="70%" delay={1.5} />
-        <GlowingOrb color="bg-blue-600" size={320} left="80%" top="80%" delay={0.5} />
+      {/* Optimized background - static elements for performance */}
+      <div className="fixed inset-0 pointer-events-none overflow-hidden" style={{ willChange: 'auto' }}>
+        <GlowingOrb color="bg-purple-600" size={400} left="10%" top="10%" />
+        <GlowingOrb color="bg-cyan-600" size={300} left="70%" top="20%" />
+        <GlowingOrb color="bg-pink-600" size={350} left="50%" top="60%" />
+        <GlowingOrb color="bg-amber-600" size={280} left="20%" top="70%" />
+        <GlowingOrb color="bg-blue-600" size={320} left="80%" top="80%" />
         
-        {/* Grid pattern */}
+        {/* Grid pattern - static */}
         <div 
           className="absolute inset-0 opacity-10"
           style={{
@@ -448,14 +454,12 @@ const Showcase = () => {
           }}
         />
         
-        {/* Scanline effect */}
-        <motion.div
-          className="absolute inset-0 pointer-events-none"
+        {/* Removed scanline animation for better performance */}
+        <div 
+          className="absolute inset-0 pointer-events-none opacity-5"
           style={{
-            background: 'repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.1) 2px, rgba(0,0,0,0.1) 4px)',
+            background: 'repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.15) 2px, rgba(0,0,0,0.15) 4px)',
           }}
-          animate={{ y: [0, 4] }}
-          transition={{ duration: 0.1, repeat: Infinity, ease: 'linear' }}
         />
       </div>
 
