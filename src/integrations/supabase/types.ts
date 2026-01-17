@@ -44,6 +44,39 @@ export type Database = {
         }
         Relationships: []
       }
+      bans: {
+        Row: {
+          ban_type: string
+          banned_at: string
+          banned_by: string | null
+          expires_at: string | null
+          id: string
+          is_active: boolean
+          reason: string | null
+          value: string
+        }
+        Insert: {
+          ban_type: string
+          banned_at?: string
+          banned_by?: string | null
+          expires_at?: string | null
+          id?: string
+          is_active?: boolean
+          reason?: string | null
+          value: string
+        }
+        Update: {
+          ban_type?: string
+          banned_at?: string
+          banned_by?: string | null
+          expires_at?: string | null
+          id?: string
+          is_active?: boolean
+          reason?: string | null
+          value?: string
+        }
+        Relationships: []
+      }
       link_clicks: {
         Row: {
           clicked_at: string
@@ -114,6 +147,42 @@ export type Database = {
           },
         ]
       }
+      music_library: {
+        Row: {
+          artist: string | null
+          created_at: string
+          duration_seconds: number | null
+          genre: string | null
+          id: string
+          is_public: boolean
+          name: string
+          uploaded_by: string | null
+          url: string
+        }
+        Insert: {
+          artist?: string | null
+          created_at?: string
+          duration_seconds?: number | null
+          genre?: string | null
+          id?: string
+          is_public?: boolean
+          name: string
+          uploaded_by?: string | null
+          url: string
+        }
+        Update: {
+          artist?: string | null
+          created_at?: string
+          duration_seconds?: number | null
+          genre?: string | null
+          id?: string
+          is_public?: boolean
+          name?: string
+          uploaded_by?: string | null
+          url?: string
+        }
+        Relationships: []
+      }
       profile_badges: {
         Row: {
           awarded_at: string
@@ -158,6 +227,7 @@ export type Database = {
           avatar_decoration: string | null
           bio_font_color: string | null
           created_at: string
+          creator_name: string | null
           custom_font_url: string | null
           custom_gradient: string | null
           description: string | null
@@ -165,6 +235,7 @@ export type Database = {
           font_family: string | null
           id: string
           image_background_url: string | null
+          is_public: boolean | null
           link_card_style: string | null
           music_url: string | null
           name: string
@@ -181,6 +252,7 @@ export type Database = {
           avatar_decoration?: string | null
           bio_font_color?: string | null
           created_at?: string
+          creator_name?: string | null
           custom_font_url?: string | null
           custom_gradient?: string | null
           description?: string | null
@@ -188,6 +260,7 @@ export type Database = {
           font_family?: string | null
           id?: string
           image_background_url?: string | null
+          is_public?: boolean | null
           link_card_style?: string | null
           music_url?: string | null
           name: string
@@ -204,6 +277,7 @@ export type Database = {
           avatar_decoration?: string | null
           bio_font_color?: string | null
           created_at?: string
+          creator_name?: string | null
           custom_font_url?: string | null
           custom_gradient?: string | null
           description?: string | null
@@ -211,6 +285,7 @@ export type Database = {
           font_family?: string | null
           id?: string
           image_background_url?: string | null
+          is_public?: boolean | null
           link_card_style?: string | null
           music_url?: string | null
           name?: string
@@ -282,12 +357,16 @@ export type Database = {
           greeting_message: string | null
           id: string
           image_background_url: string | null
+          is_suspended: boolean | null
           is_template_public: boolean | null
           link_card_style: string | null
           music_url: string | null
           name_decoration: string | null
           onboarding_completed: boolean | null
           page_effect: string | null
+          suspended_at: string | null
+          suspended_by: string | null
+          suspension_reason: string | null
           theme: Database["public"]["Enums"]["link_theme"]
           tier: Database["public"]["Enums"]["user_tier"]
           updated_at: string
@@ -312,12 +391,16 @@ export type Database = {
           greeting_message?: string | null
           id?: string
           image_background_url?: string | null
+          is_suspended?: boolean | null
           is_template_public?: boolean | null
           link_card_style?: string | null
           music_url?: string | null
           name_decoration?: string | null
           onboarding_completed?: boolean | null
           page_effect?: string | null
+          suspended_at?: string | null
+          suspended_by?: string | null
+          suspension_reason?: string | null
           theme?: Database["public"]["Enums"]["link_theme"]
           tier?: Database["public"]["Enums"]["user_tier"]
           updated_at?: string
@@ -342,12 +425,16 @@ export type Database = {
           greeting_message?: string | null
           id?: string
           image_background_url?: string | null
+          is_suspended?: boolean | null
           is_template_public?: boolean | null
           link_card_style?: string | null
           music_url?: string | null
           name_decoration?: string | null
           onboarding_completed?: boolean | null
           page_effect?: string | null
+          suspended_at?: string | null
+          suspended_by?: string | null
+          suspension_reason?: string | null
           theme?: Database["public"]["Enums"]["link_theme"]
           tier?: Database["public"]["Enums"]["user_tier"]
           updated_at?: string

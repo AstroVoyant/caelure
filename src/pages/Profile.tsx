@@ -13,6 +13,7 @@ import ViewerCount from '@/components/ViewerCount';
 import ReportButton from '@/components/ReportButton';
 import PageLoadingAnimation from '@/components/PageLoadingAnimation';
 import GreetingOverlay from '@/components/GreetingOverlay';
+import SuspendedPage from '@/components/SuspendedPage';
 import { Button } from '@/components/ui/button';
 import { useGeoLocation } from '@/hooks/useGeoLocation';
 import { useCustomFont } from '@/hooks/useCustomFont';
@@ -197,6 +198,11 @@ const PublicProfile = () => {
   const customFontStyle = fontFamilySetting === 'custom' && fontLoaded && loadedFontFamily
     ? { fontFamily: `"${loadedFontFamily}", sans-serif` }
     : {};
+
+  // Show suspended page if profile is suspended
+  if ((profile as any).is_suspended) {
+    return <SuspendedPage reason={(profile as any).suspension_reason} />;
+  }
 
   return (
     <div 

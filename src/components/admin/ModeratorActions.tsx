@@ -6,6 +6,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, Di
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
+import { Input } from '@/components/ui/input';
 import { toast } from '@/hooks/use-toast';
 import { Shield, Ban, Eye, AlertTriangle, MessageSquare, Loader2, ShieldAlert } from 'lucide-react';
 
@@ -20,6 +21,8 @@ const actionTypes = [
   { value: 'warn', label: 'Send Warning', icon: AlertTriangle, color: 'text-yellow-500' },
   { value: 'suspend', label: 'Suspend Page', icon: Ban, color: 'text-red-500' },
   { value: 'unsuspend', label: 'Unsuspend Page', icon: Eye, color: 'text-green-500' },
+  { value: 'email_ban', label: 'Ban Email', icon: Ban, color: 'text-red-600' },
+  { value: 'ip_ban', label: 'Ban IP Address', icon: Ban, color: 'text-red-700' },
   { value: 'note', label: 'Add Note', icon: MessageSquare, color: 'text-blue-500' },
 ];
 
@@ -28,6 +31,7 @@ const ModeratorActions = ({ profileId, profileName, profileUserId, onActionCompl
   const [dialogOpen, setDialogOpen] = useState(false);
   const [actionType, setActionType] = useState<string>('');
   const [reason, setReason] = useState('');
+  const [banValue, setBanValue] = useState('');
   const [loading, setLoading] = useState(false);
   const [isTargetOwner, setIsTargetOwner] = useState(false);
   const [checkingRole, setCheckingRole] = useState(false);
@@ -90,17 +94,47 @@ const ModeratorActions = ({ profileId, profileName, profileUserId, onActionCompl
 
       // Perform the action if needed
       if (actionType === 'suspend') {
-        // Mark profile as suspended by updating a field (you might want to add a 'suspended' column)
         await supabase
           .from('profiles')
-          .update({ bio: '[SUSPENDED] ' + (await getProfileBio(profileId)) })
+          .update({ 
+            is_suspended: true, 
+            suspended_at: new Date().toISOString(),
+            suspended_by: user.id,
+            suspension_reason: reason 
+          })
           .eq('id', profileId);
       } else if (actionType === 'unsuspend') {
-        const bio = await getProfileBio(profileId);
         await supabase
           .from('profiles')
-          .update({ bio: bio?.replace('[SUSPENDED] ', '') || '' })
+          .update({ 
+            is_suspended: false, 
+            suspended_at: null,
+            suspended_by: null,
+            suspension_reason: null 
+          })
           .eq('id', profileId);
+      } else if (actionType === 'email_ban' && banValue) {
+        const { error: banError } = await supabase
+          .from('bans')
+          .insert({
+            ban_type: 'email',
+            value: banValue.toLowerCase(),
+            reason,
+            banned_by: user.id,
+            is_active: true,
+          });
+        if (banError && banError.code !== '23505') throw banError;
+      } else if (actionType === 'ip_ban' && banValue) {
+        const { error: banError } = await supabase
+          .from('bans')
+          .insert({
+            ban_type: 'ip',
+            value: banValue,
+            reason,
+            banned_by: user.id,
+            is_active: true,
+          });
+        if (banError && banError.code !== '23505') throw banError;
       }
 
       toast({
@@ -186,6 +220,18 @@ const ModeratorActions = ({ profileId, profileName, profileUserId, onActionCompl
                   </SelectContent>
                 </Select>
               </div>
+
+              {(actionType === 'email_ban' || actionType === 'ip_ban') && (
+                <div className="space-y-2">
+                  <Label>{actionType === 'email_ban' ? 'Email Address to Ban' : 'IP Address to Ban'}</Label>
+                  <Input
+                    value={banValue}
+                    onChange={(e) => setBanValue(e.target.value)}
+                    placeholder={actionType === 'email_ban' ? 'user@example.com' : '192.168.1.1'}
+                    className="bg-secondary"
+                  />
+                </div>
+              )}
 
               <div className="space-y-2">
                 <Label>Reason / Notes</Label>
