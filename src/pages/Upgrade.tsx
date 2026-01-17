@@ -12,6 +12,7 @@ const tiers = [
     id: 'free',
     name: 'Free',
     price: '$0',
+    priceINR: '₹0',
     period: 'forever',
     description: 'Get started with VoidLinks',
     icon: Sparkles,
@@ -37,6 +38,7 @@ const tiers = [
     id: 'premium',
     name: 'Premium',
     price: '$4.99',
+    priceINR: '₹1,000',
     period: '/month',
     description: 'For creators who want more',
     icon: Gem,
@@ -63,6 +65,7 @@ const tiers = [
     id: 'premium_plus',
     name: 'Premium Plus',
     price: '$9.99',
+    priceINR: '₹1,800',
     period: '/month',
     description: 'For power users & influencers',
     icon: Crown,
@@ -179,6 +182,11 @@ const Upgrade = () => {
                   <div className="mt-4">
                     <span className="text-4xl font-bold text-foreground">{tier.price}</span>
                     <span className="text-muted-foreground">{tier.period}</span>
+                    {tier.priceINR && tier.priceINR !== '₹0' && (
+                      <div className="text-sm text-muted-foreground mt-1">
+                        or {tier.priceINR}{tier.period}
+                      </div>
+                    )}
                   </div>
                 </CardHeader>
 
