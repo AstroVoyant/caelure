@@ -7,7 +7,7 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Switch } from '@/components/ui/switch';
 import { toast } from '@/hooks/use-toast';
-import { Copy, Download, Upload, Trash2, Share2, Loader2 } from 'lucide-react';
+import { Copy, Download, Upload, Trash2, Share2, Loader2, Globe, Lock } from 'lucide-react';
 
 interface TemplateManagerProps {
   profile: Profile;
@@ -121,6 +121,8 @@ const TemplateManager = ({ profile, onApplyTemplate }: TemplateManagerProps) => 
   const [saving, setSaving] = useState(false);
   const [templateName, setTemplateName] = useState('');
   const [templateDescription, setTemplateDescription] = useState('');
+  const [isPublic, setIsPublic] = useState(false);
+  const [creatorName, setCreatorName] = useState(profile.display_name || '');
   const [activeTab, setActiveTab] = useState<'presets' | 'my' | 'browse'>('presets');
 
   useEffect(() => {
@@ -151,6 +153,7 @@ const TemplateManager = ({ profile, onApplyTemplate }: TemplateManagerProps) => 
         .from('profile_templates')
         .select('*')
         .neq('profile_id', profile.id)
+        .eq('is_public', true)
         .order('uses_count', { ascending: false })
         .limit(20);
 
@@ -185,6 +188,8 @@ const TemplateManager = ({ profile, onApplyTemplate }: TemplateManagerProps) => 
           image_background_url: profile.image_background_url,
           music_url: profile.music_url,
           use_video_audio: profile.use_video_audio,
+          is_public: isPublic,
+          creator_name: isPublic ? creatorName : null,
         });
 
       if (error) throw error;
@@ -192,7 +197,9 @@ const TemplateManager = ({ profile, onApplyTemplate }: TemplateManagerProps) => 
       toast({ title: 'Template saved!' });
       setTemplateName('');
       setTemplateDescription('');
+      setIsPublic(false);
       fetchTemplates();
+      if (isPublic) fetchPublicTemplates();
     } catch (error) {
       console.error('Error saving template:', error);
       toast({ title: 'Failed to save template', variant: 'destructive' });
@@ -243,6 +250,26 @@ const TemplateManager = ({ profile, onApplyTemplate }: TemplateManagerProps) => 
     }
   };
 
+  const toggleTemplateVisibility = async (templateId: string, currentlyPublic: boolean) => {
+    try {
+      const { error } = await supabase
+        .from('profile_templates')
+        .update({ is_public: !currentlyPublic })
+        .eq('id', templateId);
+
+      if (error) throw error;
+
+      setTemplates(templates.map(t => 
+        t.id === templateId ? { ...t, is_public: !currentlyPublic } as ProfileTemplate : t
+      ));
+      toast({ title: currentlyPublic ? 'Template is now private' : 'Template is now public!' });
+      fetchPublicTemplates();
+    } catch (error) {
+      console.error('Error toggling template visibility:', error);
+      toast({ title: 'Failed to update template', variant: 'destructive' });
+    }
+  };
+
   const TemplateCard = ({ template, isOwn = false }: { template: ProfileTemplate; isOwn?: boolean }) => (
     <div className="glass-card p-4 space-y-3">
       <div className="flex items-start justify-between">
@@ -251,13 +278,31 @@ const TemplateManager = ({ profile, onApplyTemplate }: TemplateManagerProps) => 
           {template.description && (
             <p className="text-sm text-muted-foreground mt-1">{template.description}</p>
           )}
+          {!isOwn && (template as any).creator_name && (
+            <p className="text-xs text-muted-foreground mt-1">by {(template as any).creator_name}</p>
+          )}
         </div>
-        {!isOwn && (
-          <span className="text-xs text-muted-foreground flex items-center gap-1">
-            <Download className="h-3 w-3" />
-            {template.uses_count}
-          </span>
-        )}
+        <div className="flex items-center gap-2">
+          {isOwn && (
+            <button
+              onClick={() => toggleTemplateVisibility(template.id, (template as any).is_public || false)}
+              className={`p-1.5 rounded-full transition-colors ${
+                (template as any).is_public 
+                  ? 'bg-green-500/20 text-green-500' 
+                  : 'bg-secondary text-muted-foreground'
+              }`}
+              title={(template as any).is_public ? 'Public - click to make private' : 'Private - click to share publicly'}
+            >
+              {(template as any).is_public ? <Globe className="h-3.5 w-3.5" /> : <Lock className="h-3.5 w-3.5" />}
+            </button>
+          )}
+          {!isOwn && (
+            <span className="text-xs text-muted-foreground flex items-center gap-1">
+              <Download className="h-3 w-3" />
+              {template.uses_count}
+            </span>
+          )}
+        </div>
       </div>
 
       <div className="flex flex-wrap gap-2 text-xs">
@@ -320,9 +365,34 @@ const TemplateManager = ({ profile, onApplyTemplate }: TemplateManagerProps) => 
           </div>
         </div>
 
+        {/* Share publicly toggle */}
+        <div className="flex items-center justify-between p-4 bg-secondary/50 rounded-lg">
+          <div>
+            <Label className="text-foreground">Share publicly</Label>
+            <p className="text-sm text-muted-foreground">Allow others to discover and use this template</p>
+          </div>
+          <Switch
+            checked={isPublic}
+            onCheckedChange={setIsPublic}
+          />
+        </div>
+
+        {/* Creator name (shown when public) */}
+        {isPublic && (
+          <div className="space-y-2">
+            <Label>Creator Name (shown to others)</Label>
+            <Input
+              value={creatorName}
+              onChange={(e) => setCreatorName(e.target.value)}
+              placeholder="Your name or username"
+              className="bg-secondary"
+            />
+          </div>
+        )}
+
         <Button onClick={saveAsTemplate} disabled={saving} className="bg-gradient-glow">
           {saving ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <Share2 className="h-4 w-4 mr-2" />}
-          Save as Template
+          {isPublic ? 'Save & Share Template' : 'Save as Template'}
         </Button>
       </div>
 
