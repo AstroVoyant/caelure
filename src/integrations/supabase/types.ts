@@ -77,6 +77,45 @@ export type Database = {
         }
         Relationships: []
       }
+      battle_votes: {
+        Row: {
+          battle_id: string
+          created_at: string
+          id: string
+          voted_for: string
+          voter_identifier: string
+        }
+        Insert: {
+          battle_id: string
+          created_at?: string
+          id?: string
+          voted_for: string
+          voter_identifier: string
+        }
+        Update: {
+          battle_id?: string
+          created_at?: string
+          id?: string
+          voted_for?: string
+          voter_identifier?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "battle_votes_battle_id_fkey"
+            columns: ["battle_id"]
+            isOneToOne: false
+            referencedRelation: "profile_battles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "battle_votes_voted_for_fkey"
+            columns: ["voted_for"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       link_clicks: {
         Row: {
           clicked_at: string
@@ -222,6 +261,64 @@ export type Database = {
           },
         ]
       }
+      profile_battles: {
+        Row: {
+          created_at: string
+          ends_at: string
+          id: string
+          profile_a_id: string
+          profile_b_id: string
+          status: string
+          votes_a: number
+          votes_b: number
+          winner_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          ends_at?: string
+          id?: string
+          profile_a_id: string
+          profile_b_id: string
+          status?: string
+          votes_a?: number
+          votes_b?: number
+          winner_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          ends_at?: string
+          id?: string
+          profile_a_id?: string
+          profile_b_id?: string
+          status?: string
+          votes_a?: number
+          votes_b?: number
+          winner_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "profile_battles_profile_a_id_fkey"
+            columns: ["profile_a_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "profile_battles_profile_b_id_fkey"
+            columns: ["profile_b_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "profile_battles_winner_id_fkey"
+            columns: ["winner_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profile_templates: {
         Row: {
           avatar_decoration: string | null
@@ -344,6 +441,9 @@ export type Database = {
         Row: {
           avatar_decoration: string | null
           avatar_url: string | null
+          battle_losses: number | null
+          battle_rating: number | null
+          battle_wins: number | null
           bio: string | null
           bio_font_color: string | null
           created_at: string
@@ -378,6 +478,9 @@ export type Database = {
         Insert: {
           avatar_decoration?: string | null
           avatar_url?: string | null
+          battle_losses?: number | null
+          battle_rating?: number | null
+          battle_wins?: number | null
           bio?: string | null
           bio_font_color?: string | null
           created_at?: string
@@ -412,6 +515,9 @@ export type Database = {
         Update: {
           avatar_decoration?: string | null
           avatar_url?: string | null
+          battle_losses?: number | null
+          battle_rating?: number | null
+          battle_wins?: number | null
           bio?: string | null
           bio_font_color?: string | null
           created_at?: string

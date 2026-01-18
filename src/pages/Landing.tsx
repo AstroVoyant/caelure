@@ -3,7 +3,7 @@ import { Button } from '@/components/ui/button';
 import VoidLogo from '@/components/VoidLogo';
 import { 
   ArrowRight, Sparkles, Palette, BarChart3, Music, Video, Link as LinkIcon,
-  Crown, Gem, Shield, Award, Zap, Type, Lock, Eye
+  Crown, Gem, Shield, Award, Zap, Type, Lock, Eye, Swords
 } from 'lucide-react';
 
 const Landing = () => {
@@ -14,6 +14,12 @@ const Landing = () => {
         <nav className="max-w-6xl mx-auto flex items-center justify-between">
           <VoidLogo />
           <div className="flex items-center gap-4">
+            <Link to="/battles">
+              <Button variant="ghost" className="text-accent hover:text-accent/80 gap-1">
+                <Swords className="h-4 w-4" />
+                Battles
+              </Button>
+            </Link>
             <Link to="/upgrade">
               <Button variant="ghost" className="text-primary hover:text-primary/80 gap-1">
                 <Crown className="h-4 w-4" />
@@ -118,6 +124,13 @@ const Landing = () => {
             description="Animate your name and avatar with glitch, sparkle, fire, rainbow effects."
             delay="0.8s"
             badge="NEW"
+          />
+          <FeatureCard
+            icon={<Swords className="h-6 w-6" />}
+            title="Profile Battles"
+            description="Compete with other creators in 24-hour voting battles. Climb the leaderboard!"
+            delay="0.85s"
+            badge="HOT"
           />
           <FeatureCard
             icon={<Type className="h-6 w-6" />}

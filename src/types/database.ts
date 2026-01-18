@@ -67,8 +67,30 @@ export interface ProfileTemplate {
   music_url: string | null;
   use_video_audio: boolean;
   uses_count: number;
+  is_public: boolean;
+  creator_name: string | null;
   created_at: string;
   updated_at: string;
+}
+
+export interface ProfileBattle {
+  id: string;
+  profile_a_id: string;
+  profile_b_id: string;
+  votes_a: number;
+  votes_b: number;
+  status: string;
+  created_at: string;
+  ends_at: string;
+  winner_id: string | null;
+}
+
+export interface BattleVote {
+  id: string;
+  battle_id: string;
+  voter_identifier: string;
+  voted_for: string;
+  created_at: string;
 }
 
 export interface SocialLink {

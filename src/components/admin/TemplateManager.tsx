@@ -260,7 +260,7 @@ const TemplateManager = ({ profile, onApplyTemplate }: TemplateManagerProps) => 
       if (error) throw error;
 
       setTemplates(templates.map(t => 
-        t.id === templateId ? { ...t, is_public: !currentlyPublic } as ProfileTemplate : t
+        t.id === templateId ? { ...t, is_public: !currentlyPublic } : t
       ));
       toast({ title: currentlyPublic ? 'Template is now private' : 'Template is now public!' });
       fetchPublicTemplates();
@@ -278,22 +278,22 @@ const TemplateManager = ({ profile, onApplyTemplate }: TemplateManagerProps) => 
           {template.description && (
             <p className="text-sm text-muted-foreground mt-1">{template.description}</p>
           )}
-          {!isOwn && (template as any).creator_name && (
-            <p className="text-xs text-muted-foreground mt-1">by {(template as any).creator_name}</p>
+          {!isOwn && template.creator_name && (
+            <p className="text-xs text-muted-foreground mt-1">by {template.creator_name}</p>
           )}
         </div>
         <div className="flex items-center gap-2">
           {isOwn && (
             <button
-              onClick={() => toggleTemplateVisibility(template.id, (template as any).is_public || false)}
+              onClick={() => toggleTemplateVisibility(template.id, template.is_public || false)}
               className={`p-1.5 rounded-full transition-colors ${
-                (template as any).is_public 
+                template.is_public 
                   ? 'bg-green-500/20 text-green-500' 
                   : 'bg-secondary text-muted-foreground'
               }`}
-              title={(template as any).is_public ? 'Public - click to make private' : 'Private - click to share publicly'}
+              title={template.is_public ? 'Public - click to make private' : 'Private - click to share publicly'}
             >
-              {(template as any).is_public ? <Globe className="h-3.5 w-3.5" /> : <Lock className="h-3.5 w-3.5" />}
+              {template.is_public ? <Globe className="h-3.5 w-3.5" /> : <Lock className="h-3.5 w-3.5" />}
             </button>
           )}
           {!isOwn && (
