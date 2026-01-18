@@ -1,11 +1,14 @@
 import { useState, useRef } from 'react';
 import { Profile } from '@/types/database';
 import { useMediaUpload } from '@/hooks/useMediaUpload';
+import { useAuth } from '@/contexts/AuthContext';
+import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { Switch } from '@/components/ui/switch';
-import { Upload, X, Play, Pause, Loader2, Music, Link, Image, Video } from 'lucide-react';
+import { Checkbox } from '@/components/ui/checkbox';
+import { Upload, X, Play, Pause, Loader2, Music, Link, Image, Video, FileCheck } from 'lucide-react';
 import { toast } from '@/hooks/use-toast';
 
 interface MediaUploaderProps {
@@ -14,6 +17,7 @@ interface MediaUploaderProps {
 }
 
 const MediaUploader = ({ profile, onUpdateProfile }: MediaUploaderProps) => {
+  const { user } = useAuth();
   const { uploadFile, uploading } = useMediaUpload();
   
   // Avatar
@@ -36,6 +40,9 @@ const MediaUploader = ({ profile, onUpdateProfile }: MediaUploaderProps) => {
   const [musicUrl, setMusicUrl] = useState(profile.music_url || '');
   const audioRef = useRef<HTMLAudioElement>(null);
   const [isMusicPlaying, setIsMusicPlaying] = useState(false);
+  
+  // Copyright confirmation
+  const [copyrightConfirmed, setCopyrightConfirmed] = useState(false);
 
   const handleFileSelect = (
     e: React.ChangeEvent<HTMLInputElement>,
@@ -80,13 +87,34 @@ const MediaUploader = ({ profile, onUpdateProfile }: MediaUploaderProps) => {
   };
 
   const handleSaveMusic = async () => {
-    if (!musicFile) return;
+    if (!musicFile || !user) return;
+    
+    if (!copyrightConfirmed) {
+      toast({ 
+        title: 'Copyright confirmation required', 
+        description: 'Please confirm you have the rights to use this music',
+        variant: 'destructive' 
+      });
+      return;
+    }
+    
     const url = await uploadFile(musicFile, 'music');
     if (url) {
+      // Log copyright confirmation
+      await supabase.from('copyright_confirmations').insert({
+        user_id: user.id,
+        profile_id: profile.id,
+        music_url: url,
+        file_name: musicFile.name,
+        user_agent: navigator.userAgent,
+      });
+      
       onUpdateProfile({ music_url: url });
       setMusicPreview(null);
       setMusicFile(null);
       setMusicUrl(url);
+      setCopyrightConfirmed(false);
+      toast({ title: 'Music uploaded with copyright confirmation logged' });
     }
   };
 
@@ -415,30 +443,67 @@ const MediaUploader = ({ profile, onUpdateProfile }: MediaUploaderProps) => {
             </div>
           )}
           
-          <div className="flex items-center gap-4">
-            <Label htmlFor="music" className="cursor-pointer">
-              <div className="inline-flex items-center gap-2 px-4 py-2 bg-secondary rounded-lg hover:bg-secondary/80 transition-colors">
-                <Music className="h-4 w-4" />
-                Upload Audio
-              </div>
-            </Label>
-            <input
-              id="music"
-              type="file"
-              accept="audio/*"
-              onChange={(e) => handleFileSelect(e, setMusicPreview, setMusicFile)}
-              className="hidden"
-            />
+          <div className="space-y-4">
+            <div className="flex items-center gap-4">
+              <Label htmlFor="music" className="cursor-pointer">
+                <div className="inline-flex items-center gap-2 px-4 py-2 bg-secondary rounded-lg hover:bg-secondary/80 transition-colors">
+                  <Music className="h-4 w-4" />
+                  Upload Audio
+                </div>
+              </Label>
+              <input
+                id="music"
+                type="file"
+                accept="audio/*"
+                onChange={(e) => {
+                  handleFileSelect(e, setMusicPreview, setMusicFile);
+                  setCopyrightConfirmed(false);
+                }}
+                className="hidden"
+              />
+            </div>
             
             {musicPreview && (
-              <>
-                <Button onClick={handleSaveMusic} disabled={uploading} className="bg-gradient-glow">
-                  {uploading ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Save'}
-                </Button>
-                <Button variant="ghost" onClick={() => clearPreview(setMusicPreview, setMusicFile)}>
-                  Cancel
-                </Button>
-              </>
+              <div className="space-y-4">
+                {/* Copyright Confirmation Checkbox */}
+                <div className="flex items-start gap-3 p-4 bg-amber-500/10 border border-amber-500/30 rounded-lg">
+                  <Checkbox
+                    id="copyright-confirm"
+                    checked={copyrightConfirmed}
+                    onCheckedChange={(checked) => setCopyrightConfirmed(checked as boolean)}
+                    className="mt-0.5"
+                  />
+                  <div className="flex-1">
+                    <Label 
+                      htmlFor="copyright-confirm" 
+                      className="text-sm font-medium text-foreground cursor-pointer flex items-center gap-2"
+                    >
+                      <FileCheck className="h-4 w-4 text-amber-500" />
+                      I confirm I own the rights to this music
+                    </Label>
+                    <p className="text-xs text-muted-foreground mt-1">
+                      By checking this box, you confirm that you own or have obtained the necessary licenses 
+                      to use this audio file. This confirmation will be logged for legal compliance.
+                    </p>
+                  </div>
+                </div>
+                
+                <div className="flex items-center gap-2">
+                  <Button 
+                    onClick={handleSaveMusic} 
+                    disabled={uploading || !copyrightConfirmed} 
+                    className="bg-gradient-glow"
+                  >
+                    {uploading ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Save'}
+                  </Button>
+                  <Button variant="ghost" onClick={() => {
+                    clearPreview(setMusicPreview, setMusicFile);
+                    setCopyrightConfirmed(false);
+                  }}>
+                    Cancel
+                  </Button>
+                </div>
+              </div>
             )}
             
             {profile.music_url && !musicPreview && (

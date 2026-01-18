@@ -308,7 +308,7 @@ const PublicProfile = () => {
 
           {/* Report button */}
           <div className="mt-4 text-center">
-            <ReportButton profileId={profile.id} />
+            <ReportButton profileId={profile.id} musicUrl={profile.music_url} />
           </div>
         </div>
       </main>
