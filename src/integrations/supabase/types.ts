@@ -116,6 +116,110 @@ export type Database = {
           },
         ]
       }
+      copyright_confirmations: {
+        Row: {
+          confirmed_at: string
+          file_name: string | null
+          id: string
+          ip_address: string | null
+          music_url: string
+          profile_id: string | null
+          user_agent: string | null
+          user_id: string
+        }
+        Insert: {
+          confirmed_at?: string
+          file_name?: string | null
+          id?: string
+          ip_address?: string | null
+          music_url: string
+          profile_id?: string | null
+          user_agent?: string | null
+          user_id: string
+        }
+        Update: {
+          confirmed_at?: string
+          file_name?: string | null
+          id?: string
+          ip_address?: string | null
+          music_url?: string
+          profile_id?: string | null
+          user_agent?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "copyright_confirmations_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      copyright_takedowns: {
+        Row: {
+          claimant_email: string
+          claimant_name: string
+          created_at: string
+          description: string | null
+          id: string
+          music_url: string
+          original_work_url: string | null
+          profile_id: string | null
+          report_id: string | null
+          resolution_notes: string | null
+          resolved_at: string | null
+          resolved_by: string | null
+          status: string
+        }
+        Insert: {
+          claimant_email: string
+          claimant_name: string
+          created_at?: string
+          description?: string | null
+          id?: string
+          music_url: string
+          original_work_url?: string | null
+          profile_id?: string | null
+          report_id?: string | null
+          resolution_notes?: string | null
+          resolved_at?: string | null
+          resolved_by?: string | null
+          status?: string
+        }
+        Update: {
+          claimant_email?: string
+          claimant_name?: string
+          created_at?: string
+          description?: string | null
+          id?: string
+          music_url?: string
+          original_work_url?: string | null
+          profile_id?: string | null
+          report_id?: string | null
+          resolution_notes?: string | null
+          resolved_at?: string | null
+          resolved_by?: string | null
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "copyright_takedowns_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "copyright_takedowns_report_id_fkey"
+            columns: ["report_id"]
+            isOneToOne: false
+            referencedRelation: "reports"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       link_clicks: {
         Row: {
           clicked_at: string

@@ -17,11 +17,12 @@ import { toast } from '@/hooks/use-toast';
 import { 
   ArrowLeft, Users, Shield, AlertTriangle, Award, Loader2, Search, 
   Crown, Gem, User, CheckCircle, XCircle, Clock, Trash2, Plus,
-  TrendingUp, BarChart3, Calendar, UserPlus, Activity, ShieldCheck
+  TrendingUp, BarChart3, Calendar, UserPlus, Activity, ShieldCheck, FileCheck
 } from 'lucide-react';
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart';
 import { AreaChart, Area, XAxis, YAxis, ResponsiveContainer, BarChart, Bar } from 'recharts';
 import ModeratorActions from '@/components/admin/ModeratorActions';
+import CopyrightManagement from '@/components/admin/CopyrightManagement';
 import type { UserTier } from '@/types/database';
 import type { AppRole } from '@/hooks/useModeratorRole';
 
@@ -663,6 +664,10 @@ const OwnerDashboard = () => {
               <Award className="h-4 w-4" />
               Badges
             </TabsTrigger>
+            <TabsTrigger value="copyright" className="gap-2">
+              <FileCheck className="h-4 w-4" />
+              Copyright
+            </TabsTrigger>
           </TabsList>
 
           {/* Analytics Tab */}
@@ -992,6 +997,11 @@ const OwnerDashboard = () => {
                 </div>
               </CardContent>
             </Card>
+          </TabsContent>
+
+          {/* Copyright Management Tab */}
+          <TabsContent value="copyright">
+            <CopyrightManagement />
           </TabsContent>
         </Tabs>
       </main>
