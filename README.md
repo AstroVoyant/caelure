@@ -1,4 +1,4 @@
-## Void Links
+## VoidLinks
 More than a link in bio. It’s your digital identity.
 VoidLinks lets you create a personal space that actually feels like you — not just a list of buttons. Add your socials, customize the design, play music, use video backgrounds, and turn your profile into an experience people remember.
 Built for creators who want more control, more personality, and more impact.
