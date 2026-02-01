@@ -20,7 +20,7 @@ import LivePreview from '@/components/admin/LivePreview';
 import QRCodeShare from '@/components/admin/QRCodeShare';
 import GreetingSettings from '@/components/admin/GreetingSettings';
 import LinkCardStyleSelector from '@/components/admin/LinkCardStyleSelector';
-import { LogOut, ExternalLink, Loader2, Eye, EyeOff, Crown, Shield } from 'lucide-react';
+import { LogOut, ExternalLink, Loader2, Eye, EyeOff, Crown, Shield, Music, ShoppingBag } from 'lucide-react';
 import { useModeratorRole } from '@/hooks/useModeratorRole';
 import type { NameDecoration, AvatarDecoration, FontFamily, UserTier } from '@/types/database';
 import type { LinkCardStyle } from '@/components/admin/LinkCardStyleSelector';
