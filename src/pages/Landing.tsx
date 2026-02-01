@@ -1,3 +1,4 @@
+import { forwardRef } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import VoidLogo from '@/components/VoidLogo';
@@ -240,23 +241,27 @@ interface FeatureCardProps {
   badge?: string;
 }
 
-const FeatureCard = ({ icon, title, description, delay, badge }: FeatureCardProps) => (
-  <div 
-    className="glass-card p-6 animate-fade-up relative"
-    style={{ animationDelay: delay }}
-  >
-    {badge && (
-      <span className="absolute top-3 right-3 text-[10px] font-bold px-2 py-0.5 rounded-full bg-primary/20 text-primary">
-        {badge}
-      </span>
-    )}
-    <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary mb-4">
-      {icon}
+const FeatureCard = forwardRef<HTMLDivElement, FeatureCardProps>(
+  ({ icon, title, description, delay, badge }, ref) => (
+    <div 
+      ref={ref}
+      className="glass-card p-6 animate-fade-up relative"
+      style={{ animationDelay: delay }}
+    >
+      {badge && (
+        <span className="absolute top-3 right-3 text-[10px] font-bold px-2 py-0.5 rounded-full bg-primary/20 text-primary">
+          {badge}
+        </span>
+      )}
+      <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary mb-4">
+        {icon}
+      </div>
+      <h3 className="text-lg font-display font-semibold text-foreground mb-2">{title}</h3>
+      <p className="text-muted-foreground text-sm">{description}</p>
     </div>
-    <h3 className="text-lg font-display font-semibold text-foreground mb-2">{title}</h3>
-    <p className="text-muted-foreground text-sm">{description}</p>
-  </div>
+  )
 );
+FeatureCard.displayName = 'FeatureCard';
 
 interface PricingCardProps {
   name: string;
@@ -269,38 +274,41 @@ interface PricingCardProps {
   comingSoon?: boolean;
 }
 
-const PricingCard = ({ name, price, period, features, icon, color, popular, comingSoon }: PricingCardProps) => (
-  <div className={`glass-card p-6 relative ${popular ? 'border-2 border-primary' : ''}`}>
-    {popular && (
-      <span className="absolute -top-3 left-1/2 -translate-x-1/2 text-xs font-bold px-3 py-1 rounded-full bg-primary text-primary-foreground">
-        MOST POPULAR
-      </span>
-    )}
-    {comingSoon && (
-      <span className="absolute -top-3 left-1/2 -translate-x-1/2 text-xs font-bold px-3 py-1 rounded-full bg-amber-500 text-black">
-        COMING SOON
-      </span>
-    )}
-    <div 
-      className="w-12 h-12 mx-auto rounded-full flex items-center justify-center mb-4"
-      style={{ backgroundColor: `${color}20`, color }}
-    >
-      {icon}
+const PricingCard = forwardRef<HTMLDivElement, PricingCardProps>(
+  ({ name, price, period, features, icon, color, popular, comingSoon }, ref) => (
+    <div ref={ref} className={`glass-card p-6 relative ${popular ? 'border-2 border-primary' : ''}`}>
+      {popular && (
+        <span className="absolute -top-3 left-1/2 -translate-x-1/2 text-xs font-bold px-3 py-1 rounded-full bg-primary text-primary-foreground">
+          MOST POPULAR
+        </span>
+      )}
+      {comingSoon && (
+        <span className="absolute -top-3 left-1/2 -translate-x-1/2 text-xs font-bold px-3 py-1 rounded-full bg-amber-500 text-black">
+          COMING SOON
+        </span>
+      )}
+      <div 
+        className="w-12 h-12 mx-auto rounded-full flex items-center justify-center mb-4"
+        style={{ backgroundColor: `${color}20`, color }}
+      >
+        {icon}
+      </div>
+      <h3 className="text-xl font-bold text-foreground">{name}</h3>
+      <div className="mt-2 mb-4">
+        <span className="text-3xl font-bold">{price}</span>
+        <span className="text-muted-foreground">{period}</span>
+      </div>
+      <ul className="text-sm text-muted-foreground space-y-2">
+        {features.map((feature, idx) => (
+          <li key={idx} className="flex items-center gap-2">
+            <Sparkles className="h-3 w-3 text-primary shrink-0" />
+            {feature}
+          </li>
+        ))}
+      </ul>
     </div>
-    <h3 className="text-xl font-bold text-foreground">{name}</h3>
-    <div className="mt-2 mb-4">
-      <span className="text-3xl font-bold">{price}</span>
-      <span className="text-muted-foreground">{period}</span>
-    </div>
-    <ul className="text-sm text-muted-foreground space-y-2">
-      {features.map((feature, idx) => (
-        <li key={idx} className="flex items-center gap-2">
-          <Sparkles className="h-3 w-3 text-primary shrink-0" />
-          {feature}
-        </li>
-      ))}
-    </ul>
-  </div>
+  )
 );
+PricingCard.displayName = 'PricingCard';
 
 export default Landing;
