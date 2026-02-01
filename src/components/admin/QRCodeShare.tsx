@@ -17,7 +17,7 @@ const QRCodeShare = ({ profile }: QRCodeShareProps) => {
   const [size, setSize] = useState(200);
 
   const profileUrl = profile.username 
-    ? `${window.location.origin}/voidlinks/${profile.username}`
+    ? `${window.location.origin}/${profile.username}`
     : null;
 
   const handleDownload = () => {

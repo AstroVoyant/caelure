@@ -20,6 +20,8 @@ import LivePreview from '@/components/admin/LivePreview';
 import QRCodeShare from '@/components/admin/QRCodeShare';
 import GreetingSettings from '@/components/admin/GreetingSettings';
 import LinkCardStyleSelector from '@/components/admin/LinkCardStyleSelector';
+import VoidSoundsTab from '@/components/admin/VoidSoundsTab';
+import VoidShopTab from '@/components/admin/VoidShopTab';
 import { LogOut, ExternalLink, Loader2, Eye, EyeOff, Crown, Shield, Music, ShoppingBag } from 'lucide-react';
 import { useModeratorRole } from '@/hooks/useModeratorRole';
 import type { NameDecoration, AvatarDecoration, FontFamily, UserTier } from '@/types/database';
@@ -34,7 +36,7 @@ const Admin = () => {
   
   const [displayName, setDisplayName] = useState('');
   const [bio, setBio] = useState('');
-  const [activeTab, setActiveTab] = useState<'profile' | 'username' | 'links' | 'media' | 'templates' | 'share' | 'analytics'>('profile');
+  const [activeTab, setActiveTab] = useState<'profile' | 'username' | 'links' | 'media' | 'sounds' | 'shop' | 'templates' | 'share' | 'analytics'>('profile');
   const [showPreview, setShowPreview] = useState(true);
 
   useEffect(() => {
@@ -72,19 +74,21 @@ const Admin = () => {
   }
 
   const profileUrl = profile.username 
-    ? `/voidlinks/${profile.username}` 
+    ? `/${profile.username}` 
     : '/demo';
 
   const userTier = (profile.tier as UserTier) || 'free';
 
   const tabs = [
-    { id: 'profile', label: 'Profile' },
-    { id: 'username', label: 'Username' },
-    { id: 'links', label: 'Links' },
-    { id: 'media', label: 'Media' },
-    { id: 'templates', label: 'Templates' },
-    { id: 'share', label: 'Share' },
-    { id: 'analytics', label: 'Analytics' },
+    { id: 'profile', label: 'Profile', icon: null },
+    { id: 'username', label: 'Username', icon: null },
+    { id: 'links', label: 'Links', icon: null },
+    { id: 'media', label: 'Media', icon: null },
+    { id: 'sounds', label: 'VoidSounds', icon: Music },
+    { id: 'shop', label: 'VoidShop', icon: ShoppingBag },
+    { id: 'templates', label: 'Templates', icon: null },
+    { id: 'share', label: 'Share', icon: null },
+    { id: 'analytics', label: 'Analytics', icon: null },
   ] as const;
 
   return (
@@ -148,16 +152,20 @@ const Admin = () => {
 
         {/* Tab Navigation */}
         <div className="flex gap-2 mb-8 overflow-x-auto pb-2">
-          {tabs.map((tab) => (
-            <Button
-              key={tab.id}
-              variant={activeTab === tab.id ? 'default' : 'ghost'}
-              onClick={() => setActiveTab(tab.id)}
-              className={activeTab === tab.id ? 'bg-primary' : ''}
-            >
-              {tab.label}
-            </Button>
-          ))}
+          {tabs.map((tab) => {
+            const Icon = tab.icon;
+            return (
+              <Button
+                key={tab.id}
+                variant={activeTab === tab.id ? 'default' : 'ghost'}
+                onClick={() => setActiveTab(tab.id)}
+                className={`gap-2 ${activeTab === tab.id ? 'bg-primary' : ''}`}
+              >
+                {Icon && <Icon className="h-4 w-4" />}
+                {tab.label}
+              </Button>
+            );
+          })}
         </div>
 
         {/* Main Content with Preview */}
@@ -263,6 +271,19 @@ const Admin = () => {
             profile={profile}
             onUpdateProfile={updateProfile}
           />
+        )}
+
+        {/* VoidSounds Tab */}
+        {activeTab === 'sounds' && (
+          <VoidSoundsTab
+            profile={profile}
+            onUpdateProfile={updateProfile}
+          />
+        )}
+
+        {/* VoidShop Tab */}
+        {activeTab === 'shop' && (
+          <VoidShopTab profile={profile} />
         )}
 
         {/* Templates Tab */}

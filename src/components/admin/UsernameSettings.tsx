@@ -19,7 +19,7 @@ const UsernameSettings = ({ profile, onUpdateProfile }: UsernameSettingsProps) =
   const [saving, setSaving] = useState(false);
 
   const profileUrl = username 
-    ? `${window.location.origin}/voidlinks/${username}`
+    ? `${window.location.origin}/${username}`
     : null;
 
   useEffect(() => {
@@ -123,13 +123,13 @@ const UsernameSettings = ({ profile, onUpdateProfile }: UsernameSettingsProps) =
           <div className="flex gap-2">
             <div className="flex-1 relative">
               <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground text-sm">
-                voidlinks/
+                @
               </span>
               <Input
                 id="username"
                 value={username}
                 onChange={(e) => handleUsernameChange(e.target.value)}
-                className="bg-secondary border-border pl-20"
+                className="bg-secondary border-border pl-8"
                 placeholder="yourname"
                 maxLength={30}
               />
