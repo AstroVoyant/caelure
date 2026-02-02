@@ -4,6 +4,7 @@ import { supabase } from '@/integrations/supabase/client';
 import VideoBackground from '@/components/VideoBackground';
 import MiniMusicPlayer from '@/components/MiniMusicPlayer';
 import SocialLink from '@/components/SocialLink';
+import { ShoppingBag } from 'lucide-react';
 import VoidLogo from '@/components/VoidLogo';
 import Footer from '@/components/Footer';
 import AnimatedName from '@/components/AnimatedName';
@@ -287,6 +288,16 @@ const PublicProfile = () => {
                 />
               </div>
             ))}
+          </div>
+
+          {/* Shop Link - if user has products */}
+          <div className="mt-6">
+            <Link to={`/${username}/shop`}>
+              <div className="glass-card p-4 flex items-center justify-center gap-3 hover:bg-primary/10 transition-colors cursor-pointer tilt-element">
+                <ShoppingBag className="h-5 w-5 text-primary" />
+                <span className="font-medium text-foreground">Visit Shop</span>
+              </div>
+            </Link>
           </div>
 
           {links.length === 0 && (

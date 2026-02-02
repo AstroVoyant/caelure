@@ -55,7 +55,7 @@ const VoidShopTab = ({ profile }: VoidShopTabProps) => {
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
   const [price, setPrice] = useState('');
-  const [currency, setCurrency] = useState('USD');
+  const [currency, setCurrency] = useState('INR');
   const [productType, setProductType] = useState<'digital' | 'physical'>('digital');
   const [imageUrl, setImageUrl] = useState<string | null>(null);
   const [fileUrl, setFileUrl] = useState<string | null>(null);
@@ -87,7 +87,7 @@ const VoidShopTab = ({ profile }: VoidShopTabProps) => {
     setName('');
     setDescription('');
     setPrice('');
-    setCurrency('USD');
+    setCurrency('INR');
     setProductType('digital');
     setImageUrl(null);
     setFileUrl(null);
@@ -265,9 +265,10 @@ const VoidShopTab = ({ profile }: VoidShopTabProps) => {
                   onChange={(e) => setCurrency(e.target.value)}
                   className="bg-background border border-input rounded-md px-3"
                 >
-                  <option value="USD">USD</option>
-                  <option value="EUR">EUR</option>
-                  <option value="GBP">GBP</option>
+                  <option value="INR">INR ₹</option>
+                  <option value="USD">USD $</option>
+                  <option value="EUR">EUR €</option>
+                  <option value="GBP">GBP £</option>
                 </select>
               </div>
             </div>
@@ -425,8 +426,8 @@ const VoidShopTab = ({ profile }: VoidShopTabProps) => {
                   )}
                 </div>
                 <p className="text-sm text-muted-foreground">
-                  {product.currency === 'USD' ? '$' : product.currency === 'EUR' ? '€' : '£'}
-                  {product.price.toFixed(2)}
+                  {product.currency === 'INR' ? '₹' : product.currency === 'USD' ? '$' : product.currency === 'EUR' ? '€' : '£'}
+                  {product.currency === 'INR' ? product.price.toLocaleString('en-IN') : product.price.toFixed(2)}
                   {product.stock_quantity !== null && (
                     <span className="ml-2">• {product.stock_quantity} in stock</span>
                   )}

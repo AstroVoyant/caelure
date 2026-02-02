@@ -10,6 +10,8 @@ import Auth from "./pages/Auth";
 import Admin from "./pages/Admin";
 import Onboarding from "./pages/Onboarding";
 import Profile from "./pages/Profile";
+import Shop from "./pages/Shop";
+import ArtistDashboard from "./pages/ArtistDashboard";
 import Upgrade from "./pages/Upgrade";
 import OwnerDashboard from "./pages/OwnerDashboard";
 import ModeratorDashboard from "./pages/ModeratorDashboard";
@@ -38,6 +40,7 @@ const App = () => (
             <Route path="/reset-password" element={<Auth />} />
             <Route path="/onboarding" element={<Onboarding />} />
             <Route path="/admin" element={<Admin />} />
+            <Route path="/artist-dashboard" element={<ArtistDashboard />} />
             <Route path="/owner" element={<OwnerDashboard />} />
             <Route path="/moderator" element={<ModeratorDashboard />} />
             <Route path="/admin-dashboard" element={<AdminDashboard />} />
@@ -46,6 +49,7 @@ const App = () => (
             <Route path="/privacy-policy" element={<PrivacyPolicy />} />
             <Route path="/terms-of-service" element={<TermsOfService />} />
             <Route path="/refund-policy" element={<RefundPolicy />} />
+            <Route path="/:username/shop" element={<Shop />} />
             <Route path="/:username" element={<Profile />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "/:username" ROUTE */}
             <Route path="*" element={<NotFound />} />

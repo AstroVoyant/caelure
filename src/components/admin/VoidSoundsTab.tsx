@@ -1,10 +1,11 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { toast } from '@/hooks/use-toast';
-import { Music, Upload, Trash2, Loader2, Volume2, VolumeX } from 'lucide-react';
+import { Music, Upload, Trash2, Loader2, Volume2, ExternalLink } from 'lucide-react';
 import { useMediaUpload } from '@/hooks/useMediaUpload';
 import MusicLibrary from './MusicLibrary';
 import type { Profile } from '@/types/database';
@@ -15,6 +16,7 @@ interface VoidSoundsTabProps {
 }
 
 const VoidSoundsTab = ({ profile, onUpdateProfile }: VoidSoundsTabProps) => {
+  const navigate = useNavigate();
   const { uploadFile, uploading } = useMediaUpload();
   const [activeSection, setActiveSection] = useState<'library' | 'upload' | 'url'>('library');
 
@@ -40,14 +42,25 @@ const VoidSoundsTab = ({ profile, onUpdateProfile }: VoidSoundsTabProps) => {
 
   return (
     <div className="glass-card p-6 space-y-6">
-      <div className="flex items-center gap-3">
-        <div className="h-10 w-10 rounded-full bg-primary/20 flex items-center justify-center">
-          <Music className="h-5 w-5 text-primary" />
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-3">
+          <div className="h-10 w-10 rounded-full bg-primary/20 flex items-center justify-center">
+            <Music className="h-5 w-5 text-primary" />
+          </div>
+          <div>
+            <h2 className="text-xl font-display font-semibold text-foreground">VoidSounds</h2>
+            <p className="text-sm text-muted-foreground">Add background music to your profile</p>
+          </div>
         </div>
-        <div>
-          <h2 className="text-xl font-display font-semibold text-foreground">VoidSounds</h2>
-          <p className="text-sm text-muted-foreground">Add background music to your profile</p>
-        </div>
+        <Button 
+          variant="outline" 
+          size="sm" 
+          onClick={() => navigate('/artist-dashboard')}
+          className="gap-2"
+        >
+          <ExternalLink className="h-4 w-4" />
+          Artist Dashboard
+        </Button>
       </div>
 
       {/* Current Music Status */}
