@@ -6,8 +6,21 @@ import VoidLogo from '@/components/VoidLogo';
 import Footer from '@/components/Footer';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Loader2, ShoppingBag, Package, FileText, ArrowLeft, ExternalLink } from 'lucide-react';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { Loader2, ShoppingBag, Package, FileText, ArrowLeft, ExternalLink, CreditCard, Smartphone, Globe, Building2, Link as LinkIcon } from 'lucide-react';
 import type { Profile } from '@/types/database';
+
+interface PaymentLink {
+  id: string;
+  payment_type: string;
+  payment_label: string;
+  payment_url: string;
+}
 
 interface Product {
   id: string;
@@ -21,6 +34,7 @@ interface Product {
   is_active: boolean;
   is_featured: boolean;
   stock_quantity: number | null;
+  payment_links?: PaymentLink[];
 }
 
 const formatPrice = (price: number, currency: string): string => {
@@ -47,6 +61,7 @@ const Shop = () => {
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
+  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
 
   useEffect(() => {
     if (username) {
@@ -73,10 +88,13 @@ const Shop = () => {
 
       setProfile(profileData as Profile);
 
-      // Fetch active products
+      // Fetch active products with payment links
       const { data: productsData, error: productsError } = await supabase
         .from('products')
-        .select('*')
+        .select(`
+          *,
+          payment_links:product_payment_links(id, payment_type, payment_label, payment_url)
+        `)
         .eq('profile_id', profileData.id)
         .eq('is_active', true)
         .order('is_featured', { ascending: false })
@@ -232,10 +250,21 @@ const Shop = () => {
                       </div>
                     </div>
 
-                    <Button className="w-full mt-4 gap-2">
-                      <ShoppingBag className="h-4 w-4" />
-                      Buy Now
-                    </Button>
+                    {/* Buy/Payment Button */}
+                    {product.payment_links && product.payment_links.length > 0 ? (
+                      <Button 
+                        className="w-full mt-4 gap-2"
+                        onClick={() => setSelectedProduct(product)}
+                      >
+                        <ShoppingBag className="h-4 w-4" />
+                        Buy Now
+                      </Button>
+                    ) : (
+                      <Button className="w-full mt-4 gap-2" variant="secondary" disabled>
+                        <ShoppingBag className="h-4 w-4" />
+                        Coming Soon
+                      </Button>
+                    )}
                   </div>
                 </div>
               ))}
@@ -255,6 +284,82 @@ const Shop = () => {
       </main>
 
       <Footer />
+
+      {/* Payment Options Dialog */}
+      <Dialog open={!!selectedProduct} onOpenChange={() => setSelectedProduct(null)}>
+        <DialogContent className="max-w-md">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <CreditCard className="h-5 w-5 text-primary" />
+              Choose Payment Method
+            </DialogTitle>
+          </DialogHeader>
+
+          {selectedProduct && (
+            <div className="space-y-4">
+              {/* Product Summary */}
+              <div className="flex items-center gap-4 p-4 bg-secondary/50 rounded-lg">
+                {selectedProduct.image_url ? (
+                  <img 
+                    src={selectedProduct.image_url} 
+                    alt={selectedProduct.name}
+                    className="w-16 h-16 object-cover rounded-lg"
+                  />
+                ) : (
+                  <div className="w-16 h-16 bg-muted rounded-lg flex items-center justify-center">
+                    <Package className="h-6 w-6 text-muted-foreground" />
+                  </div>
+                )}
+                <div>
+                  <p className="font-semibold text-foreground">{selectedProduct.name}</p>
+                  <p className="text-xl font-bold text-primary">
+                    {formatPrice(selectedProduct.price, selectedProduct.currency)}
+                  </p>
+                </div>
+              </div>
+
+              {/* Payment Links */}
+              <div className="space-y-3">
+                {selectedProduct.payment_links?.map((link) => {
+                  const getIcon = (type: string) => {
+                    switch (type) {
+                      case 'upi': return Smartphone;
+                      case 'razorpay': return CreditCard;
+                      case 'paypal': return Globe;
+                      case 'bank_transfer': return Building2;
+                      default: return LinkIcon;
+                    }
+                  };
+                  const Icon = getIcon(link.payment_type);
+                  
+                  return (
+                    <a 
+                      key={link.id}
+                      href={link.payment_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-4 p-4 rounded-lg bg-secondary/50 border border-border/50 hover:bg-primary/10 hover:border-primary/50 transition-colors"
+                    >
+                      <div className="h-10 w-10 rounded-full bg-primary/20 flex items-center justify-center">
+                        <Icon className="h-5 w-5 text-primary" />
+                      </div>
+                      <div className="flex-1">
+                        <p className="font-medium text-foreground">{link.payment_label}</p>
+                        <p className="text-xs text-muted-foreground capitalize">{link.payment_type.replace('_', ' ')}</p>
+                      </div>
+                      <ExternalLink className="h-4 w-4 text-muted-foreground" />
+                    </a>
+                  );
+                })}
+              </div>
+
+              <p className="text-xs text-muted-foreground text-center">
+                You'll be redirected to the seller's payment page
+              </p>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 };

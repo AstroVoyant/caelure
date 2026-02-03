@@ -23,6 +23,7 @@ import {
 } from 'lucide-react';
 import { useMediaUpload } from '@/hooks/useMediaUpload';
 import OrderManagement from './OrderManagement';
+import PaymentLinksManager from './PaymentLinksManager';
 import type { Profile } from '@/types/database';
 
 interface Product {
@@ -371,6 +372,13 @@ const VoidShopTab = ({ profile }: VoidShopTabProps) => {
               </div>
             )}
           </div>
+
+          {/* Payment Links - Only show when editing existing product */}
+          {editingProduct && (
+            <div className="pt-4 border-t border-border/50">
+              <PaymentLinksManager productId={editingProduct.id} />
+            </div>
+          )}
 
           <div className="flex items-center justify-between py-2">
             <Label>Active</Label>

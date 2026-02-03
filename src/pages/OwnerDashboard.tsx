@@ -17,12 +17,14 @@ import { toast } from '@/hooks/use-toast';
 import { 
   ArrowLeft, Users, Shield, AlertTriangle, Award, Loader2, Search, 
   Crown, Gem, User, CheckCircle, XCircle, Clock, Trash2, Plus,
-  TrendingUp, BarChart3, Calendar, UserPlus, Activity, ShieldCheck, FileCheck
+  TrendingUp, BarChart3, Calendar, UserPlus, Activity, ShieldCheck, FileCheck,
+  Music
 } from 'lucide-react';
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart';
 import { AreaChart, Area, XAxis, YAxis, ResponsiveContainer, BarChart, Bar } from 'recharts';
 import ModeratorActions from '@/components/admin/ModeratorActions';
 import CopyrightManagement from '@/components/admin/CopyrightManagement';
+import ArtistManagement from '@/components/admin/ArtistManagement';
 import type { UserTier } from '@/types/database';
 import type { AppRole } from '@/hooks/useModeratorRole';
 
@@ -668,6 +670,10 @@ const OwnerDashboard = () => {
               <FileCheck className="h-4 w-4" />
               Copyright
             </TabsTrigger>
+            <TabsTrigger value="artists" className="gap-2">
+              <Music className="h-4 w-4" />
+              Artists
+            </TabsTrigger>
           </TabsList>
 
           {/* Analytics Tab */}
@@ -1002,6 +1008,24 @@ const OwnerDashboard = () => {
           {/* Copyright Management Tab */}
           <TabsContent value="copyright">
             <CopyrightManagement />
+          </TabsContent>
+
+          {/* Artist Management Tab */}
+          <TabsContent value="artists">
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Music className="h-5 w-5 text-primary" />
+                  VoidSounds Artist Management
+                </CardTitle>
+                <CardDescription>
+                  Manage artists, set subscription prices, and track earnings. Revenue is split 50-50 between artists and VoidLinks.
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <ArtistManagement />
+              </CardContent>
+            </Card>
           </TabsContent>
         </Tabs>
       </main>

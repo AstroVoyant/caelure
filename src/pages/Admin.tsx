@@ -22,7 +22,8 @@ import GreetingSettings from '@/components/admin/GreetingSettings';
 import LinkCardStyleSelector from '@/components/admin/LinkCardStyleSelector';
 import VoidSoundsTab from '@/components/admin/VoidSoundsTab';
 import VoidShopTab from '@/components/admin/VoidShopTab';
-import { LogOut, ExternalLink, Loader2, Eye, EyeOff, Crown, Shield, Music, ShoppingBag } from 'lucide-react';
+import CustomizationPanel from '@/components/admin/CustomizationPanel';
+import { LogOut, ExternalLink, Loader2, Eye, EyeOff, Crown, Shield, Music, ShoppingBag, Palette } from 'lucide-react';
 import { useModeratorRole } from '@/hooks/useModeratorRole';
 import type { NameDecoration, AvatarDecoration, FontFamily, UserTier } from '@/types/database';
 import type { LinkCardStyle } from '@/components/admin/LinkCardStyleSelector';
@@ -36,7 +37,7 @@ const Admin = () => {
   
   const [displayName, setDisplayName] = useState('');
   const [bio, setBio] = useState('');
-  const [activeTab, setActiveTab] = useState<'profile' | 'username' | 'links' | 'media' | 'sounds' | 'shop' | 'templates' | 'share' | 'analytics'>('profile');
+  const [activeTab, setActiveTab] = useState<'profile' | 'username' | 'links' | 'media' | 'sounds' | 'shop' | 'customize' | 'templates' | 'share' | 'analytics'>('profile');
   const [showPreview, setShowPreview] = useState(true);
 
   useEffect(() => {
@@ -86,6 +87,7 @@ const Admin = () => {
     { id: 'media', label: 'Media', icon: null },
     { id: 'sounds', label: 'VoidSounds', icon: Music },
     { id: 'shop', label: 'VoidShop', icon: ShoppingBag },
+    { id: 'customize', label: 'Customize', icon: Palette },
     { id: 'templates', label: 'Templates', icon: null },
     { id: 'share', label: 'Share', icon: null },
     { id: 'analytics', label: 'Analytics', icon: null },
@@ -284,6 +286,15 @@ const Admin = () => {
         {/* VoidShop Tab */}
         {activeTab === 'shop' && (
           <VoidShopTab profile={profile} />
+        )}
+
+        {/* Customize Tab */}
+        {activeTab === 'customize' && (
+          <CustomizationPanel
+            profile={profile}
+            onUpdateProfile={updateProfile}
+            userTier={userTier}
+          />
         )}
 
         {/* Templates Tab */}

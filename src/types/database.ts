@@ -23,6 +23,8 @@ export interface Profile {
   font_color: string | null;
   bio_font_color: string | null;
   custom_gradient: string | null;
+  custom_cursor: string | null;
+  page_effect: string | null;
   is_template_public: boolean;
   onboarding_completed: boolean;
   tier: UserTier;
