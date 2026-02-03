@@ -5,6 +5,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Switch } from '@/components/ui/switch';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { toast } from '@/hooks/use-toast';
 import { 
   ShoppingBag, 
@@ -12,15 +13,16 @@ import {
   Trash2, 
   Loader2, 
   Edit2, 
-  DollarSign,
   Package,
   FileText,
   Image as ImageIcon,
   GripVertical,
   Eye,
-  EyeOff
+  EyeOff,
+  ClipboardList
 } from 'lucide-react';
 import { useMediaUpload } from '@/hooks/useMediaUpload';
+import OrderManagement from './OrderManagement';
 import type { Profile } from '@/types/database';
 
 interface Product {
@@ -210,25 +212,39 @@ const VoidShopTab = ({ profile }: VoidShopTabProps) => {
   };
 
   return (
-    <div className="glass-card p-6 space-y-6">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <div className="h-10 w-10 rounded-full bg-primary/20 flex items-center justify-center">
-            <ShoppingBag className="h-5 w-5 text-primary" />
-          </div>
-          <div>
-            <h2 className="text-xl font-display font-semibold text-foreground">VoidShop</h2>
-            <p className="text-sm text-muted-foreground">Sell digital & physical products</p>
-          </div>
-        </div>
-        
-        {!showForm && (
-          <Button onClick={() => setShowForm(true)} className="gap-2">
-            <Plus className="h-4 w-4" />
-            Add Product
-          </Button>
-        )}
-      </div>
+    <div className="space-y-6">
+      <Tabs defaultValue="products" className="w-full">
+        <TabsList className="grid w-full grid-cols-2 mb-6">
+          <TabsTrigger value="products" className="gap-2">
+            <ShoppingBag className="h-4 w-4" />
+            Products
+          </TabsTrigger>
+          <TabsTrigger value="orders" className="gap-2">
+            <ClipboardList className="h-4 w-4" />
+            Orders
+          </TabsTrigger>
+        </TabsList>
+
+        <TabsContent value="products">
+          <div className="glass-card p-6 space-y-6">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <div className="h-10 w-10 rounded-full bg-primary/20 flex items-center justify-center">
+                  <ShoppingBag className="h-5 w-5 text-primary" />
+                </div>
+                <div>
+                  <h2 className="text-xl font-display font-semibold text-foreground">VoidShop</h2>
+                  <p className="text-sm text-muted-foreground">Sell digital & physical products</p>
+                </div>
+              </div>
+              
+              {!showForm && (
+                <Button onClick={() => setShowForm(true)} className="gap-2">
+                  <Plus className="h-4 w-4" />
+                  Add Product
+                </Button>
+              )}
+            </div>
 
       {/* Product Form */}
       {showForm && (
@@ -465,6 +481,13 @@ const VoidShopTab = ({ profile }: VoidShopTabProps) => {
           ))}
         </div>
       )}
+          </div>
+        </TabsContent>
+
+        <TabsContent value="orders">
+          <OrderManagement profile={profile} />
+        </TabsContent>
+      </Tabs>
     </div>
   );
 };
