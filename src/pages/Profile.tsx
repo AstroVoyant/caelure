@@ -4,7 +4,6 @@ import { supabase } from '@/integrations/supabase/client';
 import VideoBackground from '@/components/VideoBackground';
 import MiniMusicPlayer from '@/components/MiniMusicPlayer';
 import SocialLink from '@/components/SocialLink';
-import { ShoppingBag } from 'lucide-react';
 import VoidLogo from '@/components/VoidLogo';
 import Footer from '@/components/Footer';
 import AnimatedName from '@/components/AnimatedName';
@@ -15,6 +14,7 @@ import ReportButton from '@/components/ReportButton';
 import PageLoadingAnimation from '@/components/PageLoadingAnimation';
 import GreetingOverlay from '@/components/GreetingOverlay';
 import SuspendedPage from '@/components/SuspendedPage';
+import ProductShowcase from '@/components/profile/ProductShowcase';
 import { Button } from '@/components/ui/button';
 import { useGeoLocation } from '@/hooks/useGeoLocation';
 import { useCustomFont } from '@/hooks/useCustomFont';
@@ -290,15 +290,14 @@ const PublicProfile = () => {
             ))}
           </div>
 
-          {/* Shop Link - if user has products */}
-          <div className="mt-6">
-            <Link to={`/${username}/shop`}>
-              <div className="glass-card p-4 flex items-center justify-center gap-3 hover:bg-primary/10 transition-colors cursor-pointer tilt-element">
-                <ShoppingBag className="h-5 w-5 text-primary" />
-                <span className="font-medium text-foreground">Visit Shop</span>
-              </div>
-            </Link>
-          </div>
+          {/* Product Showcase */}
+          {profile.id && username && (
+            <ProductShowcase 
+              profileId={profile.id} 
+              username={username} 
+              maxItems={3}
+            />
+          )}
 
           {links.length === 0 && (
             <div className="text-center py-8">
