@@ -15,6 +15,7 @@ import PageLoadingAnimation from '@/components/PageLoadingAnimation';
 import GreetingOverlay from '@/components/GreetingOverlay';
 import SuspendedPage from '@/components/SuspendedPage';
 import ProductShowcase from '@/components/profile/ProductShowcase';
+import PageEffects from '@/components/PageEffects';
 import { Button } from '@/components/ui/button';
 import { useGeoLocation } from '@/hooks/useGeoLocation';
 import { useCustomFont } from '@/hooks/useCustomFont';
@@ -205,12 +206,20 @@ const PublicProfile = () => {
     return <SuspendedPage reason={(profile as any).suspension_reason} />;
   }
 
+  // Custom cursor style
+  const cursorStyle = profile.custom_cursor && profile.custom_cursor !== 'default'
+    ? { cursor: profile.custom_cursor }
+    : {};
+
   return (
     <div 
       ref={containerRef}
       className={`relative min-h-screen flex flex-col ${themeClass} ${getFontClass(fontFamilySetting)}`}
-      style={{ ...customFontStyle, ...tiltStyle }}
+      style={{ ...customFontStyle, ...tiltStyle, ...cursorStyle }}
     >
+      {/* Page Effects */}
+      <PageEffects effect={profile.page_effect} />
+
       <VideoBackground 
         videoUrl={profile.video_background_url || undefined}
         imageUrl={profile.image_background_url || undefined}

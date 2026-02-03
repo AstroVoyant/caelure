@@ -14,6 +14,176 @@ export type Database = {
   }
   public: {
     Tables: {
+      artist_earnings: {
+        Row: {
+          artist_id: string
+          artist_share: number
+          created_at: string
+          currency: string
+          gross_amount: number
+          id: string
+          paid_at: string | null
+          platform_fee: number
+          status: string
+          subscription_id: string | null
+        }
+        Insert: {
+          artist_id: string
+          artist_share: number
+          created_at?: string
+          currency?: string
+          gross_amount: number
+          id?: string
+          paid_at?: string | null
+          platform_fee: number
+          status?: string
+          subscription_id?: string | null
+        }
+        Update: {
+          artist_id?: string
+          artist_share?: number
+          created_at?: string
+          currency?: string
+          gross_amount?: number
+          id?: string
+          paid_at?: string | null
+          platform_fee?: number
+          status?: string
+          subscription_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "artist_earnings_artist_id_fkey"
+            columns: ["artist_id"]
+            isOneToOne: false
+            referencedRelation: "artists"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "artist_earnings_subscription_id_fkey"
+            columns: ["subscription_id"]
+            isOneToOne: false
+            referencedRelation: "artist_subscriptions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      artist_subscriptions: {
+        Row: {
+          amount_paid: number
+          artist_id: string
+          created_at: string
+          currency: string
+          expires_at: string
+          id: string
+          payment_reference: string | null
+          profile_id: string
+          starts_at: string
+          status: string
+          user_id: string
+        }
+        Insert: {
+          amount_paid: number
+          artist_id: string
+          created_at?: string
+          currency?: string
+          expires_at?: string
+          id?: string
+          payment_reference?: string | null
+          profile_id: string
+          starts_at?: string
+          status?: string
+          user_id: string
+        }
+        Update: {
+          amount_paid?: number
+          artist_id?: string
+          created_at?: string
+          currency?: string
+          expires_at?: string
+          id?: string
+          payment_reference?: string | null
+          profile_id?: string
+          starts_at?: string
+          status?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "artist_subscriptions_artist_id_fkey"
+            columns: ["artist_id"]
+            isOneToOne: false
+            referencedRelation: "artists"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "artist_subscriptions_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      artists: {
+        Row: {
+          artist_name: string
+          avatar_url: string | null
+          bio: string | null
+          created_at: string
+          currency: string
+          id: string
+          is_active: boolean
+          is_verified: boolean
+          profile_id: string | null
+          subscription_price: number
+          total_earnings: number
+          total_subscribers: number
+          updated_at: string
+          user_id: string | null
+        }
+        Insert: {
+          artist_name: string
+          avatar_url?: string | null
+          bio?: string | null
+          created_at?: string
+          currency?: string
+          id?: string
+          is_active?: boolean
+          is_verified?: boolean
+          profile_id?: string | null
+          subscription_price?: number
+          total_earnings?: number
+          total_subscribers?: number
+          updated_at?: string
+          user_id?: string | null
+        }
+        Update: {
+          artist_name?: string
+          avatar_url?: string | null
+          bio?: string | null
+          created_at?: string
+          currency?: string
+          id?: string
+          is_active?: boolean
+          is_verified?: boolean
+          profile_id?: string | null
+          subscription_price?: number
+          total_earnings?: number
+          total_subscribers?: number
+          updated_at?: string
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "artists_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       badges: {
         Row: {
           color: string
@@ -293,6 +463,7 @@ export type Database = {
       music_library: {
         Row: {
           artist: string | null
+          artist_id: string | null
           created_at: string
           duration_seconds: number | null
           genre: string | null
@@ -304,6 +475,7 @@ export type Database = {
         }
         Insert: {
           artist?: string | null
+          artist_id?: string | null
           created_at?: string
           duration_seconds?: number | null
           genre?: string | null
@@ -315,6 +487,7 @@ export type Database = {
         }
         Update: {
           artist?: string | null
+          artist_id?: string | null
           created_at?: string
           duration_seconds?: number | null
           genre?: string | null
@@ -324,7 +497,15 @@ export type Database = {
           uploaded_by?: string | null
           url?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "music_library_artist_id_fkey"
+            columns: ["artist_id"]
+            isOneToOne: false
+            referencedRelation: "artists"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       orders: {
         Row: {
@@ -414,6 +595,47 @@ export type Database = {
         Relationships: [
           {
             foreignKeyName: "product_images_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      product_payment_links: {
+        Row: {
+          created_at: string
+          display_order: number
+          id: string
+          is_active: boolean
+          payment_label: string
+          payment_type: string
+          payment_url: string
+          product_id: string
+        }
+        Insert: {
+          created_at?: string
+          display_order?: number
+          id?: string
+          is_active?: boolean
+          payment_label: string
+          payment_type: string
+          payment_url: string
+          product_id: string
+        }
+        Update: {
+          created_at?: string
+          display_order?: number
+          id?: string
+          is_active?: boolean
+          payment_label?: string
+          payment_type?: string
+          payment_url?: string
+          product_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_payment_links_product_id_fkey"
             columns: ["product_id"]
             isOneToOne: false
             referencedRelation: "products"
@@ -930,6 +1152,10 @@ export type Database = {
     }
     Functions: {
       get_role_level: { Args: { _user_id: string }; Returns: number }
+      has_artist_subscription: {
+        Args: { _artist_id: string; _user_id: string }
+        Returns: boolean
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
