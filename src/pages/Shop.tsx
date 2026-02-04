@@ -335,9 +335,23 @@ const Shop = () => {
                   return (
                     <a 
                       key={link.id}
-                      href={link.payment_url}
+                      href={link.payment_url.startsWith('http') || link.payment_url.startsWith('upi://') 
+                        ? link.payment_url 
+                        : `https://${link.payment_url}`}
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={(e) => {
+                        // For UPI links, let them handle natively
+                        if (link.payment_url.startsWith('upi://')) {
+                          return;
+                        }
+                        // For other links, ensure proper redirect
+                        e.preventDefault();
+                        const url = link.payment_url.startsWith('http') 
+                          ? link.payment_url 
+                          : `https://${link.payment_url}`;
+                        window.open(url, '_blank', 'noopener,noreferrer');
+                      }}
                       className="flex items-center gap-4 p-4 rounded-lg bg-secondary/50 border border-border/50 hover:bg-primary/10 hover:border-primary/50 transition-colors"
                     >
                       <div className="h-10 w-10 rounded-full bg-primary/20 flex items-center justify-center">

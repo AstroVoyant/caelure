@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -19,7 +20,9 @@ import {
   GripVertical,
   Eye,
   EyeOff,
-  ClipboardList
+  ClipboardList,
+  Settings,
+  ExternalLink
 } from 'lucide-react';
 import { useMediaUpload } from '@/hooks/useMediaUpload';
 import OrderManagement from './OrderManagement';
@@ -48,6 +51,7 @@ interface VoidShopTabProps {
 }
 
 const VoidShopTab = ({ profile }: VoidShopTabProps) => {
+  const navigate = useNavigate();
   const { uploadFile, uploading } = useMediaUpload();
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
@@ -238,13 +242,34 @@ const VoidShopTab = ({ profile }: VoidShopTabProps) => {
                   <p className="text-sm text-muted-foreground">Sell digital & physical products</p>
                 </div>
               </div>
-              
-              {!showForm && (
-                <Button onClick={() => setShowForm(true)} className="gap-2">
-                  <Plus className="h-4 w-4" />
-                  Add Product
+              <div className="flex items-center gap-2">
+                <Button 
+                  variant="outline" 
+                  size="sm" 
+                  onClick={() => navigate('/shop-operate')}
+                  className="gap-2"
+                >
+                  <Settings className="h-4 w-4" />
+                  Customize Shop
                 </Button>
-              )}
+                {profile.username && (
+                  <Button 
+                    variant="outline" 
+                    size="sm" 
+                    onClick={() => window.open(`/${profile.username}/shop`, '_blank')}
+                    className="gap-2"
+                  >
+                    <ExternalLink className="h-4 w-4" />
+                    View Shop
+                  </Button>
+                )}
+                {!showForm && (
+                  <Button onClick={() => setShowForm(true)} className="gap-2">
+                    <Plus className="h-4 w-4" />
+                    Add Product
+                  </Button>
+                )}
+              </div>
             </div>
 
       {/* Product Form */}
