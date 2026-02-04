@@ -180,11 +180,11 @@ const Upgrade = () => {
                   <CardTitle className="text-2xl">{tier.name}</CardTitle>
                   <CardDescription>{tier.description}</CardDescription>
                   <div className="mt-4">
-                    <span className="text-4xl font-bold text-foreground">{tier.price}</span>
+                    <span className="text-4xl font-bold text-foreground">{tier.priceINR}</span>
                     <span className="text-muted-foreground">{tier.period}</span>
-                    {tier.priceINR && tier.priceINR !== '₹0' && (
+                    {tier.price !== '$0' && (
                       <div className="text-sm text-muted-foreground mt-1">
-                        or {tier.priceINR}{tier.period}
+                        or {tier.price}{tier.period}
                       </div>
                     )}
                   </div>
