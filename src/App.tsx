@@ -11,6 +11,7 @@ import Admin from "./pages/Admin";
 import Onboarding from "./pages/Onboarding";
 import Profile from "./pages/Profile";
 import Shop from "./pages/Shop";
+import ShopOperate from "./pages/ShopOperate";
 import ArtistDashboard from "./pages/ArtistDashboard";
 import Upgrade from "./pages/Upgrade";
 import OwnerDashboard from "./pages/OwnerDashboard";
@@ -49,6 +50,7 @@ const App = () => (
             <Route path="/privacy-policy" element={<PrivacyPolicy />} />
             <Route path="/terms-of-service" element={<TermsOfService />} />
             <Route path="/refund-policy" element={<RefundPolicy />} />
+            <Route path="/shop-operate" element={<ShopOperate />} />
             <Route path="/:username/shop" element={<Shop />} />
             <Route path="/:username" element={<Profile />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "/:username" ROUTE */}

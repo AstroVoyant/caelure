@@ -7,7 +7,7 @@ import { Switch } from '@/components/ui/switch';
 import { toast } from '@/hooks/use-toast';
 import { Music, Upload, Trash2, Loader2, Volume2, ExternalLink } from 'lucide-react';
 import { useMediaUpload } from '@/hooks/useMediaUpload';
-import MusicLibrary from './MusicLibrary';
+import MusicLibraryWithArtists from './MusicLibraryWithArtists';
 import type { Profile } from '@/types/database';
 
 interface VoidSoundsTabProps {
@@ -136,7 +136,7 @@ const VoidSoundsTab = ({ profile, onUpdateProfile }: VoidSoundsTabProps) => {
 
       {/* Music Library Section */}
       {activeSection === 'library' && (
-        <MusicLibrary
+        <MusicLibraryWithArtists
           onSelectTrack={handleSelectFromLibrary}
           currentTrackUrl={profile.music_url || undefined}
         />
