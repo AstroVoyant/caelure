@@ -172,7 +172,7 @@ const Landing = () => {
           <div className="grid md:grid-cols-3 gap-6 animate-fade-up" style={{ animationDelay: '0.2s' }}>
             <PricingCard
               name="Free"
-              price="$0"
+              price="₹0"
               period="forever"
               features={['5 links', 'Basic themes', 'Basic analytics', 'Music & video background']}
               icon={<Sparkles className="h-6 w-6" />}
@@ -180,7 +180,7 @@ const Landing = () => {
             />
             <PricingCard
               name="Premium"
-              price="$4.99"
+              price="₹1,000"
               period="/month"
               features={['20 links', 'All themes', 'Premium badge', 'Hide branding', 'Advanced analytics']}
               icon={<Gem className="h-6 w-6" />}
@@ -189,7 +189,7 @@ const Landing = () => {
             />
             <PricingCard
               name="Premium Plus"
-              price="$9.99"
+              price="₹1,800"
               period="/month"
               features={['Unlimited links', 'Exclusive decorations', 'Premium Plus badge', 'Custom layout', 'Priority support']}
               icon={<Crown className="h-6 w-6" />}
