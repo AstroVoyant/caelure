@@ -21,7 +21,8 @@ import {
   Globe,
   Lock,
   Search,
-  Filter
+  Filter,
+  Shield
 } from 'lucide-react';
 import { useMediaUpload } from '@/hooks/useMediaUpload';
 
@@ -29,6 +30,7 @@ interface MusicTrack {
   id: string;
   name: string;
   artist: string | null;
+  artist_id: string | null;
   genre: string | null;
   duration_seconds: number | null;
   url: string;
@@ -52,6 +54,8 @@ const ArtistDashboard = () => {
   const [showForm, setShowForm] = useState(false);
   const [editingTrack, setEditingTrack] = useState<MusicTrack | null>(null);
   const [isAdminOrOwner, setIsAdminOrOwner] = useState(false);
+  const [isArtist, setIsArtist] = useState(false);
+  const [linkedArtist, setLinkedArtist] = useState<{ id: string; artist_name: string } | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedGenre, setSelectedGenre] = useState('All');
   const [playingTrackId, setPlayingTrackId] = useState<string | null>(null);
@@ -73,7 +77,6 @@ const ArtistDashboard = () => {
   useEffect(() => {
     if (user) {
       checkAdminStatus();
-      fetchTracks();
     }
   }, [user]);
 
@@ -94,13 +97,12 @@ const ArtistDashboard = () => {
       // Check if user is owner (tier = 'owner')
       const { data: profileData } = await supabase
         .from('profiles')
-        .select('tier')
+        .select('tier, linked_artist_id')
         .eq('user_id', user.id)
         .single();
 
       if (profileData?.tier === 'owner') {
         setIsAdminOrOwner(true);
-        return;
       }
 
       // Check if user has admin role
@@ -108,11 +110,35 @@ const ArtistDashboard = () => {
         .from('user_roles')
         .select('role')
         .eq('user_id', user.id)
-        .in('role', ['owner', 'admin']);
+        .in('role', ['owner', 'admin', 'artist']);
 
       if (roleData && roleData.length > 0) {
-        setIsAdminOrOwner(true);
+        const hasAdmin = roleData.some(r => r.role === 'owner' || r.role === 'admin');
+        const hasArtist = roleData.some(r => r.role === 'artist');
+        
+        if (hasAdmin) {
+          setIsAdminOrOwner(true);
+        }
+        if (hasArtist) {
+          setIsArtist(true);
+        }
       }
+
+      // Check if user has a linked artist account
+      if (profileData && 'linked_artist_id' in profileData && profileData.linked_artist_id) {
+        const { data: artistData } = await supabase
+          .from('artists')
+          .select('id, artist_name')
+          .eq('id', profileData.linked_artist_id)
+          .single();
+        
+        if (artistData) {
+          setLinkedArtist(artistData);
+        }
+      }
+
+      // Now fetch tracks after checking roles
+      fetchTracks();
     } catch (error) {
       console.error('Error checking admin status:', error);
     }
@@ -124,15 +150,21 @@ const ArtistDashboard = () => {
     try {
       let query = supabase.from('music_library').select('*');
       
-      // If not admin/owner, only show user's own tracks
-      if (!isAdminOrOwner) {
+      // If not admin/owner or artist, don't show any tracks (they shouldn't be here)
+      if (!isAdminOrOwner && !isArtist && !linkedArtist) {
         query = query.eq('uploaded_by', user.id);
       }
       
       const { data, error } = await query.order('created_at', { ascending: false });
       
       if (error) throw error;
-      setTracks(data as MusicTrack[]);
+      
+      // Filter to show only artist's own tracks if they're an artist
+      if (isArtist && linkedArtist && !isAdminOrOwner) {
+        setTracks((data as MusicTrack[]).filter(t => t.artist_id === linkedArtist.id || t.uploaded_by === user.id));
+      } else {
+        setTracks(data as MusicTrack[]);
+      }
     } catch (error) {
       console.error('Error fetching tracks:', error);
     } finally {
@@ -142,10 +174,10 @@ const ArtistDashboard = () => {
 
   // Refetch when admin status changes
   useEffect(() => {
-    if (user) {
+    if (user && (isAdminOrOwner || isArtist || linkedArtist)) {
       fetchTracks();
     }
-  }, [isAdminOrOwner]);
+  }, [isAdminOrOwner, isArtist, linkedArtist]);
 
   const resetForm = () => {
     setName('');
@@ -188,7 +220,8 @@ const ArtistDashboard = () => {
 
     const trackData = {
       name: name.trim(),
-      artist: artist.trim() || null,
+      artist: linkedArtist ? linkedArtist.artist_name : (artist.trim() || null),
+      artist_id: linkedArtist?.id || null,
       genre: genre || null,
       url: fileUrl,
       is_public: isPublic,
@@ -298,9 +331,16 @@ const ArtistDashboard = () => {
             </Button>
             <VoidLogo />
           </div>
-          <h1 className="text-lg font-display font-semibold text-foreground">
-            {isAdminOrOwner ? 'VoidSounds Management' : 'Artist Dashboard'}
-          </h1>
+          <div className="flex items-center gap-2">
+            {linkedArtist && (
+              <span className="text-sm text-primary bg-primary/10 px-2 py-1 rounded-full">
+                {linkedArtist.artist_name}
+              </span>
+            )}
+            <h1 className="text-lg font-display font-semibold text-foreground">
+              {isAdminOrOwner ? 'VoidSounds Management' : 'Artist Dashboard'}
+            </h1>
+          </div>
         </div>
       </header>
 
@@ -317,14 +357,16 @@ const ArtistDashboard = () => {
                   {isAdminOrOwner ? 'VoidSounds Library' : 'My Tracks'}
                 </h2>
                 <p className="text-muted-foreground">
-                  {isAdminOrOwner 
+                  {isAdminOrOwner
                     ? 'Manage all tracks in the VoidSounds library' 
+                    : linkedArtist
+                    ? `Upload and manage tracks as ${linkedArtist.artist_name}`
                     : 'Upload and manage your music tracks'}
                 </p>
               </div>
             </div>
             
-            {!showForm && (
+            {!showForm && (isAdminOrOwner || isArtist || linkedArtist) && (
               <Button onClick={() => setShowForm(true)} className="gap-2">
                 <Upload className="h-4 w-4" />
                 Upload Track
@@ -333,8 +375,23 @@ const ArtistDashboard = () => {
           </div>
         </div>
 
-        {/* Upload Form */}
-        {showForm && (
+        {/* Access Denied Message */}
+        {!isAdminOrOwner && !isArtist && !linkedArtist && !loading && (
+          <div className="glass-card p-8 text-center">
+            <Shield className="h-16 w-16 mx-auto mb-4 text-muted-foreground opacity-50" />
+            <h3 className="text-xl font-semibold text-foreground mb-2">Artist Access Required</h3>
+            <p className="text-muted-foreground mb-4">
+              To upload songs to VoidSounds, you need an artist account. 
+              Contact the platform owner or admin to get artist access.
+            </p>
+            <Button variant="outline" onClick={() => navigate('/admin')}>
+              Back to Admin
+            </Button>
+          </div>
+        )}
+
+        {/* Upload Form - Only show for artists/admins */}
+        {showForm && (isAdminOrOwner || isArtist || linkedArtist) && (
           <div className="glass-card p-6 mb-6">
             <h3 className="font-semibold text-foreground mb-4">
               {editingTrack ? 'Edit Track' : 'Upload New Track'}
@@ -352,15 +409,25 @@ const ArtistDashboard = () => {
                   />
                 </div>
 
-                <div className="space-y-2">
-                  <Label>Artist Name</Label>
-                  <Input
-                    value={artist}
-                    onChange={(e) => setArtist(e.target.value)}
-                    placeholder="Artist or Band Name"
-                    className="bg-secondary"
-                  />
-                </div>
+                {linkedArtist ? (
+                  <div className="space-y-2">
+                    <Label>Artist</Label>
+                    <div className="bg-secondary/80 border border-input rounded-md px-3 py-2 text-foreground">
+                      {linkedArtist.artist_name}
+                    </div>
+                    <p className="text-xs text-muted-foreground">Track will be published under your artist name</p>
+                  </div>
+                ) : (
+                  <div className="space-y-2">
+                    <Label>Artist Name</Label>
+                    <Input
+                      value={artist}
+                      onChange={(e) => setArtist(e.target.value)}
+                      placeholder="Artist or Band Name"
+                      className="bg-secondary"
+                    />
+                  </div>
+                )}
               </div>
 
               <div className="space-y-2">

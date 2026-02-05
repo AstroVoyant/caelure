@@ -3,6 +3,7 @@ export type NameDecoration = 'none' | 'sparkle' | 'fire' | 'rainbow' | 'glitch' 
 export type AvatarDecoration = 'none' | 'glow' | 'ring' | 'hearts' | 'stars' | 'lightning' | 'crown' | 'fire-ring' | 'rainbow-ring' | 'pulse' | 'snowflakes' | 'bubbles' | 'music-notes' | 'hexagon' | 'diamond' | 'orbit' | 'glitch-border' | 'neon-border' | 'particle-ring' | 'cyber-ring' | 'plasma-ring' | 'hologram-ring' | 'electric-arc';
 export type FontFamily = 'default' | 'serif' | 'mono' | 'cursive' | 'display' | 'retro' | 'elegant' | 'bold' | 'minimal' | 'custom';
 export type UserTier = 'free' | 'premium' | 'premium_plus' | 'owner';
+export type AppRole = 'owner' | 'moderator' | 'platform_moderator' | 'admin' | 'artist';
 
 export interface Profile {
   id: string;
@@ -31,6 +32,13 @@ export interface Profile {
   link_card_style: string | null;
   greeting_enabled: boolean;
   greeting_message: string | null;
+  linked_artist_id: string | null;
+  shop_banner_url: string | null;
+  shop_description: string | null;
+  shop_accent_color: string | null;
+  shop_layout: 'grid' | 'list' | null;
+  show_product_count: boolean;
+  show_featured_first: boolean;
   created_at: string;
   updated_at: string;
 }
@@ -133,6 +141,32 @@ export interface Report {
   resolution_notes: string | null;
   resolved_at: string | null;
   created_at: string;
+}
+
+export interface OrderNotification {
+  id: string;
+  order_id: string;
+  seller_profile_id: string;
+  notification_type: string;
+  is_read: boolean;
+  created_at: string;
+}
+
+export interface Artist {
+  id: string;
+  user_id: string | null;
+  profile_id: string | null;
+  artist_name: string;
+  bio: string | null;
+  avatar_url: string | null;
+  subscription_price: number;
+  currency: string;
+  is_active: boolean;
+  is_verified: boolean;
+  total_subscribers: number;
+  total_earnings: number;
+  created_at: string;
+  updated_at: string;
 }
 
 // Tier limits configuration
