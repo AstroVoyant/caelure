@@ -23,10 +23,48 @@ import LinkCardStyleSelector from '@/components/admin/LinkCardStyleSelector';
 import VoidSoundsTab from '@/components/admin/VoidSoundsTab';
 import VoidShopTab from '@/components/admin/VoidShopTab';
 import CustomizationPanel from '@/components/admin/CustomizationPanel';
-import { LogOut, ExternalLink, Loader2, Eye, EyeOff, Crown, Shield, Music, ShoppingBag, Palette } from 'lucide-react';
+import { LogOut, ExternalLink, Loader2, Eye, EyeOff, Crown, Shield, Music, ShoppingBag } from 'lucide-react';
 import { useModeratorRole } from '@/hooks/useModeratorRole';
 import type { NameDecoration, AvatarDecoration, FontFamily, UserTier } from '@/types/database';
 import type { LinkCardStyle } from '@/components/admin/LinkCardStyleSelector';
+
+// Page effects options for inline selector
+const pageEffects = [
+  { value: 'none', label: 'None', tier: 'free' as const },
+  { value: 'snow', label: 'Snow', tier: 'premium' as const },
+  { value: 'stars', label: 'Stars', tier: 'premium' as const },
+  { value: 'confetti', label: 'Confetti', tier: 'premium' as const },
+  { value: 'rain', label: 'Rain', tier: 'premium' as const },
+  { value: 'fireflies', label: 'Fireflies', tier: 'premium_plus' as const },
+  { value: 'aurora', label: 'Aurora', tier: 'premium_plus' as const },
+  { value: 'bubbles', label: 'Bubbles', tier: 'premium_plus' as const },
+  { value: 'matrix', label: 'Matrix', tier: 'premium_plus' as const },
+];
+
+// Cursor presets
+const cursorPresets = [
+  { value: 'default', label: 'Default', preview: '🖱️' },
+  { value: 'pointer', label: 'Pointer', preview: '👆' },
+  { value: 'crosshair', label: 'Crosshair', preview: '➕' },
+  { value: 'grab', label: 'Grab', preview: '✊' },
+  { value: 'cell', label: 'Cell', preview: '⊞' },
+];
+
+// Gradient presets
+const gradientPresets = [
+  { value: '', label: 'None' },
+  { value: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)', label: 'Purple' },
+  { value: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)', label: 'Pink' },
+  { value: 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)', label: 'Ocean' },
+  { value: 'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)', label: 'Mint' },
+];
+
+const tierHierarchy: Record<UserTier, number> = {
+  free: 0,
+  premium: 1,
+  premium_plus: 2,
+  owner: 3,
+};
 
 const Admin = () => {
   const navigate = useNavigate();
@@ -37,7 +75,7 @@ const Admin = () => {
   
   const [displayName, setDisplayName] = useState('');
   const [bio, setBio] = useState('');
-  const [activeTab, setActiveTab] = useState<'profile' | 'username' | 'links' | 'media' | 'sounds' | 'shop' | 'customize' | 'templates' | 'share' | 'analytics'>('profile');
+  const [activeTab, setActiveTab] = useState<'profile' | 'username' | 'links' | 'media' | 'sounds' | 'shop' | 'templates' | 'share' | 'analytics'>('profile');
   const [showPreview, setShowPreview] = useState(true);
 
   useEffect(() => {
@@ -79,6 +117,10 @@ const Admin = () => {
     : '/demo';
 
   const userTier = (profile.tier as UserTier) || 'free';
+  
+  const canAccess = (requiredTier: 'free' | 'premium' | 'premium_plus'): boolean => {
+    return tierHierarchy[userTier] >= tierHierarchy[requiredTier];
+  };
 
   const tabs = [
     { id: 'profile', label: 'Profile', icon: null },
@@ -87,7 +129,6 @@ const Admin = () => {
     { id: 'media', label: 'Media', icon: null },
     { id: 'sounds', label: 'VoidSounds', icon: Music },
     { id: 'shop', label: 'VoidShop', icon: ShoppingBag },
-    { id: 'customize', label: 'Customize', icon: Palette },
     { id: 'templates', label: 'Templates', icon: null },
     { id: 'share', label: 'Share', icon: null },
     { id: 'analytics', label: 'Analytics', icon: null },
@@ -245,6 +286,87 @@ const Admin = () => {
               greetingMessage={profile.greeting_message}
               onUpdate={updateProfile}
             />
+
+            {/* Inline Customization Section */}
+            <div className="border-t border-border/50 pt-6 space-y-6">
+              <h3 className="text-lg font-display font-semibold text-foreground">Page Customization</h3>
+              
+              {/* Page Effects */}
+              <div className="space-y-3">
+                <Label className="text-sm font-medium">Page Effects</Label>
+                <div className="grid grid-cols-3 gap-2">
+                  {pageEffects.map((effect) => {
+                    const isLocked = !canAccess(effect.tier);
+                    const isSelected = profile.page_effect === effect.value;
+                    return (
+                      <button
+                        key={effect.value}
+                        onClick={() => !isLocked && updateProfile({ page_effect: effect.value })}
+                        disabled={isLocked}
+                        className={`relative p-2 rounded-lg border transition-all text-xs ${
+                          isSelected
+                            ? 'border-primary bg-primary/20'
+                            : isLocked
+                            ? 'border-border/50 opacity-50 cursor-not-allowed'
+                            : 'border-border hover:border-primary/50'
+                        }`}
+                      >
+                        {effect.label}
+                        {isLocked && <span className="ml-1 text-[10px]">🔒</span>}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Custom Cursor */}
+              <div className="space-y-3">
+                <Label className="text-sm font-medium">Custom Cursor</Label>
+                <div className="flex flex-wrap gap-2">
+                  {cursorPresets.map((cursor) => (
+                    <button
+                      key={cursor.value}
+                      onClick={() => updateProfile({ custom_cursor: cursor.value })}
+                      className={`p-2 rounded-lg border transition-all ${
+                        profile.custom_cursor === cursor.value
+                          ? 'border-primary bg-primary/20'
+                          : 'border-border hover:border-primary/50'
+                      }`}
+                      title={cursor.label}
+                    >
+                      <span className="text-lg">{cursor.preview}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Background Gradient */}
+              <div className="space-y-3">
+                <Label className="text-sm font-medium">Background Gradient</Label>
+                <div className="flex flex-wrap gap-2">
+                  {gradientPresets.map((preset) => (
+                    <button
+                      key={preset.label}
+                      onClick={() => updateProfile({ custom_gradient: preset.value || null })}
+                      className={`h-10 w-16 rounded-lg border transition-all overflow-hidden ${
+                        profile.custom_gradient === preset.value
+                          ? 'border-primary ring-2 ring-primary/30'
+                          : 'border-border hover:border-primary/50'
+                      }`}
+                      title={preset.label}
+                    >
+                      {preset.value ? (
+                        <div className="w-full h-full" style={{ background: preset.value }} />
+                      ) : (
+                        <div className="w-full h-full bg-secondary/50 flex items-center justify-center text-[10px] text-muted-foreground">
+                          None
+                        </div>
+                      )}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
           </div>
         )}
 
@@ -286,15 +408,6 @@ const Admin = () => {
         {/* VoidShop Tab */}
         {activeTab === 'shop' && (
           <VoidShopTab profile={profile} />
-        )}
-
-        {/* Customize Tab */}
-        {activeTab === 'customize' && (
-          <CustomizationPanel
-            profile={profile}
-            onUpdateProfile={updateProfile}
-            userTier={userTier}
-          />
         )}
 
         {/* Templates Tab */}

@@ -293,6 +293,7 @@ const PublicProfile = () => {
                   url={link.url}
                   label={link.label || undefined}
                   theme={theme}
+                  cardStyle={(profile.link_card_style as LinkCardStyle) || 'default'}
                   onClick={() => trackClick(link.id)}
                 />
               </div>

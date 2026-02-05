@@ -14,6 +14,7 @@ import {
   type LucideIcon
 } from 'lucide-react';
 import { LinkTheme } from '@/types/database';
+import type { LinkCardStyle } from '@/components/admin/LinkCardStyleSelector';
 import { sanitizeUrl } from '@/lib/validators';
 
 interface SocialLinkProps {
@@ -22,6 +23,7 @@ interface SocialLinkProps {
   label?: string;
   customIcon?: LucideIcon;
   theme?: LinkTheme;
+  cardStyle?: LinkCardStyle;
   onClick?: () => void;
 }
 
@@ -166,7 +168,32 @@ const getGradientStyles = () => ({
   hover: 'hover:from-purple-900/40 hover:via-pink-900/30 hover:to-orange-900/30',
 });
 
-const SocialLink = ({ platform, url, label, customIcon, theme = 'void', onClick }: SocialLinkProps) => {
+const getCardStyleClasses = (cardStyle: LinkCardStyle): string => {
+  switch (cardStyle) {
+    case 'rounded':
+      return 'rounded-xl border border-border/50 bg-secondary/60';
+    case 'pill':
+      return 'rounded-full border border-border/50 bg-secondary/60';
+    case 'outlined':
+      return 'rounded-lg border-2 border-primary/50 bg-transparent hover:border-primary';
+    case 'gradient':
+      return 'rounded-lg bg-gradient-to-r from-primary/20 via-accent/20 to-primary/10 border border-primary/20';
+    case 'glass':
+      return 'rounded-lg bg-white/5 backdrop-blur-md border border-white/10';
+    case 'neon':
+      return 'rounded-lg bg-secondary/50 border border-primary shadow-[0_0_15px_hsl(var(--primary)/0.4)] hover:shadow-[0_0_25px_hsl(var(--primary)/0.6)]';
+    case 'minimal':
+      return 'rounded-none border-b border-foreground/20 bg-transparent hover:border-foreground/40';
+    case 'shadow':
+      return 'rounded-lg bg-secondary shadow-xl shadow-black/30 border-0';
+    case 'bordered':
+      return 'rounded-lg bg-secondary/50 border-4 border-primary/30 hover:border-primary/50';
+    default:
+      return 'rounded-lg border border-border/30 bg-secondary/50';
+  }
+};
+
+const SocialLink = ({ platform, url, label, customIcon, theme = 'void', cardStyle = 'default', onClick }: SocialLinkProps) => {
   const config = platformConfig[platform.toLowerCase()] || platformConfig.other;
   const Icon = customIcon || config.icon;
   const displayLabel = label || platform.charAt(0).toUpperCase() + platform.slice(1);
@@ -249,7 +276,10 @@ const SocialLink = ({ platform, url, label, customIcon, theme = 'void', onClick 
     );
   }
 
-  // Default void theme with animations
+  // Apply card style with theme
+  const cardStyleClasses = getCardStyleClasses(cardStyle);
+
+  // Default void theme with animations and card style
   return (
     <a
       href={safeUrl || '#'}
@@ -257,10 +287,10 @@ const SocialLink = ({ platform, url, label, customIcon, theme = 'void', onClick 
       rel="noopener noreferrer"
       onClick={handleClick}
       className={`
-        social-link glass-card group flex items-center gap-4 p-4
-        bg-gradient-to-r ${config.gradient}
+        social-link group flex items-center gap-4 p-4
+        ${cardStyle === 'default' ? `bg-gradient-to-r ${config.gradient}` : ''}
+        ${cardStyleClasses}
         ${config.hoverGlow}
-        border border-border/30 hover:border-border/60
         animate-link-card
       `}
     >

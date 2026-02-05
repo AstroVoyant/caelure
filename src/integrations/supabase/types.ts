@@ -507,6 +507,48 @@ export type Database = {
           },
         ]
       }
+      order_notifications: {
+        Row: {
+          created_at: string
+          id: string
+          is_read: boolean
+          notification_type: string
+          order_id: string
+          seller_profile_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          is_read?: boolean
+          notification_type?: string
+          order_id: string
+          seller_profile_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          is_read?: boolean
+          notification_type?: string
+          order_id?: string
+          seller_profile_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "order_notifications_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "order_notifications_seller_profile_id_fkey"
+            columns: ["seller_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       orders: {
         Row: {
           amount: number
@@ -943,10 +985,17 @@ export type Database = {
           is_suspended: boolean | null
           is_template_public: boolean | null
           link_card_style: string | null
+          linked_artist_id: string | null
           music_url: string | null
           name_decoration: string | null
           onboarding_completed: boolean | null
           page_effect: string | null
+          shop_accent_color: string | null
+          shop_banner_url: string | null
+          shop_description: string | null
+          shop_layout: string | null
+          show_featured_first: boolean | null
+          show_product_count: boolean | null
           suspended_at: string | null
           suspended_by: string | null
           suspension_reason: string | null
@@ -980,10 +1029,17 @@ export type Database = {
           is_suspended?: boolean | null
           is_template_public?: boolean | null
           link_card_style?: string | null
+          linked_artist_id?: string | null
           music_url?: string | null
           name_decoration?: string | null
           onboarding_completed?: boolean | null
           page_effect?: string | null
+          shop_accent_color?: string | null
+          shop_banner_url?: string | null
+          shop_description?: string | null
+          shop_layout?: string | null
+          show_featured_first?: boolean | null
+          show_product_count?: boolean | null
           suspended_at?: string | null
           suspended_by?: string | null
           suspension_reason?: string | null
@@ -1017,10 +1073,17 @@ export type Database = {
           is_suspended?: boolean | null
           is_template_public?: boolean | null
           link_card_style?: string | null
+          linked_artist_id?: string | null
           music_url?: string | null
           name_decoration?: string | null
           onboarding_completed?: boolean | null
           page_effect?: string | null
+          shop_accent_color?: string | null
+          shop_banner_url?: string | null
+          shop_description?: string | null
+          shop_layout?: string | null
+          show_featured_first?: boolean | null
+          show_product_count?: boolean | null
           suspended_at?: string | null
           suspended_by?: string | null
           suspension_reason?: string | null
@@ -1032,7 +1095,15 @@ export type Database = {
           username?: string | null
           video_background_url?: string | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "profiles_linked_artist_id_fkey"
+            columns: ["linked_artist_id"]
+            isOneToOne: false
+            referencedRelation: "artists"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       reports: {
         Row: {
@@ -1152,6 +1223,7 @@ export type Database = {
     }
     Functions: {
       get_role_level: { Args: { _user_id: string }; Returns: number }
+      has_artist_role: { Args: { _user_id: string }; Returns: boolean }
       has_artist_subscription: {
         Args: { _artist_id: string; _user_id: string }
         Returns: boolean
@@ -1168,7 +1240,12 @@ export type Database = {
       is_owner: { Args: { _user_id: string }; Returns: boolean }
     }
     Enums: {
-      app_role: "owner" | "moderator" | "platform_moderator" | "admin"
+      app_role:
+        | "owner"
+        | "moderator"
+        | "platform_moderator"
+        | "admin"
+        | "artist"
       link_theme:
         | "void"
         | "minimalist"
@@ -1310,7 +1387,7 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
-      app_role: ["owner", "moderator", "platform_moderator", "admin"],
+      app_role: ["owner", "moderator", "platform_moderator", "admin", "artist"],
       link_theme: [
         "void",
         "minimalist",

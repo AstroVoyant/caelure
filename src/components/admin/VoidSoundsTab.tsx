@@ -5,7 +5,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { toast } from '@/hooks/use-toast';
-import { Music, Upload, Trash2, Loader2, Volume2, ExternalLink } from 'lucide-react';
+import { Music, Upload, Trash2, Loader2, ExternalLink } from 'lucide-react';
 import { useMediaUpload } from '@/hooks/useMediaUpload';
 import MusicLibraryWithArtists from './MusicLibraryWithArtists';
 import type { Profile } from '@/types/database';
@@ -69,7 +69,7 @@ const VoidSoundsTab = ({ profile, onUpdateProfile }: VoidSoundsTabProps) => {
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="h-12 w-12 rounded-lg bg-primary/20 flex items-center justify-center">
-                <Volume2 className="h-6 w-6 text-primary" />
+                <Music className="h-6 w-6 text-primary" />
               </div>
               <div>
                 <p className="font-medium text-foreground">Current Track</p>
@@ -88,13 +88,7 @@ const VoidSoundsTab = ({ profile, onUpdateProfile }: VoidSoundsTabProps) => {
               Remove
             </Button>
           </div>
-          
-          {/* Audio Preview */}
-          <audio 
-            src={profile.music_url} 
-            controls 
-            className="w-full mt-4 h-10"
-          />
+          {/* Removed audio preview - streaming only */}
         </div>
       )}
 
