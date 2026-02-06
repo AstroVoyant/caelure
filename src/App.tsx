@@ -13,6 +13,7 @@ import Profile from "./pages/Profile";
 import Shop from "./pages/Shop";
 import ShopOperate from "./pages/ShopOperate";
 import ArtistDashboard from "./pages/ArtistDashboard";
+import VoidSounds from "./pages/VoidSounds";
 import Upgrade from "./pages/Upgrade";
 import OwnerDashboard from "./pages/OwnerDashboard";
 import ModeratorDashboard from "./pages/ModeratorDashboard";
@@ -42,6 +43,7 @@ const App = () => (
             <Route path="/onboarding" element={<Onboarding />} />
             <Route path="/admin" element={<Admin />} />
             <Route path="/artist-dashboard" element={<ArtistDashboard />} />
+            <Route path="/voidsounds" element={<VoidSounds />} />
             <Route path="/owner" element={<OwnerDashboard />} />
             <Route path="/moderator" element={<ModeratorDashboard />} />
             <Route path="/admin-dashboard" element={<AdminDashboard />} />

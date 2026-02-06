@@ -1,11 +1,12 @@
 import { useState, useEffect, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { toast } from '@/hooks/use-toast';
-import { Music, Play, Pause, Check, Loader2, Search, Lock, Crown, User } from 'lucide-react';
+import { Music, Play, Pause, Check, Loader2, Search, Lock, Crown, User, ExternalLink } from 'lucide-react';
 
 interface Artist {
   id: string;
@@ -36,6 +37,7 @@ interface MusicLibraryWithArtistsProps {
 }
 
 const MusicLibraryWithArtists = ({ onSelectTrack, currentTrackUrl }: MusicLibraryWithArtistsProps) => {
+  const navigate = useNavigate();
   const { user } = useAuth();
   const [artists, setArtists] = useState<Artist[]>([]);
   const [tracks, setTracks] = useState<MusicTrack[]>([]);
@@ -170,6 +172,25 @@ const MusicLibraryWithArtists = ({ onSelectTrack, currentTrackUrl }: MusicLibrar
     <div className="space-y-6">
       <audio ref={audioRef} onEnded={() => setPlayingTrackId(null)} />
       
+      {/* Browse Artists Banner */}
+      <div className="bg-gradient-to-r from-primary/20 to-purple-500/20 rounded-lg p-4 border border-primary/30">
+        <div className="flex items-center justify-between">
+          <div>
+            <h3 className="font-semibold text-foreground flex items-center gap-2">
+              <Crown className="h-4 w-4 text-primary" />
+              Discover & Subscribe to Artists
+            </h3>
+            <p className="text-sm text-muted-foreground">
+              Subscribe to artists to unlock their tracks for your profile
+            </p>
+          </div>
+          <Button size="sm" onClick={() => navigate('/voidsounds')} className="gap-2">
+            <ExternalLink className="h-4 w-4" />
+            Browse Artists
+          </Button>
+        </div>
+      </div>
+      
       {/* Artists Section */}
       {artists.length > 0 && (
         <div className="space-y-3">
@@ -258,7 +279,11 @@ const MusicLibraryWithArtists = ({ onSelectTrack, currentTrackUrl }: MusicLibrar
                         Subscribed
                       </Badge>
                     ) : (
-                      <Button size="sm" className="gap-1">
+                      <Button 
+                        size="sm" 
+                        className="gap-1"
+                        onClick={() => navigate('/voidsounds')}
+                      >
                         <Lock className="h-3 w-3" />
                         Subscribe {formatPrice(artist.subscription_price, artist.currency)}/mo
                       </Button>

@@ -49,6 +49,7 @@ interface Artist {
 const ArtistManagement = () => {
   const { uploadFile, uploading } = useMediaUpload();
   const [artists, setArtists] = useState<Artist[]>([]);
+  const [users, setUsers] = useState<{id: string; email: string; display_name: string; username: string | null}[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
   const [dialogOpen, setDialogOpen] = useState(false);
@@ -63,9 +64,11 @@ const ArtistManagement = () => {
   const [currency, setCurrency] = useState('INR');
   const [isVerified, setIsVerified] = useState(false);
   const [isActive, setIsActive] = useState(true);
+  const [linkedUserId, setLinkedUserId] = useState<string | null>(null);
 
   useEffect(() => {
     fetchArtists();
+    fetchUsers();
   }, []);
 
   const fetchArtists = async () => {
@@ -85,6 +88,25 @@ const ArtistManagement = () => {
     }
   };
 
+  const fetchUsers = async () => {
+    try {
+      const { data, error } = await supabase
+        .from('profiles')
+        .select('user_id, display_name, username')
+        .order('display_name');
+
+      if (error) throw error;
+      setUsers((data || []).map(p => ({
+        id: p.user_id,
+        email: '',
+        display_name: p.display_name,
+        username: p.username
+      })));
+    } catch (error) {
+      console.error('Error fetching users:', error);
+    }
+  };
+
   const resetForm = () => {
     setArtistName('');
     setBio('');
@@ -93,6 +115,7 @@ const ArtistManagement = () => {
     setCurrency('INR');
     setIsVerified(false);
     setIsActive(true);
+    setLinkedUserId(null);
     setEditingArtist(null);
   };
 
@@ -106,6 +129,7 @@ const ArtistManagement = () => {
       setCurrency(artist.currency);
       setIsVerified(artist.is_verified);
       setIsActive(artist.is_active);
+      setLinkedUserId(artist.user_id);
     } else {
       resetForm();
     }
@@ -138,6 +162,7 @@ const ArtistManagement = () => {
         currency,
         is_verified: isVerified,
         is_active: isActive,
+        user_id: linkedUserId,
       };
 
       if (editingArtist) {
@@ -148,13 +173,30 @@ const ArtistManagement = () => {
 
         if (error) throw error;
         toast({ title: 'Artist updated!' });
+        
+        // If user is linked, also give them the artist role
+        if (linkedUserId) {
+          await ensureArtistRole(linkedUserId);
+        }
       } else {
-        const { error } = await supabase
+        const { data: newArtist, error } = await supabase
           .from('artists')
-          .insert(artistData);
+          .insert(artistData)
+          .select('id')
+          .single();
 
         if (error) throw error;
         toast({ title: 'Artist added!' });
+        
+        // If user is linked, give them the artist role and link the artist
+        if (linkedUserId && newArtist) {
+          await ensureArtistRole(linkedUserId);
+          // Update profile with linked artist
+          await supabase
+            .from('profiles')
+            .update({ linked_artist_id: newArtist.id })
+            .eq('user_id', linkedUserId);
+        }
       }
 
       setDialogOpen(false);
@@ -165,6 +207,30 @@ const ArtistManagement = () => {
       toast({ title: 'Failed to save artist', variant: 'destructive' });
     } finally {
       setSaving(false);
+    }
+  };
+
+  const ensureArtistRole = async (userId: string) => {
+    try {
+      // Check if user already has artist role
+      const { data: existingRole } = await supabase
+        .from('user_roles')
+        .select('id')
+        .eq('user_id', userId)
+        .eq('role', 'artist')
+        .single();
+
+      if (!existingRole) {
+        // Add artist role
+        await supabase
+          .from('user_roles')
+          .insert({
+            user_id: userId,
+            role: 'artist'
+          });
+      }
+    } catch (error) {
+      console.error('Error ensuring artist role:', error);
     }
   };
 
@@ -328,12 +394,18 @@ const ArtistManagement = () => {
                     <Badge variant="secondary">Inactive</Badge>
                   )}
                 </div>
-                <div className="flex items-center gap-4 text-sm text-muted-foreground">
+                <div className="flex items-center gap-4 text-sm text-muted-foreground flex-wrap">
                   <span className="flex items-center gap-1">
                     <IndianRupee className="h-3 w-3" />
                     {artist.subscription_price.toLocaleString('en-IN')}/mo
                   </span>
                   <span>{artist.total_subscribers} subscribers</span>
+                  {artist.user_id && (
+                    <Badge variant="outline" className="text-xs">
+                      <Users className="h-3 w-3 mr-1" />
+                      Linked User
+                    </Badge>
+                  )}
                 </div>
               </div>
 
@@ -457,6 +529,26 @@ const ArtistManagement = () => {
                   className="bg-secondary"
                 />
               </div>
+            </div>
+
+            {/* Link to User Account */}
+            <div className="space-y-2">
+              <Label>Link to User Account</Label>
+              <select
+                value={linkedUserId || ''}
+                onChange={(e) => setLinkedUserId(e.target.value || null)}
+                className="w-full bg-secondary border border-input rounded-md px-3 py-2 text-sm"
+              >
+                <option value="">No user linked (manual management)</option>
+                {users.map(user => (
+                  <option key={user.id} value={user.id}>
+                    {user.display_name} {user.username ? `(@${user.username})` : ''}
+                  </option>
+                ))}
+              </select>
+              <p className="text-xs text-muted-foreground">
+                Linking a user will give them the Artist role and allow them to upload tracks
+              </p>
             </div>
 
             <div className="flex items-center justify-between py-2">

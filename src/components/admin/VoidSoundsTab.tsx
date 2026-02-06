@@ -55,11 +55,11 @@ const VoidSoundsTab = ({ profile, onUpdateProfile }: VoidSoundsTabProps) => {
         <Button 
           variant="outline" 
           size="sm" 
-          onClick={() => navigate('/artist-dashboard')}
+          onClick={() => navigate('/voidsounds')}
           className="gap-2"
         >
           <ExternalLink className="h-4 w-4" />
-          Artist Dashboard
+          Browse Artists
         </Button>
       </div>
 
