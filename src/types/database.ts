@@ -3,6 +3,7 @@ export type NameDecoration = 'none' | 'sparkle' | 'fire' | 'rainbow' | 'glitch' 
 export type AvatarDecoration = 'none' | 'glow' | 'ring' | 'hearts' | 'stars' | 'lightning' | 'crown' | 'fire-ring' | 'rainbow-ring' | 'pulse' | 'snowflakes' | 'bubbles' | 'music-notes' | 'hexagon' | 'diamond' | 'orbit' | 'glitch-border' | 'neon-border' | 'particle-ring' | 'cyber-ring' | 'plasma-ring' | 'hologram-ring' | 'electric-arc';
 export type FontFamily = 'default' | 'serif' | 'mono' | 'cursive' | 'display' | 'retro' | 'elegant' | 'bold' | 'minimal' | 'custom';
 export type UserTier = 'free' | 'premium' | 'premium_plus' | 'owner';
+export type UserType = 'artist' | 'gamer' | 'casual' | 'business';
 export type AppRole = 'owner' | 'moderator' | 'platform_moderator' | 'admin' | 'artist';
 
 export interface Profile {
@@ -39,6 +40,7 @@ export interface Profile {
   shop_layout: 'grid' | 'list' | null;
   show_product_count: boolean;
   show_featured_first: boolean;
+  user_type: UserType;
   created_at: string;
   updated_at: string;
 }

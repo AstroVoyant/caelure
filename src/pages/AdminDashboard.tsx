@@ -242,6 +242,7 @@ const AdminDashboard = () => {
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
+                  <SelectItem value="artist">Artist</SelectItem>
                   <SelectItem value="moderator">Moderator</SelectItem>
                   <SelectItem value="platform_moderator">Platform Moderator</SelectItem>
                   <SelectItem value="admin">Admin</SelectItem>

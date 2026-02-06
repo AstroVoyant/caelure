@@ -4,6 +4,7 @@ import { supabase } from '@/integrations/supabase/client';
 import VideoBackground from '@/components/VideoBackground';
 import VoidLogo from '@/components/VoidLogo';
 import Footer from '@/components/Footer';
+import MiniMusicPlayer from '@/components/MiniMusicPlayer';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import {
@@ -145,8 +146,13 @@ const Shop = () => {
       <VideoBackground 
         videoUrl={profile.video_background_url || undefined}
         imageUrl={profile.image_background_url || undefined}
-        muted={true}
+        muted={!profile.use_video_audio}
       />
+
+      {/* Music Player for Shop */}
+      {profile.music_url && (
+        <MiniMusicPlayer audioUrl={profile.music_url} trackName="Now Playing" />
+      )}
 
       <main className="relative z-10 flex-1 flex flex-col items-center px-4 py-8 md:py-12">
         <div className="w-full max-w-4xl mx-auto">

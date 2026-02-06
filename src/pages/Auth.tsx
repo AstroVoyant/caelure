@@ -15,6 +15,14 @@ const emailSchema = z.string().email('Please enter a valid email address');
 const passwordSchema = z.string().min(6, 'Password must be at least 6 characters');
 
 type AuthMode = 'login' | 'signup' | 'forgot-password' | 'reset-password';
+type UserType = 'artist' | 'gamer' | 'casual' | 'business';
+
+const userTypeOptions: { value: UserType; label: string; icon: string; description: string }[] = [
+  { value: 'casual', label: 'Casual User', icon: '👋', description: 'Just exploring and sharing links' },
+  { value: 'artist', label: 'Artist', icon: '🎨', description: 'Musician, designer, or creator' },
+  { value: 'gamer', label: 'Gamer', icon: '🎮', description: 'Streamer or gaming enthusiast' },
+  { value: 'business', label: 'Business', icon: '💼', description: 'Brand, company, or professional' },
+];
 
 const Auth = () => {
   const [searchParams] = useSearchParams();
@@ -23,6 +31,7 @@ const Auth = () => {
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [displayName, setDisplayName] = useState('');
+  const [userType, setUserType] = useState<UserType>('casual');
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [errors, setErrors] = useState<{ email?: string; password?: string; confirmPassword?: string }>({});
@@ -190,7 +199,7 @@ const Auth = () => {
           navigate('/admin');
         }
       } else {
-        const { error } = await signUp(email, password, displayName);
+        const { error } = await signUp(email, password, displayName, userType);
         if (error) {
           if (error.message.includes('already registered')) {
             toast({ title: 'This email is already registered. Please sign in.', variant: 'destructive' });
@@ -359,17 +368,43 @@ const Auth = () => {
 
         <form onSubmit={handleSubmit} className="space-y-4">
           {mode === 'signup' && (
-            <div className="space-y-2">
-              <Label htmlFor="displayName">Display Name</Label>
-              <Input
-                id="displayName"
-                type="text"
-                value={displayName}
-                onChange={(e) => setDisplayName(e.target.value)}
-                placeholder="Your name"
-                className="bg-secondary border-border"
-              />
-            </div>
+            <>
+              <div className="space-y-2">
+                <Label htmlFor="displayName">Display Name</Label>
+                <Input
+                  id="displayName"
+                  type="text"
+                  value={displayName}
+                  onChange={(e) => setDisplayName(e.target.value)}
+                  placeholder="Your name"
+                  className="bg-secondary border-border"
+                />
+              </div>
+
+              <div className="space-y-2">
+                <Label>What describes you best?</Label>
+                <div className="grid grid-cols-2 gap-2">
+                  {userTypeOptions.map((option) => (
+                    <button
+                      key={option.value}
+                      type="button"
+                      onClick={() => setUserType(option.value)}
+                      className={`p-3 rounded-lg border text-left transition-all ${
+                        userType === option.value
+                          ? 'border-primary bg-primary/10 ring-2 ring-primary/30'
+                          : 'border-border bg-secondary hover:border-primary/50'
+                      }`}
+                    >
+                      <div className="flex items-center gap-2 mb-1">
+                        <span className="text-lg">{option.icon}</span>
+                        <span className="font-medium text-sm text-foreground">{option.label}</span>
+                      </div>
+                      <p className="text-xs text-muted-foreground">{option.description}</p>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </>
           )}
 
           <div className="space-y-2">
