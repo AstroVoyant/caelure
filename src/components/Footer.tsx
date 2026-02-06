@@ -23,9 +23,9 @@ const Footer = () => {
         <div className="glass-card px-4 py-2 inline-flex items-center gap-2">
           <div className="h-2 w-2 rounded-full bg-gradient-glow animate-pulse" />
           <span className="text-sm text-muted-foreground">
-            Made by{' '}
+            Powered by{' '}
             <span className="font-display font-semibold text-foreground">
-              Glacier Technologies
+              Void Links
             </span>
           </span>
         </div>

@@ -1004,6 +1004,7 @@ export type Database = {
           updated_at: string
           use_video_audio: boolean | null
           user_id: string
+          user_type: string | null
           username: string | null
           video_background_url: string | null
         }
@@ -1048,6 +1049,7 @@ export type Database = {
           updated_at?: string
           use_video_audio?: boolean | null
           user_id: string
+          user_type?: string | null
           username?: string | null
           video_background_url?: string | null
         }
@@ -1092,6 +1094,7 @@ export type Database = {
           updated_at?: string
           use_video_audio?: boolean | null
           user_id?: string
+          user_type?: string | null
           username?: string | null
           video_background_url?: string | null
         }

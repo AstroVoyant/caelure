@@ -222,17 +222,8 @@ const Battles = () => {
         throw voteError;
       }
 
-      // Update vote count
+      // Vote count is now updated automatically via database trigger
       const isProfileA = profileId === currentBattle.profile_a.id;
-      const { error: updateError } = await supabase
-        .from('profile_battles')
-        .update({
-          votes_a: isProfileA ? currentBattle.votes_a + 1 : currentBattle.votes_a,
-          votes_b: !isProfileA ? currentBattle.votes_b + 1 : currentBattle.votes_b,
-        })
-        .eq('id', currentBattle.id);
-
-      if (updateError) throw updateError;
 
       setHasVoted(true);
       setVotedFor(profileId);
