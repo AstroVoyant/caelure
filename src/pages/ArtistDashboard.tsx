@@ -105,7 +105,7 @@ const ArtistDashboard = () => {
         setIsAdminOrOwner(true);
       }
 
-      // Check if user has admin role
+      // Check if user has admin role or artist role
       const { data: roleData } = await supabase
         .from('user_roles')
         .select('role')
@@ -121,10 +121,21 @@ const ArtistDashboard = () => {
         }
         if (hasArtist) {
           setIsArtist(true);
+          
+          // For artists, find their linked artist account
+          const { data: artistData } = await supabase
+            .from('artists')
+            .select('id, artist_name')
+            .eq('user_id', user.id)
+            .single();
+          
+          if (artistData) {
+            setLinkedArtist(artistData);
+          }
         }
       }
 
-      // Check if user has a linked artist account
+      // Also check if user has a linked artist account via profile
       if (profileData && 'linked_artist_id' in profileData && profileData.linked_artist_id) {
         const { data: artistData } = await supabase
           .from('artists')
