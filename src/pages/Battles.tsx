@@ -142,6 +142,19 @@ const Battles = () => {
 
   const createRandomBattle = async () => {
     try {
+      // Get current user's profile first
+      const { data: { user } } = await supabase.auth.getUser();
+      let myProfile: BattleProfile | null = null;
+
+      if (user) {
+        const { data: mp } = await supabase
+          .from('profiles')
+          .select('id, display_name, username, avatar_url, theme, battle_wins, battle_rating')
+          .eq('user_id', user.id)
+          .single();
+        if (mp) myProfile = mp;
+      }
+
       // Get random profiles with usernames
       const { data: profiles } = await supabase
         .from('profiles')
@@ -154,9 +167,23 @@ const Battles = () => {
         return;
       }
 
-      // Pick 2 random profiles
-      const shuffled = profiles.sort(() => 0.5 - Math.random());
-      const [profileA, profileB] = shuffled.slice(0, 2);
+      let profileA: BattleProfile;
+      let profileB: BattleProfile;
+
+      if (myProfile && myProfile.username) {
+        // Use current user's profile as one participant (required by RLS)
+        profileA = myProfile;
+        const others = profiles.filter(p => p.id !== myProfile!.id);
+        if (others.length === 0) {
+          toast({ title: 'Not enough profiles for battles yet!', variant: 'destructive' });
+          return;
+        }
+        profileB = others[Math.floor(Math.random() * others.length)];
+      } else {
+        // Not logged in - just pick 2 random ones (will fail on insert due to RLS, but shows existing battles)
+        const shuffled = profiles.sort(() => 0.5 - Math.random());
+        [profileA, profileB] = shuffled.slice(0, 2);
+      }
 
       // Create battle
       const { data: battle, error } = await supabase
@@ -183,6 +210,7 @@ const Battles = () => {
       setVotedFor(null);
     } catch (error) {
       console.error('Error creating battle:', error);
+      toast({ title: 'Please log in to start a battle', variant: 'destructive' });
     }
   };
 

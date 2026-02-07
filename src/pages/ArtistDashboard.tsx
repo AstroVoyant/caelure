@@ -94,6 +94,10 @@ const ArtistDashboard = () => {
     if (!user) return;
     
     try {
+      let adminOrOwner = false;
+      let artistRole = false;
+      let artistAccount: { id: string; artist_name: string } | null = null;
+
       // Check if user is owner (tier = 'owner')
       const { data: profileData } = await supabase
         .from('profiles')
@@ -102,7 +106,7 @@ const ArtistDashboard = () => {
         .single();
 
       if (profileData?.tier === 'owner') {
-        setIsAdminOrOwner(true);
+        adminOrOwner = true;
       }
 
       // Check if user has admin role or artist role
@@ -114,13 +118,11 @@ const ArtistDashboard = () => {
 
       if (roleData && roleData.length > 0) {
         const hasAdmin = roleData.some(r => r.role === 'owner' || r.role === 'admin');
-        const hasArtist = roleData.some(r => r.role === 'artist');
+        const hasArtistRole = roleData.some(r => r.role === 'artist');
         
-        if (hasAdmin) {
-          setIsAdminOrOwner(true);
-        }
-        if (hasArtist) {
-          setIsArtist(true);
+        if (hasAdmin) adminOrOwner = true;
+        if (hasArtistRole) {
+          artistRole = true;
           
           // For artists, find their linked artist account
           const { data: artistData } = await supabase
@@ -129,40 +131,46 @@ const ArtistDashboard = () => {
             .eq('user_id', user.id)
             .single();
           
-          if (artistData) {
-            setLinkedArtist(artistData);
-          }
+          if (artistData) artistAccount = artistData;
         }
       }
 
       // Also check if user has a linked artist account via profile
-      if (profileData && 'linked_artist_id' in profileData && profileData.linked_artist_id) {
+      if (profileData?.linked_artist_id) {
         const { data: artistData } = await supabase
           .from('artists')
           .select('id, artist_name')
           .eq('id', profileData.linked_artist_id)
           .single();
         
-        if (artistData) {
-          setLinkedArtist(artistData);
-        }
+        if (artistData) artistAccount = artistData;
       }
 
-      // Now fetch tracks after checking roles
-      fetchTracks();
+      // Update all states at once
+      setIsAdminOrOwner(adminOrOwner);
+      setIsArtist(artistRole);
+      setLinkedArtist(artistAccount);
+
+      // Fetch tracks with resolved values (not stale state)
+      await fetchTracksWithRoles(adminOrOwner, artistRole, artistAccount);
     } catch (error) {
       console.error('Error checking admin status:', error);
+      setLoading(false);
     }
   };
 
-  const fetchTracks = async () => {
+  const fetchTracksWithRoles = async (
+    adminOrOwner: boolean, 
+    artistRole: boolean, 
+    artistAccount: { id: string; artist_name: string } | null
+  ) => {
     if (!user) return;
     
     try {
       let query = supabase.from('music_library').select('*');
       
-      // If not admin/owner or artist, don't show any tracks (they shouldn't be here)
-      if (!isAdminOrOwner && !isArtist && !linkedArtist) {
+      // If not admin/owner or artist, only show user's own tracks
+      if (!adminOrOwner && !artistRole && !artistAccount) {
         query = query.eq('uploaded_by', user.id);
       }
       
@@ -171,8 +179,8 @@ const ArtistDashboard = () => {
       if (error) throw error;
       
       // Filter to show only artist's own tracks if they're an artist
-      if (isArtist && linkedArtist && !isAdminOrOwner) {
-        setTracks((data as MusicTrack[]).filter(t => t.artist_id === linkedArtist.id || t.uploaded_by === user.id));
+      if (artistRole && artistAccount && !adminOrOwner) {
+        setTracks((data as MusicTrack[]).filter(t => t.artist_id === artistAccount.id || t.uploaded_by === user.id));
       } else {
         setTracks(data as MusicTrack[]);
       }
@@ -183,12 +191,9 @@ const ArtistDashboard = () => {
     }
   };
 
-  // Refetch when admin status changes
-  useEffect(() => {
-    if (user && (isAdminOrOwner || isArtist || linkedArtist)) {
-      fetchTracks();
-    }
-  }, [isAdminOrOwner, isArtist, linkedArtist]);
+  // Wrapper for use in event handlers (uses current state)
+  const fetchTracks = () => fetchTracksWithRoles(isAdminOrOwner, isArtist, linkedArtist);
+
 
   const resetForm = () => {
     setName('');
