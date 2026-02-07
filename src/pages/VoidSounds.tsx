@@ -36,6 +36,7 @@ interface Artist {
   is_active: boolean;
   total_subscribers: number;
   total_earnings: number;
+  user_id: string | null;
 }
 
 interface MusicTrack {
@@ -79,7 +80,7 @@ const VoidSounds = () => {
       // Fetch active artists
       const { data: artistsData, error: artistsError } = await supabase
         .from('artists')
-        .select('*')
+        .select('*, user_id')
         .eq('is_active', true)
         .order('total_subscribers', { ascending: false });
 
@@ -115,7 +116,15 @@ const VoidSounds = () => {
     }
   };
 
+  const isOwnArtist = (artistId: string) => {
+    if (!user) return false;
+    const artist = artists.find(a => a.id === artistId);
+    return artist?.user_id === user.id;
+  };
+
   const isSubscribed = (artistId: string) => {
+    // Artists don't need to subscribe to themselves
+    if (isOwnArtist(artistId)) return true;
     return subscriptions.some(s => s.artist_id === artistId && s.status === 'active');
   };
 
@@ -403,7 +412,12 @@ const VoidSounds = () => {
                       </p>
                       <p className="text-xs text-muted-foreground">per month</p>
                     </div>
-                    {subscribed ? (
+                    {isOwnArtist(artist.id) ? (
+                      <Badge className="bg-primary/20 text-primary border-primary/30 py-2 px-4">
+                        <Music className="h-4 w-4 mr-1" />
+                        Your Profile
+                      </Badge>
+                    ) : subscribed ? (
                       <Badge className="bg-primary/20 text-primary border-primary/30 py-2 px-4">
                         <Check className="h-4 w-4 mr-1" />
                         Subscribed
