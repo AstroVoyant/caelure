@@ -211,7 +211,7 @@ const Landing = () => {
       <footer className="relative z-10 px-6 py-8 border-t border-border">
         <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-muted-foreground text-sm">
-            © 2026 Void Links. All rights reserved.
+            © 2026 VoidLinks. All rights reserved.
           </p>
           <div className="flex items-center gap-6">
             <a href="https://discord.gg/xqvJ7ZhSDz" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground text-sm transition-colors">
