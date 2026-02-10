@@ -126,8 +126,8 @@ const PrivacyPolicy = () => {
             <h2 className="text-xl font-semibold text-foreground">9. Contact</h2>
             <p className="text-muted-foreground">
               For privacy-related inquiries, contact:{' '}
-              <a href="mailto:glaciertechnologies.official@gmail.com" className="text-primary hover:underline">
-                glaciertechnologies.official@gmail.com
+              <a href="mailto:voidlinks.help@gmail.com" className="text-primary hover:underline">
+                voidlinks.help@gmail.com
               </a>
             </p>
           </section>
