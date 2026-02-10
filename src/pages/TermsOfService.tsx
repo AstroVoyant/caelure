@@ -125,8 +125,8 @@ const TermsOfService = () => {
             <h2 className="text-xl font-semibold text-foreground">12. Contact</h2>
             <p className="text-muted-foreground">
               For questions regarding these Terms, contact:{' '}
-              <a href="mailto:glaciertechnologies.official@gmail.com" className="text-primary hover:underline">
-                glaciertechnologies.official@gmail.com
+              <a href="mailto:voidlinks.help@gmail.com" className="text-primary hover:underline">
+                voidlinks.help@gmail.com
               </a>
             </p>
           </section>
