@@ -49,8 +49,8 @@ const RefundPolicy = () => {
             <h2 className="text-xl font-semibold text-foreground">3. Request Timeline</h2>
             <p className="text-muted-foreground">
               Refund requests must be submitted within 7 days of the charge by contacting{' '}
-              <a href="mailto:glaciertechnologies.official@gmail.com" className="text-primary hover:underline">
-                glaciertechnologies.official@gmail.com
+              <a href="mailto:voidlinks.help@gmail.com" className="text-primary hover:underline">
+                voidlinks.help@gmail.com
               </a>.
             </p>
           </section>
