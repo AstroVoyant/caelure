@@ -66,6 +66,7 @@ const ArtistDashboard = () => {
   const [artist, setArtist] = useState('');
   const [genre, setGenre] = useState('');
   const [isPublic, setIsPublic] = useState(true);
+  const [isFree, setIsFree] = useState(false);
   const [fileUrl, setFileUrl] = useState<string | null>(null);
 
   useEffect(() => {
@@ -193,6 +194,18 @@ const ArtistDashboard = () => {
 
   // Wrapper for use in event handlers (uses current state)
   const fetchTracks = () => fetchTracksWithRoles(isAdminOrOwner, isArtist, linkedArtist);
+              <div className="flex items-center justify-between py-2">
+                <div>
+                  <Label>Free Track</Label>
+                  <p className="text-sm text-muted-foreground">
+                    Allow anyone to use this track without subscribing
+                  </p>
+                </div>
+                <Switch
+                  checked={isFree}
+                  onCheckedChange={setIsFree}
+                />
+              </div>
 
 
   const resetForm = () => {
@@ -200,6 +213,7 @@ const ArtistDashboard = () => {
     setArtist('');
     setGenre('');
     setIsPublic(true);
+    setIsFree(false);
     setFileUrl(null);
     setEditingTrack(null);
   };
@@ -210,6 +224,7 @@ const ArtistDashboard = () => {
     setArtist(track.artist || '');
     setGenre(track.genre || '');
     setIsPublic(track.is_public);
+    setIsFree((track as any).is_free || false);
     setFileUrl(track.url);
     setShowForm(true);
   };
@@ -241,6 +256,7 @@ const ArtistDashboard = () => {
       genre: genre || null,
       url: fileUrl,
       is_public: isPublic,
+      is_free: isFree,
       uploaded_by: user?.id || null,
     };
 

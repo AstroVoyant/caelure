@@ -68,11 +68,30 @@ const VoidSounds = () => {
   const [showSubscribeModal, setShowSubscribeModal] = useState(false);
   const [subscribing, setSubscribing] = useState(false);
   const [playingTrackId, setPlayingTrackId] = useState<string | null>(null);
+  const [isUserArtist, setIsUserArtist] = useState(false);
   const audioRef = useRef<HTMLAudioElement>(null);
 
   useEffect(() => {
     fetchData();
+    if (user) checkArtistStatus();
   }, [user]);
+
+  const checkArtistStatus = async () => {
+    if (!user) return;
+    const { data } = await supabase
+      .from('user_roles')
+      .select('role')
+      .eq('user_id', user.id)
+      .eq('role', 'artist');
+    if (data && data.length > 0) setIsUserArtist(true);
+    // Also check linked artist
+    const { data: profile } = await supabase
+      .from('profiles')
+      .select('linked_artist_id')
+      .eq('user_id', user.id)
+      .single();
+    if (profile?.linked_artist_id) setIsUserArtist(true);
+  };
 
   const fetchData = async () => {
     setLoading(true);
@@ -221,9 +240,13 @@ const VoidSounds = () => {
     }
   };
 
+  const isTrackFree = (track: MusicTrack) => {
+    return !track.artist_id || (track as any).is_free;
+  };
+
   const togglePlay = (track: MusicTrack) => {
     const artist = artists.find(a => a.id === track.artist_id);
-    if (track.artist_id && !isSubscribed(track.artist_id)) {
+    if (track.artist_id && !isSubscribed(track.artist_id) && !isTrackFree(track)) {
       toast({
         title: 'Subscription Required',
         description: `Subscribe to ${artist?.artist_name || 'this artist'} to listen`,
@@ -274,11 +297,19 @@ const VoidSounds = () => {
             <Music className="h-5 w-5 text-primary" />
             VoidSounds
           </h1>
-          {user && (
-            <Button variant="outline" size="sm" onClick={() => navigate('/admin')}>
-              My Profile
-            </Button>
-          )}
+          <div className="flex items-center gap-2">
+            {user && isUserArtist && (
+              <Button variant="outline" size="sm" onClick={() => navigate('/artist-dashboard')} className="gap-2">
+                <Music className="h-4 w-4" />
+                Artist Dashboard
+              </Button>
+            )}
+            {user && (
+              <Button variant="outline" size="sm" onClick={() => navigate('/admin')}>
+                My Profile
+              </Button>
+            )}
+          </div>
         </div>
       </header>
 

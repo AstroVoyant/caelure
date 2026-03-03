@@ -390,6 +390,92 @@ export type Database = {
           },
         ]
       }
+      discount_codes: {
+        Row: {
+          applicable_tiers: string[]
+          code: string
+          created_at: string
+          created_by: string | null
+          currency: string
+          discount_type: string
+          discount_value: number
+          expires_at: string | null
+          id: string
+          is_active: boolean
+          max_uses: number | null
+          updated_at: string
+          used_count: number
+        }
+        Insert: {
+          applicable_tiers?: string[]
+          code: string
+          created_at?: string
+          created_by?: string | null
+          currency?: string
+          discount_type?: string
+          discount_value?: number
+          expires_at?: string | null
+          id?: string
+          is_active?: boolean
+          max_uses?: number | null
+          updated_at?: string
+          used_count?: number
+        }
+        Update: {
+          applicable_tiers?: string[]
+          code?: string
+          created_at?: string
+          created_by?: string | null
+          currency?: string
+          discount_type?: string
+          discount_value?: number
+          expires_at?: string | null
+          id?: string
+          is_active?: boolean
+          max_uses?: number | null
+          updated_at?: string
+          used_count?: number
+        }
+        Relationships: []
+      }
+      discount_redemptions: {
+        Row: {
+          discount_code_id: string
+          discounted_price: number
+          id: string
+          original_price: number
+          redeemed_at: string
+          tier_upgraded_to: string
+          user_id: string
+        }
+        Insert: {
+          discount_code_id: string
+          discounted_price: number
+          id?: string
+          original_price: number
+          redeemed_at?: string
+          tier_upgraded_to: string
+          user_id: string
+        }
+        Update: {
+          discount_code_id?: string
+          discounted_price?: number
+          id?: string
+          original_price?: number
+          redeemed_at?: string
+          tier_upgraded_to?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "discount_redemptions_discount_code_id_fkey"
+            columns: ["discount_code_id"]
+            isOneToOne: false
+            referencedRelation: "discount_codes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       link_clicks: {
         Row: {
           clicked_at: string
@@ -468,6 +554,7 @@ export type Database = {
           duration_seconds: number | null
           genre: string | null
           id: string
+          is_free: boolean
           is_public: boolean
           name: string
           uploaded_by: string | null
@@ -480,6 +567,7 @@ export type Database = {
           duration_seconds?: number | null
           genre?: string | null
           id?: string
+          is_free?: boolean
           is_public?: boolean
           name: string
           uploaded_by?: string | null
@@ -492,6 +580,7 @@ export type Database = {
           duration_seconds?: number | null
           genre?: string | null
           id?: string
+          is_free?: boolean
           is_public?: boolean
           name?: string
           uploaded_by?: string | null
