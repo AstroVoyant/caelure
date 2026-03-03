@@ -54,6 +54,20 @@ const themes: ThemeOption[] = [
     tier: 'free',
   },
   {
+    id: 'sunset',
+    name: 'Sunset',
+    description: 'Warm orange and pink hues',
+    preview: 'bg-gradient-to-br from-orange-500/40 to-pink-500/30 border-orange-400/50',
+    tier: 'free',
+  },
+  {
+    id: 'forest',
+    name: 'Forest',
+    description: 'Natural earthy greens',
+    preview: 'bg-gradient-to-br from-green-800/40 to-emerald-600/30 border-green-500/30',
+    tier: 'free',
+  },
+  {
     id: 'gradient',
     name: 'Gradient',
     description: 'Colorful flowing gradients',
@@ -80,20 +94,6 @@ const themes: ThemeOption[] = [
     description: 'Retro-futuristic aesthetics',
     preview: 'bg-gradient-to-br from-pink-500/40 via-purple-500/30 to-cyan-400/40 border-pink-400/50 shadow-[0_0_25px_rgba(236,72,153,0.4)]',
     tier: 'premium',
-  },
-  {
-    id: 'sunset',
-    name: 'Sunset',
-    description: 'Warm orange and pink hues',
-    preview: 'bg-gradient-to-br from-orange-500/40 to-pink-500/30 border-orange-400/50',
-    tier: 'premium_plus',
-  },
-  {
-    id: 'forest',
-    name: 'Forest',
-    description: 'Natural earthy greens',
-    preview: 'bg-gradient-to-br from-green-800/40 to-emerald-600/30 border-green-500/30',
-    tier: 'premium_plus',
   },
   {
     id: 'aurora',

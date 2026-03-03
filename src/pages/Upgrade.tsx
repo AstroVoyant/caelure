@@ -1,9 +1,11 @@
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
+import { supabase } from '@/integrations/supabase/client';
 import VoidLogo from '@/components/VoidLogo';
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { Check, X, Crown, Gem, Sparkles, ArrowLeft, Loader2 } from 'lucide-react';
+import { Check, X, Crown, Gem, Sparkles, ArrowLeft, Loader2, Tag } from 'lucide-react';
 import { useState } from 'react';
 import { toast } from '@/hooks/use-toast';
 
@@ -94,6 +96,67 @@ const Upgrade = () => {
   const navigate = useNavigate();
   const { user, loading } = useAuth();
   const [upgrading, setUpgrading] = useState<string | null>(null);
+  const [discountCode, setDiscountCode] = useState('');
+  const [appliedDiscount, setAppliedDiscount] = useState<{
+    code: string;
+    type: string;
+    value: number;
+    currency: string;
+  } | null>(null);
+  const [applyingCode, setApplyingCode] = useState(false);
+
+  const applyDiscountCode = async () => {
+    if (!discountCode.trim()) return;
+    setApplyingCode(true);
+    try {
+      const { data, error } = await supabase
+        .from('discount_codes')
+        .select('*')
+        .eq('code', discountCode.trim().toUpperCase())
+        .eq('is_active', true)
+        .single();
+
+      if (error || !data) {
+        toast({ title: 'Invalid discount code', variant: 'destructive' });
+        setApplyingCode(false);
+        return;
+      }
+
+      // Check expiry
+      if (data.expires_at && new Date(data.expires_at) < new Date()) {
+        toast({ title: 'This code has expired', variant: 'destructive' });
+        setApplyingCode(false);
+        return;
+      }
+
+      // Check max uses
+      if (data.max_uses && data.used_count >= data.max_uses) {
+        toast({ title: 'This code has reached its usage limit', variant: 'destructive' });
+        setApplyingCode(false);
+        return;
+      }
+
+      setAppliedDiscount({
+        code: data.code,
+        type: data.discount_type,
+        value: data.discount_value,
+        currency: data.currency,
+      });
+      toast({ title: `Discount applied: ${data.discount_type === 'percentage' ? `${data.discount_value}% off` : `₹${data.discount_value} off`}` });
+    } catch (err) {
+      toast({ title: 'Failed to apply code', variant: 'destructive' });
+    } finally {
+      setApplyingCode(false);
+    }
+  };
+
+  const getDiscountedPrice = (originalPrice: number) => {
+    if (!appliedDiscount) return null;
+    if (appliedDiscount.type === 'percentage') {
+      return Math.max(0, originalPrice * (1 - appliedDiscount.value / 100));
+    }
+    return Math.max(0, originalPrice - appliedDiscount.value);
+  };
 
   const handleUpgrade = async (tierId: string) => {
     if (!user) {
@@ -103,7 +166,7 @@ const Upgrade = () => {
 
     setUpgrading(tierId);
     
-    // Simulate upgrade process - in production, this would integrate with Stripe
+    // Simulate upgrade process - in production, this would integrate with payment
     setTimeout(() => {
       toast({
         title: 'Coming Soon!',
@@ -144,6 +207,32 @@ const Upgrade = () => {
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
             Unlock premium features, customization options, and stand out with exclusive badges.
           </p>
+        </div>
+
+        {/* Discount Code */}
+        <div className="max-w-md mx-auto mb-8">
+          <div className="glass-card p-4">
+            <div className="flex items-center gap-2 mb-2">
+              <Tag className="h-4 w-4 text-primary" />
+              <span className="text-sm font-medium text-foreground">Have a discount code?</span>
+            </div>
+            <div className="flex gap-2">
+              <Input
+                value={discountCode}
+                onChange={(e) => setDiscountCode(e.target.value.toUpperCase())}
+                placeholder="Enter code"
+                className="font-mono"
+              />
+              <Button variant="outline" onClick={applyDiscountCode} disabled={applyingCode}>
+                {applyingCode ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Apply'}
+              </Button>
+            </div>
+            {appliedDiscount && (
+              <p className="text-sm text-green-400 mt-2">
+                ✓ {appliedDiscount.type === 'percentage' ? `${appliedDiscount.value}%` : `₹${appliedDiscount.value}`} discount applied!
+              </p>
+            )}
+          </div>
         </div>
 
         {/* Pricing Cards */}

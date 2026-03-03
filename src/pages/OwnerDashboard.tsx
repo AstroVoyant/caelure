@@ -18,13 +18,14 @@ import {
   ArrowLeft, Users, Shield, AlertTriangle, Award, Loader2, Search, 
   Crown, Gem, User, CheckCircle, XCircle, Clock, Trash2, Plus,
   TrendingUp, BarChart3, Calendar, UserPlus, Activity, ShieldCheck, FileCheck,
-  Music
+  Music, Tag
 } from 'lucide-react';
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart';
 import { AreaChart, Area, XAxis, YAxis, ResponsiveContainer, BarChart, Bar } from 'recharts';
 import ModeratorActions from '@/components/admin/ModeratorActions';
 import CopyrightManagement from '@/components/admin/CopyrightManagement';
 import ArtistManagement from '@/components/admin/ArtistManagement';
+import DiscountCodesManager from '@/components/admin/DiscountCodesManager';
 import type { UserTier } from '@/types/database';
 import type { AppRole } from '@/hooks/useModeratorRole';
 
@@ -674,6 +675,10 @@ const OwnerDashboard = () => {
               <Music className="h-4 w-4" />
               Artists
             </TabsTrigger>
+            <TabsTrigger value="discounts" className="gap-2">
+              <Tag className="h-4 w-4" />
+              Discounts
+            </TabsTrigger>
           </TabsList>
 
           {/* Analytics Tab */}
@@ -1024,6 +1029,15 @@ const OwnerDashboard = () => {
               </CardHeader>
               <CardContent>
                 <ArtistManagement />
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          {/* Discount Codes Tab */}
+          <TabsContent value="discounts">
+            <Card>
+              <CardContent className="pt-6">
+                <DiscountCodesManager />
               </CardContent>
             </Card>
           </TabsContent>

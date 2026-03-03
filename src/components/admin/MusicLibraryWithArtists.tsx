@@ -27,6 +27,7 @@ interface MusicTrack {
   duration_seconds: number | null;
   genre: string | null;
   is_public: boolean;
+  is_free: boolean;
   uploaded_by: string | null;
   created_at: string;
 }
@@ -95,11 +96,13 @@ const MusicLibraryWithArtists = ({ onSelectTrack, currentTrackUrl }: MusicLibrar
   };
 
   const isTrackLocked = (track: MusicTrack) => {
+    // Free tracks are always unlocked
+    if (track.is_free) return false;
     // If track has an artist_id, check subscription
     if (track.artist_id) {
       return !subscribedArtistIds.includes(track.artist_id);
     }
-    // Free tracks are unlocked
+    // Tracks without artist are unlocked
     return false;
   };
 
@@ -372,6 +375,11 @@ const MusicLibraryWithArtists = ({ onSelectTrack, currentTrackUrl }: MusicLibrar
                 </div>
                 
                 <div className="flex items-center gap-2">
+                  {track.is_free && (
+                    <Badge className="bg-green-500/20 text-green-400 border-green-500/30 text-xs">
+                      Free
+                    </Badge>
+                  )}
                   {isLocked && artist && (
                     <Badge variant="outline" className="text-xs whitespace-nowrap">
                       {formatPrice(artist.subscription_price, artist.currency)}/mo

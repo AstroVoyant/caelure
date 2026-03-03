@@ -23,16 +23,17 @@ import LinkCardStyleSelector from '@/components/admin/LinkCardStyleSelector';
 import VoidSoundsTab from '@/components/admin/VoidSoundsTab';
 import VoidShopTab from '@/components/admin/VoidShopTab';
 import CustomizationPanel from '@/components/admin/CustomizationPanel';
-import { LogOut, ExternalLink, Loader2, Eye, EyeOff, Crown, Shield, Music, ShoppingBag } from 'lucide-react';
+import { LogOut, ExternalLink, Loader2, Eye, EyeOff, Crown, Shield, Music, ShoppingBag, Palette } from 'lucide-react';
 import { useModeratorRole } from '@/hooks/useModeratorRole';
+import { supabase } from '@/integrations/supabase/client';
 import type { NameDecoration, AvatarDecoration, FontFamily, UserTier } from '@/types/database';
 import type { LinkCardStyle } from '@/components/admin/LinkCardStyleSelector';
 
 // Page effects options for inline selector
 const pageEffects = [
   { value: 'none', label: 'None', tier: 'free' as const },
-  { value: 'snow', label: 'Snow', tier: 'premium' as const },
-  { value: 'stars', label: 'Stars', tier: 'premium' as const },
+  { value: 'snow', label: 'Snow', tier: 'free' as const },
+  { value: 'stars', label: 'Stars', tier: 'free' as const },
   { value: 'confetti', label: 'Confetti', tier: 'premium' as const },
   { value: 'rain', label: 'Rain', tier: 'premium' as const },
   { value: 'fireflies', label: 'Fireflies', tier: 'premium_plus' as const },
@@ -72,6 +73,7 @@ const Admin = () => {
   const { profile, links, loading: profileLoading, updateProfile, updateTheme, addLink, updateLink, deleteLink, reorderLinks } = useProfile();
   const { analytics, totalClicks, loading: analyticsLoading } = useAnalytics();
   const { hasAnyModRole } = useModeratorRole();
+  const [isArtist, setIsArtist] = useState(false);
   
   const [displayName, setDisplayName] = useState('');
   const [bio, setBio] = useState('');
@@ -90,6 +92,26 @@ const Admin = () => {
       setBio(profile.bio || '');
     }
   }, [profile]);
+
+  useEffect(() => {
+    if (user) {
+      const checkArtist = async () => {
+        const { data: roles } = await supabase
+          .from('user_roles')
+          .select('role')
+          .eq('user_id', user.id)
+          .eq('role', 'artist');
+        if (roles && roles.length > 0) { setIsArtist(true); return; }
+        const { data: prof } = await supabase
+          .from('profiles')
+          .select('linked_artist_id')
+          .eq('user_id', user.id)
+          .single();
+        if (prof?.linked_artist_id) setIsArtist(true);
+      };
+      checkArtist();
+    }
+  }, [user]);
 
   const handleSaveProfile = () => {
     updateProfile({ display_name: displayName, bio });
@@ -141,6 +163,14 @@ const Admin = () => {
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <VoidLogo />
           <div className="flex items-center gap-4">
+            {isArtist && (
+              <Link to="/artist-dashboard">
+                <Button variant="outline" size="sm" className="gap-2 border-primary/50 text-primary hover:bg-primary/10">
+                  <Music className="h-4 w-4" />
+                  Artist Dashboard
+                </Button>
+              </Link>
+            )}
             {hasAnyModRole && (
               <Link to="/moderator">
                 <Button variant="outline" size="sm" className="gap-2 border-blue-400/50 text-blue-400 hover:bg-blue-400/10">
