@@ -22,7 +22,8 @@ import {
   Lock,
   Search,
   Filter,
-  Shield
+  Shield,
+  Link as LinkIcon
 } from 'lucide-react';
 import { useMediaUpload } from '@/hooks/useMediaUpload';
 
@@ -35,6 +36,7 @@ interface MusicTrack {
   duration_seconds: number | null;
   url: string;
   is_public: boolean;
+  is_free: boolean;
   uploaded_by: string | null;
   created_at: string;
 }
@@ -55,11 +57,13 @@ const ArtistDashboard = () => {
   const [editingTrack, setEditingTrack] = useState<MusicTrack | null>(null);
   const [isAdminOrOwner, setIsAdminOrOwner] = useState(false);
   const [isArtist, setIsArtist] = useState(false);
-  const [linkedArtist, setLinkedArtist] = useState<{ id: string; artist_name: string } | null>(null);
+  const [linkedArtist, setLinkedArtist] = useState<{ id: string; artist_name: string; payment_link?: string | null } | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedGenre, setSelectedGenre] = useState('All');
   const [playingTrackId, setPlayingTrackId] = useState<string | null>(null);
   const [audioElement, setAudioElement] = useState<HTMLAudioElement | null>(null);
+  const [paymentLink, setPaymentLink] = useState('');
+  const [savingPaymentLink, setSavingPaymentLink] = useState(false);
   
   // Form state
   const [name, setName] = useState('');
@@ -81,7 +85,6 @@ const ArtistDashboard = () => {
     }
   }, [user]);
 
-  // Cleanup audio on unmount
   useEffect(() => {
     return () => {
       if (audioElement) {
@@ -97,9 +100,8 @@ const ArtistDashboard = () => {
     try {
       let adminOrOwner = false;
       let artistRole = false;
-      let artistAccount: { id: string; artist_name: string } | null = null;
+      let artistAccount: { id: string; artist_name: string; payment_link?: string | null } | null = null;
 
-      // Check if user is owner (tier = 'owner')
       const { data: profileData } = await supabase
         .from('profiles')
         .select('tier, linked_artist_id')
@@ -110,7 +112,6 @@ const ArtistDashboard = () => {
         adminOrOwner = true;
       }
 
-      // Check if user has admin role or artist role
       const { data: roleData } = await supabase
         .from('user_roles')
         .select('role')
@@ -125,10 +126,9 @@ const ArtistDashboard = () => {
         if (hasArtistRole) {
           artistRole = true;
           
-          // For artists, find their linked artist account
           const { data: artistData } = await supabase
             .from('artists')
-            .select('id, artist_name')
+            .select('id, artist_name, payment_link')
             .eq('user_id', user.id)
             .single();
           
@@ -136,23 +136,21 @@ const ArtistDashboard = () => {
         }
       }
 
-      // Also check if user has a linked artist account via profile
       if (profileData?.linked_artist_id) {
         const { data: artistData } = await supabase
           .from('artists')
-          .select('id, artist_name')
+          .select('id, artist_name, payment_link')
           .eq('id', profileData.linked_artist_id)
           .single();
         
         if (artistData) artistAccount = artistData;
       }
 
-      // Update all states at once
       setIsAdminOrOwner(adminOrOwner);
       setIsArtist(artistRole);
       setLinkedArtist(artistAccount);
+      if (artistAccount?.payment_link) setPaymentLink(artistAccount.payment_link);
 
-      // Fetch tracks with resolved values (not stale state)
       await fetchTracksWithRoles(adminOrOwner, artistRole, artistAccount);
     } catch (error) {
       console.error('Error checking admin status:', error);
@@ -170,7 +168,6 @@ const ArtistDashboard = () => {
     try {
       let query = supabase.from('music_library').select('*');
       
-      // If not admin/owner or artist, only show user's own tracks
       if (!adminOrOwner && !artistRole && !artistAccount) {
         query = query.eq('uploaded_by', user.id);
       }
@@ -179,7 +176,6 @@ const ArtistDashboard = () => {
       
       if (error) throw error;
       
-      // Filter to show only artist's own tracks if they're an artist
       if (artistRole && artistAccount && !adminOrOwner) {
         setTracks((data as MusicTrack[]).filter(t => t.artist_id === artistAccount.id || t.uploaded_by === user.id));
       } else {
@@ -192,21 +188,7 @@ const ArtistDashboard = () => {
     }
   };
 
-  // Wrapper for use in event handlers (uses current state)
   const fetchTracks = () => fetchTracksWithRoles(isAdminOrOwner, isArtist, linkedArtist);
-              <div className="flex items-center justify-between py-2">
-                <div>
-                  <Label>Free Track</Label>
-                  <p className="text-sm text-muted-foreground">
-                    Allow anyone to use this track without subscribing
-                  </p>
-                </div>
-                <Switch
-                  checked={isFree}
-                  onCheckedChange={setIsFree}
-                />
-              </div>
-
 
   const resetForm = () => {
     setName('');
@@ -224,7 +206,7 @@ const ArtistDashboard = () => {
     setArtist(track.artist || '');
     setGenre(track.genre || '');
     setIsPublic(track.is_public);
-    setIsFree((track as any).is_free || false);
+    setIsFree(track.is_free || false);
     setFileUrl(track.url);
     setShowForm(true);
   };
@@ -236,7 +218,6 @@ const ArtistDashboard = () => {
     const url = await uploadFile(file, 'music');
     if (url) {
       setFileUrl(url);
-      // Auto-fill name from filename if empty
       if (!name) {
         setName(file.name.replace(/\.[^/.]+$/, ''));
       }
@@ -319,6 +300,24 @@ const ArtistDashboard = () => {
     }
   };
 
+  const savePaymentLink = async () => {
+    if (!linkedArtist) return;
+    setSavingPaymentLink(true);
+    try {
+      const { error } = await supabase
+        .from('artists')
+        .update({ payment_link: paymentLink.trim() || null })
+        .eq('id', linkedArtist.id);
+      if (error) throw error;
+      toast({ title: 'Payment link saved!' });
+    } catch (error) {
+      console.error('Error saving payment link:', error);
+      toast({ title: 'Failed to save payment link', variant: 'destructive' });
+    } finally {
+      setSavingPaymentLink(false);
+    }
+  };
+
   const playPreview = (track: MusicTrack) => {
     if (playingTrackId === track.id) {
       audioElement?.pause();
@@ -337,7 +336,6 @@ const ArtistDashboard = () => {
     setPlayingTrackId(track.id);
   };
 
-  // Filter tracks
   const filteredTracks = tracks.filter(track => {
     const matchesSearch = track.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       (track.artist?.toLowerCase().includes(searchQuery.toLowerCase()));
@@ -407,6 +405,30 @@ const ArtistDashboard = () => {
           </div>
         </div>
 
+        {/* Payment Link Settings for Artists */}
+        {linkedArtist && (
+          <div className="glass-card p-6 mb-6">
+            <h3 className="font-semibold text-foreground mb-3 flex items-center gap-2">
+              <LinkIcon className="h-4 w-4 text-primary" />
+              Payment Link
+            </h3>
+            <p className="text-sm text-muted-foreground mb-3">
+              Set your payment link (UPI, Razorpay, PayPal etc.) where subscribers will pay you directly.
+            </p>
+            <div className="flex gap-2">
+              <Input
+                value={paymentLink}
+                onChange={(e) => setPaymentLink(e.target.value)}
+                placeholder="https://razorpay.me/yourname or upi://pay?pa=your@upi"
+                className="bg-secondary flex-1"
+              />
+              <Button onClick={savePaymentLink} disabled={savingPaymentLink}>
+                {savingPaymentLink ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Save'}
+              </Button>
+            </div>
+          </div>
+        )}
+
         {/* Access Denied Message */}
         {!isAdminOrOwner && !isArtist && !linkedArtist && !loading && (
           <div className="glass-card p-8 text-center">
@@ -414,15 +436,20 @@ const ArtistDashboard = () => {
             <h3 className="text-xl font-semibold text-foreground mb-2">Artist Access Required</h3>
             <p className="text-muted-foreground mb-4">
               To upload songs to VoidSounds, you need an artist account. 
-              Contact the platform owner or admin to get artist access.
+              Apply to become an artist from the VoidSounds page.
             </p>
-            <Button variant="outline" onClick={() => navigate('/admin')}>
-              Back to Admin
-            </Button>
+            <div className="flex gap-2 justify-center">
+              <Button variant="outline" onClick={() => navigate('/voidsounds')}>
+                Apply on VoidSounds
+              </Button>
+              <Button variant="ghost" onClick={() => navigate('/admin')}>
+                Back to Admin
+              </Button>
+            </div>
           </div>
         )}
 
-        {/* Upload Form - Only show for artists/admins */}
+        {/* Upload Form */}
         {showForm && (isAdminOrOwner || isArtist || linkedArtist) && (
           <div className="glass-card p-6 mb-6">
             <h3 className="font-semibold text-foreground mb-4">
@@ -521,6 +548,19 @@ const ArtistDashboard = () => {
                 />
               </div>
 
+              <div className="flex items-center justify-between py-2">
+                <div>
+                  <Label>Free Track</Label>
+                  <p className="text-sm text-muted-foreground">
+                    Allow anyone to use this track without subscribing
+                  </p>
+                </div>
+                <Switch
+                  checked={isFree}
+                  onCheckedChange={setIsFree}
+                />
+              </div>
+
               <div className="bg-muted/50 rounded-lg p-4 text-sm text-muted-foreground">
                 <p className="font-medium text-foreground mb-2">⚠️ Copyright Notice</p>
                 <p>
@@ -614,6 +654,9 @@ const ArtistDashboard = () => {
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2">
                       <p className="font-medium text-foreground truncate">{track.name}</p>
+                      {track.is_free && (
+                        <span className="text-xs bg-green-500/20 text-green-400 px-1.5 py-0.5 rounded">Free</span>
+                      )}
                       {track.is_public ? (
                         <Globe className="h-4 w-4 text-primary" />
                       ) : (
