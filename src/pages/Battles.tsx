@@ -265,6 +265,7 @@ const Battles = () => {
         title: '🎉 Vote recorded!', 
         description: 'Your voice matters in this epic battle!' 
       });
+      fetchLeaderboard();
     } catch (error) {
       console.error('Error voting:', error);
       toast({ title: 'Failed to vote', variant: 'destructive' });
@@ -389,7 +390,7 @@ const Battles = () => {
           <Button
             variant="ghost"
             size="sm"
-            onClick={() => navigate(`/@${profile.username}`)}
+            onClick={() => navigate(`/${profile.username}`)}
           >
             View Profile →
           </Button>
