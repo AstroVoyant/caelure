@@ -4,6 +4,8 @@ import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
 import { Badge } from '@/components/ui/badge';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { toast } from '@/hooks/use-toast';
@@ -20,9 +22,9 @@ import {
   Play,
   Pause,
   ExternalLink,
-  CreditCard,
-  Smartphone,
-  BadgeCheck
+  BadgeCheck,
+  Send,
+  Clock
 } from 'lucide-react';
 
 interface Artist {
@@ -37,6 +39,7 @@ interface Artist {
   total_subscribers: number;
   total_earnings: number;
   user_id: string | null;
+  payment_link: string | null;
 }
 
 interface MusicTrack {
@@ -47,6 +50,7 @@ interface MusicTrack {
   url: string;
   genre: string | null;
   is_public: boolean;
+  is_free: boolean;
 }
 
 interface Subscription {
@@ -69,11 +73,21 @@ const VoidSounds = () => {
   const [subscribing, setSubscribing] = useState(false);
   const [playingTrackId, setPlayingTrackId] = useState<string | null>(null);
   const [isUserArtist, setIsUserArtist] = useState(false);
+  const [showApplyModal, setShowApplyModal] = useState(false);
+  const [applyName, setApplyName] = useState('');
+  const [applyBio, setApplyBio] = useState('');
+  const [applySampleUrl, setApplySampleUrl] = useState('');
+  const [applyPaymentLink, setApplyPaymentLink] = useState('');
+  const [applying, setApplying] = useState(false);
+  const [existingApplication, setExistingApplication] = useState<{ status: string } | null>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
 
   useEffect(() => {
     fetchData();
-    if (user) checkArtistStatus();
+    if (user) {
+      checkArtistStatus();
+      checkExistingApplication();
+    }
   }, [user]);
 
   const checkArtistStatus = async () => {
@@ -84,7 +98,6 @@ const VoidSounds = () => {
       .eq('user_id', user.id)
       .eq('role', 'artist');
     if (data && data.length > 0) setIsUserArtist(true);
-    // Also check linked artist
     const { data: profile } = await supabase
       .from('profiles')
       .select('linked_artist_id')
@@ -93,20 +106,30 @@ const VoidSounds = () => {
     if (profile?.linked_artist_id) setIsUserArtist(true);
   };
 
+  const checkExistingApplication = async () => {
+    if (!user) return;
+    const { data } = await supabase
+      .from('artist_applications')
+      .select('status')
+      .eq('user_id', user.id)
+      .order('created_at', { ascending: false })
+      .limit(1)
+      .single();
+    if (data) setExistingApplication(data);
+  };
+
   const fetchData = async () => {
     setLoading(true);
     try {
-      // Fetch active artists
       const { data: artistsData, error: artistsError } = await supabase
         .from('artists')
-        .select('*, user_id')
+        .select('*')
         .eq('is_active', true)
         .order('total_subscribers', { ascending: false });
 
       if (artistsError) throw artistsError;
       setArtists(artistsData || []);
 
-      // Fetch all public tracks
       const { data: tracksData, error: tracksError } = await supabase
         .from('music_library')
         .select('*')
@@ -116,7 +139,6 @@ const VoidSounds = () => {
       if (tracksError) throw tracksError;
       setTracks(tracksData || []);
 
-      // Fetch user's subscriptions
       if (user) {
         const { data: subsData } = await supabase
           .from('artist_subscriptions')
@@ -124,9 +146,7 @@ const VoidSounds = () => {
           .eq('user_id', user.id)
           .eq('status', 'active');
 
-        if (subsData) {
-          setSubscriptions(subsData);
-        }
+        if (subsData) setSubscriptions(subsData);
       }
     } catch (error) {
       console.error('Error fetching data:', error);
@@ -142,7 +162,6 @@ const VoidSounds = () => {
   };
 
   const isSubscribed = (artistId: string) => {
-    // Artists don't need to subscribe to themselves
     if (isOwnArtist(artistId)) return true;
     return subscriptions.some(s => s.artist_id === artistId && s.status === 'active');
   };
@@ -151,10 +170,12 @@ const VoidSounds = () => {
     return tracks.filter(t => t.artist_id === artistId);
   };
 
+  const getFreeTracks = () => {
+    return tracks.filter(t => t.is_free || !t.artist_id);
+  };
+
   const formatPrice = (price: number, currency: string) => {
-    if (currency === 'INR') {
-      return `₹${price.toLocaleString('en-IN')}`;
-    }
+    if (currency === 'INR') return `₹${price.toLocaleString('en-IN')}`;
     return `${currency} ${price}`;
   };
 
@@ -167,12 +188,16 @@ const VoidSounds = () => {
     setShowSubscribeModal(true);
   };
 
-  const confirmSubscription = async (paymentMethod: string) => {
+  const confirmSubscription = async () => {
     if (!selectedArtist || !user) return;
+    
+    // If artist has a payment link, redirect to it
+    if (selectedArtist.payment_link) {
+      window.open(selectedArtist.payment_link, '_blank');
+    }
     
     setSubscribing(true);
     try {
-      // Get user's profile
       const { data: profileData } = await supabase
         .from('profiles')
         .select('id')
@@ -181,7 +206,6 @@ const VoidSounds = () => {
 
       if (!profileData) throw new Error('Profile not found');
 
-      // Create subscription
       const expiresAt = new Date();
       expiresAt.setDate(expiresAt.getDate() + 30);
 
@@ -193,14 +217,13 @@ const VoidSounds = () => {
           artist_id: selectedArtist.id,
           amount_paid: selectedArtist.subscription_price,
           currency: selectedArtist.currency,
-          payment_reference: `${paymentMethod}_${Date.now()}`,
+          payment_reference: `direct_${Date.now()}`,
           expires_at: expiresAt.toISOString(),
           status: 'active'
         });
 
       if (subError) throw subError;
 
-      // Create earnings record (50-50 split)
       const platformFee = selectedArtist.subscription_price * 0.5;
       const artistShare = selectedArtist.subscription_price * 0.5;
 
@@ -215,7 +238,6 @@ const VoidSounds = () => {
           status: 'pending'
         });
 
-      // Update artist subscriber count
       await supabase
         .from('artists')
         .update({ 
@@ -231,7 +253,7 @@ const VoidSounds = () => {
       
       setShowSubscribeModal(false);
       setSelectedArtist(null);
-      fetchData(); // Refresh data
+      fetchData();
     } catch (error) {
       console.error('Error creating subscription:', error);
       toast({ title: 'Subscription failed', variant: 'destructive' });
@@ -241,7 +263,7 @@ const VoidSounds = () => {
   };
 
   const isTrackFree = (track: MusicTrack) => {
-    return !track.artist_id || (track as any).is_free;
+    return !track.artist_id || track.is_free;
   };
 
   const togglePlay = (track: MusicTrack) => {
@@ -267,11 +289,46 @@ const VoidSounds = () => {
     }
   };
 
-  // Filter artists by search
+  const submitApplication = async () => {
+    if (!user) {
+      navigate('/auth');
+      return;
+    }
+    if (!applyName.trim()) {
+      toast({ title: 'Please enter your artist name', variant: 'destructive' });
+      return;
+    }
+
+    setApplying(true);
+    try {
+      const { error } = await supabase
+        .from('artist_applications')
+        .insert({
+          user_id: user.id,
+          artist_name: applyName.trim(),
+          bio: applyBio.trim() || null,
+          sample_url: applySampleUrl.trim() || null,
+          payment_link: applyPaymentLink.trim() || null,
+        });
+
+      if (error) throw error;
+      toast({ title: 'Application submitted!', description: 'An admin will review your application soon.' });
+      setShowApplyModal(false);
+      setExistingApplication({ status: 'pending' });
+    } catch (error) {
+      console.error('Error submitting application:', error);
+      toast({ title: 'Failed to submit application', variant: 'destructive' });
+    } finally {
+      setApplying(false);
+    }
+  };
+
   const filteredArtists = artists.filter(artist =>
     artist.artist_name.toLowerCase().includes(searchQuery.toLowerCase()) ||
     artist.bio?.toLowerCase().includes(searchQuery.toLowerCase())
   );
+
+  const freeTracks = getFreeTracks();
 
   if (authLoading || loading) {
     return (
@@ -303,6 +360,24 @@ const VoidSounds = () => {
                 <Music className="h-4 w-4" />
                 Artist Dashboard
               </Button>
+            )}
+            {user && !isUserArtist && (
+              existingApplication?.status === 'pending' ? (
+                <Button variant="outline" size="sm" disabled className="gap-2">
+                  <Clock className="h-4 w-4" />
+                  Application Pending
+                </Button>
+              ) : existingApplication?.status === 'rejected' ? (
+                <Button variant="outline" size="sm" onClick={() => setShowApplyModal(true)} className="gap-2">
+                  <Send className="h-4 w-4" />
+                  Reapply
+                </Button>
+              ) : (
+                <Button variant="outline" size="sm" onClick={() => setShowApplyModal(true)} className="gap-2">
+                  <Send className="h-4 w-4" />
+                  Become an Artist
+                </Button>
+              )
             )}
             {user && (
               <Button variant="outline" size="sm" onClick={() => navigate('/admin')}>
@@ -339,6 +414,47 @@ const VoidSounds = () => {
           />
         </div>
 
+        {/* Free Tracks Section */}
+        {freeTracks.length > 0 && (
+          <div className="glass-card p-6 mb-8">
+            <h2 className="text-xl font-display font-bold text-foreground mb-4 flex items-center gap-2">
+              <Music className="h-5 w-5 text-green-400" />
+              Free Tracks
+            </h2>
+            <p className="text-sm text-muted-foreground mb-4">
+              These tracks are free to use on your profile — no subscription needed!
+            </p>
+            <div className="space-y-1 max-h-48 overflow-y-auto">
+              {freeTracks.map((track) => (
+                <div 
+                  key={track.id}
+                  className="flex items-center gap-2 p-2 rounded-lg bg-secondary/50"
+                >
+                  <button
+                    onClick={() => togglePlay(track)}
+                    className="h-8 w-8 rounded-full flex items-center justify-center shrink-0 bg-green-500/20 hover:bg-green-500/30"
+                  >
+                    {playingTrackId === track.id ? (
+                      <Pause className="h-3 w-3 text-green-400" />
+                    ) : (
+                      <Play className="h-3 w-3 text-green-400 ml-0.5" />
+                    )}
+                  </button>
+                  <span className="text-sm text-foreground truncate flex-1">
+                    {track.name}
+                  </span>
+                  {track.artist && (
+                    <span className="text-xs text-muted-foreground">{track.artist}</span>
+                  )}
+                  <Badge variant="outline" className="text-[10px] text-green-400 border-green-400/30">
+                    Free
+                  </Badge>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
         {/* Artists Grid */}
         {filteredArtists.length === 0 ? (
           <div className="text-center py-16 text-muted-foreground">
@@ -357,7 +473,6 @@ const VoidSounds = () => {
                   key={artist.id}
                   className="glass-card p-6 hover:border-primary/50 transition-colors"
                 >
-                  {/* Artist Header */}
                   <div className="flex items-start gap-4 mb-4">
                     {artist.avatar_url ? (
                       <img 
@@ -390,42 +505,50 @@ const VoidSounds = () => {
                     </div>
                   </div>
 
-                  {/* Tracks Preview */}
                   {artistTracks.length > 0 && (
                     <div className="space-y-2 mb-4">
                       <p className="text-sm font-medium text-foreground">Tracks</p>
                       <div className="space-y-1 max-h-32 overflow-y-auto">
-                        {artistTracks.slice(0, 4).map((track) => (
-                          <div 
-                            key={track.id}
-                            className="flex items-center gap-2 p-2 rounded-lg bg-secondary/50"
-                          >
-                            <button
-                              onClick={() => togglePlay(track)}
-                              className={`h-8 w-8 rounded-full flex items-center justify-center shrink-0 ${
-                                subscribed 
-                                  ? 'bg-primary/20 hover:bg-primary/30' 
-                                  : 'bg-muted cursor-not-allowed'
-                              }`}
+                        {artistTracks.slice(0, 4).map((track) => {
+                          const free = isTrackFree(track);
+                          const canPlay = subscribed || free;
+                          return (
+                            <div 
+                              key={track.id}
+                              className="flex items-center gap-2 p-2 rounded-lg bg-secondary/50"
                             >
-                              {!subscribed ? (
-                                <Lock className="h-3 w-3 text-muted-foreground" />
-                              ) : playingTrackId === track.id ? (
-                                <Pause className="h-3 w-3 text-primary" />
-                              ) : (
-                                <Play className="h-3 w-3 text-primary ml-0.5" />
+                              <button
+                                onClick={() => togglePlay(track)}
+                                className={`h-8 w-8 rounded-full flex items-center justify-center shrink-0 ${
+                                  canPlay 
+                                    ? 'bg-primary/20 hover:bg-primary/30' 
+                                    : 'bg-muted cursor-not-allowed'
+                                }`}
+                              >
+                                {!canPlay ? (
+                                  <Lock className="h-3 w-3 text-muted-foreground" />
+                                ) : playingTrackId === track.id ? (
+                                  <Pause className="h-3 w-3 text-primary" />
+                                ) : (
+                                  <Play className="h-3 w-3 text-primary ml-0.5" />
+                                )}
+                              </button>
+                              <span className="text-sm text-foreground truncate flex-1">
+                                {track.name}
+                              </span>
+                              {free && (
+                                <Badge variant="outline" className="text-[10px] text-green-400 border-green-400/30">
+                                  Free
+                                </Badge>
                               )}
-                            </button>
-                            <span className="text-sm text-foreground truncate flex-1">
-                              {track.name}
-                            </span>
-                            {track.genre && (
-                              <Badge variant="outline" className="text-[10px]">
-                                {track.genre}
-                              </Badge>
-                            )}
-                          </div>
-                        ))}
+                              {track.genre && (
+                                <Badge variant="outline" className="text-[10px]">
+                                  {track.genre}
+                                </Badge>
+                              )}
+                            </div>
+                          );
+                        })}
                         {artistTracks.length > 4 && (
                           <p className="text-xs text-muted-foreground text-center py-1">
                             +{artistTracks.length - 4} more tracks
@@ -435,7 +558,6 @@ const VoidSounds = () => {
                     </div>
                   )}
 
-                  {/* Subscribe Button */}
                   <div className="flex items-center justify-between pt-4 border-t border-border/50">
                     <div>
                       <p className="text-2xl font-bold text-foreground">
@@ -481,7 +603,6 @@ const VoidSounds = () => {
           </DialogHeader>
 
           <div className="space-y-4 py-4">
-            {/* Price Summary */}
             <div className="bg-secondary/50 rounded-lg p-4 text-center">
               <p className="text-3xl font-bold text-foreground">
                 {selectedArtist && formatPrice(selectedArtist.subscription_price, selectedArtist.currency)}
@@ -489,49 +610,38 @@ const VoidSounds = () => {
               <p className="text-sm text-muted-foreground">per month • 50% goes to artist</p>
             </div>
 
-            {/* Payment Methods */}
-            <div className="space-y-2">
-              <p className="text-sm font-medium text-foreground">Choose payment method</p>
-              
-              <Button
-                variant="outline"
-                className="w-full justify-start gap-3 h-14"
-                onClick={() => confirmSubscription('upi')}
-                disabled={subscribing}
-              >
-                <Smartphone className="h-5 w-5 text-green-500" />
-                <div className="text-left">
-                  <p className="font-medium">UPI Payment</p>
-                  <p className="text-xs text-muted-foreground">Google Pay, PhonePe, Paytm</p>
-                </div>
-              </Button>
-
-              <Button
-                variant="outline"
-                className="w-full justify-start gap-3 h-14"
-                onClick={() => confirmSubscription('card')}
-                disabled={subscribing}
-              >
-                <CreditCard className="h-5 w-5 text-blue-500" />
-                <div className="text-left">
-                  <p className="font-medium">Card Payment</p>
-                  <p className="text-xs text-muted-foreground">Credit/Debit Card</p>
-                </div>
-              </Button>
-
-              <Button
-                variant="outline"
-                className="w-full justify-start gap-3 h-14"
-                onClick={() => confirmSubscription('razorpay')}
-                disabled={subscribing}
-              >
-                <ExternalLink className="h-5 w-5 text-purple-500" />
-                <div className="text-left">
-                  <p className="font-medium">Razorpay</p>
-                  <p className="text-xs text-muted-foreground">All payment methods</p>
-                </div>
-              </Button>
-            </div>
+            {selectedArtist?.payment_link ? (
+              <div className="space-y-3">
+                <p className="text-sm text-muted-foreground">
+                  Click below to pay the artist directly via their payment link. After payment, your subscription will be activated.
+                </p>
+                <Button
+                  className="w-full gap-2"
+                  onClick={confirmSubscription}
+                  disabled={subscribing}
+                >
+                  {subscribing ? (
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                  ) : (
+                    <ExternalLink className="h-4 w-4" />
+                  )}
+                  Pay & Subscribe
+                </Button>
+              </div>
+            ) : (
+              <div className="space-y-3">
+                <p className="text-sm text-muted-foreground text-center">
+                  This artist hasn't set up a payment link yet. Contact them directly to arrange payment.
+                </p>
+                <Button
+                  className="w-full"
+                  onClick={confirmSubscription}
+                  disabled={subscribing}
+                >
+                  {subscribing ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Activate Subscription'}
+                </Button>
+              </div>
+            )}
 
             {subscribing && (
               <div className="flex items-center justify-center gap-2 text-primary">
@@ -543,6 +653,75 @@ const VoidSounds = () => {
             <div className="bg-muted/50 rounded-lg p-3 text-xs text-muted-foreground">
               <p>⚠️ By subscribing, you agree to the monthly recurring charge. Cancel anytime from your profile settings.</p>
             </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Apply to Become Artist Modal */}
+      <Dialog open={showApplyModal} onOpenChange={setShowApplyModal}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <Music className="h-5 w-5 text-primary" />
+              Apply to Become an Artist
+            </DialogTitle>
+            <DialogDescription>
+              Submit your application to upload music to VoidSounds. A platform admin will review it.
+            </DialogDescription>
+          </DialogHeader>
+
+          <div className="space-y-4 py-4">
+            <div className="space-y-2">
+              <Label>Artist Name *</Label>
+              <Input
+                value={applyName}
+                onChange={(e) => setApplyName(e.target.value)}
+                placeholder="Your artist / band name"
+                className="bg-secondary"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label>Bio</Label>
+              <Textarea
+                value={applyBio}
+                onChange={(e) => setApplyBio(e.target.value)}
+                placeholder="Tell us about your music..."
+                className="bg-secondary"
+                rows={3}
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label>Sample / Portfolio URL</Label>
+              <Input
+                value={applySampleUrl}
+                onChange={(e) => setApplySampleUrl(e.target.value)}
+                placeholder="https://soundcloud.com/your-profile"
+                className="bg-secondary"
+              />
+              <p className="text-xs text-muted-foreground">Link to your existing music (SoundCloud, YouTube, etc.)</p>
+            </div>
+
+            <div className="space-y-2">
+              <Label>Payment Link</Label>
+              <Input
+                value={applyPaymentLink}
+                onChange={(e) => setApplyPaymentLink(e.target.value)}
+                placeholder="https://razorpay.me/yourname or UPI ID"
+                className="bg-secondary"
+              />
+              <p className="text-xs text-muted-foreground">Where subscribers will pay you directly</p>
+            </div>
+
+            <Button
+              onClick={submitApplication}
+              disabled={applying || !applyName.trim()}
+              className="w-full gap-2"
+            >
+              {applying ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+              Submit Application
+            </Button>
           </div>
         </DialogContent>
       </Dialog>

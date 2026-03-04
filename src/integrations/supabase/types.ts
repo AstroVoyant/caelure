@@ -14,6 +14,48 @@ export type Database = {
   }
   public: {
     Tables: {
+      artist_applications: {
+        Row: {
+          artist_name: string
+          bio: string | null
+          created_at: string
+          id: string
+          payment_link: string | null
+          review_notes: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
+          sample_url: string | null
+          status: string
+          user_id: string
+        }
+        Insert: {
+          artist_name: string
+          bio?: string | null
+          created_at?: string
+          id?: string
+          payment_link?: string | null
+          review_notes?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          sample_url?: string | null
+          status?: string
+          user_id: string
+        }
+        Update: {
+          artist_name?: string
+          bio?: string | null
+          created_at?: string
+          id?: string
+          payment_link?: string | null
+          review_notes?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          sample_url?: string | null
+          status?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       artist_earnings: {
         Row: {
           artist_id: string
@@ -135,6 +177,7 @@ export type Database = {
           id: string
           is_active: boolean
           is_verified: boolean
+          payment_link: string | null
           profile_id: string | null
           subscription_price: number
           total_earnings: number
@@ -151,6 +194,7 @@ export type Database = {
           id?: string
           is_active?: boolean
           is_verified?: boolean
+          payment_link?: string | null
           profile_id?: string | null
           subscription_price?: number
           total_earnings?: number
@@ -167,6 +211,7 @@ export type Database = {
           id?: string
           is_active?: boolean
           is_verified?: boolean
+          payment_link?: string | null
           profile_id?: string | null
           subscription_price?: number
           total_earnings?: number

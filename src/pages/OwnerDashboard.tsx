@@ -25,6 +25,7 @@ import { AreaChart, Area, XAxis, YAxis, ResponsiveContainer, BarChart, Bar } fro
 import ModeratorActions from '@/components/admin/ModeratorActions';
 import CopyrightManagement from '@/components/admin/CopyrightManagement';
 import ArtistManagement from '@/components/admin/ArtistManagement';
+import ArtistApplications from '@/components/admin/ArtistApplications';
 import DiscountCodesManager from '@/components/admin/DiscountCodesManager';
 import type { UserTier } from '@/types/database';
 import type { AppRole } from '@/hooks/useModeratorRole';
@@ -675,6 +676,10 @@ const OwnerDashboard = () => {
               <Music className="h-4 w-4" />
               Artists
             </TabsTrigger>
+            <TabsTrigger value="applications" className="gap-2">
+              <UserPlus className="h-4 w-4" />
+              Applications
+            </TabsTrigger>
             <TabsTrigger value="discounts" className="gap-2">
               <Tag className="h-4 w-4" />
               Discounts
@@ -1029,6 +1034,24 @@ const OwnerDashboard = () => {
               </CardHeader>
               <CardContent>
                 <ArtistManagement />
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          {/* Artist Applications Tab */}
+          <TabsContent value="applications">
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <UserPlus className="h-5 w-5 text-primary" />
+                  Artist Applications
+                </CardTitle>
+                <CardDescription>
+                  Review and approve artist applications from users who want to upload music to VoidSounds.
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <ArtistApplications />
               </CardContent>
             </Card>
           </TabsContent>
