@@ -18,90 +18,27 @@ interface ThemeOption {
 }
 
 const themes: ThemeOption[] = [
-  {
-    id: 'void',
-    name: 'Void',
-    description: 'Dark ethereal with purple glow',
-    preview: 'bg-gradient-to-br from-purple-900/50 to-cyan-900/30 border-purple-500/30',
-    tier: 'free',
-  },
-  {
-    id: 'minimalist',
-    name: 'Minimalist',
-    description: 'Clean, simple, no distractions',
-    preview: 'bg-neutral-900 border-neutral-700',
-    tier: 'free',
-  },
-  {
-    id: 'neon',
-    name: 'Neon',
-    description: 'Vibrant cyberpunk glow',
-    preview: 'bg-black border-pink-500 shadow-[0_0_20px_rgba(236,72,153,0.5)]',
-    tier: 'free',
-  },
-  {
-    id: 'ocean',
-    name: 'Ocean',
-    description: 'Deep blue sea waves',
-    preview: 'bg-gradient-to-br from-blue-900/50 to-teal-600/30 border-blue-400/30',
-    tier: 'free',
-  },
-  {
-    id: 'retro',
-    name: 'Retro',
-    description: '80s nostalgic vibes',
-    preview: 'bg-gradient-to-br from-amber-600/40 to-orange-800/30 border-amber-500/50 shadow-[0_0_15px_rgba(245,158,11,0.3)]',
-    tier: 'free',
-  },
-  {
-    id: 'sunset',
-    name: 'Sunset',
-    description: 'Warm orange and pink hues',
-    preview: 'bg-gradient-to-br from-orange-500/40 to-pink-500/30 border-orange-400/50',
-    tier: 'free',
-  },
-  {
-    id: 'forest',
-    name: 'Forest',
-    description: 'Natural earthy greens',
-    preview: 'bg-gradient-to-br from-green-800/40 to-emerald-600/30 border-green-500/30',
-    tier: 'free',
-  },
-  {
-    id: 'gradient',
-    name: 'Gradient',
-    description: 'Colorful flowing gradients',
-    preview: 'bg-gradient-to-r from-violet-600 via-fuchsia-500 to-pink-500 border-transparent',
-    tier: 'premium',
-  },
-  {
-    id: 'cyberpunk',
-    name: 'Cyberpunk',
-    description: 'Futuristic neon city vibes',
-    preview: 'bg-gradient-to-br from-yellow-400/30 to-cyan-500/30 border-yellow-400/50',
-    tier: 'premium',
-  },
-  {
-    id: 'pastel',
-    name: 'Pastel',
-    description: 'Soft, dreamy colors',
-    preview: 'bg-gradient-to-br from-pink-200/30 to-blue-200/30 border-pink-300/50',
-    tier: 'premium',
-  },
-  {
-    id: 'vaporwave',
-    name: 'Vaporwave',
-    description: 'Retro-futuristic aesthetics',
-    preview: 'bg-gradient-to-br from-pink-500/40 via-purple-500/30 to-cyan-400/40 border-pink-400/50 shadow-[0_0_25px_rgba(236,72,153,0.4)]',
-    tier: 'premium',
-  },
-  {
-    id: 'aurora',
-    name: 'Aurora',
-    description: 'Northern lights magic',
-    preview: 'bg-gradient-to-br from-emerald-500/30 via-cyan-400/40 to-purple-600/30 border-emerald-400/40 shadow-[0_0_30px_rgba(52,211,153,0.3)]',
-    tier: 'premium_plus',
-  },
+  // Free themes
+  { id: 'void', name: 'Void', description: 'Dark ethereal with purple glow', preview: 'bg-gradient-to-br from-purple-900/50 to-cyan-900/30 border-purple-500/30', tier: 'free' },
+  { id: 'minimalist', name: 'Minimalist', description: 'Clean, simple, no distractions', preview: 'bg-neutral-900 border-neutral-700', tier: 'free' },
+  { id: 'neon', name: 'Neon', description: 'Vibrant cyberpunk glow', preview: 'bg-black border-pink-500 shadow-[0_0_20px_rgba(236,72,153,0.5)]', tier: 'free' },
+  { id: 'ocean', name: 'Ocean', description: 'Deep blue sea waves', preview: 'bg-gradient-to-br from-blue-900/50 to-teal-600/30 border-blue-400/30', tier: 'free' },
+  { id: 'retro', name: 'Retro', description: '80s nostalgic vibes', preview: 'bg-gradient-to-br from-amber-600/40 to-orange-800/30 border-amber-500/50 shadow-[0_0_15px_rgba(245,158,11,0.3)]', tier: 'free' },
+  { id: 'sunset', name: 'Sunset', description: 'Warm orange and pink hues', preview: 'bg-gradient-to-br from-orange-500/40 to-pink-500/30 border-orange-400/50', tier: 'free' },
+  { id: 'forest', name: 'Forest', description: 'Natural earthy greens', preview: 'bg-gradient-to-br from-green-800/40 to-emerald-600/30 border-green-500/30', tier: 'free' },
+  { id: 'marble', name: 'Marble', description: 'Elegant stone texture', preview: 'bg-gradient-to-br from-gray-200/20 via-gray-400/10 to-gray-600/20 border-gray-400/30', tier: 'free' },
+  // Premium themes
+  { id: 'gradient', name: 'Gradient', description: 'Colorful flowing gradients', preview: 'bg-gradient-to-r from-violet-600 via-fuchsia-500 to-pink-500 border-transparent', tier: 'premium' },
+  { id: 'cyberpunk', name: 'Cyberpunk', description: 'Futuristic neon city vibes', preview: 'bg-gradient-to-br from-yellow-400/30 to-cyan-500/30 border-yellow-400/50', tier: 'premium' },
+  { id: 'pastel', name: 'Pastel', description: 'Soft, dreamy colors', preview: 'bg-gradient-to-br from-pink-200/30 to-blue-200/30 border-pink-300/50', tier: 'premium' },
+  { id: 'vaporwave', name: 'Vaporwave', description: 'Retro-futuristic aesthetics', preview: 'bg-gradient-to-br from-pink-500/40 via-purple-500/30 to-cyan-400/40 border-pink-400/50 shadow-[0_0_25px_rgba(236,72,153,0.4)]', tier: 'premium' },
+  { id: 'sakura', name: 'Sakura', description: 'Cherry blossom beauty', preview: 'bg-gradient-to-br from-pink-300/40 via-rose-200/30 to-pink-400/20 border-pink-300/50', tier: 'premium' },
+  { id: 'lavender', name: 'Lavender', description: 'Soft purple tranquility', preview: 'bg-gradient-to-br from-violet-300/30 via-purple-200/20 to-indigo-300/30 border-violet-300/40', tier: 'premium' },
+  // Premium Plus themes
+  { id: 'aurora', name: 'Aurora', description: 'Northern lights magic', preview: 'bg-gradient-to-br from-emerald-500/30 via-cyan-400/40 to-purple-600/30 border-emerald-400/40 shadow-[0_0_30px_rgba(52,211,153,0.3)]', tier: 'premium_plus' },
+  { id: 'midnight', name: 'Midnight', description: 'Deep dark luxury', preview: 'bg-gradient-to-br from-slate-900/80 via-indigo-950/60 to-blue-950/40 border-indigo-500/30 shadow-[0_0_25px_rgba(99,102,241,0.3)]', tier: 'premium_plus' },
+  { id: 'neon_city', name: 'Neon City', description: 'Cyberpunk cityscape', preview: 'bg-gradient-to-br from-fuchsia-600/40 via-violet-900/30 to-cyan-500/30 border-fuchsia-400/50 shadow-[0_0_30px_rgba(192,38,211,0.4)]', tier: 'premium_plus' },
+  { id: 'ember', name: 'Ember', description: 'Burning ember glow', preview: 'bg-gradient-to-br from-red-700/40 via-orange-600/30 to-yellow-500/20 border-red-500/40 shadow-[0_0_25px_rgba(239,68,68,0.3)]', tier: 'premium_plus' },
 ];
 
 const tierHierarchy: Record<UserTier, number> = {
