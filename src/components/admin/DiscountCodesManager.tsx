@@ -77,6 +77,16 @@ const DiscountCodesManager = () => {
       return;
     }
 
+    const numValue = parseFloat(discountValue);
+    if (discountType === 'percentage' && (numValue <= 0 || numValue >= 100)) {
+      toast({ title: 'Percentage must be between 1 and 99', variant: 'destructive' });
+      return;
+    }
+    if (discountType === 'fixed' && numValue <= 0) {
+      toast({ title: 'Amount must be greater than 0', variant: 'destructive' });
+      return;
+    }
+
     setCreating(true);
     try {
       const { error } = await supabase
