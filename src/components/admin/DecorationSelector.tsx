@@ -21,7 +21,7 @@ interface DecorationOption<T> {
 }
 
 const nameDecorations: DecorationOption<NameDecoration>[] = [
-  // Free decorations (expanded)
+  // Free
   { value: 'none', label: 'None', preview: 'Name', tier: 'free' },
   { value: 'sparkle', label: 'Sparkle', preview: 'Name ✨', tier: 'free' },
   { value: 'fire', label: 'Fire', preview: 'Name 🔥', tier: 'free' },
@@ -30,7 +30,9 @@ const nameDecorations: DecorationOption<NameDecoration>[] = [
   { value: 'wave', label: 'Wave', preview: '〰️ Name', tier: 'free' },
   { value: 'fade-in', label: 'Fade In', preview: '🌟 Name', tier: 'free' },
   { value: 'slide-up', label: 'Slide Up', preview: '⬆ Name', tier: 'free' },
-  // Premium decorations
+  { value: 'pulse-glow', label: 'Pulse Glow', preview: '💫 Name', tier: 'free' },
+  { value: 'underline-wave', label: 'Underline', preview: '〰 Name', tier: 'free' },
+  // Premium
   { value: 'glitch', label: 'Glitch', preview: '̷N̷a̷m̷e̷', tier: 'premium' },
   { value: 'crown', label: 'Crown', preview: '👑 Name', tier: 'premium' },
   { value: 'typewriter', label: 'Typewriter', preview: 'Na|me', tier: 'premium' },
@@ -39,7 +41,9 @@ const nameDecorations: DecorationOption<NameDecoration>[] = [
   { value: 'shake', label: 'Shake', preview: '📳 Name', tier: 'premium' },
   { value: 'cyber', label: 'Cyber', preview: '🤖 Name', tier: 'premium' },
   { value: 'matrix', label: 'Matrix', preview: '💚 Name', tier: 'premium' },
-  // Premium Plus decorations
+  { value: 'retro-shadow', label: 'Retro Shadow', preview: '🕹️ Name', tier: 'premium' },
+  { value: 'split-color', label: 'Split Color', preview: '🎨 Name', tier: 'premium' },
+  // Premium Plus
   { value: 'rotate-3d', label: '3D Rotate', preview: '🔄 Name', tier: 'premium_plus' },
   { value: 'gradient-shift', label: 'Gradient', preview: '🎨 Name', tier: 'premium_plus' },
   { value: 'outline', label: 'Outline', preview: '📝 Name', tier: 'premium_plus' },
@@ -49,10 +53,11 @@ const nameDecorations: DecorationOption<NameDecoration>[] = [
   { value: 'hologram', label: 'Hologram', preview: '🔮 Name', tier: 'premium_plus' },
   { value: 'electric', label: 'Electric', preview: '⚡ Name', tier: 'premium_plus' },
   { value: 'plasma', label: 'Plasma', preview: '🟣 Name', tier: 'premium_plus' },
+  { value: 'frost', label: 'Frost', preview: '❄️ Name', tier: 'premium_plus' },
 ];
 
 const avatarDecorations: DecorationOption<AvatarDecoration>[] = [
-  // Free decorations (expanded)
+  // Free
   { value: 'none', label: 'None', icon: '○', tier: 'free' },
   { value: 'glow', label: 'Glow', icon: '✨', tier: 'free' },
   { value: 'ring', label: 'Ring', icon: '◎', tier: 'free' },
@@ -60,7 +65,9 @@ const avatarDecorations: DecorationOption<AvatarDecoration>[] = [
   { value: 'stars', label: 'Stars', icon: '⭐', tier: 'free' },
   { value: 'pulse', label: 'Pulse', icon: '💫', tier: 'free' },
   { value: 'snowflakes', label: 'Snow', icon: '❄️', tier: 'free' },
-  // Premium decorations
+  { value: 'sakura-petals', label: 'Sakura', icon: '🌸', tier: 'free' },
+  { value: 'wave-ring', label: 'Wave', icon: '🌊', tier: 'free' },
+  // Premium
   { value: 'lightning', label: 'Lightning', icon: '⚡', tier: 'premium' },
   { value: 'crown', label: 'Crown', icon: '👑', tier: 'premium' },
   { value: 'fire-ring', label: 'Fire Ring', icon: '🔥', tier: 'premium' },
@@ -68,7 +75,9 @@ const avatarDecorations: DecorationOption<AvatarDecoration>[] = [
   { value: 'bubbles', label: 'Bubbles', icon: '🫧', tier: 'premium' },
   { value: 'music-notes', label: 'Music', icon: '🎵', tier: 'premium' },
   { value: 'particle-ring', label: 'Particles', icon: '✴️', tier: 'premium' },
-  // Premium Plus decorations
+  { value: 'pixel-border', label: 'Pixel', icon: '🎮', tier: 'premium' },
+  { value: 'ember-ring', label: 'Ember', icon: '🔶', tier: 'premium' },
+  // Premium Plus
   { value: 'hexagon', label: 'Hexagon', icon: '⬡', tier: 'premium_plus' },
   { value: 'diamond', label: 'Diamond', icon: '💎', tier: 'premium_plus' },
   { value: 'orbit', label: 'Orbit', icon: '🪐', tier: 'premium_plus' },
@@ -78,6 +87,7 @@ const avatarDecorations: DecorationOption<AvatarDecoration>[] = [
   { value: 'plasma-ring', label: 'Plasma', icon: '🟣', tier: 'premium_plus' },
   { value: 'hologram-ring', label: 'Hologram', icon: '🔮', tier: 'premium_plus' },
   { value: 'electric-arc', label: 'Electric', icon: '⚡', tier: 'premium_plus' },
+  { value: 'frost-ring', label: 'Frost', icon: '🧊', tier: 'premium_plus' },
 ];
 
 const tierHierarchy: Record<UserTier, number> = {

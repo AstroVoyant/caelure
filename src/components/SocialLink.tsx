@@ -188,6 +188,14 @@ const getCardStyleClasses = (cardStyle: LinkCardStyle): string => {
       return 'rounded-lg bg-secondary shadow-xl shadow-black/30 border-0';
     case 'bordered':
       return 'rounded-lg bg-secondary/50 border-4 border-primary/30 hover:border-primary/50';
+    case 'brutalist':
+      return 'rounded-none border-2 border-foreground/60 bg-foreground/5 shadow-[3px_3px_0_hsl(var(--foreground)/0.3)] hover:shadow-[5px_5px_0_hsl(var(--foreground)/0.4)]';
+    case 'neumorphic':
+      return 'rounded-xl bg-secondary border-0 shadow-[inset_2px_2px_4px_hsl(var(--background)),inset_-2px_-2px_4px_hsl(var(--muted))]';
+    case 'frosted':
+      return 'rounded-2xl bg-white/5 backdrop-blur-lg border border-white/10 shadow-[0_8px_32px_hsl(var(--primary)/0.1)]';
+    case 'retro-box':
+      return 'rounded-none bg-amber-900/10 border-2 border-amber-500/40 shadow-[4px_4px_0_hsl(30,100%,50%,0.2)]';
     default:
       return 'rounded-lg border border-border/30 bg-secondary/50';
   }

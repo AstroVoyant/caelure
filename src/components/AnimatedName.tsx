@@ -54,6 +54,16 @@ const AnimatedName = ({ name, decoration = 'none', className = '', style }: Anim
         return 'animate-electric text-electric';
       case 'plasma':
         return 'animate-plasma text-plasma';
+      case 'pulse-glow':
+        return 'animate-pulse text-primary';
+      case 'split-color':
+        return 'bg-gradient-to-r from-pink-400 to-cyan-400 bg-clip-text text-transparent';
+      case 'underline-wave':
+        return 'underline decoration-wavy decoration-primary underline-offset-4';
+      case 'retro-shadow':
+        return 'text-foreground';
+      case 'frost':
+        return 'text-cyan-200 drop-shadow-[0_0_10px_rgba(147,197,253,0.5)]';
       case 'crown':
       case 'verified':
       default:
