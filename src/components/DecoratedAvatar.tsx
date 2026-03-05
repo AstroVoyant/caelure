@@ -190,6 +190,42 @@ const DecoratedAvatar = ({ url, name, decoration = 'none', size = 'lg' }: Decora
             <div className="absolute -inset-1 rounded-full border-2 border-pink-400 shadow-neon" />
           </>
         );
+      case 'sakura-petals':
+        return (
+          <>
+            <span className="absolute -top-2 -right-1 text-lg animate-snowfall">🌸</span>
+            <span className="absolute -top-1 -left-2 text-sm animate-snowfall" style={{ animationDelay: '0.4s' }}>🌸</span>
+            <span className="absolute top-1/3 -right-4 text-xs animate-snowfall" style={{ animationDelay: '0.8s' }}>🌸</span>
+            <span className="absolute top-1/2 -left-3 text-sm animate-snowfall" style={{ animationDelay: '1.2s' }}>💮</span>
+          </>
+        );
+      case 'pixel-border':
+        return (
+          <div className="absolute -inset-2 rounded-none border-4 border-primary/60 animate-pulse" style={{ imageRendering: 'pixelated' }} />
+        );
+      case 'wave-ring':
+        return (
+          <>
+            <div className="absolute -inset-3 rounded-full border-2 border-cyan-400/40 animate-ping" style={{ animationDuration: '2s' }} />
+            <div className="absolute -inset-5 rounded-full border border-cyan-300/20 animate-ping" style={{ animationDuration: '3s' }} />
+          </>
+        );
+      case 'ember-ring':
+        return (
+          <>
+            <div className="absolute -inset-3 rounded-full animate-pulse" style={{ background: 'radial-gradient(circle, transparent 60%, rgba(239, 68, 68, 0.3) 70%, rgba(249, 115, 22, 0.2) 80%, transparent 90%)' }} />
+            <span className="absolute -top-2 left-1/4 text-sm animate-flicker">🔥</span>
+            <span className="absolute -bottom-1 right-1/4 text-xs animate-flicker" style={{ animationDelay: '0.3s' }}>🔥</span>
+          </>
+        );
+      case 'frost-ring':
+        return (
+          <>
+            <div className="absolute -inset-3 rounded-full border-2 border-cyan-200/40 animate-pulse" style={{ boxShadow: '0 0 15px rgba(147, 197, 253, 0.3), inset 0 0 15px rgba(147, 197, 253, 0.1)' }} />
+            <span className="absolute -top-2 right-0 text-sm animate-twinkle">❄️</span>
+            <span className="absolute -bottom-1 -left-1 text-xs animate-twinkle" style={{ animationDelay: '0.5s' }}>❄️</span>
+          </>
+        );
       default:
         return null;
     }
