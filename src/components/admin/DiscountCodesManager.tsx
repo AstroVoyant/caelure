@@ -78,8 +78,8 @@ const DiscountCodesManager = () => {
     }
 
     const numValue = parseFloat(discountValue);
-    if (discountType === 'percentage' && (numValue <= 0 || numValue >= 100)) {
-      toast({ title: 'Percentage must be between 1 and 99', variant: 'destructive' });
+    if (discountType === 'percentage' && (numValue <= 0 || numValue > 100)) {
+      toast({ title: 'Percentage must be between 1 and 100', variant: 'destructive' });
       return;
     }
     if (discountType === 'fixed' && numValue <= 0) {
