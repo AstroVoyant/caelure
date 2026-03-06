@@ -384,18 +384,30 @@ const Upgrade = () => {
                 </CardContent>
 
                 <CardFooter>
-                  <Button
-                    className="w-full"
-                    variant={tier.popular ? 'default' : 'outline'}
-                    disabled={tier.disabled || upgrading === tier.id}
-                    onClick={() => handleUpgrade(tier.id)}
-                    style={tier.popular ? { background: `linear-gradient(135deg, ${tier.color}, hsl(var(--primary)))` } : {}}
-                  >
-                    {upgrading === tier.id ? (
-                      <Loader2 className="h-4 w-4 animate-spin mr-2" />
-                    ) : null}
-                    {tier.cta}
-                  </Button>
+                  {(() => {
+                    const originalINR = tier.id === 'premium' ? 1000 : 1800;
+                    const canFreeUpgrade = tier.id !== 'free' && isFreeUpgrade(originalINR);
+                    const isDisabled = tier.id === 'free' ? true : (!canFreeUpgrade && tier.disabled);
+                    const ctaText = canFreeUpgrade ? '🎉 Claim Free Upgrade' : tier.cta;
+                    return (
+                      <Button
+                        className="w-full"
+                        variant={canFreeUpgrade ? 'default' : tier.popular ? 'default' : 'outline'}
+                        disabled={isDisabled || upgrading === tier.id}
+                        onClick={() => handleUpgrade(tier.id)}
+                        style={canFreeUpgrade 
+                          ? { background: 'linear-gradient(135deg, hsl(140, 70%, 45%), hsl(160, 80%, 40%))' }
+                          : tier.popular 
+                          ? { background: `linear-gradient(135deg, ${tier.color}, hsl(var(--primary)))` } 
+                          : {}}
+                      >
+                        {upgrading === tier.id ? (
+                          <Loader2 className="h-4 w-4 animate-spin mr-2" />
+                        ) : null}
+                        {ctaText}
+                      </Button>
+                    );
+                  })()}
                 </CardFooter>
               </Card>
             );
