@@ -52,15 +52,26 @@ const VoidSoundsTab = ({ profile, onUpdateProfile }: VoidSoundsTabProps) => {
             <p className="text-sm text-muted-foreground">Add background music to your profile</p>
           </div>
         </div>
-        <Button 
-          variant="outline" 
-          size="sm" 
-          onClick={() => navigate('/voidsounds')}
-          className="gap-2"
-        >
-          <ExternalLink className="h-4 w-4" />
-          Browse Artists
-        </Button>
+        <div className="flex gap-2">
+          <Button 
+            variant="outline" 
+            size="sm" 
+            onClick={() => navigate('/voidsounds')}
+            className="gap-2"
+          >
+            <ExternalLink className="h-4 w-4" />
+            Browse Artists
+          </Button>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => navigate('/voidsounds?apply=true')}
+            className="gap-2 border-primary/50 text-primary hover:bg-primary/10"
+          >
+            <Music className="h-4 w-4" />
+            Apply as Artist
+          </Button>
+        </div>
       </div>
 
       {/* Current Music Status */}
