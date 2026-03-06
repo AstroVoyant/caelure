@@ -54,9 +54,6 @@ const nameDecorations: DecorationOption<NameDecoration>[] = [
   { value: 'electric', label: 'Electric', preview: '⚡ Name', tier: 'premium_plus' },
   { value: 'plasma', label: 'Plasma', preview: '🟣 Name', tier: 'premium_plus' },
   { value: 'frost', label: 'Frost', preview: '❄️ Name', tier: 'premium_plus' },
-  { value: 'liquid', label: 'Liquid', preview: '💧 Name', tier: 'premium_plus' },
-  { value: 'scribble', label: 'Scribble', preview: '✏️ Name', tier: 'premium' },
-  { value: 'stencil', label: 'Stencil', preview: '🔲 Name', tier: 'premium' },
 ];
 
 const avatarDecorations: DecorationOption<AvatarDecoration>[] = [
@@ -91,9 +88,6 @@ const avatarDecorations: DecorationOption<AvatarDecoration>[] = [
   { value: 'hologram-ring', label: 'Hologram', icon: '🔮', tier: 'premium_plus' },
   { value: 'electric-arc', label: 'Electric', icon: '⚡', tier: 'premium_plus' },
   { value: 'frost-ring', label: 'Frost', icon: '🧊', tier: 'premium_plus' },
-  { value: 'smoke-ring', label: 'Smoke', icon: '💨', tier: 'premium' },
-  { value: 'ripple', label: 'Ripple', icon: '🔵', tier: 'free' },
-  { value: 'vortex', label: 'Vortex', icon: '🌀', tier: 'premium_plus' },
 ];
 
 const tierHierarchy: Record<UserTier, number> = {

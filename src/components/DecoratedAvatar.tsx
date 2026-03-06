@@ -226,27 +226,6 @@ const DecoratedAvatar = ({ url, name, decoration = 'none', size = 'lg' }: Decora
             <span className="absolute -bottom-1 -left-1 text-xs animate-twinkle" style={{ animationDelay: '0.5s' }}>❄️</span>
           </>
         );
-      case 'smoke-ring':
-        return (
-          <>
-            <div className="absolute -inset-3 rounded-full border border-gray-400/20 animate-pulse" style={{ boxShadow: '0 0 20px rgba(156, 163, 175, 0.3)' }} />
-            <div className="absolute -inset-5 rounded-full border border-gray-500/10 animate-pulse" style={{ animationDelay: '0.5s' }} />
-          </>
-        );
-      case 'ripple':
-        return (
-          <>
-            <div className="absolute -inset-3 rounded-full border border-primary/30 animate-ping" style={{ animationDuration: '2s' }} />
-            <div className="absolute -inset-5 rounded-full border border-primary/15 animate-ping" style={{ animationDuration: '2s', animationDelay: '0.5s' }} />
-          </>
-        );
-      case 'vortex':
-        return (
-          <>
-            <div className="absolute -inset-3 rounded-full border-2 border-dashed border-primary/40 animate-spin" style={{ animationDuration: '4s' }} />
-            <div className="absolute -inset-5 rounded-full border border-dashed border-accent/30 animate-spin" style={{ animationDuration: '6s', animationDirection: 'reverse' }} />
-          </>
-        );
       default:
         return null;
     }

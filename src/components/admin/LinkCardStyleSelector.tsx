@@ -4,7 +4,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip
 import { Link } from 'react-router-dom';
 import type { UserTier } from '@/types/database';
 
-export type LinkCardStyle = 'default' | 'rounded' | 'pill' | 'outlined' | 'gradient' | 'glass' | 'neon' | 'minimal' | 'shadow' | 'bordered' | 'brutalist' | 'neumorphic' | 'frosted' | 'retro-box' | 'stacked' | 'underline';
+export type LinkCardStyle = 'default' | 'rounded' | 'pill' | 'outlined' | 'gradient' | 'glass' | 'neon' | 'minimal' | 'shadow' | 'bordered' | 'brutalist' | 'neumorphic' | 'frosted' | 'retro-box';
 
 interface LinkCardStyleSelectorProps {
   currentStyle?: string | null;
@@ -37,8 +37,6 @@ const styleOptions: StyleOption[] = [
   { value: 'bordered', label: 'Thick Border', preview: <div className="w-full h-6 bg-secondary/50 rounded-lg border-4 border-primary/40" />, tier: 'premium_plus' },
   { value: 'frosted', label: 'Frosted', preview: <div className="w-full h-6 bg-white/5 rounded-2xl border border-white/10 shadow-[0_8px_32px_hsl(var(--primary)/0.15)]" />, tier: 'premium_plus' },
   { value: 'retro-box', label: 'Retro Box', preview: <div className="w-full h-6 bg-amber-900/20 rounded-none border-2 border-amber-500/50 shadow-[4px_4px_0_hsl(30,100%,50%,0.3)]" />, tier: 'premium_plus' },
-  { value: 'stacked', label: 'Stacked', preview: <div className="w-full h-6 bg-secondary/60 rounded-lg border-l-4 border-l-primary border border-border/30" />, tier: 'premium' },
-  { value: 'underline', label: 'Underline', preview: <div className="w-full h-6 bg-transparent rounded-none border-b-2 border-b-primary/60" />, tier: 'free' },
 ];
 
 const tierHierarchy: Record<UserTier, number> = {

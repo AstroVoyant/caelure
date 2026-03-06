@@ -154,16 +154,13 @@ const Upgrade = () => {
     if (!appliedDiscount) return null;
     let discounted: number;
     if (appliedDiscount.type === 'percentage') {
-      discounted = originalPrice * (1 - appliedDiscount.value / 100);
+      const cappedPercent = Math.min(appliedDiscount.value, 99);
+      discounted = originalPrice * (1 - cappedPercent / 100);
     } else {
       discounted = originalPrice - appliedDiscount.value;
     }
-    return Math.max(0, Math.round(discounted));
-  };
-
-  const isFreeUpgrade = (originalPrice: number) => {
-    const discounted = getDiscountedPrice(originalPrice);
-    return discounted !== null && discounted === 0;
+    // Ensure price never drops to 0 or below — payment is always required
+    return Math.max(1, Math.round(discounted));
   };
 
   const handleUpgrade = async (tierId: string) => {
@@ -174,65 +171,14 @@ const Upgrade = () => {
 
     setUpgrading(tierId);
     
-    try {
-      const originalINR = tierId === 'premium' ? 1000 : 1800;
-      const discountedPrice = getDiscountedPrice(originalINR);
-      const isFree = discountedPrice !== null && discountedPrice === 0;
-
-      if (isFree && appliedDiscount) {
-        // Free upgrade - apply directly
-        const { error: updateError } = await supabase
-          .from('profiles')
-          .update({ tier: tierId as any })
-          .eq('user_id', user.id);
-
-        if (updateError) throw updateError;
-
-        // Record redemption
-        const { data: codeData } = await supabase
-          .from('discount_codes')
-          .select('id')
-          .eq('code', appliedDiscount.code)
-          .single();
-
-        if (codeData) {
-          await supabase.from('discount_redemptions').insert({
-            discount_code_id: codeData.id,
-            user_id: user.id,
-            original_price: originalINR,
-            discounted_price: 0,
-            tier_upgraded_to: tierId,
-          });
-
-          // Increment used_count
-          await supabase
-            .from('discount_codes')
-            .update({ used_count: (await supabase.from('discount_codes').select('used_count').eq('id', codeData.id).single()).data?.used_count + 1 || 1 })
-            .eq('id', codeData.id);
-        }
-
-        toast({
-          title: '🎉 Upgrade successful!',
-          description: `You've been upgraded to ${tierId === 'premium' ? 'Premium' : 'Premium Plus'} for free!`,
-        });
-        navigate('/admin');
-      } else {
-        // Paid upgrade - placeholder
-        setTimeout(() => {
-          toast({
-            title: 'Coming Soon!',
-            description: 'Payment integration is coming soon. Stay tuned!',
-          });
-          setUpgrading(null);
-        }, 1500);
-        return;
-      }
-    } catch (error) {
-      console.error('Upgrade error:', error);
-      toast({ title: 'Upgrade failed', variant: 'destructive' });
-    } finally {
+    // Simulate upgrade process - in production, this would integrate with payment
+    setTimeout(() => {
+      toast({
+        title: 'Coming Soon!',
+        description: 'Payment integration is coming soon. Stay tuned!',
+      });
       setUpgrading(null);
-    }
+    }, 1500);
   };
 
   if (loading) {
@@ -328,40 +274,12 @@ const Upgrade = () => {
                   <CardTitle className="text-2xl">{tier.name}</CardTitle>
                   <CardDescription>{tier.description}</CardDescription>
                   <div className="mt-4">
-                    {tier.id !== 'free' && appliedDiscount ? (() => {
-                      const originalINR = tier.id === 'premium' ? 1000 : 1800;
-                      const discountedINR = getDiscountedPrice(originalINR);
-                      const isFree = discountedINR === 0;
-                      return (
-                        <>
-                          <span className="text-2xl line-through text-muted-foreground mr-2">{tier.priceINR}</span>
-                          <span className="text-4xl font-bold text-green-400">
-                            {isFree ? 'FREE' : `₹${discountedINR}`}
-                          </span>
-                          <span className="text-muted-foreground">{isFree ? '' : tier.period}</span>
-                          {tier.price !== '$0' && !isFree && (
-                            <div className="text-sm text-muted-foreground mt-1">
-                              <span className="line-through mr-1">{tier.price}</span>
-                              or ~${Math.round((discountedINR ?? 0) / 83)}{tier.period}
-                            </div>
-                          )}
-                          {isFree && (
-                            <div className="text-sm text-green-400 mt-1 font-medium">
-                              🎉 Free upgrade with code!
-                            </div>
-                          )}
-                        </>
-                      );
-                    })() : (
-                      <>
-                        <span className="text-4xl font-bold text-foreground">{tier.priceINR}</span>
-                        <span className="text-muted-foreground">{tier.period}</span>
-                        {tier.price !== '$0' && (
-                          <div className="text-sm text-muted-foreground mt-1">
-                            or {tier.price}{tier.period}
-                          </div>
-                        )}
-                      </>
+                    <span className="text-4xl font-bold text-foreground">{tier.priceINR}</span>
+                    <span className="text-muted-foreground">{tier.period}</span>
+                    {tier.price !== '$0' && (
+                      <div className="text-sm text-muted-foreground mt-1">
+                        or {tier.price}{tier.period}
+                      </div>
                     )}
                   </div>
                 </CardHeader>
@@ -384,30 +302,18 @@ const Upgrade = () => {
                 </CardContent>
 
                 <CardFooter>
-                  {(() => {
-                    const originalINR = tier.id === 'premium' ? 1000 : 1800;
-                    const canFreeUpgrade = tier.id !== 'free' && isFreeUpgrade(originalINR);
-                    const isDisabled = tier.id === 'free' ? true : (!canFreeUpgrade && tier.disabled);
-                    const ctaText = canFreeUpgrade ? '🎉 Claim Free Upgrade' : tier.cta;
-                    return (
-                      <Button
-                        className="w-full"
-                        variant={canFreeUpgrade ? 'default' : tier.popular ? 'default' : 'outline'}
-                        disabled={isDisabled || upgrading === tier.id}
-                        onClick={() => handleUpgrade(tier.id)}
-                        style={canFreeUpgrade 
-                          ? { background: 'linear-gradient(135deg, hsl(140, 70%, 45%), hsl(160, 80%, 40%))' }
-                          : tier.popular 
-                          ? { background: `linear-gradient(135deg, ${tier.color}, hsl(var(--primary)))` } 
-                          : {}}
-                      >
-                        {upgrading === tier.id ? (
-                          <Loader2 className="h-4 w-4 animate-spin mr-2" />
-                        ) : null}
-                        {ctaText}
-                      </Button>
-                    );
-                  })()}
+                  <Button
+                    className="w-full"
+                    variant={tier.popular ? 'default' : 'outline'}
+                    disabled={tier.disabled || upgrading === tier.id}
+                    onClick={() => handleUpgrade(tier.id)}
+                    style={tier.popular ? { background: `linear-gradient(135deg, ${tier.color}, hsl(var(--primary)))` } : {}}
+                  >
+                    {upgrading === tier.id ? (
+                      <Loader2 className="h-4 w-4 animate-spin mr-2" />
+                    ) : null}
+                    {tier.cta}
+                  </Button>
                 </CardFooter>
               </Card>
             );
