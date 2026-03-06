@@ -62,6 +62,7 @@ interface Subscription {
 
 const VoidSounds = () => {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const { user, loading: authLoading } = useAuth();
   const [artists, setArtists] = useState<Artist[]>([]);
   const [tracks, setTracks] = useState<MusicTrack[]>([]);
@@ -81,6 +82,13 @@ const VoidSounds = () => {
   const [applying, setApplying] = useState(false);
   const [existingApplication, setExistingApplication] = useState<{ status: string } | null>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
+
+  // Auto-open apply modal from URL param
+  useEffect(() => {
+    if (searchParams.get('apply') === 'true' && user && !isUserArtist) {
+      setShowApplyModal(true);
+    }
+  }, [searchParams, user, isUserArtist]);
 
   useEffect(() => {
     fetchData();
