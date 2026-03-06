@@ -277,12 +277,40 @@ const Upgrade = () => {
                   <CardTitle className="text-2xl">{tier.name}</CardTitle>
                   <CardDescription>{tier.description}</CardDescription>
                   <div className="mt-4">
-                    <span className="text-4xl font-bold text-foreground">{tier.priceINR}</span>
-                    <span className="text-muted-foreground">{tier.period}</span>
-                    {tier.price !== '$0' && (
-                      <div className="text-sm text-muted-foreground mt-1">
-                        or {tier.price}{tier.period}
-                      </div>
+                    {tier.id !== 'free' && appliedDiscount ? (() => {
+                      const originalINR = tier.id === 'premium' ? 1000 : 1800;
+                      const discountedINR = getDiscountedPrice(originalINR);
+                      const isFree = discountedINR === 0;
+                      return (
+                        <>
+                          <span className="text-2xl line-through text-muted-foreground mr-2">{tier.priceINR}</span>
+                          <span className="text-4xl font-bold text-green-400">
+                            {isFree ? 'FREE' : `₹${discountedINR}`}
+                          </span>
+                          <span className="text-muted-foreground">{isFree ? '' : tier.period}</span>
+                          {tier.price !== '$0' && !isFree && (
+                            <div className="text-sm text-muted-foreground mt-1">
+                              <span className="line-through mr-1">{tier.price}</span>
+                              or ~${Math.round((discountedINR ?? 0) / 83)}{tier.period}
+                            </div>
+                          )}
+                          {isFree && (
+                            <div className="text-sm text-green-400 mt-1 font-medium">
+                              🎉 Free upgrade with code!
+                            </div>
+                          )}
+                        </>
+                      );
+                    })() : (
+                      <>
+                        <span className="text-4xl font-bold text-foreground">{tier.priceINR}</span>
+                        <span className="text-muted-foreground">{tier.period}</span>
+                        {tier.price !== '$0' && (
+                          <div className="text-sm text-muted-foreground mt-1">
+                            or {tier.price}{tier.period}
+                          </div>
+                        )}
+                      </>
                     )}
                   </div>
                 </CardHeader>
