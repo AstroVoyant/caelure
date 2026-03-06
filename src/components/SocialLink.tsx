@@ -196,6 +196,10 @@ const getCardStyleClasses = (cardStyle: LinkCardStyle): string => {
       return 'rounded-2xl bg-white/5 backdrop-blur-lg border border-white/10 shadow-[0_8px_32px_hsl(var(--primary)/0.1)]';
     case 'retro-box':
       return 'rounded-none bg-amber-900/10 border-2 border-amber-500/40 shadow-[4px_4px_0_hsl(30,100%,50%,0.2)]';
+    case 'stacked':
+      return 'rounded-lg border-l-4 border-l-primary border border-border/30 bg-secondary/60';
+    case 'underline':
+      return 'rounded-none border-b-2 border-b-primary/50 bg-transparent hover:border-b-primary';
     default:
       return 'rounded-lg border border-border/30 bg-secondary/50';
   }
