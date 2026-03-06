@@ -64,6 +64,12 @@ const AnimatedName = ({ name, decoration = 'none', className = '', style }: Anim
         return 'text-foreground';
       case 'frost':
         return 'text-cyan-200 drop-shadow-[0_0_10px_rgba(147,197,253,0.5)]';
+      case 'liquid':
+        return 'bg-gradient-to-r from-blue-400 via-cyan-300 to-blue-500 bg-clip-text text-transparent animate-pulse';
+      case 'scribble':
+        return 'underline decoration-wavy decoration-foreground/50 underline-offset-4 italic';
+      case 'stencil':
+        return 'tracking-widest uppercase text-foreground/80 font-bold';
       case 'crown':
       case 'verified':
       default:
