@@ -174,14 +174,65 @@ const Upgrade = () => {
 
     setUpgrading(tierId);
     
-    // Simulate upgrade process - in production, this would integrate with payment
-    setTimeout(() => {
-      toast({
-        title: 'Coming Soon!',
-        description: 'Payment integration is coming soon. Stay tuned!',
-      });
+    try {
+      const originalINR = tierId === 'premium' ? 1000 : 1800;
+      const discountedPrice = getDiscountedPrice(originalINR);
+      const isFree = discountedPrice !== null && discountedPrice === 0;
+
+      if (isFree && appliedDiscount) {
+        // Free upgrade - apply directly
+        const { error: updateError } = await supabase
+          .from('profiles')
+          .update({ tier: tierId as any })
+          .eq('user_id', user.id);
+
+        if (updateError) throw updateError;
+
+        // Record redemption
+        const { data: codeData } = await supabase
+          .from('discount_codes')
+          .select('id')
+          .eq('code', appliedDiscount.code)
+          .single();
+
+        if (codeData) {
+          await supabase.from('discount_redemptions').insert({
+            discount_code_id: codeData.id,
+            user_id: user.id,
+            original_price: originalINR,
+            discounted_price: 0,
+            tier_upgraded_to: tierId,
+          });
+
+          // Increment used_count
+          await supabase
+            .from('discount_codes')
+            .update({ used_count: (await supabase.from('discount_codes').select('used_count').eq('id', codeData.id).single()).data?.used_count + 1 || 1 })
+            .eq('id', codeData.id);
+        }
+
+        toast({
+          title: '🎉 Upgrade successful!',
+          description: `You've been upgraded to ${tierId === 'premium' ? 'Premium' : 'Premium Plus'} for free!`,
+        });
+        navigate('/admin');
+      } else {
+        // Paid upgrade - placeholder
+        setTimeout(() => {
+          toast({
+            title: 'Coming Soon!',
+            description: 'Payment integration is coming soon. Stay tuned!',
+          });
+          setUpgrading(null);
+        }, 1500);
+        return;
+      }
+    } catch (error) {
+      console.error('Upgrade error:', error);
+      toast({ title: 'Upgrade failed', variant: 'destructive' });
+    } finally {
       setUpgrading(null);
-    }, 1500);
+    }
   };
 
   if (loading) {
