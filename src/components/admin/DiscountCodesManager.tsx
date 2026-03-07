@@ -202,41 +202,41 @@ const DiscountCodesManager = () => {
         <div className="space-y-3">
           {codes.map((dc) => (
             <Card key={dc.id} className={!dc.is_active ? 'opacity-60' : ''}>
-              <CardContent className="py-4">
-                <div className="flex items-center justify-between flex-wrap gap-3">
-                  <div className="flex items-center gap-3">
+              <CardContent className="py-3 sm:py-4">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="flex flex-wrap items-center gap-2">
                     <button
                       onClick={() => copyCode(dc.code)}
-                      className="font-mono text-lg font-bold text-foreground bg-secondary px-3 py-1 rounded-lg hover:bg-secondary/80 transition-colors"
+                      className="font-mono text-sm sm:text-lg font-bold text-foreground bg-secondary px-2 sm:px-3 py-1 rounded-lg hover:bg-secondary/80 transition-colors"
                     >
                       {dc.code}
-                      <Copy className="h-3 w-3 inline ml-2 text-muted-foreground" />
+                      <Copy className="h-3 w-3 inline ml-1 sm:ml-2 text-muted-foreground" />
                     </button>
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-1.5">
                       {dc.discount_type === 'percentage' ? (
-                        <Badge className="bg-primary/20 text-primary border-primary/30">
+                        <Badge className="bg-primary/20 text-primary border-primary/30 text-xs">
                           <Percent className="h-3 w-3 mr-1" />
                           {dc.discount_value}% off
                         </Badge>
                       ) : (
-                        <Badge className="bg-primary/20 text-primary border-primary/30">
+                        <Badge className="bg-primary/20 text-primary border-primary/30 text-xs">
                           <DollarSign className="h-3 w-3 mr-1" />
                           {dc.currency === 'INR' ? '₹' : dc.currency}{dc.discount_value} off
                         </Badge>
                       )}
                       {dc.applicable_tiers.map(tier => (
-                        <Badge key={tier} variant="outline" className="text-xs capitalize">
+                        <Badge key={tier} variant="outline" className="text-[10px] sm:text-xs capitalize">
                           {tier.replace('_', ' ')}
                         </Badge>
                       ))}
                     </div>
                   </div>
-                  <div className="flex items-center gap-3">
-                    <span className="text-sm text-muted-foreground">
+                  <div className="flex items-center gap-2 sm:gap-3">
+                    <span className="text-xs sm:text-sm text-muted-foreground">
                       {dc.used_count}{dc.max_uses ? `/${dc.max_uses}` : ''} used
                     </span>
                     {dc.expires_at && (
-                      <span className="text-xs text-muted-foreground">
+                      <span className="text-[10px] sm:text-xs text-muted-foreground hidden sm:inline">
                         Expires: {new Date(dc.expires_at).toLocaleDateString()}
                       </span>
                     )}
@@ -244,7 +244,7 @@ const DiscountCodesManager = () => {
                       checked={dc.is_active}
                       onCheckedChange={() => toggleActive(dc.id, dc.is_active)}
                     />
-                    <Button variant="ghost" size="sm" onClick={() => deleteCode(dc.id)} className="text-destructive">
+                    <Button variant="ghost" size="sm" onClick={() => deleteCode(dc.id)} className="text-destructive h-8 w-8 p-0">
                       <Trash2 className="h-4 w-4" />
                     </Button>
                   </div>

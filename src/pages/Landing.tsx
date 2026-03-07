@@ -11,29 +11,29 @@ const Landing = () => {
   return (
     <div className="min-h-screen flex flex-col void-pattern">
       {/* Header */}
-      <header className="relative z-10 px-6 py-4">
+      <header className="relative z-10 px-4 sm:px-6 py-4">
         <nav className="max-w-6xl mx-auto flex items-center justify-between">
           <VoidLogo />
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-1 sm:gap-4">
             <Link to="/battles">
-              <Button variant="ghost" className="text-accent hover:text-accent/80 gap-1">
+              <Button variant="ghost" size="sm" className="text-accent hover:text-accent/80 gap-1 hidden sm:inline-flex">
                 <Swords className="h-4 w-4" />
                 Battles
               </Button>
             </Link>
             <Link to="/upgrade">
-              <Button variant="ghost" className="text-primary hover:text-primary/80 gap-1">
+              <Button variant="ghost" size="sm" className="text-primary hover:text-primary/80 gap-1 hidden sm:inline-flex">
                 <Crown className="h-4 w-4" />
                 Pricing
               </Button>
             </Link>
             <Link to="/auth">
-              <Button variant="ghost" className="text-muted-foreground hover:text-foreground">
+              <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-foreground">
                 Sign In
               </Button>
             </Link>
             <Link to="/auth">
-              <Button className="bg-gradient-glow hover:opacity-90">
+              <Button size="sm" className="bg-gradient-glow hover:opacity-90">
                 Get Started
               </Button>
             </Link>

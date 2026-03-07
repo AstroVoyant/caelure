@@ -208,11 +208,11 @@ const Upgrade = () => {
         </div>
 
         {/* Title */}
-        <div className="text-center mb-12">
-          <h1 className="text-4xl md:text-5xl font-display font-bold mb-4 bg-gradient-to-r from-primary via-purple-400 to-cyan-400 bg-clip-text text-transparent">
+        <div className="text-center mb-8 sm:mb-12 px-2">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold mb-4 bg-gradient-to-r from-primary via-purple-400 to-cyan-400 bg-clip-text text-transparent">
             Upgrade Your VoidLinks
           </h1>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-base sm:text-xl text-muted-foreground max-w-2xl mx-auto">
             Unlock premium features, customization options, and stand out with exclusive badges.
           </p>
         </div>
@@ -244,13 +244,13 @@ const Upgrade = () => {
         </div>
 
         {/* Pricing Cards */}
-        <div className="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 max-w-6xl mx-auto">
           {tiers.map((tier) => {
             const Icon = tier.icon;
             return (
               <Card 
                 key={tier.id}
-                className={`relative overflow-hidden transition-all duration-300 hover:scale-105 ${
+                className={`relative overflow-hidden transition-all duration-300 md:hover:scale-105 ${
                   tier.popular 
                     ? 'border-2 border-primary shadow-lg shadow-primary/20' 
                     : 'border-border/50'
