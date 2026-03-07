@@ -277,13 +277,31 @@ const Upgrade = () => {
                   <CardTitle className="text-2xl">{tier.name}</CardTitle>
                   <CardDescription>{tier.description}</CardDescription>
                   <div className="mt-4">
-                    <span className="text-4xl font-bold text-foreground">{tier.priceINR}</span>
-                    <span className="text-muted-foreground">{tier.period}</span>
-                    {tier.price !== '$0' && (
-                      <div className="text-sm text-muted-foreground mt-1">
-                        or {tier.price}{tier.period}
-                      </div>
-                    )}
+                    {(() => {
+                      const originalINR = tier.id === 'premium' ? 1000 : tier.id === 'premium_plus' ? 1800 : 0;
+                      const discountedINR = getDiscountedPrice(originalINR);
+                      const hasDiscount = discountedINR !== null && tier.id !== 'free';
+                      return (
+                        <>
+                          {hasDiscount ? (
+                            <>
+                              <span className="text-2xl line-through text-muted-foreground mr-2">{tier.priceINR}</span>
+                              <span className="text-4xl font-bold text-green-400">
+                                {discountedINR === 0 ? 'FREE' : `₹${discountedINR}`}
+                              </span>
+                            </>
+                          ) : (
+                            <span className="text-4xl font-bold text-foreground">{tier.priceINR}</span>
+                          )}
+                          <span className="text-muted-foreground">{tier.id === 'free' ? '' : tier.period}</span>
+                          {tier.price !== '$0' && !hasDiscount && (
+                            <div className="text-sm text-muted-foreground mt-1">
+                              or {tier.price}{tier.period}
+                            </div>
+                          )}
+                        </>
+                      );
+                    })()}
                   </div>
                 </CardHeader>
 
