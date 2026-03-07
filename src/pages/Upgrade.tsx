@@ -323,18 +323,24 @@ const Upgrade = () => {
                 </CardContent>
 
                 <CardFooter>
-                  <Button
-                    className="w-full"
-                    variant={tier.popular ? 'default' : 'outline'}
-                    disabled={tier.disabled || upgrading === tier.id}
-                    onClick={() => handleUpgrade(tier.id)}
-                    style={tier.popular ? { background: `linear-gradient(135deg, ${tier.color}, hsl(var(--primary)))` } : {}}
-                  >
-                    {upgrading === tier.id ? (
-                      <Loader2 className="h-4 w-4 animate-spin mr-2" />
-                    ) : null}
-                    {tier.cta}
-                  </Button>
+                  {(() => {
+                    const originalINR = tier.id === 'premium' ? 1000 : tier.id === 'premium_plus' ? 1800 : 0;
+                    const free = isFreeUpgrade(originalINR) && tier.id !== 'free';
+                    return (
+                      <Button
+                        className="w-full"
+                        variant={tier.popular ? 'default' : 'outline'}
+                        disabled={(tier.disabled && !free) || upgrading === tier.id}
+                        onClick={() => handleUpgrade(tier.id)}
+                        style={tier.popular ? { background: `linear-gradient(135deg, ${tier.color}, hsl(var(--primary)))` } : {}}
+                      >
+                        {upgrading === tier.id ? (
+                          <Loader2 className="h-4 w-4 animate-spin mr-2" />
+                        ) : null}
+                        {free ? '🎉 Redeem Free Upgrade' : tier.cta}
+                      </Button>
+                    );
+                  })()}
                 </CardFooter>
               </Card>
             );
