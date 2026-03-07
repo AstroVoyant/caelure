@@ -154,13 +154,16 @@ const Upgrade = () => {
     if (!appliedDiscount) return null;
     let discounted: number;
     if (appliedDiscount.type === 'percentage') {
-      const cappedPercent = Math.min(appliedDiscount.value, 99);
-      discounted = originalPrice * (1 - cappedPercent / 100);
+      discounted = originalPrice * (1 - appliedDiscount.value / 100);
     } else {
       discounted = originalPrice - appliedDiscount.value;
     }
-    // Ensure price never drops to 0 or below — payment is always required
-    return Math.max(1, Math.round(discounted));
+    return Math.max(0, Math.round(discounted));
+  };
+
+  const isFreeUpgrade = (originalPrice: number) => {
+    const discounted = getDiscountedPrice(originalPrice);
+    return discounted !== null && discounted === 0;
   };
 
   const handleUpgrade = async (tierId: string) => {
@@ -274,13 +277,31 @@ const Upgrade = () => {
                   <CardTitle className="text-2xl">{tier.name}</CardTitle>
                   <CardDescription>{tier.description}</CardDescription>
                   <div className="mt-4">
-                    <span className="text-4xl font-bold text-foreground">{tier.priceINR}</span>
-                    <span className="text-muted-foreground">{tier.period}</span>
-                    {tier.price !== '$0' && (
-                      <div className="text-sm text-muted-foreground mt-1">
-                        or {tier.price}{tier.period}
-                      </div>
-                    )}
+                    {(() => {
+                      const originalINR = tier.id === 'premium' ? 1000 : tier.id === 'premium_plus' ? 1800 : 0;
+                      const discountedINR = getDiscountedPrice(originalINR);
+                      const hasDiscount = discountedINR !== null && tier.id !== 'free';
+                      return (
+                        <>
+                          {hasDiscount ? (
+                            <>
+                              <span className="text-2xl line-through text-muted-foreground mr-2">{tier.priceINR}</span>
+                              <span className="text-4xl font-bold text-green-400">
+                                {discountedINR === 0 ? 'FREE' : `₹${discountedINR}`}
+                              </span>
+                            </>
+                          ) : (
+                            <span className="text-4xl font-bold text-foreground">{tier.priceINR}</span>
+                          )}
+                          <span className="text-muted-foreground">{tier.id === 'free' ? '' : tier.period}</span>
+                          {tier.price !== '$0' && !hasDiscount && (
+                            <div className="text-sm text-muted-foreground mt-1">
+                              or {tier.price}{tier.period}
+                            </div>
+                          )}
+                        </>
+                      );
+                    })()}
                   </div>
                 </CardHeader>
 
@@ -302,18 +323,24 @@ const Upgrade = () => {
                 </CardContent>
 
                 <CardFooter>
-                  <Button
-                    className="w-full"
-                    variant={tier.popular ? 'default' : 'outline'}
-                    disabled={tier.disabled || upgrading === tier.id}
-                    onClick={() => handleUpgrade(tier.id)}
-                    style={tier.popular ? { background: `linear-gradient(135deg, ${tier.color}, hsl(var(--primary)))` } : {}}
-                  >
-                    {upgrading === tier.id ? (
-                      <Loader2 className="h-4 w-4 animate-spin mr-2" />
-                    ) : null}
-                    {tier.cta}
-                  </Button>
+                  {(() => {
+                    const originalINR = tier.id === 'premium' ? 1000 : tier.id === 'premium_plus' ? 1800 : 0;
+                    const free = isFreeUpgrade(originalINR) && tier.id !== 'free';
+                    return (
+                      <Button
+                        className="w-full"
+                        variant={tier.popular ? 'default' : 'outline'}
+                        disabled={(tier.disabled && !free) || upgrading === tier.id}
+                        onClick={() => handleUpgrade(tier.id)}
+                        style={tier.popular ? { background: `linear-gradient(135deg, ${tier.color}, hsl(var(--primary)))` } : {}}
+                      >
+                        {upgrading === tier.id ? (
+                          <Loader2 className="h-4 w-4 animate-spin mr-2" />
+                        ) : null}
+                        {free ? '🎉 Redeem Free Upgrade' : tier.cta}
+                      </Button>
+                    );
+                  })()}
                 </CardFooter>
               </Card>
             );
