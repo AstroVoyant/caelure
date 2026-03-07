@@ -164,42 +164,45 @@ const Admin = () => {
     <div className="min-h-screen void-pattern">
       {/* Header */}
       <header className="border-b border-border/50 bg-background/80 backdrop-blur-sm sticky top-0 z-50">
-        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
+        <div className="container mx-auto px-3 sm:px-4 py-3 sm:py-4 flex items-center justify-between">
           <VoidLogo />
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-1 sm:gap-4 overflow-x-auto">
             {isArtist && (
               <Link to="/artist-dashboard">
-                <Button variant="outline" size="sm" className="gap-2 border-primary/50 text-primary hover:bg-primary/10">
-                  <Music className="h-4 w-4" />
-                  Artist Dashboard
+                <Button variant="outline" size="sm" className="gap-1 sm:gap-2 border-primary/50 text-primary hover:bg-primary/10 text-xs sm:text-sm px-2 sm:px-3">
+                  <Music className="h-3 w-3 sm:h-4 sm:w-4" />
+                  <span className="hidden sm:inline">Artist Dashboard</span>
+                  <span className="sm:hidden">Artist</span>
                 </Button>
               </Link>
             )}
             {hasAnyModRole && (
               <Link to="/moderator">
-                <Button variant="outline" size="sm" className="gap-2 border-blue-400/50 text-blue-400 hover:bg-blue-400/10">
-                  <Shield className="h-4 w-4" />
-                  Moderator
+                <Button variant="outline" size="sm" className="gap-1 sm:gap-2 border-blue-400/50 text-blue-400 hover:bg-blue-400/10 text-xs sm:text-sm px-2 sm:px-3">
+                  <Shield className="h-3 w-3 sm:h-4 sm:w-4" />
+                  <span className="hidden sm:inline">Moderator</span>
+                  <span className="sm:hidden">Mod</span>
                 </Button>
               </Link>
             )}
             {userTier === 'owner' && (
               <Link to="/owner">
-                <Button variant="outline" size="sm" className="gap-2 border-amber-400/50 text-amber-400 hover:bg-amber-400/10">
-                  <Crown className="h-4 w-4" />
-                  Owner Dashboard
+                <Button variant="outline" size="sm" className="gap-1 sm:gap-2 border-amber-400/50 text-amber-400 hover:bg-amber-400/10 text-xs sm:text-sm px-2 sm:px-3">
+                  <Crown className="h-3 w-3 sm:h-4 sm:w-4" />
+                  <span className="hidden sm:inline">Owner Dashboard</span>
+                  <span className="sm:hidden">Owner</span>
                 </Button>
               </Link>
             )}
             <Link to={profileUrl} target="_blank">
-              <Button variant="ghost" size="sm" className="gap-2">
-                <ExternalLink className="h-4 w-4" />
-                View Page
+              <Button variant="ghost" size="sm" className="gap-1 sm:gap-2 text-xs sm:text-sm px-2 sm:px-3">
+                <ExternalLink className="h-3 w-3 sm:h-4 sm:w-4" />
+                <span className="hidden sm:inline">View Page</span>
               </Button>
             </Link>
-            <Button variant="ghost" size="sm" onClick={handleSignOut} className="gap-2">
-              <LogOut className="h-4 w-4" />
-              Sign Out
+            <Button variant="ghost" size="sm" onClick={handleSignOut} className="gap-1 sm:gap-2 text-xs sm:text-sm px-2 sm:px-3">
+              <LogOut className="h-3 w-3 sm:h-4 sm:w-4" />
+              <span className="hidden sm:inline">Sign Out</span>
             </Button>
           </div>
         </div>
@@ -228,17 +231,18 @@ const Admin = () => {
         </div>
 
         {/* Tab Navigation */}
-        <div className="flex gap-2 mb-8 overflow-x-auto pb-2">
+        <div className="flex gap-1.5 sm:gap-2 mb-6 sm:mb-8 overflow-x-auto pb-2 -mx-3 px-3 sm:mx-0 sm:px-0 scrollbar-hide">
           {tabs.map((tab) => {
             const Icon = tab.icon;
             return (
               <Button
                 key={tab.id}
                 variant={activeTab === tab.id ? 'default' : 'ghost'}
+                size="sm"
                 onClick={() => setActiveTab(tab.id)}
-                className={`gap-2 ${activeTab === tab.id ? 'bg-primary' : ''}`}
+                className={`gap-1.5 whitespace-nowrap text-xs sm:text-sm flex-shrink-0 ${activeTab === tab.id ? 'bg-primary' : ''}`}
               >
-                {Icon && <Icon className="h-4 w-4" />}
+                {Icon && <Icon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />}
                 {tab.label}
               </Button>
             );
@@ -328,7 +332,7 @@ const Admin = () => {
               {/* Page Effects */}
               <div className="space-y-3">
                 <Label className="text-sm font-medium">Page Effects</Label>
-                <div className="grid grid-cols-3 gap-2">
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                   {pageEffects.map((effect) => {
                     const isLocked = !canAccess(effect.tier);
                     const isSelected = profile.page_effect === effect.value;
