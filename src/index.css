@@ -487,6 +487,193 @@
   }
 }
 
+/* Theme: Midnight */
+.theme-midnight {
+  --background: 230 40% 4%;
+  --primary: 230 80% 60%;
+  --accent: 260 80% 65%;
+  --void-glow: 230 80% 60%;
+  --void-accent: 260 80% 65%;
+}
+
+.theme-midnight .glass-card {
+  background: linear-gradient(135deg, hsl(230 60% 12% / 0.6), hsl(260 60% 10% / 0.4));
+  border: 1px solid hsl(230 80% 50% / 0.25);
+  box-shadow: 0 0 40px hsl(230 80% 50% / 0.15), inset 0 0 30px hsl(260 80% 50% / 0.05);
+}
+
+.theme-midnight .social-link {
+  background: linear-gradient(135deg, hsl(230 50% 15% / 0.7), hsl(260 50% 12% / 0.5)) !important;
+  border: 1px solid hsl(230 80% 50% / 0.3) !important;
+}
+
+.theme-midnight .social-link:hover {
+  box-shadow: 0 0 30px hsl(230 80% 60% / 0.5), 0 0 60px hsl(260 80% 65% / 0.3);
+}
+
+.theme-midnight .glow-text {
+  text-shadow: 0 0 20px hsl(230 80% 60% / 0.6), 0 0 40px hsl(260 80% 65% / 0.3);
+}
+
+/* Theme: Sakura */
+.theme-sakura {
+  --background: 340 30% 92%;
+  --foreground: 340 30% 15%;
+  --primary: 340 80% 65%;
+  --accent: 330 70% 75%;
+  --muted: 340 20% 88%;
+  --muted-foreground: 340 20% 40%;
+  --card: 340 25% 90%;
+  --border: 340 25% 80%;
+}
+
+.theme-sakura .glass-card {
+  background: linear-gradient(135deg, hsl(340 60% 92% / 0.9), hsl(330 60% 88% / 0.8));
+  border: 1px solid hsl(340 80% 70% / 0.3);
+  box-shadow: 0 8px 32px hsl(340 80% 60% / 0.1);
+}
+
+.theme-sakura .social-link {
+  background: hsl(0 0% 100% / 0.75) !important;
+  border: 1px solid hsl(340 70% 75% / 0.4) !important;
+}
+
+.theme-sakura .social-link:hover {
+  background: hsl(340 70% 95% / 0.9) !important;
+  box-shadow: 0 4px 20px hsl(340 80% 65% / 0.25);
+}
+
+.theme-sakura .glow-text {
+  text-shadow: none;
+  color: hsl(340 60% 35%);
+}
+
+/* Theme: Neon City */
+.theme-neon_city {
+  --background: 270 40% 4%;
+  --primary: 300 100% 60%;
+  --accent: 180 100% 55%;
+  --void-glow: 300 100% 60%;
+  --void-accent: 180 100% 55%;
+}
+
+.theme-neon_city .glass-card {
+  background: linear-gradient(135deg, hsl(300 70% 15% / 0.5), hsl(270 70% 12% / 0.4), hsl(180 70% 10% / 0.3));
+  border: 1px solid hsl(300 100% 60% / 0.4);
+  box-shadow: 0 0 30px hsl(300 100% 60% / 0.25), 0 0 60px hsl(180 100% 55% / 0.1);
+}
+
+.theme-neon_city .social-link {
+  background: linear-gradient(135deg, hsl(300 60% 18% / 0.7), hsl(180 60% 15% / 0.5)) !important;
+  border: 1px solid hsl(300 100% 65% / 0.4) !important;
+}
+
+.theme-neon_city .social-link:hover {
+  box-shadow: 0 0 40px hsl(300 100% 60% / 0.6), 0 0 80px hsl(180 100% 55% / 0.4);
+  transform: translateY(-2px) scale(1.02);
+}
+
+.theme-neon_city .glow-text {
+  background: linear-gradient(135deg, hsl(300 100% 70%), hsl(180 100% 65%));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 15px hsl(300 100% 60% / 0.6));
+}
+
+/* Theme: Marble */
+.theme-marble {
+  --background: 220 10% 92%;
+  --foreground: 220 10% 15%;
+  --primary: 220 15% 45%;
+  --accent: 220 10% 60%;
+  --muted: 220 10% 88%;
+  --muted-foreground: 220 10% 40%;
+  --card: 220 10% 90%;
+  --border: 220 10% 78%;
+}
+
+.theme-marble .glass-card {
+  background: linear-gradient(135deg, hsl(220 10% 94% / 0.95), hsl(220 5% 88% / 0.9), hsl(220 10% 92% / 0.95));
+  border: 1px solid hsl(220 10% 75% / 0.4);
+  box-shadow: 0 8px 32px hsl(220 10% 50% / 0.08);
+}
+
+.theme-marble .social-link {
+  background: hsl(0 0% 100% / 0.8) !important;
+  border: 1px solid hsl(220 10% 75% / 0.4) !important;
+}
+
+.theme-marble .social-link:hover {
+  background: hsl(0 0% 100% / 0.95) !important;
+  box-shadow: 0 4px 20px hsl(220 10% 45% / 0.15);
+}
+
+.theme-marble .glow-text {
+  text-shadow: none;
+  color: hsl(220 15% 30%);
+}
+
+/* Theme: Lavender */
+.theme-lavender {
+  --background: 270 30% 6%;
+  --primary: 270 70% 65%;
+  --accent: 300 60% 70%;
+  --void-glow: 270 70% 65%;
+  --void-accent: 300 60% 70%;
+}
+
+.theme-lavender .glass-card {
+  background: linear-gradient(135deg, hsl(270 50% 18% / 0.5), hsl(300 50% 15% / 0.3));
+  border: 1px solid hsl(270 70% 60% / 0.3);
+  box-shadow: 0 0 30px hsl(270 70% 60% / 0.15);
+}
+
+.theme-lavender .social-link {
+  background: linear-gradient(135deg, hsl(270 40% 20% / 0.6), hsl(300 40% 18% / 0.4)) !important;
+  border: 1px solid hsl(270 70% 65% / 0.3) !important;
+}
+
+.theme-lavender .social-link:hover {
+  box-shadow: 0 0 30px hsl(270 70% 65% / 0.5), 0 0 50px hsl(300 60% 70% / 0.3);
+}
+
+.theme-lavender .glow-text {
+  text-shadow: 0 0 20px hsl(270 70% 65% / 0.6);
+}
+
+/* Theme: Ember */
+.theme-ember {
+  --background: 10 50% 5%;
+  --primary: 20 100% 55%;
+  --accent: 40 100% 55%;
+  --void-glow: 20 100% 55%;
+  --void-accent: 40 100% 55%;
+}
+
+.theme-ember .glass-card {
+  background: linear-gradient(135deg, hsl(10 70% 15% / 0.6), hsl(30 70% 12% / 0.4), hsl(50 70% 10% / 0.3));
+  border: 1px solid hsl(20 100% 50% / 0.35);
+  box-shadow: 0 0 40px hsl(20 100% 50% / 0.2), 0 0 80px hsl(40 100% 50% / 0.1);
+}
+
+.theme-ember .social-link {
+  background: linear-gradient(135deg, hsl(15 60% 18% / 0.7), hsl(35 60% 15% / 0.5)) !important;
+  border: 1px solid hsl(20 100% 55% / 0.35) !important;
+}
+
+.theme-ember .social-link:hover {
+  box-shadow: 0 0 30px hsl(20 100% 55% / 0.5), 0 0 60px hsl(40 100% 55% / 0.3);
+}
+
+.theme-ember .glow-text {
+  background: linear-gradient(135deg, hsl(20 100% 60%), hsl(40 100% 60%));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 10px hsl(20 100% 55% / 0.5));
+}
+
 @layer utilities {
   .animate-float {
     animation: float 6s ease-in-out infinite;

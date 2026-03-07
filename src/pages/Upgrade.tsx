@@ -154,13 +154,16 @@ const Upgrade = () => {
     if (!appliedDiscount) return null;
     let discounted: number;
     if (appliedDiscount.type === 'percentage') {
-      const cappedPercent = Math.min(appliedDiscount.value, 99);
-      discounted = originalPrice * (1 - cappedPercent / 100);
+      discounted = originalPrice * (1 - appliedDiscount.value / 100);
     } else {
       discounted = originalPrice - appliedDiscount.value;
     }
-    // Ensure price never drops to 0 or below — payment is always required
-    return Math.max(1, Math.round(discounted));
+    return Math.max(0, Math.round(discounted));
+  };
+
+  const isFreeUpgrade = (originalPrice: number) => {
+    const discounted = getDiscountedPrice(originalPrice);
+    return discounted !== null && discounted === 0;
   };
 
   const handleUpgrade = async (tierId: string) => {
