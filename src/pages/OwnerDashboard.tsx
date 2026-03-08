@@ -27,6 +27,7 @@ import CopyrightManagement from '@/components/admin/CopyrightManagement';
 import ArtistManagement from '@/components/admin/ArtistManagement';
 import ArtistApplications from '@/components/admin/ArtistApplications';
 import DiscountCodesManager from '@/components/admin/DiscountCodesManager';
+import LegalPagesEditor from '@/components/admin/LegalPagesEditor';
 import type { UserTier } from '@/types/database';
 import type { AppRole } from '@/hooks/useModeratorRole';
 
@@ -683,6 +684,10 @@ const OwnerDashboard = () => {
             <TabsTrigger value="discounts" className="gap-2">
               <Tag className="h-4 w-4" />
               Discounts
+            </TabsTrigger>
+            <TabsTrigger value="legal" className="gap-2">
+              <FileText className="h-4 w-4" />
+              Legal
             </TabsTrigger>
           </TabsList>
 
