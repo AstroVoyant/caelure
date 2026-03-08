@@ -1069,6 +1069,15 @@ const OwnerDashboard = () => {
               </CardContent>
             </Card>
           </TabsContent>
+
+          {/* Legal Pages Tab */}
+          <TabsContent value="legal">
+            <Card>
+              <CardContent className="pt-6">
+                <LegalPagesEditor />
+              </CardContent>
+            </Card>
+          </TabsContent>
         </Tabs>
       </main>
 
