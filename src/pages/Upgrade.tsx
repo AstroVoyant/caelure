@@ -127,6 +127,7 @@ const Upgrade = () => {
     }
   }, [user]);
 
+  const applyDiscountCode = async () => {
     if (!discountCode.trim()) return;
     setApplyingCode(true);
     try {
