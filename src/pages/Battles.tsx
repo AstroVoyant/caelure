@@ -218,15 +218,21 @@ const Battles = () => {
   };
 
   const fetchLeaderboard = async () => {
+    // First finalize ended battles
+    await supabase.rpc('finalize_ended_battles');
+    
     const { data } = await supabase
       .from('profiles')
       .select('id, display_name, username, avatar_url, theme, battle_wins, battle_rating')
       .not('username', 'is', null)
-      .gt('battle_wins', 0)
       .order('battle_rating', { ascending: false })
-      .limit(10);
+      .limit(20);
 
-    if (data) setLeaderboard(data);
+    if (data) {
+      // Show all profiles that have participated (rating != 1000 default or wins > 0)
+      const active = data.filter(p => (p.battle_wins ?? 0) > 0 || (p.battle_rating ?? 1000) !== 1000);
+      setLeaderboard(active.length > 0 ? active : data.slice(0, 10));
+    }
   };
 
   const vote = async (profileId: string) => {
@@ -297,7 +303,7 @@ const Battles = () => {
       <motion.div
         initial={{ opacity: 0, x: isLeft ? -50 : 50 }}
         animate={{ opacity: 1, x: 0 }}
-        className={`relative flex-1 p-6 rounded-2xl backdrop-blur-xl border-2 transition-all duration-300 ${
+        className={`relative flex-1 p-4 sm:p-6 rounded-2xl backdrop-blur-xl border-2 transition-all duration-300 ${
           isVotedFor 
             ? 'border-primary bg-primary/20 ring-4 ring-primary/30' 
             : isWinning 
@@ -320,7 +326,7 @@ const Battles = () => {
             whileHover={{ scale: 1.05 }}
             className="relative"
           >
-            <div className={`w-24 h-24 rounded-full overflow-hidden border-4 ${
+            <div className={`w-16 h-16 sm:w-24 sm:h-24 rounded-full overflow-hidden border-4 ${
               isVotedFor ? 'border-primary' : 'border-border'
             }`}>
               {profile.avatar_url ? (
