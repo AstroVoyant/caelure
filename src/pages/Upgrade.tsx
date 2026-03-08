@@ -172,16 +172,79 @@ const Upgrade = () => {
       return;
     }
 
+    const originalINR = tierId === 'premium' ? 1000 : tierId === 'premium_plus' ? 1800 : 0;
+    const free = isFreeUpgrade(originalINR) && tierId !== 'free';
+
     setUpgrading(tierId);
-    
-    // Simulate upgrade process - in production, this would integrate with payment
-    setTimeout(() => {
-      toast({
-        title: 'Coming Soon!',
-        description: 'Payment integration is coming soon. Stay tuned!',
-      });
-      setUpgrading(null);
-    }, 1500);
+
+    if (free && appliedDiscount) {
+      try {
+        // Get user profile
+        const { data: profile, error: profileError } = await supabase
+          .from('profiles')
+          .select('id')
+          .eq('user_id', user.id)
+          .single();
+
+        if (profileError || !profile) throw new Error('Profile not found');
+
+        // Update tier
+        const { error: updateError } = await supabase
+          .from('profiles')
+          .update({ tier: tierId as 'premium' | 'premium_plus' })
+          .eq('user_id', user.id);
+
+        if (updateError) throw updateError;
+
+        // Record redemption
+        const { data: discountData } = await supabase
+          .from('discount_codes')
+          .select('id')
+          .eq('code', appliedDiscount.code)
+          .single();
+
+        if (discountData) {
+          await supabase.from('discount_redemptions').insert({
+            discount_code_id: discountData.id,
+            user_id: user.id,
+            original_price: originalINR,
+            discounted_price: 0,
+            tier_upgraded_to: tierId,
+          });
+
+          // Increment used_count via direct update
+          if (discountData) {
+            await supabase
+              .from('discount_codes')
+              .update({ used_count: (appliedDiscount as any).used_count ? (appliedDiscount as any).used_count + 1 : 1 })
+              .eq('id', discountData.id);
+          }
+        }
+
+        toast({
+          title: '🎉 Upgrade Successful!',
+          description: `You've been upgraded to ${tierId === 'premium' ? 'Premium' : 'Premium Plus'} for free!`,
+        });
+        setTimeout(() => navigate('/admin'), 1500);
+      } catch (err: any) {
+        toast({
+          title: 'Upgrade failed',
+          description: err.message || 'Something went wrong',
+          variant: 'destructive',
+        });
+      } finally {
+        setUpgrading(null);
+      }
+    } else {
+      // Paid upgrade - coming soon
+      setTimeout(() => {
+        toast({
+          title: 'Coming Soon!',
+          description: 'Payment integration is coming soon. Stay tuned!',
+        });
+        setUpgrading(null);
+      }, 1500);
+    }
   };
 
   if (loading) {
