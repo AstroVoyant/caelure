@@ -114,7 +114,19 @@ const Upgrade = () => {
   } | null>(null);
   const [applyingCode, setApplyingCode] = useState(false);
 
-  const applyDiscountCode = async () => {
+  useEffect(() => {
+    if (user) {
+      supabase
+        .from('profiles')
+        .select('tier')
+        .eq('user_id', user.id)
+        .maybeSingle()
+        .then(({ data }) => {
+          if (data) setCurrentTier(data.tier);
+        });
+    }
+  }, [user]);
+
     if (!discountCode.trim()) return;
     setApplyingCode(true);
     try {
