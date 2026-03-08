@@ -213,10 +213,17 @@ const Landing = () => {
           <p className="text-muted-foreground text-sm">
             © 2026 VoidLinks. All rights reserved.
           </p>
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
             <a href="https://discord.gg/xqvJ7ZhSDz" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground text-sm transition-colors">
               Discord
             </a>
+            <Link to="/artists" className="text-muted-foreground hover:text-foreground text-sm transition-colors">
+              Artists
+            </Link>
+            <Link to="/voidsounds?apply=true" className="text-muted-foreground hover:text-foreground text-sm transition-colors flex items-center gap-1">
+              <Music className="h-3 w-3" />
+              Apply as Artist
+            </Link>
             <Link to="/privacy-policy" className="text-muted-foreground hover:text-foreground text-sm transition-colors">
               Privacy Policy
             </Link>

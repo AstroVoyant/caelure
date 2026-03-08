@@ -521,6 +521,33 @@ export type Database = {
           },
         ]
       }
+      legal_pages: {
+        Row: {
+          content: string
+          id: string
+          last_updated_by: string | null
+          page_key: string
+          title: string
+          updated_at: string | null
+        }
+        Insert: {
+          content?: string
+          id?: string
+          last_updated_by?: string | null
+          page_key: string
+          title: string
+          updated_at?: string | null
+        }
+        Update: {
+          content?: string
+          id?: string
+          last_updated_by?: string | null
+          page_key?: string
+          title?: string
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
       link_clicks: {
         Row: {
           clicked_at: string
@@ -1359,6 +1386,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      finalize_ended_battles: { Args: never; Returns: undefined }
       get_role_level: { Args: { _user_id: string }; Returns: number }
       has_artist_role: { Args: { _user_id: string }; Returns: boolean }
       has_artist_subscription: {

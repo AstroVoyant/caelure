@@ -18,7 +18,7 @@ import {
   ArrowLeft, Users, Shield, AlertTriangle, Award, Loader2, Search, 
   Crown, Gem, User, CheckCircle, XCircle, Clock, Trash2, Plus,
   TrendingUp, BarChart3, Calendar, UserPlus, Activity, ShieldCheck, FileCheck,
-  Music, Tag
+  Music, Tag, FileText
 } from 'lucide-react';
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart';
 import { AreaChart, Area, XAxis, YAxis, ResponsiveContainer, BarChart, Bar } from 'recharts';
@@ -27,6 +27,7 @@ import CopyrightManagement from '@/components/admin/CopyrightManagement';
 import ArtistManagement from '@/components/admin/ArtistManagement';
 import ArtistApplications from '@/components/admin/ArtistApplications';
 import DiscountCodesManager from '@/components/admin/DiscountCodesManager';
+import LegalPagesEditor from '@/components/admin/LegalPagesEditor';
 import type { UserTier } from '@/types/database';
 import type { AppRole } from '@/hooks/useModeratorRole';
 
@@ -583,7 +584,7 @@ const OwnerDashboard = () => {
         <h1 className="text-3xl font-display font-bold text-foreground mb-8">Owner Dashboard</h1>
 
         {/* Enhanced Stats Cards */}
-        <div className="grid grid-cols-2 md:grid-cols-6 gap-4 mb-8">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3 sm:gap-4 mb-8">
           <Card>
             <CardHeader className="pb-2">
               <CardDescription>Total Users</CardDescription>
@@ -642,7 +643,7 @@ const OwnerDashboard = () => {
 
         {/* Tabs */}
         <Tabs value={activeTab} onValueChange={setActiveTab}>
-          <TabsList className="mb-6">
+          <TabsList className="mb-6 flex-wrap h-auto gap-1 overflow-x-auto">
             <TabsTrigger value="analytics" className="gap-2">
               <BarChart3 className="h-4 w-4" />
               Analytics
@@ -683,6 +684,10 @@ const OwnerDashboard = () => {
             <TabsTrigger value="discounts" className="gap-2">
               <Tag className="h-4 w-4" />
               Discounts
+            </TabsTrigger>
+            <TabsTrigger value="legal" className="gap-2">
+              <FileText className="h-4 w-4" />
+              Legal
             </TabsTrigger>
           </TabsList>
 
@@ -1061,6 +1066,15 @@ const OwnerDashboard = () => {
             <Card>
               <CardContent className="pt-6">
                 <DiscountCodesManager />
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          {/* Legal Pages Tab */}
+          <TabsContent value="legal">
+            <Card>
+              <CardContent className="pt-6">
+                <LegalPagesEditor />
               </CardContent>
             </Card>
           </TabsContent>

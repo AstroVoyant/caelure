@@ -39,8 +39,11 @@ const Battles = () => {
   const [showLeaderboard, setShowLeaderboard] = useState(false);
 
   useEffect(() => {
-    fetchRandomBattle();
-    fetchLeaderboard();
+    // Finalize any ended battles first, then fetch
+    supabase.rpc('finalize_ended_battles').then(() => {
+      fetchRandomBattle();
+      fetchLeaderboard();
+    });
   }, []);
 
   useEffect(() => {
@@ -215,15 +218,21 @@ const Battles = () => {
   };
 
   const fetchLeaderboard = async () => {
+    // First finalize ended battles
+    await supabase.rpc('finalize_ended_battles');
+    
     const { data } = await supabase
       .from('profiles')
       .select('id, display_name, username, avatar_url, theme, battle_wins, battle_rating')
       .not('username', 'is', null)
-      .gt('battle_wins', 0)
       .order('battle_rating', { ascending: false })
-      .limit(10);
+      .limit(20);
 
-    if (data) setLeaderboard(data);
+    if (data) {
+      // Show all profiles that have participated (rating != 1000 default or wins > 0)
+      const active = data.filter(p => (p.battle_wins ?? 0) > 0 || (p.battle_rating ?? 1000) !== 1000);
+      setLeaderboard(active.length > 0 ? active : data.slice(0, 10));
+    }
   };
 
   const vote = async (profileId: string) => {
@@ -294,7 +303,7 @@ const Battles = () => {
       <motion.div
         initial={{ opacity: 0, x: isLeft ? -50 : 50 }}
         animate={{ opacity: 1, x: 0 }}
-        className={`relative flex-1 p-6 rounded-2xl backdrop-blur-xl border-2 transition-all duration-300 ${
+        className={`relative flex-1 p-4 sm:p-6 rounded-2xl backdrop-blur-xl border-2 transition-all duration-300 ${
           isVotedFor 
             ? 'border-primary bg-primary/20 ring-4 ring-primary/30' 
             : isWinning 
@@ -317,7 +326,7 @@ const Battles = () => {
             whileHover={{ scale: 1.05 }}
             className="relative"
           >
-            <div className={`w-24 h-24 rounded-full overflow-hidden border-4 ${
+            <div className={`w-16 h-16 sm:w-24 sm:h-24 rounded-full overflow-hidden border-4 ${
               isVotedFor ? 'border-primary' : 'border-border'
             }`}>
               {profile.avatar_url ? (
@@ -403,23 +412,24 @@ const Battles = () => {
     <div className="min-h-screen bg-background">
       {/* Header */}
       <header className="sticky top-0 z-50 backdrop-blur-xl bg-background/80 border-b border-border">
-        <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
-          <Button variant="ghost" onClick={() => navigate('/')}>
-            <ArrowLeft className="h-4 w-4 mr-2" />
-            Back
+        <div className="max-w-6xl mx-auto px-3 sm:px-4 py-3 sm:py-4 flex items-center justify-between">
+          <Button variant="ghost" size="sm" onClick={() => navigate('/')}>
+            <ArrowLeft className="h-4 w-4 sm:mr-2" />
+            <span className="hidden sm:inline">Back</span>
           </Button>
-          <div className="flex items-center gap-3">
-            <Swords className="h-6 w-6 text-primary" />
-            <h1 className="text-xl font-display font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+          <div className="flex items-center gap-2">
+            <Swords className="h-5 w-5 text-primary" />
+            <h1 className="text-base sm:text-xl font-display font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
               Profile Battles
             </h1>
           </div>
           <Button 
             variant={showLeaderboard ? 'default' : 'outline'}
+            size="sm"
             onClick={() => setShowLeaderboard(!showLeaderboard)}
           >
-            <Trophy className="h-4 w-4 mr-2" />
-            Leaderboard
+            <Trophy className="h-4 w-4 sm:mr-2" />
+            <span className="hidden sm:inline">Leaderboard</span>
           </Button>
         </div>
       </header>
