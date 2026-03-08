@@ -212,14 +212,13 @@ const Upgrade = () => {
             tier_upgraded_to: tierId,
           });
 
-          // Increment used_count
-          await supabase.rpc('increment_discount_used_count' as never, { _code_id: discountData.id } as never).catch(() => {
-            // Fallback: direct update
-            supabase
+          // Increment used_count via direct update
+          if (discountData) {
+            await supabase
               .from('discount_codes')
-              .update({ used_count: (appliedDiscount as any).used_count + 1 })
+              .update({ used_count: (appliedDiscount as any).used_count ? (appliedDiscount as any).used_count + 1 : 1 })
               .eq('id', discountData.id);
-          });
+          }
         }
 
         toast({
