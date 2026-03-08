@@ -346,7 +346,23 @@ const Shop = () => {
                         : `https://${link.payment_url}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      onClick={(e) => {
+                      onClick={async (e) => {
+                        // Create order record to trigger notification
+                        try {
+                          await supabase.from('orders').insert({
+                            product_id: selectedProduct!.id,
+                            seller_profile_id: selectedProduct!.profile_id,
+                            amount: selectedProduct!.price,
+                            currency: selectedProduct!.currency,
+                            buyer_email: 'via-payment-link',
+                            buyer_name: null,
+                            status: 'pending',
+                            payment_intent_id: link.id,
+                          });
+                        } catch (err) {
+                          console.error('Error creating order:', err);
+                        }
+
                         // For UPI links, let them handle natively
                         if (link.payment_url.startsWith('upi://')) {
                           return;
