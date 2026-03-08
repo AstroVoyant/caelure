@@ -68,6 +68,33 @@ const ShopOperate = () => {
     }
   }, [user, authLoading, navigate]);
 
+  // Real-time order notifications
+  useEffect(() => {
+    if (!profile) return;
+
+    const channel = supabase
+      .channel('order-notifications')
+      .on(
+        'postgres_changes',
+        {
+          event: 'INSERT',
+          schema: 'public',
+          table: 'order_notifications',
+          filter: `seller_profile_id=eq.${profile.id}`,
+        },
+        (payload) => {
+          // Refetch notifications to get full order details
+          fetchNotifications(profile.id);
+          toast({ title: '🛒 New order received!', description: 'Check your Orders tab for details.' });
+        }
+      )
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
+  }, [profile]);
+
   useEffect(() => {
     if (user) {
       fetchProfile();
