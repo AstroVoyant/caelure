@@ -39,8 +39,11 @@ const Battles = () => {
   const [showLeaderboard, setShowLeaderboard] = useState(false);
 
   useEffect(() => {
-    fetchRandomBattle();
-    fetchLeaderboard();
+    // Finalize any ended battles first, then fetch
+    supabase.rpc('finalize_ended_battles').then(() => {
+      fetchRandomBattle();
+      fetchLeaderboard();
+    });
   }, []);
 
   useEffect(() => {
