@@ -166,17 +166,31 @@ const VoidShopTab = ({ profile }: VoidShopTabProps) => {
 
         if (error) throw error;
         toast({ title: 'Product updated!' });
+        resetForm();
+        setShowForm(false);
       } else {
-        const { error } = await supabase
+        const { data: newProduct, error } = await supabase
           .from('products')
-          .insert(productData);
+          .insert(productData)
+          .select()
+          .single();
 
         if (error) throw error;
-        toast({ title: 'Product created!' });
+        toast({ title: 'Product created! Now add payment links.' });
+        
+        // Auto-switch to edit mode so user can add payment links
+        setEditingProduct(newProduct as Product);
+        setName(newProduct.name);
+        setDescription(newProduct.description || '');
+        setPrice(newProduct.price.toString());
+        setCurrency(newProduct.currency);
+        setProductType(newProduct.product_type as 'digital' | 'physical');
+        setImageUrl(newProduct.image_url);
+        setFileUrl(newProduct.file_url);
+        setIsActive(newProduct.is_active);
+        setStockQuantity(newProduct.stock_quantity?.toString() || '');
       }
 
-      resetForm();
-      setShowForm(false);
       fetchProducts();
     } catch (error) {
       console.error('Error saving product:', error);
@@ -398,10 +412,16 @@ const VoidShopTab = ({ profile }: VoidShopTabProps) => {
             )}
           </div>
 
-          {/* Payment Links - Only show when editing existing product */}
-          {editingProduct && (
+          {/* Payment Links */}
+          {editingProduct ? (
             <div className="pt-4 border-t border-border/50">
               <PaymentLinksManager productId={editingProduct.id} />
+            </div>
+          ) : (
+            <div className="pt-4 border-t border-border/50">
+              <p className="text-sm text-muted-foreground text-center py-2">
+                💡 Save the product first, then you can add payment links
+              </p>
             </div>
           )}
 
