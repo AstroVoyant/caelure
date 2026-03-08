@@ -1403,6 +1403,7 @@ export type Database = {
       is_admin_or_owner: { Args: { _user_id: string }; Returns: boolean }
       is_moderator_or_owner: { Args: { _user_id: string }; Returns: boolean }
       is_owner: { Args: { _user_id: string }; Returns: boolean }
+      is_profile_owner: { Args: { profile_id: string }; Returns: boolean }
     }
     Enums: {
       app_role:
