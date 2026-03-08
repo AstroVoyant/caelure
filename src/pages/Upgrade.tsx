@@ -5,8 +5,9 @@ import VoidLogo from '@/components/VoidLogo';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { Check, X, Crown, Gem, Sparkles, ArrowLeft, Loader2, Tag } from 'lucide-react';
-import { useState } from 'react';
+import { Badge } from '@/components/ui/badge';
+import { Check, X, Crown, Gem, Sparkles, ArrowLeft, Loader2, Tag, Shield } from 'lucide-react';
+import { useState, useEffect } from 'react';
 import { toast } from '@/hooks/use-toast';
 
 const tiers = [
@@ -92,10 +93,18 @@ const tiers = [
   },
 ];
 
+const tierLabels: Record<string, { label: string; color: string; icon: typeof Crown }> = {
+  free: { label: 'Free', color: 'hsl(var(--muted-foreground))', icon: Sparkles },
+  premium: { label: 'Premium', color: '#E91E63', icon: Gem },
+  premium_plus: { label: 'Premium Plus', color: '#FFD700', icon: Crown },
+  owner: { label: 'Owner', color: '#8B5CF6', icon: Shield },
+};
+
 const Upgrade = () => {
   const navigate = useNavigate();
   const { user, loading } = useAuth();
   const [upgrading, setUpgrading] = useState<string | null>(null);
+  const [currentTier, setCurrentTier] = useState<string | null>(null);
   const [discountCode, setDiscountCode] = useState('');
   const [appliedDiscount, setAppliedDiscount] = useState<{
     code: string;
@@ -104,6 +113,19 @@ const Upgrade = () => {
     currency: string;
   } | null>(null);
   const [applyingCode, setApplyingCode] = useState(false);
+
+  useEffect(() => {
+    if (user) {
+      supabase
+        .from('profiles')
+        .select('tier')
+        .eq('user_id', user.id)
+        .maybeSingle()
+        .then(({ data }) => {
+          if (data) setCurrentTier(data.tier);
+        });
+    }
+  }, [user]);
 
   const applyDiscountCode = async () => {
     if (!discountCode.trim()) return;
@@ -278,6 +300,23 @@ const Upgrade = () => {
           <p className="text-base sm:text-xl text-muted-foreground max-w-2xl mx-auto">
             Unlock premium features, customization options, and stand out with exclusive badges.
           </p>
+          {currentTier && (
+            <div className="mt-4 inline-flex items-center gap-2 glass-card px-4 py-2 rounded-full">
+              {(() => {
+                const info = tierLabels[currentTier] || tierLabels.free;
+                const TierIcon = info.icon;
+                return (
+                  <>
+                    <TierIcon className="h-4 w-4" style={{ color: info.color }} />
+                    <span className="text-sm text-muted-foreground">Your current plan:</span>
+                    <Badge variant="outline" className="font-semibold" style={{ borderColor: info.color, color: info.color }}>
+                      {info.label}
+                    </Badge>
+                  </>
+                );
+              })()}
+            </div>
+          )}
         </div>
 
         {/* Discount Code */}
