@@ -195,6 +195,7 @@ const Admin = () => {
                 </Button>
               </Link>
             )}
+            <NotificationBell />
             <Link to={profileUrl} target="_blank">
               <Button variant="ghost" size="sm" className="gap-1 sm:gap-2 text-xs sm:text-sm px-2 sm:px-3">
                 <ExternalLink className="h-3 w-3 sm:h-4 sm:w-4" />
