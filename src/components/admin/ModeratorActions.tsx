@@ -47,16 +47,24 @@ const ModeratorActions = ({ profileId, profileName, profileUserId, onActionCompl
     
     setCheckingRole(true);
     try {
-      // Check if target user has owner role
-      const { data, error } = await supabase
+      // Check via user_roles table
+      const { data: roles } = await supabase
         .from('user_roles')
         .select('role')
         .eq('user_id', profileUserId);
       
-      if (error) throw error;
+      const hasOwnerRole = roles?.some(r => r.role === 'owner') || false;
+
+      // Also check via profile tier
+      const { data: profile } = await supabase
+        .from('profiles')
+        .select('tier')
+        .eq('user_id', profileUserId)
+        .maybeSingle();
       
-      const roles = data?.map(r => r.role) || [];
-      setIsTargetOwner(roles.includes('owner'));
+      const hasOwnerTier = profile?.tier === 'owner';
+
+      setIsTargetOwner(hasOwnerRole || hasOwnerTier);
     } catch (error) {
       console.error('Error checking target role:', error);
     } finally {
