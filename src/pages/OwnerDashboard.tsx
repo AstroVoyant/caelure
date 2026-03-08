@@ -584,7 +584,7 @@ const OwnerDashboard = () => {
         <h1 className="text-3xl font-display font-bold text-foreground mb-8">Owner Dashboard</h1>
 
         {/* Enhanced Stats Cards */}
-        <div className="grid grid-cols-2 md:grid-cols-6 gap-4 mb-8">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3 sm:gap-4 mb-8">
           <Card>
             <CardHeader className="pb-2">
               <CardDescription>Total Users</CardDescription>
