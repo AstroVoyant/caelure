@@ -314,6 +314,9 @@ const PublicProfile = () => {
             />
           )}
 
+          {/* Active Battles */}
+          {profile.id && <ActiveBattles profileId={profile.id} />}
+
           {links.length === 0 && (
             <div className="text-center py-8">
               <p className="text-muted-foreground">No links yet.</p>
