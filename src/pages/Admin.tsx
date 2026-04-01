@@ -25,6 +25,7 @@ import VoidShopTab from '@/components/admin/VoidShopTab';
 import CustomizationPanel from '@/components/admin/CustomizationPanel';
 import { LogOut, ExternalLink, Loader2, Eye, EyeOff, Crown, Shield, Music, ShoppingBag, Palette } from 'lucide-react';
 import NotificationBell from '@/components/NotificationBell';
+import BattleNotificationBell from '@/components/BattleNotificationBell';
 import { useModeratorRole } from '@/hooks/useModeratorRole';
 import { supabase } from '@/integrations/supabase/client';
 import type { NameDecoration, AvatarDecoration, FontFamily, UserTier } from '@/types/database';
@@ -195,6 +196,7 @@ const Admin = () => {
                 </Button>
               </Link>
             )}
+            <BattleNotificationBell />
             <NotificationBell />
             <Link to={profileUrl} target="_blank">
               <Button variant="ghost" size="sm" className="gap-1 sm:gap-2 text-xs sm:text-sm px-2 sm:px-3">

@@ -16,6 +16,7 @@ import PageLoadingAnimation from '@/components/PageLoadingAnimation';
 import GreetingOverlay from '@/components/GreetingOverlay';
 import SuspendedPage from '@/components/SuspendedPage';
 import ProductShowcase from '@/components/profile/ProductShowcase';
+import ActiveBattles from '@/components/profile/ActiveBattles';
 import PageEffects from '@/components/PageEffects';
 import { Button } from '@/components/ui/button';
 import { toast } from '@/hooks/use-toast';
@@ -312,6 +313,9 @@ const PublicProfile = () => {
               maxItems={3}
             />
           )}
+
+          {/* Active Battles */}
+          {profile.id && <ActiveBattles profileId={profile.id} />}
 
           {links.length === 0 && (
             <div className="text-center py-8">

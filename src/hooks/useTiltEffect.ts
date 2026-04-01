@@ -9,7 +9,7 @@ interface TiltState {
 export const useTiltEffect = (intensity: number = 15) => {
   const [tilt, setTilt] = useState<TiltState>({ x: 0, y: 0, isActive: false });
   const containerRef = useRef<HTMLDivElement>(null);
-  const timeoutRef = useRef<NodeJS.Timeout>();
+  const timeoutRef = useRef<ReturnType<typeof setTimeout>>();
 
   const handleClick = useCallback((e: MouseEvent) => {
     if (!containerRef.current) return;
