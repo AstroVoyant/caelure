@@ -64,7 +64,7 @@ const Shop = () => {
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
-
+  const [selectedPaymentLink, setSelectedPaymentLink] = useState<any>(null);
   useEffect(() => {
     if (username) {
       fetchShopData();
