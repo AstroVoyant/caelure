@@ -214,7 +214,7 @@ const Showcase = () => {
 
   // Hide controls after inactivity
   useEffect(() => {
-    let timeout: NodeJS.Timeout;
+    let timeout: ReturnType<typeof setTimeout>;
     const handleActivity = () => {
       setShowControls(true);
       clearTimeout(timeout);
