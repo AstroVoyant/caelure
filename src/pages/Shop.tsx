@@ -293,7 +293,7 @@ const Shop = () => {
       <Footer />
 
       {/* Payment Options Dialog */}
-      <Dialog open={!!selectedProduct} onOpenChange={() => setSelectedProduct(null)}>
+      <Dialog open={!!selectedProduct && !selectedPaymentLink} onOpenChange={() => setSelectedProduct(null)}>
         <DialogContent className="max-w-md">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
@@ -340,42 +340,10 @@ const Shop = () => {
                   const Icon = getIcon(link.payment_type);
                   
                   return (
-                    <a 
+                    <button 
                       key={link.id}
-                      href={link.payment_url.startsWith('http') || link.payment_url.startsWith('upi://') 
-                        ? link.payment_url 
-                        : `https://${link.payment_url}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={async (e) => {
-                        // Create order record to trigger notification
-                        try {
-                          await supabase.from('orders').insert({
-                            product_id: selectedProduct!.id,
-                            seller_profile_id: selectedProduct!.profile_id,
-                            amount: selectedProduct!.price,
-                            currency: selectedProduct!.currency,
-                            buyer_email: 'via-payment-link',
-                            buyer_name: null,
-                            status: 'pending',
-                            payment_intent_id: link.id,
-                          });
-                        } catch (err) {
-                          console.error('Error creating order:', err);
-                        }
-
-                        // For UPI links, let them handle natively
-                        if (link.payment_url.startsWith('upi://')) {
-                          return;
-                        }
-                        // For other links, ensure proper redirect
-                        e.preventDefault();
-                        const url = link.payment_url.startsWith('http') 
-                          ? link.payment_url 
-                          : `https://${link.payment_url}`;
-                        window.open(url, '_blank', 'noopener,noreferrer');
-                      }}
-                      className="flex items-center gap-4 p-4 rounded-lg bg-secondary/50 border border-border/50 hover:bg-primary/10 hover:border-primary/50 transition-colors"
+                      onClick={() => setSelectedPaymentLink(link)}
+                      className="w-full flex items-center gap-4 p-4 rounded-lg bg-secondary/50 border border-border/50 hover:bg-primary/10 hover:border-primary/50 transition-colors text-left"
                     >
                       <div className="h-10 w-10 rounded-full bg-primary/20 flex items-center justify-center">
                         <Icon className="h-5 w-5 text-primary" />
@@ -385,15 +353,37 @@ const Shop = () => {
                         <p className="text-xs text-muted-foreground capitalize">{link.payment_type.replace('_', ' ')}</p>
                       </div>
                       <ExternalLink className="h-4 w-4 text-muted-foreground" />
-                    </a>
+                    </button>
                   );
                 })}
               </div>
 
               <p className="text-xs text-muted-foreground text-center">
-                You'll be redirected to the seller's payment page
+                You'll be asked for your details before proceeding to payment
               </p>
             </div>
+          )}
+        </DialogContent>
+      </Dialog>
+
+      {/* Buyer Info Form Dialog */}
+      <Dialog open={!!selectedPaymentLink} onOpenChange={() => setSelectedPaymentLink(null)}>
+        <DialogContent className="max-w-md">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <ShoppingBag className="h-5 w-5 text-primary" />
+              Your Details
+            </DialogTitle>
+          </DialogHeader>
+          {selectedProduct && selectedPaymentLink && (
+            <BuyerInfoForm
+              product={selectedProduct}
+              paymentLink={selectedPaymentLink}
+              onCancel={() => {
+                setSelectedPaymentLink(null);
+                setSelectedProduct(null);
+              }}
+            />
           )}
         </DialogContent>
       </Dialog>
