@@ -5,6 +5,7 @@ import VideoBackground from '@/components/VideoBackground';
 import VoidLogo from '@/components/VoidLogo';
 import Footer from '@/components/Footer';
 import MiniMusicPlayer from '@/components/MiniMusicPlayer';
+import BuyerInfoForm from '@/components/shop/BuyerInfoForm';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import {
