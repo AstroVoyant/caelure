@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { AuthProvider } from "@/contexts/AuthContext";
 import Landing from "./pages/Landing";
+import Home from "./pages/Home";
 import Demo from "./pages/Demo";
 import Auth from "./pages/Auth";
 import Admin from "./pages/Admin";
@@ -25,7 +26,9 @@ import CustomizationGallery from "./pages/CustomizationGallery";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import TermsOfService from "./pages/TermsOfService";
 import RefundPolicy from "./pages/RefundPolicy";
+import ArtistTerms from "./pages/ArtistTerms";
 import NotFound from "./pages/NotFound";
+import InstallPrompt from "./components/InstallPrompt";
 
 const queryClient = new QueryClient();
 
