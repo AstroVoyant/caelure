@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { AuthProvider } from "@/contexts/AuthContext";
 import Landing from "./pages/Landing";
+import Home from "./pages/Home";
 import Demo from "./pages/Demo";
 import Auth from "./pages/Auth";
 import Admin from "./pages/Admin";
@@ -25,7 +26,9 @@ import CustomizationGallery from "./pages/CustomizationGallery";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import TermsOfService from "./pages/TermsOfService";
 import RefundPolicy from "./pages/RefundPolicy";
+import ArtistTerms from "./pages/ArtistTerms";
 import NotFound from "./pages/NotFound";
+import InstallPrompt from "./components/InstallPrompt";
 
 const queryClient = new QueryClient();
 
@@ -38,6 +41,7 @@ const App = () => (
         <AuthProvider>
           <Routes>
             <Route path="/" element={<Landing />} />
+            <Route path="/home" element={<Home />} />
             <Route path="/demo" element={<Demo />} />
             <Route path="/showcase" element={<Showcase />} />
             <Route path="/customize" element={<CustomizationGallery />} />
@@ -56,12 +60,14 @@ const App = () => (
             <Route path="/privacy-policy" element={<PrivacyPolicy />} />
             <Route path="/terms-of-service" element={<TermsOfService />} />
             <Route path="/refund-policy" element={<RefundPolicy />} />
+            <Route path="/artist-terms" element={<ArtistTerms />} />
             <Route path="/shop-operate" element={<ShopOperate />} />
             <Route path="/:username/shop" element={<Shop />} />
             <Route path="/:username" element={<Profile />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "/:username" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
+          <InstallPrompt />
         </AuthProvider>
       </BrowserRouter>
     </TooltipProvider>
