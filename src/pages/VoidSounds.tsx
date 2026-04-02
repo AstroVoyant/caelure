@@ -232,8 +232,8 @@ const VoidSounds = () => {
 
       if (subError) throw subError;
 
-      const platformFee = selectedArtist.subscription_price * 0.5;
-      const artistShare = selectedArtist.subscription_price * 0.5;
+      const platformFee = selectedArtist.subscription_price * 0.03;
+      const artistShare = selectedArtist.subscription_price * 0.97;
 
       await supabase
         .from('artist_earnings')
