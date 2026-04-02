@@ -41,6 +41,7 @@ const App = () => (
         <AuthProvider>
           <Routes>
             <Route path="/" element={<Landing />} />
+            <Route path="/home" element={<Home />} />
             <Route path="/demo" element={<Demo />} />
             <Route path="/showcase" element={<Showcase />} />
             <Route path="/customize" element={<CustomizationGallery />} />
@@ -59,12 +60,14 @@ const App = () => (
             <Route path="/privacy-policy" element={<PrivacyPolicy />} />
             <Route path="/terms-of-service" element={<TermsOfService />} />
             <Route path="/refund-policy" element={<RefundPolicy />} />
+            <Route path="/artist-terms" element={<ArtistTerms />} />
             <Route path="/shop-operate" element={<ShopOperate />} />
             <Route path="/:username/shop" element={<Shop />} />
             <Route path="/:username" element={<Profile />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "/:username" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
+          <InstallPrompt />
         </AuthProvider>
       </BrowserRouter>
     </TooltipProvider>

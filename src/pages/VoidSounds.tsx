@@ -679,6 +679,16 @@ const VoidSounds = () => {
           </DialogHeader>
 
           <div className="space-y-4 py-4">
+            <div className="bg-amber-500/10 border border-amber-500/30 rounded-lg p-3 text-sm">
+              <p className="font-semibold text-amber-400 mb-1">💰 Platform Fee: 3%</p>
+              <p className="text-muted-foreground text-xs">
+                100% of subscription payments go directly to you. Artists pay a 3% platform fee on all income generated via VoidLinks.
+              </p>
+              <a href="/artist-terms" target="_blank" rel="noopener noreferrer" className="text-primary text-xs underline mt-1 inline-block">
+                Read full Artist Terms & Conditions →
+              </a>
+            </div>
+
             <div className="space-y-2">
               <Label>Artist Name *</Label>
               <Input
@@ -719,7 +729,14 @@ const VoidSounds = () => {
                 placeholder="https://razorpay.me/yourname or UPI ID"
                 className="bg-secondary"
               />
-              <p className="text-xs text-muted-foreground">Where subscribers will pay you directly</p>
+              <p className="text-xs text-muted-foreground">Where subscribers will pay you directly (100% to you)</p>
+            </div>
+
+            <div className="flex items-start gap-2">
+              <input type="checkbox" id="agree-terms" className="mt-1" required />
+              <label htmlFor="agree-terms" className="text-xs text-muted-foreground">
+                I agree to the <a href="/artist-terms" target="_blank" rel="noopener noreferrer" className="text-primary underline">Artist Terms & Conditions</a>, including the 3% platform fee on VoidLinks income.
+              </label>
             </div>
 
             <Button
