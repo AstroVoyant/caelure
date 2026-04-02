@@ -615,7 +615,7 @@ const VoidSounds = () => {
               <p className="text-3xl font-bold text-foreground">
                 {selectedArtist && formatPrice(selectedArtist.subscription_price, selectedArtist.currency)}
               </p>
-              <p className="text-sm text-muted-foreground">per month • 50% goes to artist</p>
+              <p className="text-sm text-muted-foreground">per month • 100% goes to artist</p>
             </div>
 
             {selectedArtist?.payment_link ? (
