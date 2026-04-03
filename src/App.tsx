@@ -29,6 +29,8 @@ import RefundPolicy from "./pages/RefundPolicy";
 import ArtistTerms from "./pages/ArtistTerms";
 import NotFound from "./pages/NotFound";
 import InstallPrompt from "./components/InstallPrompt";
+import MobileTabBar from "./components/MobileTabBar";
+import Discover from "./pages/Discover";
 
 const queryClient = new QueryClient();
 
