@@ -18,7 +18,7 @@ import {
   ArrowLeft, Users, Shield, AlertTriangle, Award, Loader2, Search, 
   Crown, Gem, User, CheckCircle, XCircle, Clock, Trash2, Plus,
   TrendingUp, BarChart3, Calendar, UserPlus, Activity, ShieldCheck, FileCheck,
-  Music, Tag, FileText
+  Music, Tag, FileText, Bell
 } from 'lucide-react';
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart';
 import { AreaChart, Area, XAxis, YAxis, ResponsiveContainer, BarChart, Bar } from 'recharts';
@@ -28,6 +28,7 @@ import ArtistManagement from '@/components/admin/ArtistManagement';
 import ArtistApplications from '@/components/admin/ArtistApplications';
 import DiscountCodesManager from '@/components/admin/DiscountCodesManager';
 import LegalPagesEditor from '@/components/admin/LegalPagesEditor';
+import NotificationSender from '@/components/admin/NotificationSender';
 import type { UserTier } from '@/types/database';
 import type { AppRole } from '@/hooks/useModeratorRole';
 
@@ -689,6 +690,10 @@ const OwnerDashboard = () => {
               <FileText className="h-4 w-4" />
               Legal
             </TabsTrigger>
+            <TabsTrigger value="notifications" className="gap-2">
+              <Bell className="h-4 w-4" />
+              Notifications
+            </TabsTrigger>
           </TabsList>
 
           {/* Analytics Tab */}
@@ -1077,6 +1082,11 @@ const OwnerDashboard = () => {
                 <LegalPagesEditor />
               </CardContent>
             </Card>
+          </TabsContent>
+
+          {/* Notifications Tab */}
+          <TabsContent value="notifications">
+            <NotificationSender />
           </TabsContent>
         </Tabs>
       </main>

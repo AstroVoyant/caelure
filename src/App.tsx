@@ -29,6 +29,8 @@ import RefundPolicy from "./pages/RefundPolicy";
 import ArtistTerms from "./pages/ArtistTerms";
 import NotFound from "./pages/NotFound";
 import InstallPrompt from "./components/InstallPrompt";
+import MobileTabBar from "./components/MobileTabBar";
+import Discover from "./pages/Discover";
 
 const queryClient = new QueryClient();
 
@@ -57,6 +59,7 @@ const App = () => (
             <Route path="/admin-dashboard" element={<AdminDashboard />} />
             <Route path="/upgrade" element={<Upgrade />} />
             <Route path="/battles" element={<Battles />} />
+            <Route path="/discover" element={<Discover />} />
             <Route path="/privacy-policy" element={<PrivacyPolicy />} />
             <Route path="/terms-of-service" element={<TermsOfService />} />
             <Route path="/refund-policy" element={<RefundPolicy />} />
@@ -67,6 +70,7 @@ const App = () => (
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "/:username" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
+          <MobileTabBar />
           <InstallPrompt />
         </AuthProvider>
       </BrowserRouter>

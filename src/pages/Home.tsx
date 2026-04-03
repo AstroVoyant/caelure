@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import NotificationBell from '@/components/NotificationBell';
 import BattleNotificationBell from '@/components/BattleNotificationBell';
+import PlatformNotificationBell from '@/components/PlatformNotificationBell';
 import { 
   Eye, Link2, Swords, ShoppingBag, Music, Settings, 
   Crown, ExternalLink, Loader2, TrendingUp, Users, BarChart3,
@@ -127,7 +128,7 @@ const Home = () => {
   ];
 
   return (
-    <div className="min-h-screen void-pattern">
+    <div className="min-h-screen void-pattern pb-20 md:pb-8">
       <div className="max-w-4xl mx-auto px-4 py-6">
         {/* Header */}
         <div className="flex items-center justify-between mb-8">
@@ -135,6 +136,7 @@ const Home = () => {
             <VoidLogo />
           </div>
           <div className="flex items-center gap-2">
+            <PlatformNotificationBell />
             <NotificationBell />
             <BattleNotificationBell />
             {stats.username && (
