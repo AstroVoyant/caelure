@@ -136,6 +136,7 @@ const Home = () => {
             <VoidLogo />
           </div>
           <div className="flex items-center gap-2">
+            <PlatformNotificationBell />
             <NotificationBell />
             <BattleNotificationBell />
             {stats.username && (
