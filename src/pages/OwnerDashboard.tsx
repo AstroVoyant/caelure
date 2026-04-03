@@ -690,6 +690,10 @@ const OwnerDashboard = () => {
               <FileText className="h-4 w-4" />
               Legal
             </TabsTrigger>
+            <TabsTrigger value="notifications" className="gap-2">
+              <Bell className="h-4 w-4" />
+              Notifications
+            </TabsTrigger>
           </TabsList>
 
           {/* Analytics Tab */}
