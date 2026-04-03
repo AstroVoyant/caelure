@@ -28,6 +28,7 @@ import ArtistManagement from '@/components/admin/ArtistManagement';
 import ArtistApplications from '@/components/admin/ArtistApplications';
 import DiscountCodesManager from '@/components/admin/DiscountCodesManager';
 import LegalPagesEditor from '@/components/admin/LegalPagesEditor';
+import NotificationSender from '@/components/admin/NotificationSender';
 import type { UserTier } from '@/types/database';
 import type { AppRole } from '@/hooks/useModeratorRole';
 
