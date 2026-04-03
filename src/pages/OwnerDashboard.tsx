@@ -1083,6 +1083,11 @@ const OwnerDashboard = () => {
               </CardContent>
             </Card>
           </TabsContent>
+
+          {/* Notifications Tab */}
+          <TabsContent value="notifications">
+            <NotificationSender />
+          </TabsContent>
         </Tabs>
       </main>
 
