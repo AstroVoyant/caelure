@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import NotificationBell from '@/components/NotificationBell';
 import BattleNotificationBell from '@/components/BattleNotificationBell';
+import PlatformNotificationBell from '@/components/PlatformNotificationBell';
 import { 
   Eye, Link2, Swords, ShoppingBag, Music, Settings, 
   Crown, ExternalLink, Loader2, TrendingUp, Users, BarChart3,
