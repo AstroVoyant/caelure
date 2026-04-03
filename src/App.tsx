@@ -59,6 +59,7 @@ const App = () => (
             <Route path="/admin-dashboard" element={<AdminDashboard />} />
             <Route path="/upgrade" element={<Upgrade />} />
             <Route path="/battles" element={<Battles />} />
+            <Route path="/discover" element={<Discover />} />
             <Route path="/privacy-policy" element={<PrivacyPolicy />} />
             <Route path="/terms-of-service" element={<TermsOfService />} />
             <Route path="/refund-policy" element={<RefundPolicy />} />
