@@ -70,6 +70,7 @@ const App = () => (
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "/:username" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
+          <MobileTabBar />
           <InstallPrompt />
         </AuthProvider>
       </BrowserRouter>

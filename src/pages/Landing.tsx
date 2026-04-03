@@ -9,6 +9,15 @@ import {
 } from 'lucide-react';
 
 const Landing = () => {
+  const { user, loading } = useAuth();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (!loading && user) {
+      navigate('/home', { replace: true });
+    }
+  }, [user, loading, navigate]);
+
   return (
     <div className="min-h-screen flex flex-col void-pattern">
       {/* Header */}
