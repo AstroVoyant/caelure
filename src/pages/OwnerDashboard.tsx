@@ -18,7 +18,7 @@ import {
   ArrowLeft, Users, Shield, AlertTriangle, Award, Loader2, Search, 
   Crown, Gem, User, CheckCircle, XCircle, Clock, Trash2, Plus,
   TrendingUp, BarChart3, Calendar, UserPlus, Activity, ShieldCheck, FileCheck,
-  Music, Tag, FileText
+  Music, Tag, FileText, Bell
 } from 'lucide-react';
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart';
 import { AreaChart, Area, XAxis, YAxis, ResponsiveContainer, BarChart, Bar } from 'recharts';
