@@ -1,7 +1,8 @@
-import { forwardRef } from 'react';
-import { Link } from 'react-router-dom';
+import { forwardRef, useEffect } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import VoidLogo from '@/components/VoidLogo';
+import { useAuth } from '@/contexts/AuthContext';
 import { 
   ArrowRight, Sparkles, Palette, BarChart3, Music, Video, Link as LinkIcon,
   Crown, Gem, Shield, Award, Zap, Type, Lock, Eye, Swords
