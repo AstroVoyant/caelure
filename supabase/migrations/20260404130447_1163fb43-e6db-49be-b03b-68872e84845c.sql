@@ -1,0 +1,2 @@
+DROP POLICY IF EXISTS "Owners can manage notifications" ON public.platform_notifications;
+CREATE POLICY "Owners can manage notifications" ON public.platform_notifications FOR ALL TO authenticated USING (public.is_owner(auth.uid())) WITH CHECK (public.is_owner(auth.uid()));
