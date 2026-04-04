@@ -227,9 +227,10 @@ const ReportButton = ({ profileId, musicUrl, className = '' }: ReportButtonProps
           <TabsContent value="copyright" className="mt-4">
             <form onSubmit={handleCopyrightSubmit} className="space-y-4">
               <div className="p-3 bg-amber-500/10 border border-amber-500/30 rounded-lg text-sm">
-                <p className="text-amber-400 font-medium mb-1">DMCA Takedown Request</p>
+                <p className="text-amber-400 font-medium mb-1">Content Takedown Request</p>
                 <p className="text-muted-foreground text-xs">
-                  Submit this form if you believe this profile uses your copyrighted music without permission.
+                  Submit this form if you believe this profile uses your original content without permission. 
+                  Governed under the Information Technology Act, 2000.
                 </p>
               </div>
               

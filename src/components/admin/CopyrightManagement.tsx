@@ -177,7 +177,7 @@ const CopyrightManagement = () => {
                 Copyright Takedown Requests
               </CardTitle>
               <CardDescription>
-                Review and process DMCA takedown requests for copyrighted music
+                Review and process content takedown requests under the IT Act, 2000
               </CardDescription>
             </CardHeader>
             <CardContent>
