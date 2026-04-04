@@ -483,7 +483,7 @@ const MediaUploader = ({ profile, onUpdateProfile }: MediaUploaderProps) => {
                     </Label>
                     <p className="text-xs text-muted-foreground mt-1">
                       By checking this box, you confirm that you own or have obtained the necessary licenses 
-                      to use this audio file. This confirmation will be logged for legal compliance.
+                      to use this audio file. This confirmation will be logged as per the IT Act, 2000.
                     </p>
                   </div>
                 </div>

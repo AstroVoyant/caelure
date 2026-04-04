@@ -562,10 +562,10 @@ const ArtistDashboard = () => {
               </div>
 
               <div className="bg-muted/50 rounded-lg p-4 text-sm text-muted-foreground">
-                <p className="font-medium text-foreground mb-2">⚠️ Copyright Notice</p>
+                <p className="font-medium text-foreground mb-2">⚠️ Content Rights Notice</p>
                 <p>
-                  Only upload music you have the rights to distribute. Uploading 
-                  copyrighted content without permission may result in your account being suspended.
+                  Only upload music you have the rights to distribute. Uploading content 
+                  without proper rights may result in account suspension under the IT Act, 2000.
                 </p>
               </div>
 
