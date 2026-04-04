@@ -134,9 +134,7 @@ const Home = () => {
             <VoidLogo />
           </div>
           <div className="flex items-center gap-2">
-            <PlatformNotificationBell />
-            <NotificationBell />
-            <BattleNotificationBell />
+            <UnifiedNotificationBell />
             {stats.username && (
               <Link to={`/${stats.username}`}>
                 <Button variant="ghost" size="sm" className="gap-1 text-muted-foreground">
