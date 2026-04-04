@@ -5,9 +5,7 @@ import { supabase } from '@/integrations/supabase/client';
 import VoidLogo from '@/components/VoidLogo';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import NotificationBell from '@/components/NotificationBell';
-import BattleNotificationBell from '@/components/BattleNotificationBell';
-import PlatformNotificationBell from '@/components/PlatformNotificationBell';
+import UnifiedNotificationBell from '@/components/UnifiedNotificationBell';
 import { 
   Eye, Link2, Swords, ShoppingBag, Music, Settings, 
   Crown, ExternalLink, Loader2, TrendingUp, Users, BarChart3,
