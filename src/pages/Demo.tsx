@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import VideoBackground from '@/components/VideoBackground';
+import Seo from '@/components/Seo';
 import ProfileCard from '@/components/ProfileCard';
 import SocialLink from '@/components/SocialLink';
 import VoidLogo from '@/components/VoidLogo';
@@ -27,6 +28,8 @@ const demoLinks = [
 
 const Demo = () => {
   return (
+    <>
+      <Seo title="Live Demo | VoidLinks" description="Interactive demo of a VoidLinks profile with theme, music, and links." path="/demo" />
     <div className="relative min-h-screen flex flex-col theme-void">
       <VideoBackground />
 
@@ -89,6 +92,7 @@ const Demo = () => {
 
       <Footer />
     </div>
+  </>
   );
 };
 

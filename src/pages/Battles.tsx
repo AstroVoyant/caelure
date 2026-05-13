@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import Seo from '@/components/Seo';
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { toast } from '@/hooks/use-toast';
@@ -300,6 +301,8 @@ const Battles = () => {
     const isVotedFor = votedFor === profile.id;
 
     return (
+      <>
+        <Seo title="Profile Battles | VoidLinks" description="Challenge other creators in PvP profile battles and climb the leaderboard." path="/battles" />
       <motion.div
         initial={{ opacity: 0, x: isLeft ? -50 : 50 }}
         animate={{ opacity: 1, x: 0 }}
@@ -583,6 +586,7 @@ const Battles = () => {
         </AnimatePresence>
       </main>
     </div>
+  </>
   );
 };
 

@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
+import Seo from '@/components/Seo';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
 import { lovable } from '@/integrations/lovable';
@@ -224,6 +225,8 @@ const Auth = () => {
     if (mode === 'forgot-password') {
       if (resetEmailSent) {
         return (
+          <>
+            <Seo title="Sign in | VoidLinks" description="Sign in or create your VoidLinks account with email or Google." path="/auth" />
           <div className="text-center space-y-4">
             <div className="h-16 w-16 mx-auto bg-primary/20 rounded-full flex items-center justify-center">
               <Mail className="h-8 w-8 text-primary" />
@@ -562,6 +565,7 @@ const Auth = () => {
         </div>
       </div>
     </div>
+  </>
   );
 };
 

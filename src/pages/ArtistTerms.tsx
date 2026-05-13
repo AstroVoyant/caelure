@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import Seo from '@/components/Seo';
 import { supabase } from '@/integrations/supabase/client';
 import VoidLogo from '@/components/VoidLogo';
 import { Button } from '@/components/ui/button';
@@ -30,6 +31,8 @@ const ArtistTerms = () => {
 
   if (loading) {
     return (
+      <>
+        <Seo title="Artist Terms | VoidLinks" description="Terms for verified artists distributing music on VoidSounds." path="/artist-terms" />
       <div className="min-h-screen flex items-center justify-center void-pattern">
         <Loader2 className="h-8 w-8 animate-spin text-primary" />
       </div>
@@ -62,6 +65,7 @@ const ArtistTerms = () => {
         </div>
       </div>
     </div>
+  </>
   );
 };
 
