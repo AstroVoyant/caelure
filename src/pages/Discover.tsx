@@ -76,6 +76,8 @@ const Discover = () => {
   }
 
   return (
+    <>
+      <Seo title="Discover Creators | VoidLinks" description="Browse trending creators, artists, and link-in-bio profiles on VoidLinks." path="/discover" />
     <div className="min-h-screen void-pattern pb-20 md:pb-8">
       <div className="max-w-4xl mx-auto px-4 py-6">
         {/* Header */}

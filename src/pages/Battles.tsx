@@ -412,6 +412,8 @@ const Battles = () => {
   };
 
   return (
+    <>
+      <Seo title="Profile Battles | VoidLinks" description="Challenge other creators in PvP profile battles and climb the leaderboard." path="/battles" />
     <div className="min-h-screen bg-background">
       {/* Header */}
       <header className="sticky top-0 z-50 backdrop-blur-xl bg-background/80 border-b border-border">

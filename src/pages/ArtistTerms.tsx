@@ -40,6 +40,8 @@ const ArtistTerms = () => {
   }
 
   return (
+    <>
+      <Seo title="Artist Terms | VoidLinks" description="Terms for verified artists distributing music on VoidSounds." path="/artist-terms" />
     <div className="min-h-screen void-pattern">
       <div className="max-w-3xl mx-auto px-4 py-8">
         <div className="flex items-center gap-4 mb-8">

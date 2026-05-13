@@ -524,6 +524,8 @@ const VoidSounds = () => {
                           const free = isTrackFree(track);
                           const canPlay = subscribed || free;
                           return (
+                            <>
+                              <Seo title="VoidSounds | VoidLinks" description="Browse and add music to your VoidLinks profile from the VoidSounds library." path="/voidsounds" />
                             <div 
                               key={track.id}
                               className="flex items-center gap-2 p-2 rounded-lg bg-secondary/50"

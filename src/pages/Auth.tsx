@@ -294,7 +294,6 @@ const Auth = () => {
             <ArrowLeft className="h-4 w-4" />
             Back to sign in
           </button>
-        </>
       );
     }
 
@@ -554,6 +553,8 @@ const Auth = () => {
   };
 
   return (
+    <>
+      <Seo title="Sign in | VoidLinks" description="Sign in or create your VoidLinks account with email or Google." path="/auth" />
     <div className="min-h-screen flex items-center justify-center p-4 void-pattern">
       <div className="w-full max-w-md">
         <div className="flex justify-center mb-8">
@@ -565,6 +566,7 @@ const Auth = () => {
         </div>
       </div>
     </div>
+  </>
   </>
   );
 };
