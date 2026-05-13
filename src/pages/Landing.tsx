@@ -2,6 +2,7 @@ import { forwardRef, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import VoidLogo from '@/components/VoidLogo';
+import Seo from '@/components/Seo';
 import { useAuth } from '@/contexts/AuthContext';
 import { 
   ArrowRight, Sparkles, Palette, BarChart3, Music, Video, Link as LinkIcon,
@@ -20,6 +21,17 @@ const Landing = () => {
 
   return (
     <div className="min-h-screen flex flex-col void-pattern">
+      <Seo
+        title="VoidLinks — Link-in-bio Platform for Creators"
+        description="Build a stunning link-in-bio page with custom themes, video backgrounds, music, premium badges, products, and analytics. Free to start."
+        path="/"
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: "VoidLinks",
+          url: "https://voidlinks.lovable.app/",
+        }}
+      />
       {/* Header */}
       <header className="relative z-10 px-4 sm:px-6 py-4">
         <nav className="max-w-6xl mx-auto flex items-center justify-between">

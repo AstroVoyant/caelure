@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import Seo from '@/components/Seo';
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -43,6 +44,8 @@ const Artists = () => {
   );
 
   return (
+    <>
+      <Seo title="Artists Directory | VoidLinks" description="Explore verified artists and music creators on VoidLinks." path="/artists" />
     <div className="min-h-screen void-pattern">
       <header className="sticky top-0 z-50 backdrop-blur-xl bg-background/80 border-b border-border">
         <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
@@ -151,6 +154,7 @@ const Artists = () => {
         </div>
       </main>
     </div>
+  </>
   );
 };
 

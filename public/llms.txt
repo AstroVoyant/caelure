@@ -1,0 +1,23 @@
+# VoidLinks
+
+> VoidLinks is a beautifully crafted link-in-bio platform by VoidPlatforms. Creators build a single page that hosts all their links, music, video backgrounds, premium badges, products, and live battles.
+
+## Pages
+
+- [Home](/): Marketing landing page with features, pricing highlights, and signup.
+- [Demo](/demo): Interactive demo of a customized profile page.
+- [Showcase](/showcase): Curated gallery of standout creator profiles.
+- [Customize](/customize): Theme, gradient, font, and decoration customization gallery.
+- [Artists](/artists): Directory of verified artists on VoidLinks.
+- [VoidSounds](/voidsounds): Music library powering profile audio.
+- [Battles](/battles): PvP profile battles between creators.
+- [Discover](/discover): Social feed and discovery of new creators.
+- [Upgrade](/upgrade): Premium and Premium+ subscription tiers.
+- [Sign in](/auth): Email and Google authentication.
+
+## Optional
+
+- [Privacy Policy](/privacy-policy)
+- [Terms of Service](/terms-of-service)
+- [Refund Policy](/refund-policy)
+- [Artist Terms](/artist-terms)

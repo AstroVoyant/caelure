@@ -1,5 +1,6 @@
 import { useEffect, useState, useRef, useCallback } from 'react';
 import { motion, useScroll, useSpring, AnimatePresence } from 'framer-motion';
+import Seo from '@/components/Seo';
 import { Link } from 'react-router-dom';
 import VoidLogo from '@/components/VoidLogo';
 import { Button } from '@/components/ui/button';
@@ -280,6 +281,8 @@ const Showcase = () => {
   };
 
   return (
+    <>
+      <Seo title="Showcase | VoidLinks" description="See standout VoidLinks profiles featuring themes, animations, and effects." path="/showcase" />
     <div 
       ref={containerRef}
       className="h-screen bg-black text-white overflow-y-auto overflow-x-hidden"
@@ -1070,6 +1073,7 @@ const Showcase = () => {
         </div>
       </footer>
     </div>
+  </>
   );
 };
 

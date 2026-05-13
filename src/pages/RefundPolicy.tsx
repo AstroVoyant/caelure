@@ -1,10 +1,13 @@
 import { Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
+import Seo from '@/components/Seo';
 import VoidLogo from '@/components/VoidLogo';
 import Footer from '@/components/Footer';
 
 const RefundPolicy = () => {
   return (
+    <>
+      <Seo title="Refund Policy | VoidLinks" description="Refund terms for VoidLinks subscriptions and purchases." path="/refund-policy" />
     <div className="min-h-screen flex flex-col void-pattern">
       <header className="relative z-10 p-4">
         <Link to="/" className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors">
@@ -270,6 +273,7 @@ const RefundPolicy = () => {
 
       <Footer />
     </div>
+  </>
   );
 };
 

@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import Seo from '@/components/Seo';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
 import { Card, CardContent } from '@/components/ui/card';
@@ -66,6 +67,8 @@ const Discover = () => {
 
   if (authLoading || loading) {
     return (
+      <>
+        <Seo title="Discover Creators | VoidLinks" description="Browse trending creators, artists, and link-in-bio profiles on VoidLinks." path="/discover" />
       <div className="min-h-screen flex items-center justify-center void-pattern">
         <Loader2 className="h-8 w-8 animate-spin text-primary" />
       </div>
@@ -73,6 +76,8 @@ const Discover = () => {
   }
 
   return (
+    <>
+      <Seo title="Discover Creators | VoidLinks" description="Browse trending creators, artists, and link-in-bio profiles on VoidLinks." path="/discover" />
     <div className="min-h-screen void-pattern pb-20 md:pb-8">
       <div className="max-w-4xl mx-auto px-4 py-6">
         {/* Header */}
@@ -158,6 +163,7 @@ const Discover = () => {
         )}
       </div>
     </div>
+  </>
   );
 };
 

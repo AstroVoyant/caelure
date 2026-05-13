@@ -15,6 +15,7 @@ import ReportButton from '@/components/ReportButton';
 import PageLoadingAnimation from '@/components/PageLoadingAnimation';
 import GreetingOverlay from '@/components/GreetingOverlay';
 import SuspendedPage from '@/components/SuspendedPage';
+import Seo from '@/components/Seo';
 import ProductShowcase from '@/components/profile/ProductShowcase';
 import ActiveBattles from '@/components/profile/ActiveBattles';
 import PageEffects from '@/components/PageEffects';
@@ -222,6 +223,25 @@ const PublicProfile = () => {
       className={`relative min-h-screen flex flex-col ${themeClass} ${getFontClass(fontFamilySetting)}`}
       style={{ ...customFontStyle, ...tiltStyle, ...cursorStyle }}
     >
+      <Seo
+        title={`${profile.display_name}${profile.username ? ` (@${profile.username})` : ''} | VoidLinks`}
+        description={profile.bio?.slice(0, 160) || `${profile.display_name} on VoidLinks — links, music, and more.`}
+        path={`/${profile.username || ''}`}
+        image={profile.avatar_url || undefined}
+        type="profile"
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "ProfilePage",
+          mainEntity: {
+            "@type": "Person",
+            name: profile.display_name,
+            alternateName: profile.username || undefined,
+            description: profile.bio || undefined,
+            image: profile.avatar_url || undefined,
+            url: `https://voidlinks.lovable.app/${profile.username || ''}`,
+          },
+        }}
+      />
       {/* Page Effects */}
       <PageEffects effect={profile.page_effect} />
 

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import Seo from '@/components/Seo';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -91,6 +92,8 @@ const CustomizationGallery = () => {
   const [activeEffect, setActiveEffect] = useState('none');
 
   return (
+    <>
+      <Seo title="Customization Gallery | VoidLinks" description="Explore themes, fonts, gradients, and decorations available on VoidLinks." path="/customize" />
     <div className="min-h-screen bg-background">
       <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-xl border-b border-border">
         <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
@@ -281,6 +284,7 @@ const CustomizationGallery = () => {
 
       <Footer />
     </div>
+  </>
   );
 };
 
