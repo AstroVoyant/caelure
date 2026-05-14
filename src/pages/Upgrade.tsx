@@ -274,9 +274,10 @@ const Upgrade = () => {
     return (
       <>
         <Seo title="Premium Plans | VoidLinks" description="Upgrade to Premium or Premium+ for advanced themes, badges, video, and analytics." path="/upgrade" />
-      <div className="min-h-screen flex items-center justify-center void-pattern">
-        <Loader2 className="h-8 w-8 animate-spin text-primary" />
-      </div>
+        <div className="min-h-screen flex items-center justify-center void-pattern">
+          <Loader2 className="h-8 w-8 animate-spin text-primary" />
+        </div>
+      </>
     );
   }
 
