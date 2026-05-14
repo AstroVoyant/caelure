@@ -755,7 +755,6 @@ const VoidSounds = () => {
         </DialogContent>
       </Dialog>
     </div>
-  </>
   );
 };
 
