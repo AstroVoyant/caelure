@@ -343,9 +343,10 @@ const VoidSounds = () => {
     return (
       <>
         <Seo title="VoidSounds | VoidLinks" description="Browse and add music to your VoidLinks profile from the VoidSounds library." path="/voidsounds" />
-      <div className="min-h-screen flex items-center justify-center void-pattern">
-        <Loader2 className="h-8 w-8 animate-spin text-primary" />
-      </div>
+        <div className="min-h-screen flex items-center justify-center void-pattern">
+          <Loader2 className="h-8 w-8 animate-spin text-primary" />
+        </div>
+      </>
     );
   }
 
