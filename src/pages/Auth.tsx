@@ -292,6 +292,7 @@ const Auth = () => {
             <ArrowLeft className="h-4 w-4" />
             Back to sign in
           </button>
+        </>
       );
     }
 
