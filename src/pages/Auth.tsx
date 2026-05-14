@@ -225,8 +225,6 @@ const Auth = () => {
     if (mode === 'forgot-password') {
       if (resetEmailSent) {
         return (
-          <>
-            <Seo title="Sign in | VoidLinks" description="Sign in or create your VoidLinks account with email or Google." path="/auth" />
           <div className="text-center space-y-4">
             <div className="h-16 w-16 mx-auto bg-primary/20 rounded-full flex items-center justify-center">
               <Mail className="h-8 w-8 text-primary" />
@@ -294,6 +292,7 @@ const Auth = () => {
             <ArrowLeft className="h-4 w-4" />
             Back to sign in
           </button>
+        </>
       );
     }
 
@@ -566,8 +565,7 @@ const Auth = () => {
         </div>
       </div>
     </div>
-  </>
-  </>
+    </>
   );
 };
 

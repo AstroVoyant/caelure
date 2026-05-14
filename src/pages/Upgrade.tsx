@@ -274,9 +274,10 @@ const Upgrade = () => {
     return (
       <>
         <Seo title="Premium Plans | VoidLinks" description="Upgrade to Premium or Premium+ for advanced themes, badges, video, and analytics." path="/upgrade" />
-      <div className="min-h-screen flex items-center justify-center void-pattern">
-        <Loader2 className="h-8 w-8 animate-spin text-primary" />
-      </div>
+        <div className="min-h-screen flex items-center justify-center void-pattern">
+          <Loader2 className="h-8 w-8 animate-spin text-primary" />
+        </div>
+      </>
     );
   }
 
@@ -315,6 +316,7 @@ const Upgrade = () => {
                     <Badge variant="outline" className="font-semibold" style={{ borderColor: info.color, color: info.color }}>
                       {info.label}
                     </Badge>
+                  </>
                 );
               })()}
             </div>
@@ -431,8 +433,6 @@ const Upgrade = () => {
                     const originalINR = tier.id === 'premium' ? 1000 : tier.id === 'premium_plus' ? 1800 : 0;
                     const free = isFreeUpgrade(originalINR) && tier.id !== 'free';
                     return (
-                      <>
-                        <Seo title="Premium Plans | VoidLinks" description="Upgrade to Premium or Premium+ for advanced themes, badges, video, and analytics." path="/upgrade" />
                       <Button
                         className="w-full"
                         variant={tier.popular ? 'default' : 'outline'}
@@ -481,8 +481,6 @@ const Upgrade = () => {
         </div>
       </div>
     </div>
-  </>
-  </>
   );
 };
 

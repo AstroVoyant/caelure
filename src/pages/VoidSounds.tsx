@@ -343,9 +343,10 @@ const VoidSounds = () => {
     return (
       <>
         <Seo title="VoidSounds | VoidLinks" description="Browse and add music to your VoidLinks profile from the VoidSounds library." path="/voidsounds" />
-      <div className="min-h-screen flex items-center justify-center void-pattern">
-        <Loader2 className="h-8 w-8 animate-spin text-primary" />
-      </div>
+        <div className="min-h-screen flex items-center justify-center void-pattern">
+          <Loader2 className="h-8 w-8 animate-spin text-primary" />
+        </div>
+      </>
     );
   }
 
@@ -524,8 +525,6 @@ const VoidSounds = () => {
                           const free = isTrackFree(track);
                           const canPlay = subscribed || free;
                           return (
-                            <>
-                              <Seo title="VoidSounds | VoidLinks" description="Browse and add music to your VoidLinks profile from the VoidSounds library." path="/voidsounds" />
                             <div 
                               key={track.id}
                               className="flex items-center gap-2 p-2 rounded-lg bg-secondary/50"
@@ -756,7 +755,6 @@ const VoidSounds = () => {
         </DialogContent>
       </Dialog>
     </div>
-  </>
   );
 };
 
