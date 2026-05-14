@@ -301,8 +301,6 @@ const Battles = () => {
     const isVotedFor = votedFor === profile.id;
 
     return (
-      <>
-        <Seo title="Profile Battles | VoidLinks" description="Challenge other creators in PvP profile battles and climb the leaderboard." path="/battles" />
       <motion.div
         initial={{ opacity: 0, x: isLeft ? -50 : 50 }}
         animate={{ opacity: 1, x: 0 }}
