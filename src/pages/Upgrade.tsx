@@ -316,6 +316,7 @@ const Upgrade = () => {
                     <Badge variant="outline" className="font-semibold" style={{ borderColor: info.color, color: info.color }}>
                       {info.label}
                     </Badge>
+                  </>
                 );
               })()}
             </div>
