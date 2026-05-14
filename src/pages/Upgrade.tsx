@@ -481,8 +481,6 @@ const Upgrade = () => {
         </div>
       </div>
     </div>
-  </>
-  </>
   );
 };
 
