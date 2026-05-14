@@ -69,9 +69,10 @@ const Discover = () => {
     return (
       <>
         <Seo title="Discover Creators | VoidLinks" description="Browse trending creators, artists, and link-in-bio profiles on VoidLinks." path="/discover" />
-      <div className="min-h-screen flex items-center justify-center void-pattern">
-        <Loader2 className="h-8 w-8 animate-spin text-primary" />
-      </div>
+        <div className="min-h-screen flex items-center justify-center void-pattern">
+          <Loader2 className="h-8 w-8 animate-spin text-primary" />
+        </div>
+      </>
     );
   }
 
