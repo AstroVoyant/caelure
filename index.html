@@ -3,6 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // Redirect lovable.app visitors to canonical netlify domain
+      (function () {
+        try {
+          if (location.hostname === "voidlinks.lovable.app") {
+            location.replace("https://voidlinks.netlify.app" + location.pathname + location.search + location.hash);
+          }
+        } catch (e) {}
+      })();
+    </script>
     <title>VoidLinks — Link-in-bio Platform for Creators</title>
     <meta name="description" content="Build a stunning link-in-bio page with custom themes, video backgrounds, music, premium badges, products, and analytics. Free to start." />
     <link rel="manifest" href="/manifest.json">
