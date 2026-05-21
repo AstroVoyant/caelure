@@ -1,13 +1,17 @@
 import { forwardRef, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Button } from '@/components/ui/button';
-import VoidLogo from '@/components/VoidLogo';
 import Seo from '@/components/Seo';
 import { useAuth } from '@/contexts/AuthContext';
-import { 
+import {
   ArrowRight, Sparkles, Palette, BarChart3, Music, Video, Link as LinkIcon,
-  Crown, Gem, Shield, Award, Zap, Type, Lock, Eye, Swords
+  Crown, Gem, Shield, Award, Zap, Type, Lock, Eye, Swords, Check
 } from 'lucide-react';
+
+// Paper & Ink palette — Architectural editorial direction
+// Tokens (kept local to this page so the rest of the app retains the dark void aesthetic):
+//   paper  #f5f3ee   surface #e8e4dd   text #2d2d2d   ink #0d0d0d
+const FONT_DISPLAY = "'Space Grotesk', sans-serif";
+const FONT_BODY = "'DM Sans', sans-serif";
 
 const Landing = () => {
   const { user, loading } = useAuth();
@@ -20,241 +24,253 @@ const Landing = () => {
   }, [user, loading, navigate]);
 
   return (
-    <div className="min-h-screen flex flex-col void-pattern">
+    <div
+      className="min-h-screen w-full bg-[#f5f3ee] text-[#2d2d2d] selection:bg-[#0d0d0d] selection:text-[#f5f3ee]"
+      style={{ fontFamily: FONT_BODY }}
+    >
       <Seo
         title="VoidLinks — Link-in-bio Platform for Creators"
         description="Build a stunning link-in-bio page with custom themes, video backgrounds, music, premium badges, products, and analytics. Free to start."
         path="/"
         jsonLd={{
-          "@context": "https://schema.org",
-          "@type": "WebSite",
-          name: "VoidLinks",
-          url: "https://voidlinks.lovable.app/",
+          '@context': 'https://schema.org',
+          '@type': 'WebSite',
+          name: 'VoidLinks',
+          url: 'https://voidlinks.netlify.app/',
         }}
       />
-      {/* Header */}
-      <header className="relative z-10 px-4 sm:px-6 py-4">
-        <nav className="max-w-6xl mx-auto flex items-center justify-between">
-          <VoidLogo />
-          <div className="flex items-center gap-1 sm:gap-4">
-            <Link to="/battles">
-              <Button variant="ghost" size="sm" className="text-accent hover:text-accent/80 gap-1 hidden sm:inline-flex">
-                <Swords className="h-4 w-4" />
-                Battles
-              </Button>
-            </Link>
-            <Link to="/upgrade">
-              <Button variant="ghost" size="sm" className="text-primary hover:text-primary/80 gap-1 hidden sm:inline-flex">
-                <Crown className="h-4 w-4" />
-                Pricing
-              </Button>
-            </Link>
-            <Link to="/auth">
-              <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-foreground">
-                Sign In
-              </Button>
-            </Link>
-            <Link to="/auth">
-              <Button size="sm" className="bg-gradient-glow hover:opacity-90">
-                Get Started
-              </Button>
-            </Link>
-          </div>
-        </nav>
-      </header>
 
-      {/* Hero Section */}
-      <main className="flex-1 flex flex-col items-center justify-center px-6 py-16">
-        <div className="max-w-4xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-8 animate-fade-up">
-            <Sparkles className="h-4 w-4 text-primary" />
-            <span className="text-sm text-primary">Your digital identity, perfected</span>
-          </div>
-          
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-display font-bold text-foreground mb-6 glow-text animate-fade-up" style={{ animationDelay: '0.1s' }}>
-            One Link to
-            <span className="block bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent">
-              Rule Them All
-            </span>
-          </h1>
-          
-          <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10 animate-fade-up" style={{ animationDelay: '0.2s' }}>
-            Create a stunning link-in-bio page with custom themes, video backgrounds, 
-            music, premium badges, and powerful analytics. Stand out from the crowd.
-          </p>
-          
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-up" style={{ animationDelay: '0.3s' }}>
-            <Link to="/auth">
-              <Button size="lg" className="bg-gradient-glow hover:opacity-90 text-lg px-8 py-6 glow-effect">
-                Create Your Page
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </Button>
-            </Link>
-            <Link to="/demo">
-              <Button size="lg" variant="ghost" className="text-lg px-8 py-6 border border-border hover:bg-secondary">
-                View Demo
-              </Button>
-            </Link>
+      {/* ===================== HERO ===================== */}
+      <section className="w-full flex items-center justify-center p-4 sm:p-6 lg:p-12">
+        <div className="max-w-7xl w-full grid grid-cols-1 lg:grid-cols-12 border border-[#0d0d0d]/10 bg-white/30 backdrop-blur-sm shadow-2xl overflow-hidden rounded-sm">
+          {/* Left — content */}
+          <div className="lg:col-span-7 p-8 lg:p-16 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-[#0d0d0d]/10">
+            {/* Minimal nav */}
+            <nav className="flex items-center justify-between gap-8 mb-16">
+              <div className="flex items-center gap-2">
+                <div className="w-8 h-8 rounded-full border-2 border-[#0d0d0d]" />
+                <span
+                  className="font-bold text-[#0d0d0d] tracking-tighter text-xl"
+                  style={{ fontFamily: FONT_DISPLAY }}
+                >
+                  VoidLinks
+                </span>
+              </div>
+              <div className="hidden md:flex items-center gap-6 text-sm font-medium">
+                <Link to="/battles" className="opacity-60 hover:opacity-100 transition-opacity underline-offset-4 hover:underline">
+                  Battles
+                </Link>
+                <Link to="/upgrade" className="opacity-60 hover:opacity-100 transition-opacity underline-offset-4 hover:underline">
+                  Pricing
+                </Link>
+                <Link to="/auth" className="opacity-60 hover:opacity-100 transition-opacity underline-offset-4 hover:underline">
+                  Sign In
+                </Link>
+                <Link
+                  to="/auth"
+                  className="px-4 py-2 bg-[#0d0d0d] text-[#f5f3ee] rounded-sm font-bold text-xs tracking-widest uppercase hover:opacity-90 transition-opacity"
+                >
+                  Get Started
+                </Link>
+              </div>
+              <Link
+                to="/auth"
+                className="md:hidden px-4 py-2 bg-[#0d0d0d] text-[#f5f3ee] rounded-sm font-bold text-xs tracking-widest uppercase"
+              >
+                Start
+              </Link>
+            </nav>
+
+            <div className="space-y-8">
+              <h1
+                className="text-5xl sm:text-6xl lg:text-8xl font-bold text-[#0d0d0d] leading-[0.9] tracking-tighter"
+                style={{ fontFamily: FONT_DISPLAY }}
+              >
+                One Link<br />to Rule<br />Them All
+              </h1>
+              <p className="max-w-md text-lg lg:text-xl text-[#2d2d2d]/80 leading-relaxed">
+                Create a stunning link-in-bio with custom themes, video backgrounds, music, premium badges, and powerful analytics.
+              </p>
+
+              <div className="flex flex-wrap gap-4 pt-4">
+                <Link
+                  to="/auth"
+                  className="px-8 py-4 bg-[#0d0d0d] text-[#f5f3ee] font-bold rounded-sm hover:scale-[1.02] active:scale-95 transition-all shadow-lg inline-flex items-center gap-2"
+                >
+                  Create Your Page
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+                <Link
+                  to="/demo"
+                  className="px-8 py-4 border border-[#0d0d0d] text-[#0d0d0d] font-bold rounded-sm hover:bg-[#0d0d0d]/5 transition-colors"
+                >
+                  View Demo
+                </Link>
+              </div>
+            </div>
+
+            {/* Trust row */}
+            <div className="mt-16 lg:mt-20 pt-8 border-t border-[#0d0d0d]/10 flex flex-wrap gap-x-8 gap-y-4 items-center text-[10px] font-bold uppercase tracking-[0.2em] text-[#2d2d2d]/50">
+              <span className="flex items-center gap-2"><Shield className="h-3 w-3 text-[#0d0d0d]" /> Secure & Private</span>
+              <span className="flex items-center gap-2"><Zap className="h-3 w-3 text-[#0d0d0d]" /> Instant Setup</span>
+              <span className="flex items-center gap-2"><Eye className="h-3 w-3 text-[#0d0d0d]" /> Real-time Analytics</span>
+            </div>
           </div>
 
-          {/* Trust badges */}
-          <div className="flex items-center justify-center gap-6 mt-8 text-muted-foreground text-sm animate-fade-up" style={{ animationDelay: '0.35s' }}>
-            <span className="flex items-center gap-1">
-              <Shield className="h-4 w-4" />
-              Secure & Private
-            </span>
-            <span className="flex items-center gap-1">
-              <Zap className="h-4 w-4" />
-              Instant Setup
-            </span>
-            <span className="flex items-center gap-1">
-              <Eye className="h-4 w-4" />
-              Real-time Analytics
-            </span>
+          {/* Right — mock device */}
+          <div className="lg:col-span-5 bg-[#e8e4dd] p-8 lg:p-12 flex items-center justify-center relative group min-h-[480px]">
+            <div className="relative w-full max-w-[320px] bg-[#f5f3ee] rounded-3xl shadow-[40px_40px_80px_-20px_rgba(0,0,0,0.15)] border border-white/50 p-6 space-y-6 transform rotate-2 group-hover:rotate-0 transition-transform duration-700">
+              <div className="flex flex-col items-center space-y-4 pt-4">
+                <div className="w-24 h-24 rounded-full bg-[#0d0d0d] ring-4 ring-[#e8e4dd] flex items-center justify-center text-[#f5f3ee] text-3xl font-bold shadow-inner" style={{ fontFamily: FONT_DISPLAY }}>
+                  VL
+                </div>
+                <div className="text-center">
+                  <h3 className="font-bold text-[#0d0d0d] text-xl" style={{ fontFamily: FONT_DISPLAY }}>@void.user</h3>
+                  <p className="text-xs text-[#2d2d2d]/60">Designer & Curator</p>
+                </div>
+              </div>
+
+              <div className="space-y-3">
+                <div className="p-4 bg-[#e8e4dd] rounded-xl flex justify-between items-center cursor-pointer">
+                  <span className="font-medium text-sm text-[#0d0d0d]">Latest Portfolio</span>
+                  <ArrowRight className="w-4 h-4 text-[#0d0d0d]" />
+                </div>
+                <div className="p-4 bg-[#e8e4dd] rounded-xl flex justify-between items-center cursor-pointer">
+                  <span className="font-medium text-sm text-[#0d0d0d]">Summer Mixtape</span>
+                  <span className="w-2 h-2 bg-red-500 rounded-full animate-pulse" />
+                </div>
+                <div className="p-4 border-2 border-[#0d0d0d] rounded-xl flex justify-center items-center">
+                  <span className="font-bold text-sm text-[#0d0d0d] tracking-widest uppercase">Verified Artist</span>
+                </div>
+              </div>
+
+              <div className="flex justify-center gap-4 pt-2">
+                <div className="w-8 h-8 rounded-full bg-[#0d0d0d]/10" />
+                <div className="w-8 h-8 rounded-full bg-[#0d0d0d]/10" />
+                <div className="w-8 h-8 rounded-full bg-[#0d0d0d]/10" />
+              </div>
+            </div>
+
+            <div className="absolute bottom-8 right-8 bg-[#0d0d0d] text-[#f5f3ee] px-4 py-2 text-[10px] font-bold uppercase tracking-widest rounded-full shadow-xl">
+              Premium Preview
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ===================== FEATURES ===================== */}
+      <section className="w-full max-w-7xl mx-auto px-6 lg:px-12 py-24 lg:py-32">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 mb-16">
+          <div className="lg:col-span-4">
+            <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#2d2d2d]/50">— Capabilities</span>
+          </div>
+          <div className="lg:col-span-8">
+            <h2 className="text-4xl lg:text-6xl font-bold text-[#0d0d0d] tracking-tighter leading-[1.05]" style={{ fontFamily: FONT_DISPLAY }}>
+              Designed with restraint.<br />Engineered for presence.
+            </h2>
           </div>
         </div>
 
-        {/* Features Grid */}
-        <div className="max-w-5xl mx-auto mt-24 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 px-4">
-          <FeatureCard
-            icon={<Palette className="h-6 w-6" />}
-            title="9+ Custom Themes"
-            description="Choose from Void, Minimalist, Neon, Cyberpunk, Ocean, Sunset, and more."
-            delay="0.4s"
-          />
-          <FeatureCard
-            icon={<Video className="h-6 w-6" />}
-            title="Video Backgrounds"
-            description="Upload stunning video backgrounds to make your page truly unique."
-            delay="0.5s"
-          />
-          <FeatureCard
-            icon={<Music className="h-6 w-6" />}
-            title="Background Music"
-            description="Add your favorite track to create an immersive experience."
-            delay="0.6s"
-          />
-          <FeatureCard
-            icon={<Award className="h-6 w-6" />}
-            title="Premium Badges"
-            description="Show off your status with exclusive Premium and Premium Plus badges."
-            delay="0.7s"
-            badge="NEW"
-          />
-          <FeatureCard
-            icon={<Sparkles className="h-6 w-6" />}
-            title="20+ Decorations"
-            description="Animate your name and avatar with glitch, sparkle, fire, rainbow effects."
-            delay="0.8s"
-            badge="NEW"
-          />
-          <FeatureCard
-            icon={<Swords className="h-6 w-6" />}
-            title="Profile Battles"
-            description="Compete with other creators in 24-hour voting battles. Climb the leaderboard!"
-            delay="0.85s"
-            badge="HOT"
-          />
-          <FeatureCard
-            icon={<Type className="h-6 w-6" />}
-            title="Custom Fonts"
-            description="Upload your own fonts or choose from popular Google Fonts."
-            delay="0.9s"
-            badge="NEW"
-          />
-          <FeatureCard
-            icon={<BarChart3 className="h-6 w-6" />}
-            title="Advanced Analytics"
-            description="Track views, clicks, top links, and daily engagement stats."
-            delay="1.0s"
-          />
-          <FeatureCard
-            icon={<LinkIcon className="h-6 w-6" />}
-            title="Up to Unlimited Links"
-            description="Free tier: 5 links. Premium: 20 links. Premium Plus: Unlimited."
-            delay="1.1s"
-          />
-          <FeatureCard
-            icon={<Lock className="h-6 w-6" />}
-            title="Hide Branding"
-            description="Premium users can hide the 'Create your own' link for a cleaner look."
-            delay="1.2s"
-          />
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-[#0d0d0d]/10">
+          <FeatureCell icon={<Palette className="h-5 w-5" />} title="9+ Custom Themes" description="Void, Minimalist, Neon, Cyberpunk, Ocean, Sunset, and more." />
+          <FeatureCell icon={<Video className="h-5 w-5" />} title="Video Backgrounds" description="Cinematic loops behind your identity." />
+          <FeatureCell icon={<Music className="h-5 w-5" />} title="Background Music" description="An immersive sonic signature." />
+          <FeatureCell icon={<Award className="h-5 w-5" />} title="Premium Badges" description="Exclusive Premium and Premium Plus marks." badge="NEW" />
+          <FeatureCell icon={<Sparkles className="h-5 w-5" />} title="20+ Decorations" description="Glitch, sparkle, fire, rainbow effects." badge="NEW" />
+          <FeatureCell icon={<Swords className="h-5 w-5" />} title="Profile Battles" description="24-hour PvP voting. Climb the leaderboard." badge="HOT" />
+          <FeatureCell icon={<Type className="h-5 w-5" />} title="Custom Fonts" description="Upload your own or browse Google Fonts." />
+          <FeatureCell icon={<BarChart3 className="h-5 w-5" />} title="Advanced Analytics" description="Views, clicks, top links, daily engagement." />
+          <FeatureCell icon={<LinkIcon className="h-5 w-5" />} title="Unlimited Links" description="Free 5 · Premium 20 · Plus Unlimited." />
+          <FeatureCell icon={<Lock className="h-5 w-5" />} title="Hide Branding" description="A cleaner canvas for Premium members." />
         </div>
+      </section>
 
-        {/* Pricing Preview Section */}
-        <div className="max-w-4xl mx-auto mt-24 text-center px-4">
-          <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-4 animate-fade-up">
-            Choose Your Plan
-          </h2>
-          <p className="text-muted-foreground mb-8 animate-fade-up" style={{ animationDelay: '0.1s' }}>
-            Start for free, upgrade when you're ready
-          </p>
+      {/* ===================== PRICING ===================== */}
+      <section className="w-full bg-[#e8e4dd] py-24 lg:py-32">
+        <div className="max-w-7xl mx-auto px-6 lg:px-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 mb-16">
+            <div className="lg:col-span-4">
+              <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#2d2d2d]/60">— Pricing</span>
+            </div>
+            <div className="lg:col-span-8">
+              <h2 className="text-4xl lg:text-6xl font-bold text-[#0d0d0d] tracking-tighter leading-[1.05]" style={{ fontFamily: FONT_DISPLAY }}>
+                Start free.<br />Upgrade when you're ready.
+              </h2>
+            </div>
+          </div>
 
-          <div className="grid md:grid-cols-3 gap-6 animate-fade-up" style={{ animationDelay: '0.2s' }}>
-            <PricingCard
+          <div className="grid md:grid-cols-3 gap-px bg-[#0d0d0d]/10 border border-[#0d0d0d]/10">
+            <PricingCell
               name="Free"
               price="₹0"
               period="forever"
               features={['5 links', 'Basic themes', 'Basic analytics', 'Music & video background']}
-              icon={<Sparkles className="h-6 w-6" />}
-              color="hsl(var(--muted-foreground))"
+              icon={<Sparkles className="h-5 w-5" />}
             />
-            <PricingCard
+            <PricingCell
               name="Premium"
               price="₹1,000"
               period="/month"
               features={['20 links', 'All themes', 'Premium badge', 'Hide branding', 'Advanced analytics']}
-              icon={<Gem className="h-6 w-6" />}
-              color="#E91E63"
+              icon={<Gem className="h-5 w-5" />}
               popular
             />
-            <PricingCard
+            <PricingCell
               name="Premium Plus"
               price="₹1,800"
               period="/month"
               features={['Unlimited links', 'Exclusive decorations', 'Premium Plus badge', 'Custom layout', 'Priority support']}
-              icon={<Crown className="h-6 w-6" />}
-              color="#FFD700"
+              icon={<Crown className="h-5 w-5" />}
               comingSoon
             />
           </div>
 
-          <Link to="/upgrade">
-            <Button size="lg" variant="outline" className="mt-8">
-              View Full Pricing
-              <ArrowRight className="ml-2 h-4 w-4" />
-            </Button>
-          </Link>
+          <div className="mt-12 flex justify-center">
+            <Link
+              to="/upgrade"
+              className="px-8 py-4 border border-[#0d0d0d] text-[#0d0d0d] font-bold rounded-sm hover:bg-[#0d0d0d] hover:text-[#f5f3ee] transition-colors inline-flex items-center gap-2"
+            >
+              View Full Pricing <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
         </div>
-      </main>
+      </section>
 
-      {/* Footer */}
-      <footer className="relative z-10 px-6 py-8 border-t border-border">
-        <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-muted-foreground text-sm">
-            © 2026 VoidLinks. All rights reserved.
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
-            <a href="https://discord.gg/xqvJ7ZhSDz" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground text-sm transition-colors">
-              Discord
-            </a>
-            <Link to="/artists" className="text-muted-foreground hover:text-foreground text-sm transition-colors">
-              Artists
+      {/* ===================== CTA ===================== */}
+      <section className="w-full max-w-7xl mx-auto px-6 lg:px-12 py-24 lg:py-32">
+        <div className="border border-[#0d0d0d]/10 bg-[#0d0d0d] text-[#f5f3ee] p-12 lg:p-20 rounded-sm grid lg:grid-cols-12 gap-8 items-end">
+          <div className="lg:col-span-8">
+            <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#f5f3ee]/50">— Begin</span>
+            <h2 className="mt-6 text-4xl lg:text-6xl font-bold tracking-tighter leading-[1.05]" style={{ fontFamily: FONT_DISPLAY }}>
+              Your link.<br />Your identity. Perfected.
+            </h2>
+          </div>
+          <div className="lg:col-span-4 flex lg:justify-end">
+            <Link
+              to="/auth"
+              className="px-8 py-4 bg-[#f5f3ee] text-[#0d0d0d] font-bold rounded-sm hover:scale-[1.02] active:scale-95 transition-all inline-flex items-center gap-2"
+            >
+              Create Your Page <ArrowRight className="h-4 w-4" />
             </Link>
-            <Link to="/voidsounds?apply=true" className="text-muted-foreground hover:text-foreground text-sm transition-colors flex items-center gap-1">
-              <Music className="h-3 w-3" />
-              Apply as Artist
-            </Link>
-            <Link to="/privacy-policy" className="text-muted-foreground hover:text-foreground text-sm transition-colors">
-              Privacy Policy
-            </Link>
-            <Link to="/terms-of-service" className="text-muted-foreground hover:text-foreground text-sm transition-colors">
-              Terms of Service
-            </Link>
-            <Link to="/refund-policy" className="text-muted-foreground hover:text-foreground text-sm transition-colors">
-              Refund Policy
-            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ===================== FOOTER ===================== */}
+      <footer className="w-full border-t border-[#0d0d0d]/10 px-6 lg:px-12 py-12">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="flex items-center gap-2">
+            <div className="w-6 h-6 rounded-full border-2 border-[#0d0d0d]" />
+            <span className="font-bold text-[#0d0d0d] tracking-tighter" style={{ fontFamily: FONT_DISPLAY }}>VoidLinks</span>
+            <span className="text-xs text-[#2d2d2d]/50 ml-3">© 2026</span>
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-5 text-xs font-medium text-[#2d2d2d]/70">
+            <a href="https://discord.gg/xqvJ7ZhSDz" target="_blank" rel="noopener noreferrer" className="hover:text-[#0d0d0d] transition-colors">Discord</a>
+            <Link to="/artists" className="hover:text-[#0d0d0d] transition-colors">Artists</Link>
+            <Link to="/voidsounds?apply=true" className="hover:text-[#0d0d0d] transition-colors">Apply as Artist</Link>
+            <Link to="/privacy-policy" className="hover:text-[#0d0d0d] transition-colors">Privacy</Link>
+            <Link to="/terms-of-service" className="hover:text-[#0d0d0d] transition-colors">Terms</Link>
+            <Link to="/refund-policy" className="hover:text-[#0d0d0d] transition-colors">Refund</Link>
           </div>
         </div>
       </footer>
@@ -262,82 +278,79 @@ const Landing = () => {
   );
 };
 
-interface FeatureCardProps {
+interface FeatureCellProps {
   icon: React.ReactNode;
   title: string;
   description: string;
-  delay: string;
   badge?: string;
 }
 
-const FeatureCard = forwardRef<HTMLDivElement, FeatureCardProps>(
-  ({ icon, title, description, delay, badge }, ref) => (
-    <div 
+const FeatureCell = forwardRef<HTMLDivElement, FeatureCellProps>(
+  ({ icon, title, description, badge }, ref) => (
+    <div
       ref={ref}
-      className="glass-card p-6 animate-fade-up relative"
-      style={{ animationDelay: delay }}
+      className="relative p-8 border-r border-b border-[#0d0d0d]/10 bg-[#f5f3ee] hover:bg-[#e8e4dd]/40 transition-colors group"
     >
       {badge && (
-        <span className="absolute top-3 right-3 text-[10px] font-bold px-2 py-0.5 rounded-full bg-primary/20 text-primary">
+        <span className="absolute top-4 right-4 text-[9px] font-bold px-2 py-0.5 rounded-full bg-[#0d0d0d] text-[#f5f3ee] tracking-widest">
           {badge}
         </span>
       )}
-      <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary mb-4">
+      <div className="w-10 h-10 rounded-sm bg-[#0d0d0d] text-[#f5f3ee] flex items-center justify-center mb-6 group-hover:scale-105 transition-transform">
         {icon}
       </div>
-      <h3 className="text-lg font-display font-semibold text-foreground mb-2">{title}</h3>
-      <p className="text-muted-foreground text-sm">{description}</p>
+      <h3 className="text-lg font-bold text-[#0d0d0d] mb-2 tracking-tight" style={{ fontFamily: FONT_DISPLAY }}>{title}</h3>
+      <p className="text-sm text-[#2d2d2d]/70 leading-relaxed">{description}</p>
     </div>
   )
 );
-FeatureCard.displayName = 'FeatureCard';
+FeatureCell.displayName = 'FeatureCell';
 
-interface PricingCardProps {
+interface PricingCellProps {
   name: string;
   price: string;
   period: string;
   features: string[];
   icon: React.ReactNode;
-  color: string;
   popular?: boolean;
   comingSoon?: boolean;
 }
 
-const PricingCard = forwardRef<HTMLDivElement, PricingCardProps>(
-  ({ name, price, period, features, icon, color, popular, comingSoon }, ref) => (
-    <div ref={ref} className={`glass-card p-6 relative ${popular ? 'border-2 border-primary' : ''}`}>
+const PricingCell = forwardRef<HTMLDivElement, PricingCellProps>(
+  ({ name, price, period, features, icon, popular, comingSoon }, ref) => (
+    <div
+      ref={ref}
+      className={`relative p-10 bg-[#f5f3ee] ${popular ? 'bg-[#0d0d0d] text-[#f5f3ee]' : ''}`}
+    >
       {popular && (
-        <span className="absolute -top-3 left-1/2 -translate-x-1/2 text-xs font-bold px-3 py-1 rounded-full bg-primary text-primary-foreground">
-          MOST POPULAR
+        <span className="absolute top-4 right-4 text-[9px] font-bold px-2 py-0.5 rounded-full bg-[#f5f3ee] text-[#0d0d0d] tracking-widest">
+          POPULAR
         </span>
       )}
       {comingSoon && (
-        <span className="absolute -top-3 left-1/2 -translate-x-1/2 text-xs font-bold px-3 py-1 rounded-full bg-amber-500 text-black">
-          COMING SOON
+        <span className="absolute top-4 right-4 text-[9px] font-bold px-2 py-0.5 rounded-full bg-[#0d0d0d] text-[#f5f3ee] tracking-widest">
+          SOON
         </span>
       )}
-      <div 
-        className="w-12 h-12 mx-auto rounded-full flex items-center justify-center mb-4"
-        style={{ backgroundColor: `${color}20`, color }}
-      >
+      <div className={`w-10 h-10 rounded-sm flex items-center justify-center mb-6 ${popular ? 'bg-[#f5f3ee] text-[#0d0d0d]' : 'bg-[#0d0d0d] text-[#f5f3ee]'}`}>
         {icon}
       </div>
-      <h3 className="text-xl font-bold text-foreground">{name}</h3>
-      <div className="mt-2 mb-4">
-        <span className="text-3xl font-bold">{price}</span>
-        <span className="text-muted-foreground">{period}</span>
+      <h3 className={`text-sm font-bold uppercase tracking-[0.2em] mb-4 ${popular ? 'text-[#f5f3ee]/70' : 'text-[#2d2d2d]/60'}`}>{name}</h3>
+      <div className="mb-8 flex items-baseline gap-1">
+        <span className="text-5xl font-bold tracking-tighter" style={{ fontFamily: FONT_DISPLAY }}>{price}</span>
+        <span className={`text-sm ${popular ? 'text-[#f5f3ee]/60' : 'text-[#2d2d2d]/60'}`}>{period}</span>
       </div>
-      <ul className="text-sm text-muted-foreground space-y-2">
+      <ul className="space-y-3">
         {features.map((feature, idx) => (
-          <li key={idx} className="flex items-center gap-2">
-            <Sparkles className="h-3 w-3 text-primary shrink-0" />
-            {feature}
+          <li key={idx} className="flex items-start gap-3 text-sm">
+            <Check className={`h-4 w-4 mt-0.5 shrink-0 ${popular ? 'text-[#f5f3ee]' : 'text-[#0d0d0d]'}`} />
+            <span className={popular ? 'text-[#f5f3ee]/90' : 'text-[#2d2d2d]/80'}>{feature}</span>
           </li>
         ))}
       </ul>
     </div>
   )
 );
-PricingCard.displayName = 'PricingCard';
+PricingCell.displayName = 'PricingCell';
 
 export default Landing;
