@@ -1348,3 +1348,113 @@
 .social-link:hover {
   animation: link-card-bounce 0.4s ease-in-out;
 }
+
+/* =================================================================
+   LUXURY THEMES — Pass 1
+   Restrained, editorial alternatives for discerning creators.
+   ================================================================= */
+
+/* Theme: Obsidian — deep luxury black with platinum accents */
+.theme-obsidian {
+  --background: 220 8% 4%;
+  --foreground: 36 8% 92%;
+  --card: 220 6% 7%;
+  --border: 36 6% 16%;
+  --primary: 36 14% 78%;
+  --accent: 36 14% 78%;
+  --muted: 220 6% 10%;
+  --muted-foreground: 36 6% 58%;
+  --void-glow: 36 14% 78%;
+  --void-accent: 36 14% 78%;
+}
+.theme-obsidian .glass-card {
+  background: hsl(220 6% 7% / 0.85);
+  border: 1px solid hsl(36 6% 18% / 0.7);
+  box-shadow: 0 1px 0 hsl(36 14% 78% / 0.06), 0 20px 60px -20px hsl(0 0% 0% / 0.7);
+  backdrop-filter: blur(24px) saturate(160%);
+}
+.theme-obsidian .social-link:hover {
+  box-shadow: 0 1px 0 hsl(36 14% 78% / 0.12), 0 12px 40px -12px hsl(0 0% 0% / 0.6);
+  transform: translateY(-1px);
+}
+.theme-obsidian .glow-text {
+  text-shadow: none;
+  color: hsl(36 14% 92%);
+}
+
+/* Theme: Ivory — luxurious editorial paper */
+.theme-ivory {
+  --background: 36 30% 96%;
+  --foreground: 0 0% 8%;
+  --card: 36 25% 92%;
+  --card-foreground: 0 0% 8%;
+  --border: 0 0% 12%;
+  --primary: 0 0% 8%;
+  --primary-foreground: 36 30% 96%;
+  --accent: 0 0% 8%;
+  --muted: 36 20% 88%;
+  --muted-foreground: 0 0% 36%;
+  --void-glow: 0 0% 8%;
+  --void-accent: 0 0% 8%;
+}
+.theme-ivory .glass-card {
+  background: hsl(36 25% 94%);
+  border: 1px solid hsl(0 0% 8% / 0.1);
+  box-shadow: 0 1px 0 hsl(0 0% 100% / 0.6), 0 10px 40px -16px hsl(0 0% 0% / 0.12);
+  backdrop-filter: none;
+}
+.theme-ivory .social-link {
+  background: hsl(36 30% 98%) !important;
+  border: 1px solid hsl(0 0% 8% / 0.12) !important;
+  color: hsl(0 0% 8%) !important;
+}
+.theme-ivory .social-link:hover {
+  background: hsl(0 0% 8%) !important;
+  color: hsl(36 30% 96%) !important;
+  box-shadow: 0 10px 28px -10px hsl(0 0% 0% / 0.25);
+  transform: translateY(-1px);
+}
+.theme-ivory .glow-text {
+  text-shadow: none;
+  color: hsl(0 0% 8%);
+}
+.theme-ivory .gradient-border::before {
+  background: hsl(0 0% 8% / 0.2);
+}
+
+/* Theme: Champagne — warm gold luxury */
+.theme-champagne {
+  --background: 36 18% 6%;
+  --foreground: 36 30% 94%;
+  --card: 36 14% 9%;
+  --border: 38 24% 22%;
+  --primary: 38 50% 64%;
+  --primary-foreground: 36 18% 6%;
+  --accent: 38 60% 72%;
+  --muted: 36 12% 12%;
+  --muted-foreground: 38 18% 64%;
+  --void-glow: 38 50% 64%;
+  --void-accent: 38 60% 72%;
+}
+.theme-champagne .glass-card {
+  background: linear-gradient(135deg, hsl(36 14% 10% / 0.85), hsl(36 14% 7% / 0.9));
+  border: 1px solid hsl(38 40% 50% / 0.25);
+  box-shadow: 0 1px 0 hsl(38 50% 64% / 0.15), 0 20px 60px -20px hsl(0 0% 0% / 0.7);
+  backdrop-filter: blur(24px);
+}
+.theme-champagne .social-link {
+  background: linear-gradient(135deg, hsl(36 14% 12% / 0.7), hsl(36 14% 8% / 0.85)) !important;
+  border: 1px solid hsl(38 40% 50% / 0.25) !important;
+}
+.theme-champagne .social-link:hover {
+  border-color: hsl(38 50% 64% / 0.6) !important;
+  box-shadow: 0 1px 0 hsl(38 50% 64% / 0.2), 0 16px 40px -14px hsl(38 50% 30% / 0.4);
+  transform: translateY(-1px);
+}
+.theme-champagne .glow-text {
+  background: linear-gradient(135deg, hsl(38 60% 80%), hsl(38 40% 60%));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: none;
+}
