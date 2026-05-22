@@ -39,6 +39,11 @@ const themes: ThemeOption[] = [
   { id: 'midnight', name: 'Midnight', description: 'Deep dark luxury', preview: 'bg-gradient-to-br from-slate-900/80 via-indigo-950/60 to-blue-950/40 border-indigo-500/30 shadow-[0_0_25px_rgba(99,102,241,0.3)]', tier: 'premium_plus' },
   { id: 'neon_city', name: 'Neon City', description: 'Cyberpunk cityscape', preview: 'bg-gradient-to-br from-fuchsia-600/40 via-violet-900/30 to-cyan-500/30 border-fuchsia-400/50 shadow-[0_0_30px_rgba(192,38,211,0.4)]', tier: 'premium_plus' },
   { id: 'ember', name: 'Ember', description: 'Burning ember glow', preview: 'bg-gradient-to-br from-red-700/40 via-orange-600/30 to-yellow-500/20 border-red-500/40 shadow-[0_0_25px_rgba(239,68,68,0.3)]', tier: 'premium_plus' },
+
+  // ── Luxury collection ──
+  { id: 'obsidian', name: 'Obsidian', description: 'Refined black with platinum', preview: 'bg-[#0b0b0c] border-[#3a3631]/70 shadow-[inset_0_1px_0_rgba(220,210,196,0.06)]', tier: 'premium' },
+  { id: 'ivory', name: 'Ivory', description: 'Editorial paper, restrained', preview: 'bg-[#f5f3ee] border-[#0d0d0d]/15 shadow-[0_8px_24px_-12px_rgba(0,0,0,0.18)]', tier: 'premium' },
+  { id: 'champagne', name: 'Champagne', description: 'Warm gold, quiet luxury', preview: 'bg-gradient-to-br from-[#161310] to-[#0d0b09] border-[#d4b787]/30 shadow-[0_0_24px_-8px_rgba(212,183,135,0.35)]', tier: 'premium_plus' },
 ];
 
 const tierHierarchy: Record<UserTier, number> = {
