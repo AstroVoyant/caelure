@@ -1493,6 +1493,9 @@ export type Database = {
         | "marble"
         | "lavender"
         | "ember"
+        | "obsidian"
+        | "ivory"
+        | "champagne"
       user_tier: "free" | "premium" | "premium_plus" | "owner"
     }
     CompositeTypes: {
@@ -1641,6 +1644,9 @@ export const Constants = {
         "marble",
         "lavender",
         "ember",
+        "obsidian",
+        "ivory",
+        "champagne",
       ],
       user_tier: ["free", "premium", "premium_plus", "owner"],
     },
