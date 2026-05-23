@@ -137,8 +137,54 @@ const Upgrade = () => {
         .then(({ data }) => {
           if (data) setCurrentTier(data.tier);
         });
+      supabase
+        .from('tier_upgrade_requests')
+        .select('id')
+        .eq('user_id', user.id)
+        .eq('status', 'pending')
+        .limit(1)
+        .then(({ data }) => {
+          if (data && data.length > 0) setHasPendingRequest(true);
+        });
     }
   }, [user]);
+
+  const submitPaymentRequest = async () => {
+    if (!user || !payTier) return;
+    if (!payReference.trim()) {
+      toast({ title: 'Payment reference required', description: 'Please enter your UPI/transaction ID.', variant: 'destructive' });
+      return;
+    }
+    setSubmittingPayment(true);
+    try {
+      const originalINR = payTier === 'premium' ? 1000 : 1800;
+      const discounted = getDiscountedPrice(originalINR);
+      const finalAmount = discounted !== null ? discounted : originalINR;
+      const { error } = await supabase.from('tier_upgrade_requests').insert({
+        user_id: user.id,
+        requested_tier: payTier,
+        payment_method: payMethod,
+        payment_reference: payReference.trim(),
+        amount: finalAmount,
+        currency: 'INR',
+        notes: payNotes.trim() || null,
+        status: 'pending',
+      });
+      if (error) throw error;
+      toast({
+        title: 'Payment submitted for review',
+        description: 'Our team will verify your payment within 24 hours and activate your membership.',
+      });
+      setPayDialogOpen(false);
+      setPayReference('');
+      setPayNotes('');
+      setHasPendingRequest(true);
+    } catch (err: any) {
+      toast({ title: 'Submission failed', description: err.message, variant: 'destructive' });
+    } finally {
+      setSubmittingPayment(false);
+    }
+  };
 
   const applyDiscountCode = async () => {
     if (!discountCode.trim()) return;
@@ -271,14 +317,10 @@ const Upgrade = () => {
         setUpgrading(null);
       }
     } else {
-      // Paid upgrade - coming soon
-      setTimeout(() => {
-        toast({
-          title: 'Coming Soon!',
-          description: 'Payment integration is coming soon. Stay tuned!',
-        });
-        setUpgrading(null);
-      }, 1500);
+      // Paid upgrade — open payment submission dialog
+      setUpgrading(null);
+      setPayTier(tierId as 'premium' | 'premium_plus');
+      setPayDialogOpen(true);
     }
   };
 
