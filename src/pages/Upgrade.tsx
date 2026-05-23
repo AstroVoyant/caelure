@@ -118,6 +118,15 @@ const Upgrade = () => {
   } | null>(null);
   const [applyingCode, setApplyingCode] = useState(false);
 
+  // Payment submission dialog
+  const [payDialogOpen, setPayDialogOpen] = useState(false);
+  const [payTier, setPayTier] = useState<'premium' | 'premium_plus' | null>(null);
+  const [payMethod, setPayMethod] = useState<string>('upi');
+  const [payReference, setPayReference] = useState('');
+  const [payNotes, setPayNotes] = useState('');
+  const [submittingPayment, setSubmittingPayment] = useState(false);
+  const [hasPendingRequest, setHasPendingRequest] = useState(false);
+
   useEffect(() => {
     if (user) {
       supabase
@@ -370,11 +379,8 @@ const Upgrade = () => {
                     MOST POPULAR
                   </div>
                 )}
-                {tier.comingSoon && (
-                  <div className="absolute top-0 right-0 bg-amber-500 text-black text-xs font-bold px-3 py-1 rounded-bl-lg">
-                    COMING SOON
-                  </div>
-                )}
+                
+
                 
                 <CardHeader className="text-center pb-2">
                   <div 
