@@ -377,6 +377,15 @@ const Upgrade = () => {
           )}
         </div>
 
+        {hasPendingRequest && (
+          <div className="max-w-md mx-auto mb-8 rounded-lg border border-amber-400/40 bg-amber-400/5 p-4 text-center">
+            <p className="text-sm text-foreground">
+              <Loader2 className="inline h-4 w-4 animate-spin mr-2 text-amber-400" />
+              Your payment is under review. Membership activates within 24 hours.
+            </p>
+          </div>
+        )}
+
         {/* Discount Code */}
         <div className="max-w-md mx-auto mb-8">
           <div className="glass-card p-4">
@@ -531,6 +540,80 @@ const Upgrade = () => {
           </div>
         </div>
       </div>
+
+      {/* Payment Submission Dialog */}
+      <Dialog open={payDialogOpen} onOpenChange={setPayDialogOpen}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle>Submit Payment for {payTier === 'premium' ? 'Premium' : 'Premium Plus'}</DialogTitle>
+            <DialogDescription>
+              Pay using one of the methods below, then submit your transaction reference for verification (within 24 hours).
+            </DialogDescription>
+          </DialogHeader>
+          <div className="space-y-4 py-2">
+            <div className="rounded-lg border border-primary/30 bg-primary/5 p-4 space-y-2 text-sm">
+              <div className="flex justify-between">
+                <span className="text-muted-foreground">Plan</span>
+                <span className="font-semibold text-foreground">{payTier === 'premium' ? 'Premium' : 'Premium Plus'}</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-muted-foreground">Amount</span>
+                <span className="font-semibold text-primary">
+                  ₹{(() => {
+                    const original = payTier === 'premium' ? 1000 : 1800;
+                    const d = getDiscountedPrice(original);
+                    return d !== null ? d : original;
+                  })()}
+                </span>
+              </div>
+              <div className="pt-2 border-t border-border/40 space-y-1 text-xs text-muted-foreground">
+                <p><strong className="text-foreground">UPI:</strong> voidlinks@paytm</p>
+                <p><strong className="text-foreground">Bank:</strong> Contact support@voidlinks for details</p>
+              </div>
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="pay-method">Payment method used</Label>
+              <Select value={payMethod} onValueChange={setPayMethod}>
+                <SelectTrigger id="pay-method"><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="upi">UPI</SelectItem>
+                  <SelectItem value="bank_transfer">Bank Transfer</SelectItem>
+                  <SelectItem value="other">Other</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="pay-ref">Transaction / UPI reference ID *</Label>
+              <Input
+                id="pay-ref"
+                value={payReference}
+                onChange={(e) => setPayReference(e.target.value)}
+                placeholder="e.g. 432198765432"
+                className="font-mono"
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="pay-notes">Notes (optional)</Label>
+              <Textarea
+                id="pay-notes"
+                value={payNotes}
+                onChange={(e) => setPayNotes(e.target.value)}
+                placeholder="Any additional info to help verify your payment..."
+                rows={2}
+              />
+            </div>
+          </div>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setPayDialogOpen(false)} disabled={submittingPayment}>
+              Cancel
+            </Button>
+            <Button onClick={submitPaymentRequest} disabled={submittingPayment}>
+              {submittingPayment && <Loader2 className="h-4 w-4 animate-spin mr-2" />}
+              Submit for Review
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 };
