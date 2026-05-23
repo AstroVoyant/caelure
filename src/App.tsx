@@ -21,7 +21,7 @@ import OwnerDashboard from "./pages/OwnerDashboard";
 import ModeratorDashboard from "./pages/ModeratorDashboard";
 import AdminDashboard from "./pages/AdminDashboard";
 import Showcase from "./pages/Showcase";
-import Battles from "./pages/Battles";
+import { Navigate } from "react-router-dom";
 import CustomizationGallery from "./pages/CustomizationGallery";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import TermsOfService from "./pages/TermsOfService";
@@ -58,7 +58,7 @@ const App = () => (
             <Route path="/moderator" element={<ModeratorDashboard />} />
             <Route path="/admin-dashboard" element={<AdminDashboard />} />
             <Route path="/upgrade" element={<Upgrade />} />
-            <Route path="/battles" element={<Battles />} />
+            <Route path="/battles" element={<Navigate to="/showcase" replace />} />
             <Route path="/discover" element={<Discover />} />
             <Route path="/privacy-policy" element={<PrivacyPolicy />} />
             <Route path="/terms-of-service" element={<TermsOfService />} />
