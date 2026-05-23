@@ -1,5 +1,5 @@
 import { useLocation, useNavigate } from 'react-router-dom';
-import { Home, Compass, Swords, Store, Settings, Crown } from 'lucide-react';
+import { Home, Compass, GalleryHorizontal, Store, Settings, Crown } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useEffect, useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
@@ -25,17 +25,16 @@ const MobileTabBar = () => {
 
   if (!user) return null;
 
-  // Don't show on public-facing pages
-  const hiddenPaths = ['/', '/auth', '/onboarding', '/demo', '/showcase', '/privacy-policy', '/terms-of-service', '/refund-policy', '/artist-terms'];
-  const isProfilePage = location.pathname.match(/^\/[^/]+$/) && !hiddenPaths.includes(location.pathname) && 
-    !['home', 'admin', 'battles', 'discover', 'upgrade', 'voidsounds', 'artists', 'owner', 'moderator', 'admin-dashboard', 'artist-dashboard', 'shop-operate', 'customize'].includes(location.pathname.slice(1));
-  
+  const hiddenPaths = ['/', '/auth', '/onboarding', '/demo', '/privacy-policy', '/terms-of-service', '/refund-policy', '/artist-terms'];
+  const isProfilePage = location.pathname.match(/^\/[^/]+$/) && !hiddenPaths.includes(location.pathname) &&
+    !['home', 'admin', 'showcase', 'discover', 'upgrade', 'voidsounds', 'artists', 'owner', 'moderator', 'admin-dashboard', 'artist-dashboard', 'shop-operate', 'customize', 'battles'].includes(location.pathname.slice(1));
+
   if (hiddenPaths.includes(location.pathname) || isProfilePage) return null;
 
   const tabs = [
     { icon: Home, label: 'Home', path: '/home' },
     { icon: Compass, label: 'Discover', path: '/discover' },
-    { icon: Swords, label: 'Battles', path: '/battles' },
+    { icon: GalleryHorizontal, label: 'Atelier', path: '/showcase' },
     { icon: Store, label: 'Shop', path: '/shop-operate' },
     ...(isOwner ? [{ icon: Crown, label: 'Owner', path: '/owner' }] : []),
     { icon: Settings, label: 'Settings', path: '/admin' },
@@ -52,9 +51,7 @@ const MobileTabBar = () => {
                 key={tab.path}
                 onClick={() => navigate(tab.path)}
                 className={`flex flex-col items-center gap-0.5 py-2 px-3 min-w-0 flex-1 transition-all duration-200 ${
-                  isActive
-                    ? 'text-primary'
-                    : 'text-muted-foreground hover:text-foreground'
+                  isActive ? 'text-primary' : 'text-muted-foreground hover:text-foreground'
                 }`}
               >
                 <div className={`relative ${isActive ? 'scale-110' : ''} transition-transform duration-200`}>

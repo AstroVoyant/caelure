@@ -29,6 +29,7 @@ import ArtistApplications from '@/components/admin/ArtistApplications';
 import DiscountCodesManager from '@/components/admin/DiscountCodesManager';
 import LegalPagesEditor from '@/components/admin/LegalPagesEditor';
 import NotificationSender from '@/components/admin/NotificationSender';
+import UpgradeRequestsPanel from '@/components/admin/UpgradeRequestsPanel';
 import type { UserTier } from '@/types/database';
 import type { AppRole } from '@/hooks/useModeratorRole';
 
@@ -694,7 +695,16 @@ const OwnerDashboard = () => {
               <Bell className="h-4 w-4" />
               Notifications
             </TabsTrigger>
+            <TabsTrigger value="upgrades" className="gap-2">
+              <Gem className="h-4 w-4" />
+              Upgrades
+            </TabsTrigger>
           </TabsList>
+
+          <TabsContent value="upgrades">
+            <UpgradeRequestsPanel />
+          </TabsContent>
+
 
           {/* Analytics Tab */}
           <TabsContent value="analytics">

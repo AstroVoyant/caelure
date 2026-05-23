@@ -5,8 +5,12 @@ import { supabase } from '@/integrations/supabase/client';
 import VoidLogo from '@/components/VoidLogo';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Check, X, Crown, Gem, Sparkles, ArrowLeft, Loader2, Tag, Shield } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { toast } from '@/hooks/use-toast';
@@ -74,7 +78,6 @@ const tiers = [
     description: 'For power users & influencers',
     icon: Crown,
     color: '#FFD700',
-    comingSoon: true,
     features: [
       { name: 'Everything in Premium', included: true },
       { name: 'Premium Plus badge 👑', included: true },
@@ -89,8 +92,8 @@ const tiers = [
       { name: 'White-label option', included: true },
       { name: 'Dedicated support', included: true },
     ],
-    cta: 'Coming Soon',
-    disabled: true,
+    cta: 'Upgrade to Premium Plus',
+    disabled: false,
   },
 ];
 
@@ -115,6 +118,15 @@ const Upgrade = () => {
   } | null>(null);
   const [applyingCode, setApplyingCode] = useState(false);
 
+  // Payment submission dialog
+  const [payDialogOpen, setPayDialogOpen] = useState(false);
+  const [payTier, setPayTier] = useState<'premium' | 'premium_plus' | null>(null);
+  const [payMethod, setPayMethod] = useState<string>('upi');
+  const [payReference, setPayReference] = useState('');
+  const [payNotes, setPayNotes] = useState('');
+  const [submittingPayment, setSubmittingPayment] = useState(false);
+  const [hasPendingRequest, setHasPendingRequest] = useState(false);
+
   useEffect(() => {
     if (user) {
       supabase
@@ -125,8 +137,54 @@ const Upgrade = () => {
         .then(({ data }) => {
           if (data) setCurrentTier(data.tier);
         });
+      supabase
+        .from('tier_upgrade_requests')
+        .select('id')
+        .eq('user_id', user.id)
+        .eq('status', 'pending')
+        .limit(1)
+        .then(({ data }) => {
+          if (data && data.length > 0) setHasPendingRequest(true);
+        });
     }
   }, [user]);
+
+  const submitPaymentRequest = async () => {
+    if (!user || !payTier) return;
+    if (!payReference.trim()) {
+      toast({ title: 'Payment reference required', description: 'Please enter your UPI/transaction ID.', variant: 'destructive' });
+      return;
+    }
+    setSubmittingPayment(true);
+    try {
+      const originalINR = payTier === 'premium' ? 1000 : 1800;
+      const discounted = getDiscountedPrice(originalINR);
+      const finalAmount = discounted !== null ? discounted : originalINR;
+      const { error } = await supabase.from('tier_upgrade_requests').insert({
+        user_id: user.id,
+        requested_tier: payTier,
+        payment_method: payMethod,
+        payment_reference: payReference.trim(),
+        amount: finalAmount,
+        currency: 'INR',
+        notes: payNotes.trim() || null,
+        status: 'pending',
+      });
+      if (error) throw error;
+      toast({
+        title: 'Payment submitted for review',
+        description: 'Our team will verify your payment within 24 hours and activate your membership.',
+      });
+      setPayDialogOpen(false);
+      setPayReference('');
+      setPayNotes('');
+      setHasPendingRequest(true);
+    } catch (err: any) {
+      toast({ title: 'Submission failed', description: err.message, variant: 'destructive' });
+    } finally {
+      setSubmittingPayment(false);
+    }
+  };
 
   const applyDiscountCode = async () => {
     if (!discountCode.trim()) return;
@@ -259,14 +317,10 @@ const Upgrade = () => {
         setUpgrading(null);
       }
     } else {
-      // Paid upgrade - coming soon
-      setTimeout(() => {
-        toast({
-          title: 'Coming Soon!',
-          description: 'Payment integration is coming soon. Stay tuned!',
-        });
-        setUpgrading(null);
-      }, 1500);
+      // Paid upgrade — open payment submission dialog
+      setUpgrading(null);
+      setPayTier(tierId as 'premium' | 'premium_plus');
+      setPayDialogOpen(true);
     }
   };
 
@@ -323,6 +377,15 @@ const Upgrade = () => {
           )}
         </div>
 
+        {hasPendingRequest && (
+          <div className="max-w-md mx-auto mb-8 rounded-lg border border-amber-400/40 bg-amber-400/5 p-4 text-center">
+            <p className="text-sm text-foreground">
+              <Loader2 className="inline h-4 w-4 animate-spin mr-2 text-amber-400" />
+              Your payment is under review. Membership activates within 24 hours.
+            </p>
+          </div>
+        )}
+
         {/* Discount Code */}
         <div className="max-w-md mx-auto mb-8">
           <div className="glass-card p-4">
@@ -367,11 +430,8 @@ const Upgrade = () => {
                     MOST POPULAR
                   </div>
                 )}
-                {tier.comingSoon && (
-                  <div className="absolute top-0 right-0 bg-amber-500 text-black text-xs font-bold px-3 py-1 rounded-bl-lg">
-                    COMING SOON
-                  </div>
-                )}
+                
+
                 
                 <CardHeader className="text-center pb-2">
                   <div 
@@ -480,6 +540,80 @@ const Upgrade = () => {
           </div>
         </div>
       </div>
+
+      {/* Payment Submission Dialog */}
+      <Dialog open={payDialogOpen} onOpenChange={setPayDialogOpen}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle>Submit Payment for {payTier === 'premium' ? 'Premium' : 'Premium Plus'}</DialogTitle>
+            <DialogDescription>
+              Pay using one of the methods below, then submit your transaction reference for verification (within 24 hours).
+            </DialogDescription>
+          </DialogHeader>
+          <div className="space-y-4 py-2">
+            <div className="rounded-lg border border-primary/30 bg-primary/5 p-4 space-y-2 text-sm">
+              <div className="flex justify-between">
+                <span className="text-muted-foreground">Plan</span>
+                <span className="font-semibold text-foreground">{payTier === 'premium' ? 'Premium' : 'Premium Plus'}</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-muted-foreground">Amount</span>
+                <span className="font-semibold text-primary">
+                  ₹{(() => {
+                    const original = payTier === 'premium' ? 1000 : 1800;
+                    const d = getDiscountedPrice(original);
+                    return d !== null ? d : original;
+                  })()}
+                </span>
+              </div>
+              <div className="pt-2 border-t border-border/40 space-y-1 text-xs text-muted-foreground">
+                <p><strong className="text-foreground">UPI:</strong> voidlinks@paytm</p>
+                <p><strong className="text-foreground">Bank:</strong> Contact support@voidlinks for details</p>
+              </div>
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="pay-method">Payment method used</Label>
+              <Select value={payMethod} onValueChange={setPayMethod}>
+                <SelectTrigger id="pay-method"><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="upi">UPI</SelectItem>
+                  <SelectItem value="bank_transfer">Bank Transfer</SelectItem>
+                  <SelectItem value="other">Other</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="pay-ref">Transaction / UPI reference ID *</Label>
+              <Input
+                id="pay-ref"
+                value={payReference}
+                onChange={(e) => setPayReference(e.target.value)}
+                placeholder="e.g. 432198765432"
+                className="font-mono"
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="pay-notes">Notes (optional)</Label>
+              <Textarea
+                id="pay-notes"
+                value={payNotes}
+                onChange={(e) => setPayNotes(e.target.value)}
+                placeholder="Any additional info to help verify your payment..."
+                rows={2}
+              />
+            </div>
+          </div>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setPayDialogOpen(false)} disabled={submittingPayment}>
+              Cancel
+            </Button>
+            <Button onClick={submitPaymentRequest} disabled={submittingPayment}>
+              {submittingPayment && <Loader2 className="h-4 w-4 animate-spin mr-2" />}
+              Submit for Review
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 };
