@@ -5,8 +5,12 @@ import { supabase } from '@/integrations/supabase/client';
 import VoidLogo from '@/components/VoidLogo';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Check, X, Crown, Gem, Sparkles, ArrowLeft, Loader2, Tag, Shield } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { toast } from '@/hooks/use-toast';
@@ -74,7 +78,6 @@ const tiers = [
     description: 'For power users & influencers',
     icon: Crown,
     color: '#FFD700',
-    comingSoon: true,
     features: [
       { name: 'Everything in Premium', included: true },
       { name: 'Premium Plus badge 👑', included: true },
@@ -89,8 +92,8 @@ const tiers = [
       { name: 'White-label option', included: true },
       { name: 'Dedicated support', included: true },
     ],
-    cta: 'Coming Soon',
-    disabled: true,
+    cta: 'Upgrade to Premium Plus',
+    disabled: false,
   },
 ];
 
