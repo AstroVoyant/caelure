@@ -7,26 +7,24 @@ interface VoidLogoProps {
 
 const VoidLogo = ({ size = 'md', variant = 'wordmark' }: VoidLogoProps) => {
   const sizes = {
-    sm: { img: 'h-7 w-7', text: 'text-base' },
-    md: { img: 'h-9 w-9', text: 'text-xl' },
-    lg: { img: 'h-12 w-12', text: 'text-2xl' },
+    sm: { img: 'h-7 w-7', name: 'text-sm', sub: 'text-[8px]' },
+    md: { img: 'h-9 w-9', name: 'text-base', sub: 'text-[9px]' },
+    lg: { img: 'h-12 w-12', name: 'text-xl', sub: 'text-[10px]' },
   };
   const s = sizes[size];
 
   return (
-    <div className="flex items-center gap-2.5">
-      <img
-        src={logoImg}
-        alt="VoidLinks"
-        className={`${s.img} object-contain dark:invert`}
-        style={{ filter: 'var(--logo-filter, none)' }}
-      />
+    <div className="flex items-center gap-3">
+      <img src={logoImg} alt="Élanor Caelure" className={`${s.img} object-contain`} />
       {variant === 'wordmark' && (
-        <span
-          className={`font-display ${s.text} font-medium tracking-tight text-foreground`}
-        >
-          VoidLinks
-        </span>
+        <div className="flex flex-col leading-none">
+          <span className={`font-display ${s.name} font-medium tracking-[0.18em] uppercase text-foreground`}>
+            Élanor Caelure
+          </span>
+          <span className={`${s.sub} tracking-[0.4em] uppercase text-muted-foreground mt-1`}>
+            by VyoMind
+          </span>
+        </div>
       )}
     </div>
   );
