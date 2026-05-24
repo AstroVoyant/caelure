@@ -23,6 +23,7 @@ import LinkCardStyleSelector from '@/components/admin/LinkCardStyleSelector';
 import VoidSoundsTab from '@/components/admin/VoidSoundsTab';
 import VoidShopTab from '@/components/admin/VoidShopTab';
 import CustomizationPanel from '@/components/admin/CustomizationPanel';
+import AtelierSelector from '@/components/admin/AtelierSelector';
 import { LogOut, ExternalLink, Loader2, Eye, EyeOff, Crown, Shield, Music, ShoppingBag, Palette } from 'lucide-react';
 import NotificationBell from '@/components/NotificationBell';
 import BattleNotificationBell from '@/components/BattleNotificationBell';
@@ -287,6 +288,14 @@ const Admin = () => {
               <Button onClick={handleSaveProfile} className="bg-gradient-glow">
                 Save Profile
               </Button>
+            </div>
+
+            <div className="border-t border-border/50 pt-6">
+              <AtelierSelector
+                currentTheme={profile.theme}
+                userTier={userTier}
+                onApply={(patch) => updateProfile(patch)}
+              />
             </div>
 
             <div className="border-t border-border/50 pt-6">
