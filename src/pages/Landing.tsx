@@ -44,7 +44,7 @@ const Landing = () => {
           <div className="flex items-center gap-3">
             <img src={logoImg} alt="" className="h-7 w-7 invert object-contain" />
             <span className="font-medium tracking-tight text-[#efe8d8] text-lg" style={{ fontFamily: FONT_MONO_LABEL }}>
-              VoidLinks
+              Élanor Caelure
             </span>
           </div>
           <div className="hidden md:flex items-center gap-8 text-[13px] tracking-wide text-[#efe8d8]/70">
