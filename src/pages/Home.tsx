@@ -184,9 +184,9 @@ const Home = () => {
           </Card>
           <Card className="bg-card/50 backdrop-blur border-border/50">
             <CardContent className="p-4 text-center">
-              <Swords className="h-5 w-5 mx-auto mb-1 text-red-400" />
-              <p className="text-2xl font-bold text-foreground">{stats.battleWins}W / {stats.battleLosses}L</p>
-              <p className="text-xs text-muted-foreground">Battle Record</p>
+              <GalleryHorizontal className="h-5 w-5 mx-auto mb-1 text-amber-300" />
+              <p className="text-2xl font-bold text-foreground">Atelier</p>
+              <p className="text-xs text-muted-foreground">House Collection</p>
             </CardContent>
           </Card>
           <Card className="bg-card/50 backdrop-blur border-border/50">
