@@ -1,11 +1,10 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
-import { useParams, Link, useNavigate } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import VideoBackground from '@/components/VideoBackground';
 import MiniMusicPlayer from '@/components/MiniMusicPlayer';
 import SocialLink from '@/components/SocialLink';
 import VoidLogo from '@/components/VoidLogo';
-import { Swords } from 'lucide-react';
 import Footer from '@/components/Footer';
 import AnimatedName from '@/components/AnimatedName';
 import DecoratedAvatar from '@/components/DecoratedAvatar';
@@ -17,7 +16,7 @@ import GreetingOverlay from '@/components/GreetingOverlay';
 import SuspendedPage from '@/components/SuspendedPage';
 import Seo from '@/components/Seo';
 import ProductShowcase from '@/components/profile/ProductShowcase';
-import ActiveBattles from '@/components/profile/ActiveBattles';
+
 import PageEffects from '@/components/PageEffects';
 import { Button } from '@/components/ui/button';
 import { toast } from '@/hooks/use-toast';
@@ -30,7 +29,7 @@ import type { LinkCardStyle } from '@/components/admin/LinkCardStyleSelector';
 
 const PublicProfile = () => {
   const { username } = useParams<{ username: string }>();
-  const navigate = useNavigate();
+  
   const [profile, setProfile] = useState<Profile | null>(null);
   const { isIndia } = useGeoLocation();
   const [links, setLinks] = useState<SocialLinkType[]>([]);
@@ -38,7 +37,7 @@ const PublicProfile = () => {
   const [showLoading, setShowLoading] = useState(true);
   const [showGreeting, setShowGreeting] = useState(false);
   const [notFound, setNotFound] = useState(false);
-  const [challengeLoading, setChallengeLoading] = useState(false);
+  
   
   // Tilt effect hook
   const { containerRef, tiltStyle } = useTiltEffect(8);
@@ -224,8 +223,8 @@ const PublicProfile = () => {
       style={{ ...customFontStyle, ...tiltStyle, ...cursorStyle }}
     >
       <Seo
-        title={`${profile.display_name}${profile.username ? ` (@${profile.username})` : ''} | VoidLinks`}
-        description={profile.bio?.slice(0, 160) || `${profile.display_name} on VoidLinks — links, music, and more.`}
+        title={`${profile.display_name}${profile.username ? ` (@${profile.username})` : ''} | Élanor Caelure`}
+        description={profile.bio?.slice(0, 160) || `${profile.display_name} on Élanor Caelure — links, music, and more.`}
         path={`/${profile.username || ''}`}
         image={profile.avatar_url || undefined}
         type="profile"
@@ -334,8 +333,6 @@ const PublicProfile = () => {
             />
           )}
 
-          {/* Active Battles */}
-          {profile.id && <ActiveBattles profileId={profile.id} />}
 
           {links.length === 0 && (
             <div className="text-center py-8">
@@ -354,52 +351,8 @@ const PublicProfile = () => {
             </div>
           )}
 
-          {/* Challenge & Report buttons */}
+          {/* Report button */}
           <div className="mt-4 flex items-center justify-center gap-3">
-            <Button
-              variant="outline"
-              size="sm"
-              disabled={challengeLoading}
-              onClick={async () => {
-                setChallengeLoading(true);
-                try {
-                  const { data: { user: currentUser } } = await supabase.auth.getUser();
-                  if (!currentUser) {
-                    toast({ title: 'Log in to challenge someone', variant: 'destructive' });
-                    navigate('/auth');
-                    return;
-                  }
-                  const { data: myProfile } = await supabase
-                    .from('profiles')
-                    .select('id, username')
-                    .eq('user_id', currentUser.id)
-                    .single();
-                  if (!myProfile || !myProfile.username) {
-                    toast({ title: 'Set up your username first', variant: 'destructive' });
-                    return;
-                  }
-                  if (myProfile.id === profile.id) {
-                    toast({ title: "You can't challenge yourself!", variant: 'destructive' });
-                    return;
-                  }
-                  const { error } = await supabase
-                    .from('profile_battles')
-                    .insert({ profile_a_id: myProfile.id, profile_b_id: profile.id });
-                  if (error) throw error;
-                  toast({ title: '⚔️ Battle started!' });
-                  navigate('/battles');
-                } catch (err) {
-                  console.error(err);
-                  toast({ title: 'Failed to start battle', variant: 'destructive' });
-                } finally {
-                  setChallengeLoading(false);
-                }
-              }}
-              className="gap-2"
-            >
-              <Swords className="h-4 w-4" />
-              {challengeLoading ? 'Starting...' : 'Challenge'}
-            </Button>
             <ReportButton profileId={profile.id} musicUrl={profile.music_url} />
           </div>
         </div>

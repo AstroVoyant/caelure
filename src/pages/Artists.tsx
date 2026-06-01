@@ -45,7 +45,7 @@ const Artists = () => {
 
   return (
     <>
-      <Seo title="Artists Directory | VoidLinks" description="Explore verified artists and music creators on VoidLinks." path="/artists" />
+      <Seo title="Artists Directory | Élanor Caelure" description="Explore verified artists and music creators on Élanor Caelure." path="/artists" />
     <div className="min-h-screen void-pattern">
       <header className="sticky top-0 z-50 backdrop-blur-xl bg-background/80 border-b border-border">
         <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">

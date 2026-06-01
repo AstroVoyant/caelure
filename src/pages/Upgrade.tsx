@@ -22,18 +22,18 @@ const tiers = [
     price: '$0',
     priceINR: '₹0',
     period: 'forever',
-    description: 'Get started with VoidLinks',
+    description: 'Get started with Élanor Caelure',
     icon: Sparkles,
     color: 'hsl(var(--muted-foreground))',
     features: [
-      { name: 'VoidLinks branding visible', included: true },
+      { name: 'Élanor Caelure branding visible', included: true },
       { name: 'Basic themes & gradients', included: true },
       { name: 'Basic fonts', included: true },
       { name: 'Default page title', included: true },
       { name: 'Max 5 links', included: true },
       { name: 'Basic analytics (views, clicks)', included: true },
       { name: 'Music & video background', included: true },
-      { name: 'Hide VoidLinks branding', included: false },
+      { name: 'Hide Élanor Caelure branding', included: false },
       { name: 'Premium badge', included: false },
       { name: 'Custom HTML title', included: false },
       { name: 'Advanced analytics', included: false },
@@ -327,7 +327,7 @@ const Upgrade = () => {
   if (loading) {
     return (
       <>
-        <Seo title="Premium Plans | VoidLinks" description="Upgrade to Premium or Premium+ for advanced themes, badges, video, and analytics." path="/upgrade" />
+        <Seo title="Premium Plans | Élanor Caelure" description="Upgrade to Premium or Premium+ for advanced themes, badges, video, and analytics." path="/upgrade" />
         <div className="min-h-screen flex items-center justify-center void-pattern">
           <Loader2 className="h-8 w-8 animate-spin text-primary" />
         </div>
@@ -353,7 +353,7 @@ const Upgrade = () => {
         {/* Title */}
         <div className="text-center mb-8 sm:mb-12 px-2">
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold mb-4 bg-gradient-to-r from-primary via-purple-400 to-cyan-400 bg-clip-text text-transparent">
-            Upgrade Your VoidLinks
+            Upgrade Your Élanor Caelure
           </h1>
           <p className="text-base sm:text-xl text-muted-foreground max-w-2xl mx-auto">
             Unlock premium features, customization options, and stand out with exclusive badges.

@@ -93,7 +93,7 @@ const CustomizationGallery = () => {
 
   return (
     <>
-      <Seo title="Customization Gallery | VoidLinks" description="Explore themes, fonts, gradients, and decorations available on VoidLinks." path="/customize" />
+      <Seo title="Customization Gallery | Élanor Caelure" description="Explore themes, fonts, gradients, and decorations available on Élanor Caelure." path="/customize" />
     <div className="min-h-screen bg-background">
       <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-xl border-b border-border">
         <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">

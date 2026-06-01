@@ -25,14 +25,14 @@ const Footer = () => {
           <span className="text-sm text-muted-foreground">
             Powered by{' '}
             <span className="font-display font-semibold text-foreground">
-              VoidLinks
+              Élanor Caelure
             </span>
           </span>
         </div>
 
         {/* Copyright */}
         <p className="text-xs text-muted-foreground/60">
-          © {new Date().getFullYear()} VoidLinks. All rights reserved.
+          © {new Date().getFullYear()} Élanor Caelure. All rights reserved.
         </p>
       </div>
     </footer>

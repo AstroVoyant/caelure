@@ -553,7 +553,7 @@ const Auth = () => {
 
   return (
     <>
-      <Seo title="Sign in | VoidLinks" description="Sign in or create your VoidLinks account with email or Google." path="/auth" />
+      <Seo title="Sign in | Élanor Caelure" description="Sign in or create your Élanor Caelure account with email or Google." path="/auth" />
     <div className="min-h-screen flex items-center justify-center p-4 void-pattern">
       <div className="w-full max-w-md">
         <div className="flex justify-center mb-8">

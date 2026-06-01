@@ -7,7 +7,7 @@ import Footer from '@/components/Footer';
 const RefundPolicy = () => {
   return (
     <>
-      <Seo title="Refund Policy | VoidLinks" description="Refund terms for VoidLinks subscriptions and purchases." path="/refund-policy" />
+      <Seo title="Refund Policy | Élanor Caelure" description="Refund terms for Élanor Caelure subscriptions and purchases." path="/refund-policy" />
     <div className="min-h-screen flex flex-col void-pattern">
       <header className="relative z-10 p-4">
         <Link to="/" className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors">
@@ -24,16 +24,16 @@ const RefundPolicy = () => {
         <div className="glass-card p-8 space-y-8 animate-fade-in">
           <div className="text-center border-b border-border/30 pb-6">
             <h1 className="text-3xl font-display font-bold text-foreground mb-2">Refund Policy</h1>
-            <p className="text-muted-foreground">VoidLinks</p>
+            <p className="text-muted-foreground">Élanor Caelure</p>
             <p className="text-sm text-muted-foreground/60">Effective Date: March 8, 2026</p>
             <p className="text-sm text-muted-foreground/60">Last Updated: March 8, 2026</p>
           </div>
 
           <p className="text-muted-foreground leading-relaxed">
-            This Refund Policy outlines the terms under which VoidLinks ("VoidLinks", "we", "our", "us") may issue refunds for subscription payments made on the VoidLinks platform. Please read this policy carefully before subscribing.
+            This Refund Policy outlines the terms under which Élanor Caelure ("Élanor Caelure", "we", "our", "us") may issue refunds for subscription payments made on the Élanor Caelure platform. Please read this policy carefully before subscribing.
           </p>
           <p className="text-muted-foreground leading-relaxed">
-            VoidLinks offers subscription-based digital services. When you subscribe to a paid plan (Premium or Premium Plus), you gain immediate access to premium platform features. Because access to these digital features is granted instantly upon payment, our refund policy reflects the nature of digital goods and services.
+            Élanor Caelure offers subscription-based digital services. When you subscribe to a paid plan (Premium or Premium Plus), you gain immediate access to premium platform features. Because access to these digital features is granted instantly upon payment, our refund policy reflects the nature of digital goods and services.
           </p>
           <p className="text-muted-foreground leading-relaxed">
             This Refund Policy is incorporated into and forms part of our <Link to="/terms-of-service" className="text-primary hover:underline">Terms of Service</Link>. By subscribing to any paid plan, you acknowledge that you have read and agree to this policy.
@@ -42,7 +42,7 @@ const RefundPolicy = () => {
           {/* 1. Subscription Plans & Billing */}
           <section className="space-y-4">
             <h2 className="text-xl font-semibold text-foreground">1. Subscription Plans & Billing</h2>
-            <p className="text-muted-foreground">VoidLinks offers the following paid subscription tiers:</p>
+            <p className="text-muted-foreground">Élanor Caelure offers the following paid subscription tiers:</p>
             <ul className="list-disc list-inside text-muted-foreground space-y-1 ml-4">
               <li><strong className="text-foreground">Premium:</strong> Billed monthly or annually. Provides access to advanced customization, additional link slots, and basic analytics.</li>
               <li><strong className="text-foreground">Premium Plus:</strong> Billed monthly or annually. Provides full feature access including priority support, advanced analytics, and all future Premium Plus features.</li>
@@ -51,7 +51,7 @@ const RefundPolicy = () => {
               All subscriptions renew automatically at the end of each billing cycle (monthly or annually) until cancelled. You will receive advance notice before annual renewals. All payments are processed securely through Stripe.
             </p>
             <p className="text-muted-foreground">
-              By subscribing, you authorize VoidLinks to charge your payment method on a recurring basis. It is your responsibility to cancel before the next renewal if you do not wish to be charged.
+              By subscribing, you authorize Élanor Caelure to charge your payment method on a recurring basis. It is your responsibility to cancel before the next renewal if you do not wish to be charged.
             </p>
           </section>
 
@@ -59,7 +59,7 @@ const RefundPolicy = () => {
           <section className="space-y-4">
             <h2 className="text-xl font-semibold text-foreground">2. General No-Refund Policy</h2>
             <p className="text-muted-foreground">
-              Due to the nature of digital subscription services — where access to premium features is granted immediately upon payment — VoidLinks does not issue refunds for:
+              Due to the nature of digital subscription services — where access to premium features is granted immediately upon payment — Élanor Caelure does not issue refunds for:
             </p>
             <ul className="list-disc list-inside text-muted-foreground space-y-1 ml-4">
               <li>Partially used subscription periods (monthly or annual)</li>
@@ -70,7 +70,7 @@ const RefundPolicy = () => {
               <li>Downgrades from Premium Plus to Premium or Free tier mid-cycle</li>
             </ul>
             <p className="text-muted-foreground">
-              Subscribing to a plan and immediately requesting a refund while continuing to use the service is considered abuse of this policy and will be denied. VoidLinks reserves the right to suspend accounts engaging in repeated refund abuse.
+              Subscribing to a plan and immediately requesting a refund while continuing to use the service is considered abuse of this policy and will be denied. Élanor Caelure reserves the right to suspend accounts engaging in repeated refund abuse.
             </p>
           </section>
 
@@ -78,7 +78,7 @@ const RefundPolicy = () => {
           <section className="space-y-4">
             <h2 className="text-xl font-semibold text-foreground">3. Eligible Refund Cases</h2>
             <p className="text-muted-foreground">
-              Notwithstanding the general no-refund policy above, VoidLinks may consider refund requests in the following specific circumstances:
+              Notwithstanding the general no-refund policy above, Élanor Caelure may consider refund requests in the following specific circumstances:
             </p>
 
             <h3 className="text-lg font-medium text-foreground">3.1 Billing Errors</h3>
@@ -95,16 +95,16 @@ const RefundPolicy = () => {
             <h3 className="text-lg font-medium text-foreground">3.2 Service Unavailability</h3>
             <p className="text-muted-foreground">You may be eligible for a pro-rated credit or partial refund if:</p>
             <ul className="list-disc list-inside text-muted-foreground space-y-1 ml-4">
-              <li>Core premium features of your paid plan were verifiably inaccessible for an extended and uninterrupted period (defined as 72 consecutive hours or more) due to a confirmed issue on VoidLinks' end</li>
-              <li>The outage or unavailability was not caused by third-party infrastructure providers, scheduled maintenance, or factors outside VoidLinks' control</li>
+              <li>Core premium features of your paid plan were verifiably inaccessible for an extended and uninterrupted period (defined as 72 consecutive hours or more) due to a confirmed issue on Élanor Caelure' end</li>
+              <li>The outage or unavailability was not caused by third-party infrastructure providers, scheduled maintenance, or factors outside Élanor Caelure' control</li>
             </ul>
             <p className="text-muted-foreground">
-              In such cases, VoidLinks will first attempt to provide service credit toward your next billing cycle. A monetary refund will be considered only if a credit is not acceptable and the outage materially impacted your use of the Service.
+              In such cases, Élanor Caelure will first attempt to provide service credit toward your next billing cycle. A monetary refund will be considered only if a credit is not acceptable and the outage materially impacted your use of the Service.
             </p>
 
             <h3 className="text-lg font-medium text-foreground">3.3 Annual Plan — Early Cancellation Window</h3>
             <p className="text-muted-foreground">
-              For annual subscriptions only, refund requests submitted within 7 days of the initial purchase date (not renewal) may be reviewed at VoidLinks' sole discretion, provided that:
+              For annual subscriptions only, refund requests submitted within 7 days of the initial purchase date (not renewal) may be reviewed at Élanor Caelure' sole discretion, provided that:
             </p>
             <ul className="list-disc list-inside text-muted-foreground space-y-1 ml-4">
               <li>The request is your first refund request on that account</li>
@@ -147,7 +147,7 @@ const RefundPolicy = () => {
             </ul>
             <p className="text-muted-foreground mt-2">Your refund request must include the following information:</p>
             <ul className="list-disc list-inside text-muted-foreground space-y-1 ml-4">
-              <li>Your registered VoidLinks account email address</li>
+              <li>Your registered Élanor Caelure account email address</li>
               <li>The date and amount of the charge you are disputing</li>
               <li>Your subscription plan (Premium or Premium Plus) and billing cycle (monthly or annual)</li>
               <li>The specific reason for your refund request, referencing the applicable eligible case in Section 3</li>
@@ -161,7 +161,7 @@ const RefundPolicy = () => {
 
             <h3 className="text-lg font-medium text-foreground">5.3 Refund Decision</h3>
             <p className="text-muted-foreground">
-              VoidLinks reserves the right to approve, partially approve, or deny any refund request at its sole discretion based on the criteria outlined in this policy. Our decision will be communicated to you via email. Refund decisions are final.
+              Élanor Caelure reserves the right to approve, partially approve, or deny any refund request at its sole discretion based on the criteria outlined in this policy. Our decision will be communicated to you via email. Refund decisions are final.
             </p>
           </section>
 
@@ -172,8 +172,8 @@ const RefundPolicy = () => {
             <ul className="list-disc list-inside text-muted-foreground space-y-1 ml-4">
               <li>Refunds are returned to the original payment method used at the time of purchase (processed via Stripe).</li>
               <li>Processing time is typically 5 to 10 business days after approval, depending on your bank or card issuer.</li>
-              <li>VoidLinks is not responsible for delays caused by your bank, card network, or Stripe's processing timelines.</li>
-              <li>Refunds will be issued in the same currency as the original charge. VoidLinks is not responsible for exchange rate differences.</li>
+              <li>Élanor Caelure is not responsible for delays caused by your bank, card network, or Stripe's processing timelines.</li>
+              <li>Refunds will be issued in the same currency as the original charge. Élanor Caelure is not responsible for exchange rate differences.</li>
             </ul>
             <p className="text-muted-foreground">
               If your original payment method is no longer valid (e.g. expired card or closed account), please inform us when submitting your request so we can discuss alternative arrangements.
@@ -186,7 +186,7 @@ const RefundPolicy = () => {
 
             <h3 className="text-lg font-medium text-foreground">7.1 How to Cancel</h3>
             <p className="text-muted-foreground">
-              You may cancel your subscription at any time through your VoidLinks account settings or by contacting <a href="mailto:voidlinks.help@gmail.com" className="text-primary hover:underline">voidlinks.help@gmail.com</a>. Cancellation takes effect at the end of your current billing period — you will not be charged again after that date.
+              You may cancel your subscription at any time through your Élanor Caelure account settings or by contacting <a href="mailto:voidlinks.help@gmail.com" className="text-primary hover:underline">voidlinks.help@gmail.com</a>. Cancellation takes effect at the end of your current billing period — you will not be charged again after that date.
             </p>
 
             <h3 className="text-lg font-medium text-foreground">7.2 Access After Cancellation</h3>
@@ -194,7 +194,7 @@ const RefundPolicy = () => {
             <ul className="list-disc list-inside text-muted-foreground space-y-1 ml-4">
               <li>Your paid features remain active and accessible until the end of the current billing cycle.</li>
               <li>At the end of the cycle, your account automatically downgrades to the Free tier.</li>
-              <li>Your VoidLinks page and links remain intact on the Free tier; certain premium customizations may be hidden until you resubscribe.</li>
+              <li>Your Élanor Caelure page and links remain intact on the Free tier; certain premium customizations may be hidden until you resubscribe.</li>
               <li>Cancellation does not delete your account or your page content.</li>
             </ul>
 
@@ -208,7 +208,7 @@ const RefundPolicy = () => {
           <section className="space-y-4">
             <h2 className="text-xl font-semibold text-foreground">8. Chargebacks & Disputes</h2>
             <p className="text-muted-foreground">
-              If you initiate a chargeback or payment dispute with your bank or card issuer without first contacting VoidLinks to resolve the issue, we reserve the right to:
+              If you initiate a chargeback or payment dispute with your bank or card issuer without first contacting Élanor Caelure to resolve the issue, we reserve the right to:
             </p>
             <ul className="list-disc list-inside text-muted-foreground space-y-1 ml-4">
               <li>Suspend or terminate your account pending resolution of the dispute</li>
@@ -243,7 +243,7 @@ const RefundPolicy = () => {
           <section className="space-y-4">
             <h2 className="text-xl font-semibold text-foreground">10. Policy Updates</h2>
             <p className="text-muted-foreground">
-              VoidLinks may update this Refund Policy from time to time. Material changes will be communicated to subscribers via email and via a notice on the platform at least 14 days before taking effect. The revised policy will apply to subscriptions renewed or initiated after the effective date of the change.
+              Élanor Caelure may update this Refund Policy from time to time. Material changes will be communicated to subscribers via email and via a notice on the platform at least 14 days before taking effect. The revised policy will apply to subscriptions renewed or initiated after the effective date of the change.
             </p>
             <p className="text-muted-foreground">
               Your continued use of the Service after a policy update constitutes acceptance of the revised terms.
@@ -265,7 +265,7 @@ const RefundPolicy = () => {
 
           <div className="border-t border-border/30 pt-6 text-center">
             <p className="text-sm text-muted-foreground/60">
-              © 2026 VoidLinks. All rights reserved. This document was last reviewed on March 8, 2026.
+              © 2026 Élanor Caelure. All rights reserved. This document was last reviewed on March 8, 2026.
             </p>
           </div>
         </div>

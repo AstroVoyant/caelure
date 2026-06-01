@@ -147,7 +147,7 @@ const ReportButton = ({ profileId, musicUrl, className = '' }: ReportButtonProps
         <DialogHeader>
           <DialogTitle>Report Profile</DialogTitle>
           <DialogDescription>
-            Help us keep VoidLinks safe. Reports are reviewed by our moderation team.
+            Help us keep Élanor Caelure safe. Reports are reviewed by our moderation team.
           </DialogDescription>
         </DialogHeader>
         

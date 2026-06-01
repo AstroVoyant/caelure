@@ -120,6 +120,38 @@
     @apply text-[10px] font-bold uppercase tracking-[0.3em] text-muted-foreground;
   }
 
+  /* Luxury motion */
+  .lux-shimmer {
+    background: linear-gradient(110deg, transparent 30%, hsl(var(--primary) / 0.18) 50%, transparent 70%);
+    background-size: 200% 100%;
+    animation: lux-shimmer 3.2s ease-in-out infinite;
+  }
+  .lux-rise {
+    animation: lux-rise 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .lux-fade {
+    animation: lux-fade 900ms ease-out both;
+  }
+  .lux-hover {
+    transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1), letter-spacing 500ms ease;
+  }
+  .lux-hover:hover {
+    transform: translateY(-2px);
+    letter-spacing: 0.02em;
+  }
+  @keyframes lux-shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+  @keyframes lux-rise {
+    from { opacity: 0; transform: translateY(14px); filter: blur(6px); }
+    to { opacity: 1; transform: translateY(0); filter: blur(0); }
+  }
+  @keyframes lux-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
   .glow-effect {
     box-shadow: var(--shadow-glow);
   }

@@ -32,7 +32,7 @@ const ArtistTerms = () => {
   if (loading) {
     return (
       <>
-        <Seo title="Artist Terms | VoidLinks" description="Terms for verified artists distributing music on VoidSounds." path="/artist-terms" />
+        <Seo title="Artist Terms | Élanor Caelure" description="Terms for verified artists distributing music on VoidSounds." path="/artist-terms" />
       <div className="min-h-screen flex items-center justify-center void-pattern">
         <Loader2 className="h-8 w-8 animate-spin text-primary" />
       </div>
@@ -42,7 +42,7 @@ const ArtistTerms = () => {
 
   return (
     <>
-      <Seo title="Artist Terms | VoidLinks" description="Terms for verified artists distributing music on VoidSounds." path="/artist-terms" />
+      <Seo title="Artist Terms | Élanor Caelure" description="Terms for verified artists distributing music on VoidSounds." path="/artist-terms" />
     <div className="min-h-screen void-pattern">
       <div className="max-w-3xl mx-auto px-4 py-8">
         <div className="flex items-center gap-4 mb-8">

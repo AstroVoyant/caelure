@@ -7,9 +7,9 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import UnifiedNotificationBell from '@/components/UnifiedNotificationBell';
 import { 
-  Eye, Link2, Swords, ShoppingBag, Music, Settings, 
+  Eye, Link2, ShoppingBag, Music, Settings, 
   Crown, ExternalLink, Loader2, TrendingUp, Users, BarChart3,
-  Palette, Store, Award, ArrowRight
+  Palette, Store, Award, ArrowRight, GalleryHorizontal
 } from 'lucide-react';
 
 interface DashboardStats {
@@ -120,8 +120,8 @@ const Home = () => {
     { icon: Settings, label: 'Edit Profile', path: '/admin', color: 'text-primary' },
     { icon: Palette, label: 'Customize', path: '/customize', color: 'text-purple-400' },
     { icon: Store, label: 'My Shop', path: '/shop-operate', color: 'text-green-400' },
-    { icon: Music, label: 'VoidSounds', path: '/voidsounds', color: 'text-blue-400' },
-    { icon: Swords, label: 'Battles', path: '/battles', color: 'text-red-400' },
+    { icon: Music, label: 'Élanor Sounds', path: '/voidsounds', color: 'text-blue-400' },
+    { icon: GalleryHorizontal, label: 'Atelier', path: '/showcase', color: 'text-amber-300' },
     { icon: TrendingUp, label: 'Upgrade', path: '/upgrade', color: 'text-amber-400' },
   ];
 
@@ -184,9 +184,9 @@ const Home = () => {
           </Card>
           <Card className="bg-card/50 backdrop-blur border-border/50">
             <CardContent className="p-4 text-center">
-              <Swords className="h-5 w-5 mx-auto mb-1 text-red-400" />
-              <p className="text-2xl font-bold text-foreground">{stats.battleWins}W / {stats.battleLosses}L</p>
-              <p className="text-xs text-muted-foreground">Battle Record</p>
+              <GalleryHorizontal className="h-5 w-5 mx-auto mb-1 text-amber-300" />
+              <p className="text-2xl font-bold text-foreground">Atelier</p>
+              <p className="text-xs text-muted-foreground">House Collection</p>
             </CardContent>
           </Card>
           <Card className="bg-card/50 backdrop-blur border-border/50">
@@ -244,24 +244,21 @@ const Home = () => {
           ))}
         </div>
 
-        {/* Battle Rating */}
+        {/* Atelier Highlight */}
         <Card className="bg-card/50 backdrop-blur border-border/50">
           <CardContent className="p-4 flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <Award className="h-6 w-6 text-amber-400" />
+              <Award className="h-6 w-6 text-amber-300" />
               <div>
-                <p className="font-semibold text-foreground">Battle Rating</p>
-                <p className="text-xs text-muted-foreground">Your competitive ranking</p>
+                <p className="font-semibold text-foreground">The Atelier</p>
+                <p className="text-xs text-muted-foreground">Curated luxury presets from the House</p>
               </div>
             </div>
-            <div className="text-right">
-              <p className="text-2xl font-bold text-amber-400">{stats.battleRating}</p>
-              <Link to="/battles">
-                <Button variant="link" size="sm" className="text-xs p-0 h-auto">
-                  View Battles <ArrowRight className="h-3 w-3 ml-1" />
-                </Button>
-              </Link>
-            </div>
+            <Link to="/showcase">
+              <Button variant="link" size="sm" className="text-xs p-0 h-auto">
+                Explore <ArrowRight className="h-3 w-3 ml-1" />
+              </Button>
+            </Link>
           </CardContent>
         </Card>
       </div>
