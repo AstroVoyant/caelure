@@ -37,7 +37,7 @@ const PublicProfile = () => {
   const [showLoading, setShowLoading] = useState(true);
   const [showGreeting, setShowGreeting] = useState(false);
   const [notFound, setNotFound] = useState(false);
-  const [challengeLoading, setChallengeLoading] = useState(false);
+  
   
   // Tilt effect hook
   const { containerRef, tiltStyle } = useTiltEffect(8);
