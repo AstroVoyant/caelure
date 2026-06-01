@@ -106,7 +106,7 @@ const Discover = () => {
             size="sm"
             onClick={() => setSortBy('rating')}
           >
-            <Swords className="h-4 w-4 mr-1" /> Top
+            <Sparkles className="h-4 w-4 mr-1" /> Featured
           </Button>
           <Button
             variant={sortBy === 'recent' ? 'default' : 'outline'}
