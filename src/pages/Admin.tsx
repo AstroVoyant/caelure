@@ -26,7 +26,7 @@ import CustomizationPanel from '@/components/admin/CustomizationPanel';
 import AtelierSelector from '@/components/admin/AtelierSelector';
 import { LogOut, ExternalLink, Loader2, Eye, EyeOff, Crown, Shield, Music, ShoppingBag, Palette } from 'lucide-react';
 import NotificationBell from '@/components/NotificationBell';
-import BattleNotificationBell from '@/components/BattleNotificationBell';
+
 import { useModeratorRole } from '@/hooks/useModeratorRole';
 import { supabase } from '@/integrations/supabase/client';
 import type { NameDecoration, AvatarDecoration, FontFamily, UserTier } from '@/types/database';
