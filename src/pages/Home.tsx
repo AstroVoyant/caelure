@@ -244,24 +244,21 @@ const Home = () => {
           ))}
         </div>
 
-        {/* Battle Rating */}
+        {/* Atelier Highlight */}
         <Card className="bg-card/50 backdrop-blur border-border/50">
           <CardContent className="p-4 flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <Award className="h-6 w-6 text-amber-400" />
+              <Award className="h-6 w-6 text-amber-300" />
               <div>
-                <p className="font-semibold text-foreground">Battle Rating</p>
-                <p className="text-xs text-muted-foreground">Your competitive ranking</p>
+                <p className="font-semibold text-foreground">The Atelier</p>
+                <p className="text-xs text-muted-foreground">Curated luxury presets from the House</p>
               </div>
             </div>
-            <div className="text-right">
-              <p className="text-2xl font-bold text-amber-400">{stats.battleRating}</p>
-              <Link to="/battles">
-                <Button variant="link" size="sm" className="text-xs p-0 h-auto">
-                  View Battles <ArrowRight className="h-3 w-3 ml-1" />
-                </Button>
-              </Link>
-            </div>
+            <Link to="/showcase">
+              <Button variant="link" size="sm" className="text-xs p-0 h-auto">
+                Explore <ArrowRight className="h-3 w-3 ml-1" />
+              </Button>
+            </Link>
           </CardContent>
         </Card>
       </div>
