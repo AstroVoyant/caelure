@@ -39,17 +39,15 @@ const cursorPresets = [
   { value: 'zoom-in', label: 'Zoom In', preview: '🔍' },
 ];
 
-// Page effects
+// Page effects — luxury only
 const pageEffects = [
   { value: 'none', label: 'None', tier: 'free' as const },
-  { value: 'snow', label: 'Snow', tier: 'premium' as const },
-  { value: 'stars', label: 'Stars', tier: 'premium' as const },
-  { value: 'confetti', label: 'Confetti', tier: 'premium' as const },
-  { value: 'rain', label: 'Rain', tier: 'premium' as const },
-  { value: 'fireflies', label: 'Fireflies', tier: 'premium_plus' as const },
-  { value: 'aurora', label: 'Aurora', tier: 'premium_plus' as const },
-  { value: 'bubbles', label: 'Bubbles', tier: 'premium_plus' as const },
-  { value: 'matrix', label: 'Matrix', tier: 'premium_plus' as const },
+  { value: 'stars', label: 'Starlight', tier: 'free' as const },
+  { value: 'fireflies', label: 'Fireflies', tier: 'premium' as const },
+  { value: 'aurora', label: 'Aurora', tier: 'premium' as const },
+  { value: 'snow', label: 'Soft Snow', tier: 'premium' as const },
+  { value: 'sakura', label: 'Sakura Drift', tier: 'premium_plus' as const },
+  { value: 'embers', label: 'Embers', tier: 'premium_plus' as const },
 ];
 
 // Gradient presets
