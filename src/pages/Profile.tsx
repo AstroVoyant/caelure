@@ -29,7 +29,7 @@ import type { LinkCardStyle } from '@/components/admin/LinkCardStyleSelector';
 
 const PublicProfile = () => {
   const { username } = useParams<{ username: string }>();
-  const navigate = useNavigate();
+  
   const [profile, setProfile] = useState<Profile | null>(null);
   const { isIndia } = useGeoLocation();
   const [links, setLinks] = useState<SocialLinkType[]>([]);
