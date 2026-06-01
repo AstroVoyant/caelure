@@ -5,7 +5,6 @@ import VideoBackground from '@/components/VideoBackground';
 import MiniMusicPlayer from '@/components/MiniMusicPlayer';
 import SocialLink from '@/components/SocialLink';
 import VoidLogo from '@/components/VoidLogo';
-import { Swords } from 'lucide-react';
 import Footer from '@/components/Footer';
 import AnimatedName from '@/components/AnimatedName';
 import DecoratedAvatar from '@/components/DecoratedAvatar';
