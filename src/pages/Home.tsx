@@ -7,9 +7,9 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import UnifiedNotificationBell from '@/components/UnifiedNotificationBell';
 import { 
-  Eye, Link2, Swords, ShoppingBag, Music, Settings, 
+  Eye, Link2, ShoppingBag, Music, Settings, 
   Crown, ExternalLink, Loader2, TrendingUp, Users, BarChart3,
-  Palette, Store, Award, ArrowRight
+  Palette, Store, Award, ArrowRight, GalleryHorizontal
 } from 'lucide-react';
 
 interface DashboardStats {
