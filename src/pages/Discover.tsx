@@ -145,12 +145,6 @@ const Discover = () => {
                     )}
                   </div>
                   <div className="text-right flex-shrink-0">
-                    {(profile.battle_rating ?? 0) > 0 && (
-                      <div className="flex items-center gap-1 text-amber-400">
-                        <Swords className="h-3 w-3" />
-                        <span className="text-xs font-bold">{profile.battle_rating}</span>
-                      </div>
-                    )}
                     <ExternalLink className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors mt-1" />
                   </div>
                 </CardContent>
