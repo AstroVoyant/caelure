@@ -14,10 +14,10 @@ const VoidLogo = ({ size = 'md', variant = 'wordmark' }: VoidLogoProps) => {
   const s = sizes[size];
 
   return (
-    <div className="flex items-center gap-3">
-      <img src={logoImg} alt="Élanor Caelure" className={`${s.img} object-contain`} />
+    <div className="flex items-center gap-3 lux-hover">
+      <img src={logoImg} alt="Élanor Caelure" className={`${s.img} object-contain lux-fade`} />
       {variant === 'wordmark' && (
-        <div className="flex flex-col leading-none">
+        <div className="flex flex-col leading-none lux-rise">
           <span className={`font-display ${s.name} font-medium tracking-[0.18em] uppercase text-foreground`}>
             Élanor Caelure
           </span>
