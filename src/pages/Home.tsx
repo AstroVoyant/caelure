@@ -120,8 +120,8 @@ const Home = () => {
     { icon: Settings, label: 'Edit Profile', path: '/admin', color: 'text-primary' },
     { icon: Palette, label: 'Customize', path: '/customize', color: 'text-purple-400' },
     { icon: Store, label: 'My Shop', path: '/shop-operate', color: 'text-green-400' },
-    { icon: Music, label: 'VoidSounds', path: '/voidsounds', color: 'text-blue-400' },
-    { icon: Swords, label: 'Battles', path: '/battles', color: 'text-red-400' },
+    { icon: Music, label: 'Élanor Sounds', path: '/voidsounds', color: 'text-blue-400' },
+    { icon: GalleryHorizontal, label: 'Atelier', path: '/showcase', color: 'text-amber-300' },
     { icon: TrendingUp, label: 'Upgrade', path: '/upgrade', color: 'text-amber-400' },
   ];
 
