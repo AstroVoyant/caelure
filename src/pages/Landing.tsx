@@ -29,12 +29,12 @@ const Landing = () => {
       style={{ fontFamily: FONT_BODY }}
     >
       <Seo
-        title="VoidLinks — A Curated Link-in-Bio for Discerning Creators"
+        title="Élanor Caelure — A Curated Link-in-Bio for Discerning Creators"
         description="Your entire digital footprint, curated with restraint. Premium themes, video & music backgrounds, refined analytics, and a luxury creator marketplace."
         path="/"
         jsonLd={{
           '@context': 'https://schema.org', '@type': 'WebSite',
-          name: 'VoidLinks', url: 'https://voidlinks.lovable.app/',
+          name: 'Élanor Caelure', url: 'https://voidlinks.lovable.app/',
         }}
       />
 
@@ -81,7 +81,7 @@ const Landing = () => {
         />
         <div className="relative max-w-7xl mx-auto px-6 lg:px-12 pt-24 pb-32 lg:pt-36 lg:pb-44 text-center">
           <div className="flex justify-center mb-10">
-            <img src={logoImg} alt="VoidLinks" className="h-20 w-20 invert opacity-95" />
+            <img src={logoImg} alt="Élanor Caelure" className="h-20 w-20 invert opacity-95" />
           </div>
           <span
             className="text-[10px] font-medium uppercase tracking-[0.45em] text-[#d4b787]/70 mb-6 inline-block"
@@ -259,7 +259,7 @@ const Landing = () => {
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-3">
             <img src={logoImg} alt="" className="h-6 w-6 invert" />
-            <span className="text-[#efe8d8] tracking-tight" style={{ fontFamily: FONT_MONO_LABEL }}>VoidLinks</span>
+            <span className="text-[#efe8d8] tracking-tight" style={{ fontFamily: FONT_MONO_LABEL }}>Élanor Caelure</span>
             <span className="text-xs text-[#efe8d8]/40 ml-3">© 2026 — A Quiet Maison</span>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-6 text-[11px] uppercase tracking-[0.2em] text-[#efe8d8]/50" style={{ fontFamily: FONT_MONO_LABEL }}>

@@ -29,7 +29,7 @@ const demoLinks = [
 const Demo = () => {
   return (
     <>
-      <Seo title="Live Demo | VoidLinks" description="Interactive demo of a VoidLinks profile with theme, music, and links." path="/demo" />
+      <Seo title="Live Demo | Élanor Caelure" description="Interactive demo of a Élanor Caelure profile with theme, music, and links." path="/demo" />
     <div className="relative min-h-screen flex flex-col theme-void">
       <VideoBackground />
 

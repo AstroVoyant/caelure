@@ -1101,7 +1101,7 @@ const OwnerDashboard = () => {
                   VoidSounds Artist Management
                 </CardTitle>
                 <CardDescription>
-                  Manage artists, set subscription prices, and track earnings. Revenue is split 50-50 between artists and VoidLinks.
+                  Manage artists, set subscription prices, and track earnings. Revenue is split 50-50 between artists and Élanor Caelure.
                 </CardDescription>
               </CardHeader>
               <CardContent>

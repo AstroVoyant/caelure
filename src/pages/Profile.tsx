@@ -224,8 +224,8 @@ const PublicProfile = () => {
       style={{ ...customFontStyle, ...tiltStyle, ...cursorStyle }}
     >
       <Seo
-        title={`${profile.display_name}${profile.username ? ` (@${profile.username})` : ''} | VoidLinks`}
-        description={profile.bio?.slice(0, 160) || `${profile.display_name} on VoidLinks — links, music, and more.`}
+        title={`${profile.display_name}${profile.username ? ` (@${profile.username})` : ''} | Élanor Caelure`}
+        description={profile.bio?.slice(0, 160) || `${profile.display_name} on Élanor Caelure — links, music, and more.`}
         path={`/${profile.username || ''}`}
         image={profile.avatar_url || undefined}
         type="profile"

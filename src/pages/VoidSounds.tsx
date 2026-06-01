@@ -342,7 +342,7 @@ const VoidSounds = () => {
   if (authLoading || loading) {
     return (
       <>
-        <Seo title="VoidSounds | VoidLinks" description="Browse and add music to your VoidLinks profile from the VoidSounds library." path="/voidsounds" />
+        <Seo title="VoidSounds | Élanor Caelure" description="Browse and add music to your Élanor Caelure profile from the VoidSounds library." path="/voidsounds" />
         <div className="min-h-screen flex items-center justify-center void-pattern">
           <Loader2 className="h-8 w-8 animate-spin text-primary" />
         </div>
@@ -410,7 +410,7 @@ const VoidSounds = () => {
             Discover Artists
           </h1>
           <p className="text-muted-foreground max-w-md mx-auto">
-            Subscribe to your favorite artists to use their tracks on your VoidLinks profile. 
+            Subscribe to your favorite artists to use their tracks on your Élanor Caelure profile. 
             50% of each subscription goes directly to the artist.
           </p>
         </div>
@@ -610,7 +610,7 @@ const VoidSounds = () => {
               Subscribe to {selectedArtist?.artist_name}
             </DialogTitle>
             <DialogDescription>
-              Get access to all tracks by {selectedArtist?.artist_name} for your VoidLinks profile.
+              Get access to all tracks by {selectedArtist?.artist_name} for your Élanor Caelure profile.
             </DialogDescription>
           </DialogHeader>
 
@@ -686,7 +686,7 @@ const VoidSounds = () => {
             <div className="bg-amber-500/10 border border-amber-500/30 rounded-lg p-3 text-sm">
               <p className="font-semibold text-amber-400 mb-1">💰 Platform Fee: 3%</p>
               <p className="text-muted-foreground text-xs">
-                100% of subscription payments go directly to you. Artists pay a 3% platform fee on all income generated via VoidLinks.
+                100% of subscription payments go directly to you. Artists pay a 3% platform fee on all income generated via Élanor Caelure.
               </p>
               <a href="/artist-terms" target="_blank" rel="noopener noreferrer" className="text-primary text-xs underline mt-1 inline-block">
                 Read full Artist Terms & Conditions →
@@ -739,7 +739,7 @@ const VoidSounds = () => {
             <div className="flex items-start gap-2">
               <input type="checkbox" id="agree-terms" className="mt-1" required />
               <label htmlFor="agree-terms" className="text-xs text-muted-foreground">
-                I agree to the <a href="/artist-terms" target="_blank" rel="noopener noreferrer" className="text-primary underline">Artist Terms & Conditions</a>, including the 3% platform fee on VoidLinks income.
+                I agree to the <a href="/artist-terms" target="_blank" rel="noopener noreferrer" className="text-primary underline">Artist Terms & Conditions</a>, including the 3% platform fee on Élanor Caelure income.
               </label>
             </div>
 

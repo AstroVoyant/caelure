@@ -68,7 +68,7 @@ const Discover = () => {
   if (authLoading || loading) {
     return (
       <>
-        <Seo title="Discover Creators | VoidLinks" description="Browse trending creators, artists, and link-in-bio profiles on VoidLinks." path="/discover" />
+        <Seo title="Discover Creators | Élanor Caelure" description="Browse trending creators, artists, and link-in-bio profiles on Élanor Caelure." path="/discover" />
         <div className="min-h-screen flex items-center justify-center void-pattern">
           <Loader2 className="h-8 w-8 animate-spin text-primary" />
         </div>
@@ -78,7 +78,7 @@ const Discover = () => {
 
   return (
     <>
-      <Seo title="Discover Creators | VoidLinks" description="Browse trending creators, artists, and link-in-bio profiles on VoidLinks." path="/discover" />
+      <Seo title="Discover Creators | Élanor Caelure" description="Browse trending creators, artists, and link-in-bio profiles on Élanor Caelure." path="/discover" />
     <div className="min-h-screen void-pattern pb-20 md:pb-8">
       <div className="max-w-4xl mx-auto px-4 py-6">
         {/* Header */}
@@ -87,7 +87,7 @@ const Discover = () => {
             <Users className="h-6 w-6 text-primary" />
             Discover
           </h1>
-          <p className="text-sm text-muted-foreground">Browse profiles from the VoidLinks community</p>
+          <p className="text-sm text-muted-foreground">Browse profiles from the Élanor Caelure community</p>
         </div>
 
         {/* Search & Sort */}
