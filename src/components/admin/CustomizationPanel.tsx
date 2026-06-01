@@ -297,15 +297,13 @@ const CustomizationPanel = ({ profile, onUpdateProfile, userTier = 'free' }: Cus
                       </div>
                     )}
                     <div className="text-2xl mb-1">
-                      {effect.value === 'none' && '✕'}
-                      {effect.value === 'snow' && '❄️'}
-                      {effect.value === 'stars' && '⭐'}
-                      {effect.value === 'confetti' && '🎉'}
-                      {effect.value === 'rain' && '🌧️'}
+                      {effect.value === 'none' && '○'}
+                      {effect.value === 'stars' && '✦'}
                       {effect.value === 'fireflies' && '✨'}
                       {effect.value === 'aurora' && '🌌'}
-                      {effect.value === 'bubbles' && '🫧'}
-                      {effect.value === 'matrix' && '💻'}
+                      {effect.value === 'snow' && '❄'}
+                      {effect.value === 'sakura' && '🌸'}
+                      {effect.value === 'embers' && '◈'}
                     </div>
                     <p className="text-xs text-muted-foreground">{effect.label}</p>
                   </button>
