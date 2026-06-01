@@ -16,7 +16,7 @@ import GreetingOverlay from '@/components/GreetingOverlay';
 import SuspendedPage from '@/components/SuspendedPage';
 import Seo from '@/components/Seo';
 import ProductShowcase from '@/components/profile/ProductShowcase';
-import ActiveBattles from '@/components/profile/ActiveBattles';
+
 import PageEffects from '@/components/PageEffects';
 import { Button } from '@/components/ui/button';
 import { toast } from '@/hooks/use-toast';
