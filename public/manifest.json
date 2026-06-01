@@ -1,17 +1,17 @@
 {
   "name": "Élanor Caelure",
-  "short_name": "Élanor Caelure",
-  "description": "Your personalized link-in-bio platform by VoidPlatforms",
+  "short_name": "Élanor",
+  "description": "Élanor Caelure by VyoMind — a house of curated luxury pages.",
   "start_url": "/home",
   "display": "standalone",
-  "background_color": "#0a0a0a",
-  "theme_color": "#8b5cf6",
+  "background_color": "#0b0b0c",
+  "theme_color": "#0b0b0c",
   "orientation": "portrait",
   "icons": [
     {
-      "src": "/logo.jpg",
+      "src": "/favicon.png",
       "sizes": "512x512",
-      "type": "image/jpeg",
+      "type": "image/png",
       "purpose": "any maskable"
     }
   ]
