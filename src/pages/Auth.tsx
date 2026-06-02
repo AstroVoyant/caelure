@@ -501,15 +501,15 @@ const Auth = () => {
           Continue with Apple
         </Button>
 
-        <div className="mt-6 text-center">
+        <div className="mt-6 text-center space-y-1">
+          <p className="text-xs text-muted-foreground italic">
+            Not yet a member?
+          </p>
           <button
-            onClick={() => {
-              setMode(mode === 'login' ? 'signup' : 'login');
-              setErrors({});
-            }}
-            className="text-muted-foreground hover:text-foreground transition-colors"
+            onClick={() => navigate('/apply')}
+            className="text-sm tracking-[0.2em] uppercase text-foreground hover:text-[#d4b787] transition-colors"
           >
-            {mode === 'login' ? "Don't have an account? Sign up" : 'Already have an account? Sign in'}
+            Apply for Membership →
           </button>
         </div>
       </>
