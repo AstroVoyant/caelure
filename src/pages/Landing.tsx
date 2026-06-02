@@ -53,14 +53,14 @@ const Landing = () => {
             <Link to="/artists" className="hover:text-[#d4b787] transition-colors">Artists</Link>
             <Link to="/auth" className="hover:text-[#d4b787] transition-colors">Sign In</Link>
             <Link
-              to="/auth"
+              to="/apply"
               className="px-5 py-2 border border-[#d4b787]/40 text-[#d4b787] rounded-full text-xs uppercase tracking-[0.2em] hover:bg-[#d4b787] hover:text-[#0a0a0a] transition-colors"
             >
               Begin
             </Link>
           </div>
           <Link
-            to="/auth"
+            to="/apply"
             className="md:hidden px-4 py-1.5 border border-[#d4b787]/40 text-[#d4b787] rounded-full text-[10px] uppercase tracking-[0.2em]"
           >
             Begin
@@ -102,7 +102,7 @@ const Landing = () => {
           </p>
           <div className="mt-14 flex flex-wrap gap-4 justify-center">
             <Link
-              to="/auth"
+              to="/apply"
               className="px-9 py-4 bg-[#d4b787] text-[#0a0a0a] font-medium rounded-full hover:bg-[#efe8d8] transition-colors inline-flex items-center gap-2 tracking-wide"
             >
               Request Membership <ArrowRight className="h-4 w-4" />
@@ -246,7 +246,7 @@ const Landing = () => {
             <em className="italic text-[#d4b787]">Your identity, perfected.</em>
           </h2>
           <Link
-            to="/auth"
+            to="/apply"
             className="mt-14 inline-flex items-center gap-3 px-10 py-5 bg-[#d4b787] text-[#0a0a0a] rounded-full hover:bg-[#efe8d8] transition-colors tracking-wide"
           >
             Begin Your Page <ArrowRight className="h-4 w-4" />
