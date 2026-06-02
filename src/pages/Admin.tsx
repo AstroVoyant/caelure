@@ -342,33 +342,7 @@ const Admin = () => {
             <div className="border-t border-border/50 pt-6 space-y-6">
               <h3 className="text-lg font-display font-semibold text-foreground">Page Customization</h3>
               
-              {/* Page Effects */}
-              <div className="space-y-3">
-                <Label className="text-sm font-medium">Page Effects</Label>
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                  {pageEffects.map((effect) => {
-                    const isLocked = !canAccess(effect.tier);
-                    const isSelected = profile.page_effect === effect.value;
-                    return (
-                      <button
-                        key={effect.value}
-                        onClick={() => !isLocked && updateProfile({ page_effect: effect.value })}
-                        disabled={isLocked}
-                        className={`relative p-2 rounded-lg border transition-all text-xs ${
-                          isSelected
-                            ? 'border-primary bg-primary/20'
-                            : isLocked
-                            ? 'border-border/50 opacity-50 cursor-not-allowed'
-                            : 'border-border hover:border-primary/50'
-                        }`}
-                      >
-                        {effect.label}
-                        {isLocked && <span className="ml-1 text-[10px]">🔒</span>}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
+              {/* Page effects removed — restraint is the new effect. */}
 
               {/* Custom Cursor */}
               <div className="space-y-3">
