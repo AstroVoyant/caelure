@@ -7,6 +7,10 @@ interface DecoratedAvatarProps {
   size?: 'sm' | 'md' | 'lg';
 }
 
+/**
+ * Luxury-only avatar decorations. All emoji/gamified effects have been
+ * replaced with restrained editorial frames: bezels, halos, orbits.
+ */
 const DecoratedAvatar = ({ url, name, decoration = 'none', size = 'lg' }: DecoratedAvatarProps) => {
   const sizeClasses = {
     sm: 'h-16 w-16',
@@ -14,218 +18,145 @@ const DecoratedAvatar = ({ url, name, decoration = 'none', size = 'lg' }: Decora
     lg: 'h-32 w-32',
   };
 
+  const champagne = '#d4b787';
+  const platinum = 'rgba(232, 238, 245, 0.55)';
+
   const getDecorationElement = () => {
     switch (decoration) {
-      case 'glow':
-        return (
-          <div className="absolute -inset-2 rounded-full bg-gradient-glow opacity-50 blur-lg animate-pulse-glow" />
-        );
+      // Bezel — fine platinum ring
       case 'ring':
         return (
-          <div className="absolute -inset-2 rounded-full border-4 border-primary animate-spin-slow" 
-            style={{ borderStyle: 'dashed' }} />
-        );
-      case 'hearts':
-        return (
-          <>
-            <span className="absolute -top-2 -right-1 text-lg animate-float-heart">💖</span>
-            <span className="absolute -bottom-1 -left-2 text-sm animate-float-heart-delayed">💕</span>
-            <span className="absolute top-1/2 -right-4 text-xs animate-float-heart">❤️</span>
-          </>
-        );
-      case 'stars':
-        return (
-          <>
-            <span className="absolute -top-1 -right-2 text-lg animate-twinkle">⭐</span>
-            <span className="absolute -bottom-2 left-0 text-sm animate-twinkle-delayed">✨</span>
-            <span className="absolute top-0 -left-3 text-xs animate-twinkle">🌟</span>
-          </>
-        );
-      case 'lightning':
-        return (
-          <>
-            <span className="absolute -top-3 right-2 text-xl animate-flash">⚡</span>
-            <span className="absolute -bottom-2 -left-1 text-lg animate-flash-delayed">⚡</span>
-          </>
-        );
-      case 'crown':
-        return (
-          <span className="absolute -top-6 left-1/2 -translate-x-1/2 text-2xl animate-bounce-slow">👑</span>
-        );
-      case 'fire-ring':
-        return (
-          <>
-            <div className="absolute -inset-3 rounded-full animate-spin-slow">
-              <span className="absolute top-0 left-1/2 -translate-x-1/2 text-xl animate-flicker">🔥</span>
-              <span className="absolute bottom-0 left-1/2 -translate-x-1/2 text-xl animate-flicker" style={{ animationDelay: '0.2s' }}>🔥</span>
-              <span className="absolute left-0 top-1/2 -translate-y-1/2 text-xl animate-flicker" style={{ animationDelay: '0.4s' }}>🔥</span>
-              <span className="absolute right-0 top-1/2 -translate-y-1/2 text-xl animate-flicker" style={{ animationDelay: '0.6s' }}>🔥</span>
-            </div>
-          </>
-        );
-      case 'rainbow-ring':
-        return (
-          <div className="absolute -inset-3 rounded-full border-4 border-transparent animate-spin-slow"
-            style={{ 
-              background: 'linear-gradient(45deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3)',
-              WebkitMask: 'linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0)',
-              WebkitMaskComposite: 'xor',
-              maskComposite: 'exclude',
-            }} 
+          <div
+            className="absolute -inset-[6px] rounded-full"
+            style={{ border: `1px solid ${platinum}` }}
           />
         );
+
+      // Halo — soft champagne aura
+      case 'glow':
+        return (
+          <div
+            className="absolute -inset-3 rounded-full blur-xl opacity-60"
+            style={{ background: `radial-gradient(circle, ${champagne}33 0%, transparent 70%)` }}
+          />
+        );
+
+      // Breath — quiet pulse
       case 'pulse':
         return (
-          <div className="absolute -inset-4 rounded-full bg-primary/30 animate-ping" />
+          <div
+            className="absolute -inset-2 rounded-full animate-pulse"
+            style={{ border: `1px solid ${platinum}`, opacity: 0.4 }}
+          />
         );
-      case 'snowflakes':
+
+      // Facet — hexagonal frame
+      case 'hexagon':
+        return (
+          <div
+            className="absolute -inset-[7px]"
+            style={{
+              clipPath: 'polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)',
+              background: `linear-gradient(135deg, ${champagne}, transparent)`,
+              opacity: 0.5,
+            }}
+          />
+        );
+
+      // Diamond — rotated bezel
+      case 'diamond':
+        return (
+          <div
+            className="absolute -inset-3"
+            style={{
+              transform: 'rotate(45deg)',
+              border: `1px solid ${champagne}`,
+              opacity: 0.45,
+            }}
+          />
+        );
+
+      // Frost — cool moonlit ring
+      case 'frost-ring':
+        return (
+          <div
+            className="absolute -inset-[6px] rounded-full"
+            style={{
+              border: '1px solid rgba(200, 220, 240, 0.5)',
+              boxShadow: '0 0 24px rgba(200, 220, 240, 0.15)',
+            }}
+          />
+        );
+
+      // Sakura — soft rose halo (no emoji)
+      case 'sakura-petals':
+        return (
+          <div
+            className="absolute -inset-3 rounded-full blur-lg opacity-50"
+            style={{ background: 'radial-gradient(circle, rgba(232, 213, 224, 0.6), transparent 70%)' }}
+          />
+        );
+
+      // Orbit — single fine traced ring
+      case 'orbit':
+        return (
+          <div
+            className="absolute -inset-3 rounded-full animate-spin-slow"
+            style={{
+              border: '1px dashed rgba(232, 238, 245, 0.25)',
+              borderTopColor: champagne,
+            }}
+          />
+        );
+
+      // Couronne — double hairline crown
+      case 'crown':
         return (
           <>
-            <span className="absolute -top-2 -right-1 text-lg animate-snowfall">❄️</span>
-            <span className="absolute -top-1 -left-2 text-sm animate-snowfall" style={{ animationDelay: '0.3s' }}>❄️</span>
-            <span className="absolute top-1/3 -right-4 text-xs animate-snowfall" style={{ animationDelay: '0.6s' }}>❄️</span>
-            <span className="absolute top-1/2 -left-3 text-sm animate-snowfall" style={{ animationDelay: '0.9s' }}>❄️</span>
+            <div className="absolute -inset-[5px] rounded-full" style={{ border: `1px solid ${champagne}` }} />
+            <div className="absolute -inset-[10px] rounded-full" style={{ border: `1px solid ${champagne}55` }} />
           </>
         );
-      case 'bubbles':
-        return (
-          <>
-            <span className="absolute -bottom-2 -right-1 text-lg animate-bubble">🫧</span>
-            <span className="absolute -bottom-1 left-0 text-sm animate-bubble" style={{ animationDelay: '0.5s' }}>🫧</span>
-            <span className="absolute bottom-1/3 -left-3 text-xs animate-bubble" style={{ animationDelay: '1s' }}>🫧</span>
-          </>
-        );
-      case 'music-notes':
-        return (
-          <>
-            <span className="absolute -top-2 -right-2 text-lg animate-music-float">🎵</span>
-            <span className="absolute top-1/2 -left-4 text-sm animate-music-float" style={{ animationDelay: '0.3s' }}>🎶</span>
-            <span className="absolute -bottom-1 right-0 text-xs animate-music-float" style={{ animationDelay: '0.6s' }}>🎵</span>
-          </>
-        );
+
+      // Dust — orbiting gilded particles
       case 'particle-ring':
         return (
           <div className="absolute -inset-4">
-            {Array.from({ length: 8 }).map((_, i) => (
+            {Array.from({ length: 6 }).map((_, i) => (
               <span
                 key={i}
-                className="absolute w-2 h-2 bg-primary rounded-full animate-orbit"
+                className="absolute w-1 h-1 rounded-full animate-orbit"
                 style={{
                   top: '50%',
                   left: '50%',
+                  background: champagne,
                   transformOrigin: '0 0',
-                  animation: `orbit 3s linear infinite`,
-                  animationDelay: `${i * 0.375}s`,
+                  animationDelay: `${i * 0.5}s`,
+                  animationDuration: '6s',
+                  opacity: 0.6,
                 }}
               />
             ))}
           </div>
         );
-      case 'cyber-ring':
+
+      // Iridescent — mother-of-pearl gradient ring
+      case 'hologram-ring':
         return (
-          <>
-            <div className="absolute -inset-3 rounded-full border-2 border-cyan-400 animate-pulse opacity-60" />
-            <div className="absolute -inset-4 rounded-full border border-cyan-300 animate-ping opacity-30" />
-            <div className="absolute -inset-2 rounded-full border border-cyan-500 animate-spin-slow opacity-40" style={{ borderStyle: 'dotted' }} />
-          </>
-        );
-      case 'plasma-ring':
-        return (
-          <div className="absolute -inset-3 rounded-full animate-pulse-glow"
+          <div
+            className="absolute -inset-[6px] rounded-full"
             style={{
-              background: 'radial-gradient(circle, transparent 60%, rgba(147, 51, 234, 0.4) 70%, rgba(236, 72, 153, 0.3) 80%, transparent 90%)',
+              padding: '1px',
+              background:
+                'conic-gradient(from 0deg, #e8eef5, #d4b787, #e8d5e0, #c8d4e0, #e8eef5)',
+              WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
+              WebkitMaskComposite: 'xor',
+              maskComposite: 'exclude',
+              opacity: 0.55,
             }}
           />
         );
-      case 'hologram-ring':
-        return (
-          <>
-            <div className="absolute -inset-2 rounded-full animate-hologram-ring opacity-60"
-              style={{
-                background: 'linear-gradient(135deg, rgba(59, 130, 246, 0.3), rgba(147, 51, 234, 0.3), rgba(236, 72, 153, 0.3))',
-              }}
-            />
-            <div className="absolute inset-0 rounded-full animate-scan-line overflow-hidden">
-              <div className="w-full h-1 bg-gradient-to-r from-transparent via-cyan-400/50 to-transparent animate-scan" />
-            </div>
-          </>
-        );
-      case 'electric-arc':
-        return (
-          <>
-            <span className="absolute -top-3 left-0 text-xl animate-flash">⚡</span>
-            <span className="absolute -top-1 -right-3 text-lg animate-flash" style={{ animationDelay: '0.1s' }}>⚡</span>
-            <span className="absolute -bottom-2 right-2 text-xl animate-flash" style={{ animationDelay: '0.2s' }}>⚡</span>
-            <span className="absolute bottom-0 -left-3 text-lg animate-flash" style={{ animationDelay: '0.3s' }}>⚡</span>
-            <div className="absolute -inset-2 rounded-full border-2 border-yellow-400/50 animate-pulse" />
-          </>
-        );
-      case 'hexagon':
-        return (
-          <div className="absolute -inset-3 avatar-hexagon border-4 border-primary/50 animate-spin-slow" />
-        );
-      case 'diamond':
-        return (
-          <div className="absolute -inset-4 avatar-diamond bg-gradient-glow opacity-30 animate-pulse" />
-        );
-      case 'orbit':
-        return (
-          <div className="absolute -inset-6">
-            <span className="absolute animate-orbit-planet" style={{ animationDuration: '4s' }}>🪐</span>
-            <span className="absolute animate-orbit-planet" style={{ animationDuration: '4s', animationDelay: '2s' }}>✨</span>
-          </div>
-        );
-      case 'glitch-border':
-        return (
-          <div className="absolute -inset-1 rounded-full animate-glitch-border">
-            <div className="absolute inset-0 rounded-full border-2 border-red-500/50" style={{ transform: 'translate(-2px, 0)' }} />
-            <div className="absolute inset-0 rounded-full border-2 border-cyan-500/50" style={{ transform: 'translate(2px, 0)' }} />
-            <div className="absolute inset-0 rounded-full border-2 border-foreground/50" />
-          </div>
-        );
-      case 'neon-border':
-        return (
-          <>
-            <div className="absolute -inset-2 rounded-full bg-pink-500/30 blur-md animate-pulse" />
-            <div className="absolute -inset-1 rounded-full border-2 border-pink-400 shadow-neon" />
-          </>
-        );
-      case 'sakura-petals':
-        return (
-          <>
-            <span className="absolute -top-2 -right-1 text-lg animate-snowfall">🌸</span>
-            <span className="absolute -top-1 -left-2 text-sm animate-snowfall" style={{ animationDelay: '0.4s' }}>🌸</span>
-            <span className="absolute top-1/3 -right-4 text-xs animate-snowfall" style={{ animationDelay: '0.8s' }}>🌸</span>
-            <span className="absolute top-1/2 -left-3 text-sm animate-snowfall" style={{ animationDelay: '1.2s' }}>💮</span>
-          </>
-        );
-      case 'pixel-border':
-        return (
-          <div className="absolute -inset-2 rounded-none border-4 border-primary/60 animate-pulse" style={{ imageRendering: 'pixelated' }} />
-        );
-      case 'wave-ring':
-        return (
-          <>
-            <div className="absolute -inset-3 rounded-full border-2 border-cyan-400/40 animate-ping" style={{ animationDuration: '2s' }} />
-            <div className="absolute -inset-5 rounded-full border border-cyan-300/20 animate-ping" style={{ animationDuration: '3s' }} />
-          </>
-        );
-      case 'ember-ring':
-        return (
-          <>
-            <div className="absolute -inset-3 rounded-full animate-pulse" style={{ background: 'radial-gradient(circle, transparent 60%, rgba(239, 68, 68, 0.3) 70%, rgba(249, 115, 22, 0.2) 80%, transparent 90%)' }} />
-            <span className="absolute -top-2 left-1/4 text-sm animate-flicker">🔥</span>
-            <span className="absolute -bottom-1 right-1/4 text-xs animate-flicker" style={{ animationDelay: '0.3s' }}>🔥</span>
-          </>
-        );
-      case 'frost-ring':
-        return (
-          <>
-            <div className="absolute -inset-3 rounded-full border-2 border-cyan-200/40 animate-pulse" style={{ boxShadow: '0 0 15px rgba(147, 197, 253, 0.3), inset 0 0 15px rgba(147, 197, 253, 0.1)' }} />
-            <span className="absolute -top-2 right-0 text-sm animate-twinkle">❄️</span>
-            <span className="absolute -bottom-1 -left-1 text-xs animate-twinkle" style={{ animationDelay: '0.5s' }}>❄️</span>
-          </>
-        );
+
       default:
         return null;
     }
@@ -234,16 +165,12 @@ const DecoratedAvatar = ({ url, name, decoration = 'none', size = 'lg' }: Decora
   return (
     <div className="relative">
       {getDecorationElement()}
-      <div className={`relative ${sizeClasses[size]} rounded-full overflow-hidden gradient-border animate-pulse-glow`}>
+      <div className={`relative ${sizeClasses[size]} rounded-full overflow-hidden`} style={{ border: '1px solid hsl(var(--border))' }}>
         {url ? (
-          <img 
-            src={url} 
-            alt={name}
-            className="h-full w-full object-cover"
-          />
+          <img src={url} alt={name} className="h-full w-full object-cover" />
         ) : (
-          <div className="h-full w-full bg-gradient-void flex items-center justify-center">
-            <span className="text-4xl font-display font-bold text-foreground">
+          <div className="h-full w-full bg-secondary flex items-center justify-center">
+            <span className="text-4xl font-display font-medium text-foreground/80">
               {name.charAt(0).toUpperCase()}
             </span>
           </div>
