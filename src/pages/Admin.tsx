@@ -32,22 +32,7 @@ import { supabase } from '@/integrations/supabase/client';
 import type { NameDecoration, AvatarDecoration, FontFamily, UserTier } from '@/types/database';
 import type { LinkCardStyle } from '@/components/admin/LinkCardStyleSelector';
 
-// Page effects options for inline selector
-const pageEffects = [
-  { value: 'none', label: 'None', tier: 'free' as const },
-  { value: 'snow', label: 'Snow', tier: 'free' as const },
-  { value: 'stars', label: 'Stars', tier: 'free' as const },
-  { value: 'sakura', label: 'Sakura Petals', tier: 'free' as const },
-  { value: 'confetti', label: 'Confetti', tier: 'premium' as const },
-  { value: 'rain', label: 'Rain', tier: 'premium' as const },
-  { value: 'embers', label: 'Embers', tier: 'premium' as const },
-  { value: 'lightning-storm', label: 'Lightning', tier: 'premium' as const },
-  { value: 'fireflies', label: 'Fireflies', tier: 'premium_plus' as const },
-  { value: 'aurora', label: 'Aurora', tier: 'premium_plus' as const },
-  { value: 'bubbles', label: 'Bubbles', tier: 'premium_plus' as const },
-  { value: 'matrix', label: 'Matrix', tier: 'premium_plus' as const },
-  { value: 'galaxy', label: 'Galaxy', tier: 'premium_plus' as const },
-];
+// Page effects removed — luxury aesthetic favors stillness over particle ornaments.
 
 // Cursor presets
 const cursorPresets = [
