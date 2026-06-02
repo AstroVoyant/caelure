@@ -31,6 +31,7 @@ import NotFound from "./pages/NotFound";
 import InstallPrompt from "./components/InstallPrompt";
 import MobileTabBar from "./components/MobileTabBar";
 import Discover from "./pages/Discover";
+import Apply from "./pages/Apply";
 
 const queryClient = new QueryClient();
 
@@ -48,6 +49,8 @@ const App = () => (
             <Route path="/showcase" element={<Showcase />} />
             <Route path="/customize" element={<CustomizationGallery />} />
             <Route path="/auth" element={<Auth />} />
+            <Route path="/apply" element={<Apply />} />
+            <Route path="/signup" element={<Navigate to="/apply" replace />} />
             <Route path="/reset-password" element={<Auth />} />
             <Route path="/onboarding" element={<Onboarding />} />
             <Route path="/admin" element={<Admin />} />
