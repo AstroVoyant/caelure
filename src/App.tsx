@@ -49,6 +49,8 @@ const App = () => (
             <Route path="/showcase" element={<Showcase />} />
             <Route path="/customize" element={<CustomizationGallery />} />
             <Route path="/auth" element={<Auth />} />
+            <Route path="/apply" element={<Apply />} />
+            <Route path="/signup" element={<Navigate to="/apply" replace />} />
             <Route path="/reset-password" element={<Auth />} />
             <Route path="/onboarding" element={<Onboarding />} />
             <Route path="/admin" element={<Admin />} />
