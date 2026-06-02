@@ -371,48 +371,7 @@ const Auth = () => {
         </p>
 
         <form onSubmit={handleSubmit} className="space-y-4">
-          {mode === 'signup' && (
-            <>
-              <div className="space-y-2">
-                <Label htmlFor="displayName">Display Name</Label>
-                <Input
-                  id="displayName"
-                  type="text"
-                  value={displayName}
-                  onChange={(e) => setDisplayName(e.target.value)}
-                  placeholder="Your name"
-                  className="bg-secondary border-border"
-                />
-              </div>
-
-              <div className="space-y-2">
-                <Label>What describes you best?</Label>
-                <div className="grid grid-cols-2 gap-2">
-                  {userTypeOptions.map((option) => (
-                    <button
-                      key={option.value}
-                      type="button"
-                      onClick={() => setUserType(option.value)}
-                      className={`p-3 rounded-lg border text-left transition-all ${
-                        userType === option.value
-                          ? 'border-primary bg-primary/10 ring-2 ring-primary/30'
-                          : 'border-border bg-secondary hover:border-primary/50'
-                      }`}
-                    >
-                      <div className="flex items-center gap-2 mb-1">
-                        <span className="text-lg">{option.icon}</span>
-                        <span className="font-medium text-sm text-foreground">{option.label}</span>
-                      </div>
-                      <p className="text-xs text-muted-foreground">{option.description}</p>
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </>
-          )}
-
-          <div className="space-y-2">
-            <Label htmlFor="email">Email</Label>
+          {/* Signup form removed — membership is by application only. */}
             <Input
               id="email"
               type="email"
