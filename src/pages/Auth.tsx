@@ -372,6 +372,9 @@ const Auth = () => {
 
         <form onSubmit={handleSubmit} className="space-y-4">
           {/* Signup form removed — membership is by application only. */}
+
+          <div className="space-y-2">
+            <Label htmlFor="email">Email</Label>
             <Input
               id="email"
               type="email"
