@@ -39,16 +39,7 @@ const cursorPresets = [
   { value: 'zoom-in', label: 'Zoom In', preview: '🔍' },
 ];
 
-// Page effects — luxury only
-const pageEffects = [
-  { value: 'none', label: 'None', tier: 'free' as const },
-  { value: 'stars', label: 'Starlight', tier: 'free' as const },
-  { value: 'fireflies', label: 'Fireflies', tier: 'premium' as const },
-  { value: 'aurora', label: 'Aurora', tier: 'premium' as const },
-  { value: 'snow', label: 'Soft Snow', tier: 'premium' as const },
-  { value: 'sakura', label: 'Sakura Drift', tier: 'premium_plus' as const },
-  { value: 'embers', label: 'Embers', tier: 'premium_plus' as const },
-];
+// Page effects removed — restraint replaces ornament.
 
 // Gradient presets
 const gradientPresets = [
