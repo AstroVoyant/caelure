@@ -32,22 +32,7 @@ import { supabase } from '@/integrations/supabase/client';
 import type { NameDecoration, AvatarDecoration, FontFamily, UserTier } from '@/types/database';
 import type { LinkCardStyle } from '@/components/admin/LinkCardStyleSelector';
 
-// Page effects options for inline selector
-const pageEffects = [
-  { value: 'none', label: 'None', tier: 'free' as const },
-  { value: 'snow', label: 'Snow', tier: 'free' as const },
-  { value: 'stars', label: 'Stars', tier: 'free' as const },
-  { value: 'sakura', label: 'Sakura Petals', tier: 'free' as const },
-  { value: 'confetti', label: 'Confetti', tier: 'premium' as const },
-  { value: 'rain', label: 'Rain', tier: 'premium' as const },
-  { value: 'embers', label: 'Embers', tier: 'premium' as const },
-  { value: 'lightning-storm', label: 'Lightning', tier: 'premium' as const },
-  { value: 'fireflies', label: 'Fireflies', tier: 'premium_plus' as const },
-  { value: 'aurora', label: 'Aurora', tier: 'premium_plus' as const },
-  { value: 'bubbles', label: 'Bubbles', tier: 'premium_plus' as const },
-  { value: 'matrix', label: 'Matrix', tier: 'premium_plus' as const },
-  { value: 'galaxy', label: 'Galaxy', tier: 'premium_plus' as const },
-];
+// Page effects removed — luxury aesthetic favors stillness over particle ornaments.
 
 // Cursor presets
 const cursorPresets = [
@@ -342,33 +327,7 @@ const Admin = () => {
             <div className="border-t border-border/50 pt-6 space-y-6">
               <h3 className="text-lg font-display font-semibold text-foreground">Page Customization</h3>
               
-              {/* Page Effects */}
-              <div className="space-y-3">
-                <Label className="text-sm font-medium">Page Effects</Label>
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                  {pageEffects.map((effect) => {
-                    const isLocked = !canAccess(effect.tier);
-                    const isSelected = profile.page_effect === effect.value;
-                    return (
-                      <button
-                        key={effect.value}
-                        onClick={() => !isLocked && updateProfile({ page_effect: effect.value })}
-                        disabled={isLocked}
-                        className={`relative p-2 rounded-lg border transition-all text-xs ${
-                          isSelected
-                            ? 'border-primary bg-primary/20'
-                            : isLocked
-                            ? 'border-border/50 opacity-50 cursor-not-allowed'
-                            : 'border-border hover:border-primary/50'
-                        }`}
-                      >
-                        {effect.label}
-                        {isLocked && <span className="ml-1 text-[10px]">🔒</span>}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
+              {/* Page effects removed — restraint is the new effect. */}
 
               {/* Custom Cursor */}
               <div className="space-y-3">
