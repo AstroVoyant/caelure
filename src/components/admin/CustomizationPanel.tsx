@@ -258,66 +258,7 @@ const CustomizationPanel = ({ profile, onUpdateProfile, userTier = 'free' }: Cus
         </div>
       </div>
 
-      {/* Page Effects */}
-      <div className="glass-card p-6 space-y-4">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <Sparkles className="h-5 w-5 text-primary" />
-            <Label className="text-lg font-display font-semibold">Page Effects</Label>
-          </div>
-          {userTier === 'free' && (
-            <Link to="/upgrade" className="text-xs text-primary hover:underline">
-              Unlock effects →
-            </Link>
-          )}
-        </div>
-
-        <div className="grid grid-cols-3 gap-3">
-          {pageEffects.map((effect) => {
-            const isLocked = !canAccess(effect.tier);
-            const isSelected = profile.page_effect === effect.value;
-            
-            return (
-              <Tooltip key={effect.value}>
-                <TooltipTrigger asChild>
-                  <button
-                    onClick={() => !isLocked && handleEffectChange(effect.value)}
-                    disabled={isLocked}
-                    className={`relative p-4 rounded-lg border transition-all ${
-                      isSelected
-                        ? 'border-primary bg-primary/20 ring-2 ring-primary/30'
-                        : isLocked
-                        ? 'border-border/50 bg-secondary/20 cursor-not-allowed opacity-50'
-                        : 'border-border bg-secondary/50 hover:border-primary/50'
-                    }`}
-                  >
-                    {isLocked && (
-                      <div className="absolute top-1 right-1">
-                        <Lock className="h-3 w-3 text-muted-foreground/50" />
-                      </div>
-                    )}
-                    <div className="text-2xl mb-1">
-                      {effect.value === 'none' && '○'}
-                      {effect.value === 'stars' && '✦'}
-                      {effect.value === 'fireflies' && '✨'}
-                      {effect.value === 'aurora' && '🌌'}
-                      {effect.value === 'snow' && '❄'}
-                      {effect.value === 'sakura' && '🌸'}
-                      {effect.value === 'embers' && '◈'}
-                    </div>
-                    <p className="text-xs text-muted-foreground">{effect.label}</p>
-                  </button>
-                </TooltipTrigger>
-                {isLocked && (
-                  <TooltipContent>
-                    <p>Upgrade to {effect.tier === 'premium' ? 'Premium' : 'Premium+'} to unlock</p>
-                  </TooltipContent>
-                )}
-              </Tooltip>
-            );
-          })}
-        </div>
-      </div>
+      {/* Page effects removed — the House prefers stillness. */}
     </div>
   );
 };
