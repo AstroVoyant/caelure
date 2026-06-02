@@ -31,6 +31,7 @@ import NotFound from "./pages/NotFound";
 import InstallPrompt from "./components/InstallPrompt";
 import MobileTabBar from "./components/MobileTabBar";
 import Discover from "./pages/Discover";
+import Apply from "./pages/Apply";
 
 const queryClient = new QueryClient();
 
