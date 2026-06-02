@@ -7,214 +7,186 @@ interface AnimatedNameProps {
   style?: React.CSSProperties;
 }
 
+/**
+ * Luxury-only name decorations. All gamified/neon/emoji effects have been
+ * replaced with editorial typographic treatments that honor the brand.
+ */
 const AnimatedName = ({ name, decoration = 'none', className = '', style }: AnimatedNameProps) => {
-  const getDecorationClass = () => {
-    switch (decoration) {
-      case 'sparkle':
-        return 'animate-sparkle';
-      case 'fire':
-        return 'text-gradient-fire';
-      case 'rainbow':
-        return 'text-gradient-rainbow animate-rainbow';
-      case 'glitch':
-        return 'animate-glitch';
-      case 'wave':
-        return 'animate-wave';
-      case 'typewriter':
-        return 'animate-typewriter';
-      case 'neon-flicker':
-        return 'animate-neon-flicker text-glow-neon';
-      case 'bounce':
-        return 'animate-bounce-text';
-      case 'shake':
-        return 'animate-shake';
-      case 'fade-in':
-        return 'animate-fade-in-name';
-      case 'slide-up':
-        return 'animate-slide-up-name';
-      case 'rotate-3d':
-        return 'animate-rotate-3d';
-      case 'gradient-shift':
-        return 'animate-gradient-shift';
-      case 'outline':
-        return 'text-outline';
-      case 'shadow-pop':
-        return 'animate-shadow-pop';
-      case 'letter-space':
-        return 'animate-letter-space';
-      case 'blur-focus':
-        return 'animate-blur-focus';
-      case 'cyber':
-        return 'animate-cyber text-cyber';
-      case 'matrix':
-        return 'animate-matrix text-matrix';
-      case 'hologram':
-        return 'animate-hologram text-hologram';
-      case 'electric':
-        return 'animate-electric text-electric';
-      case 'plasma':
-        return 'animate-plasma text-plasma';
-      case 'pulse-glow':
-        return 'animate-pulse text-primary';
-      case 'split-color':
-        return 'bg-gradient-to-r from-pink-400 to-cyan-400 bg-clip-text text-transparent';
-      case 'underline-wave':
-        return 'underline decoration-wavy decoration-primary underline-offset-4';
-      case 'retro-shadow':
-        return 'text-foreground';
-      case 'frost':
-        return 'text-cyan-200 drop-shadow-[0_0_10px_rgba(147,197,253,0.5)]';
-      case 'crown':
-      case 'verified':
-      default:
-        return '';
-    }
-  };
+  const base = `font-display text-3xl font-medium text-foreground flex items-center justify-center tracking-tight ${className}`;
 
-  const renderPrefix = () => {
-    if (decoration === 'crown') {
-      return <span className="mr-2 animate-bounce-slow">👑</span>;
-    }
-    return null;
-  };
-
-  const renderSuffix = () => {
-    if (decoration === 'verified') {
-      return <span className="ml-2 text-primary animate-pulse">✓</span>;
-    }
-    if (decoration === 'sparkle') {
-      return <span className="ml-2">✨</span>;
-    }
-    if (decoration === 'fire') {
-      return <span className="ml-2 animate-flicker">🔥</span>;
-    }
-    if (decoration === 'electric') {
-      return <span className="ml-2 animate-flash">⚡</span>;
-    }
-    return null;
-  };
-
-  // For typewriter effect
-  if (decoration === 'typewriter') {
+  // Hairline outline (was: outline) — couture editorial
+  if (decoration === 'outline') {
     return (
-      <h1 className={`font-display text-3xl font-bold text-foreground glow-text flex items-center justify-center ${className}`} style={style}>
-        <span className="inline-block overflow-hidden whitespace-nowrap border-r-2 border-primary animate-typewriter">
-          {name}
-        </span>
+      <h1
+        className={base}
+        style={{
+          ...style,
+          WebkitTextStroke: '0.6px hsl(var(--foreground))',
+          color: 'transparent',
+        }}
+      >
+        {name}
       </h1>
     );
   }
 
-  // For wave effect
-  if (decoration === 'wave') {
-    return (
-      <h1 className={`font-display text-3xl font-bold text-foreground glow-text flex items-center justify-center ${className}`} style={style}>
-        {name.split('').map((char, index) => (
-          <span
-            key={index}
-            className="inline-block animate-wave-letter"
-            style={{ animationDelay: `${index * 0.1}s` }}
-          >
-            {char === ' ' ? '\u00A0' : char}
-          </span>
-        ))}
-      </h1>
-    );
-  }
-
-  // For bounce effect
-  if (decoration === 'bounce') {
-    return (
-      <h1 className={`font-display text-3xl font-bold text-foreground glow-text flex items-center justify-center ${className}`} style={style}>
-        {name.split('').map((char, index) => (
-          <span
-            key={index}
-            className="inline-block animate-bounce-letter"
-            style={{ animationDelay: `${index * 0.05}s` }}
-          >
-            {char === ' ' ? '\u00A0' : char}
-          </span>
-        ))}
-      </h1>
-    );
-  }
-
-  // For letter spacing animation
+  // Spaced — gallery-wall lettering
   if (decoration === 'letter-space') {
     return (
-      <h1 className={`font-display text-3xl font-bold text-foreground glow-text flex items-center justify-center ${className}`} style={style}>
-        <span className="inline-block animate-letter-space tracking-widest">
+      <h1 className={`${base} uppercase`} style={{ ...style, letterSpacing: '0.42em' }}>
+        {name}
+      </h1>
+    );
+  }
+
+  // Inkline — editorial underline
+  if (decoration === 'underline-wave') {
+    return (
+      <h1 className={base} style={style}>
+        <span className="relative">
           {name}
+          <span
+            className="absolute left-0 right-0 -bottom-1.5 h-px"
+            style={{ background: 'linear-gradient(90deg, transparent, hsl(var(--foreground)/0.7), transparent)' }}
+          />
         </span>
       </h1>
     );
   }
 
-  // For blur focus effect
+  // Tonal gradient — quiet champagne wash
+  if (decoration === 'gradient-shift') {
+    return (
+      <h1
+        className={base}
+        style={{
+          ...style,
+          backgroundImage: 'linear-gradient(110deg, #f5f0e6 0%, #d4b787 45%, #f5f0e6 90%)',
+          WebkitBackgroundClip: 'text',
+          backgroundClip: 'text',
+          color: 'transparent',
+        }}
+      >
+        {name}
+      </h1>
+    );
+  }
+
+  // Embossed — paper relief
+  if (decoration === 'shadow-pop') {
+    return (
+      <h1
+        className={base}
+        style={{
+          ...style,
+          textShadow: '0 1px 0 rgba(255,255,255,0.06), 0 2px 12px rgba(0,0,0,0.5)',
+        }}
+      >
+        {name}
+      </h1>
+    );
+  }
+
+  // Soft focus — atelier blur reveal
   if (decoration === 'blur-focus') {
     return (
-      <h1 className={`font-display text-3xl font-bold text-foreground glow-text flex items-center justify-center ${className}`} style={style}>
-        {name.split('').map((char, index) => (
-          <span
-            key={index}
-            className="inline-block animate-blur-focus"
-            style={{ animationDelay: `${index * 0.15}s` }}
-          >
-            {char === ' ' ? '\u00A0' : char}
-          </span>
-        ))}
+      <h1 className={`${base} animate-fade-in`} style={{ ...style, filter: 'drop-shadow(0 0 18px hsl(var(--foreground)/0.18))' }}>
+        {name}
       </h1>
     );
   }
 
-  // For matrix effect
-  if (decoration === 'matrix') {
+  // Imprint — fine letterpress cursor
+  if (decoration === 'typewriter') {
     return (
-      <h1 className={`font-display text-3xl font-bold glow-text flex items-center justify-center ${className}`} style={style}>
-        {name.split('').map((char, index) => (
-          <span
-            key={index}
-            className="inline-block animate-matrix-letter text-matrix"
-            style={{ animationDelay: `${index * 0.1}s` }}
-          >
-            {char === ' ' ? '\u00A0' : char}
-          </span>
-        ))}
+      <h1 className={base} style={style}>
+        <span className="inline-block border-r border-foreground/60 pr-1">{name}</span>
       </h1>
     );
   }
 
-  // For hologram effect
+  // Frost — cool moonlight tint
+  if (decoration === 'frost') {
+    return (
+      <h1
+        className={base}
+        style={{ ...style, color: '#e8eef5', textShadow: '0 0 18px rgba(200,220,240,0.25)' }}
+      >
+        {name}
+      </h1>
+    );
+  }
+
+  // Couronne — a single fine bullet mark, no emoji
+  if (decoration === 'crown') {
+    return (
+      <h1 className={base} style={style}>
+        <span className="mr-3 text-foreground/60" style={{ fontSize: '0.6em' }}>✦</span>
+        {name}
+        <span className="ml-3 text-foreground/60" style={{ fontSize: '0.6em' }}>✦</span>
+      </h1>
+    );
+  }
+
+  // Gilded — single champagne accent mark
+  if (decoration === 'sparkle') {
+    return (
+      <h1 className={base} style={style}>
+        {name}
+        <span className="ml-3" style={{ color: '#d4b787', fontSize: '0.55em' }}>◆</span>
+      </h1>
+    );
+  }
+
+  // Iridescent — restrained mother-of-pearl
   if (decoration === 'hologram') {
     return (
-      <h1 className={`font-display text-3xl font-bold glow-text flex items-center justify-center ${className}`} style={style}>
-        <span className="inline-block animate-hologram text-hologram">
-          {name}
-        </span>
-      </h1>
-    );
-  }
-
-  // For plasma effect
-  if (decoration === 'plasma') {
-    return (
-      <h1 className={`font-display text-3xl font-bold glow-text flex items-center justify-center ${className}`} style={style}>
-        <span className="inline-block animate-plasma text-plasma">
-          {name}
-        </span>
-      </h1>
-    );
-  }
-
-  return (
-    <h1 className={`font-display text-3xl font-bold text-foreground glow-text flex items-center justify-center ${className}`} style={style}>
-      {renderPrefix()}
-      <span className={`inline-block ${getDecorationClass()}`}>
+      <h1
+        className={base}
+        style={{
+          ...style,
+          backgroundImage: 'linear-gradient(120deg, #e8eef5 0%, #d4b787 40%, #e8d5e0 70%, #e8eef5 100%)',
+          WebkitBackgroundClip: 'text',
+          backgroundClip: 'text',
+          color: 'transparent',
+        }}
+      >
         {name}
-      </span>
-      {renderSuffix()}
-    </h1>
-  );
+      </h1>
+    );
+  }
+
+  // Atelier 3D — subtle tilt on hover
+  if (decoration === 'rotate-3d') {
+    return (
+      <h1
+        className={`${base} transition-transform duration-700 hover:[transform:perspective(600px)_rotateX(8deg)]`}
+        style={style}
+      >
+        {name}
+      </h1>
+    );
+  }
+
+  // Rise / Fade — entrance only
+  if (decoration === 'slide-up') {
+    return <h1 className={`${base} animate-fade-in`} style={style}>{name}</h1>;
+  }
+  if (decoration === 'fade-in') {
+    return <h1 className={`${base} animate-fade-in`} style={style}>{name}</h1>;
+  }
+
+  // Verified — quiet check mark, brand-tinted
+  if (decoration === 'verified') {
+    return (
+      <h1 className={base} style={style}>
+        {name}
+        <span className="ml-2 text-foreground/70" style={{ fontSize: '0.55em' }}>✓</span>
+      </h1>
+    );
+  }
+
+  return <h1 className={base} style={style}>{name}</h1>;
 };
 
 export default AnimatedName;
