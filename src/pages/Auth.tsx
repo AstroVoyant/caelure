@@ -363,9 +363,12 @@ const Auth = () => {
 
     return (
       <>
-        <h1 className="text-2xl font-display font-bold text-center text-foreground mb-6">
-          {mode === 'login' ? 'Welcome Back' : 'Create Account'}
+        <h1 className="text-2xl font-display font-bold text-center text-foreground mb-2">
+          Member Sign-in
         </h1>
+        <p className="text-center text-muted-foreground text-sm italic mb-6">
+          The House welcomes its members.
+        </p>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           {mode === 'signup' && (
