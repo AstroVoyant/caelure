@@ -580,6 +580,60 @@ export type Database = {
           },
         ]
       }
+      membership_applications: {
+        Row: {
+          created_at: string
+          email: string
+          founding_interest: boolean
+          full_name: string
+          id: string
+          instagram_handle: string | null
+          location: string | null
+          occupation: string | null
+          portfolio_url: string | null
+          review_notes: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
+          status: string
+          updated_at: string
+          why_join: string
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          founding_interest?: boolean
+          full_name: string
+          id?: string
+          instagram_handle?: string | null
+          location?: string | null
+          occupation?: string | null
+          portfolio_url?: string | null
+          review_notes?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+          updated_at?: string
+          why_join: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          founding_interest?: boolean
+          full_name?: string
+          id?: string
+          instagram_handle?: string | null
+          location?: string | null
+          occupation?: string | null
+          portfolio_url?: string | null
+          review_notes?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+          updated_at?: string
+          why_join?: string
+        }
+        Relationships: []
+      }
       moderator_actions: {
         Row: {
           action_type: string
