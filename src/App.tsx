@@ -16,7 +16,7 @@ import ShopOperate from "./pages/ShopOperate";
 import ArtistDashboard from "./pages/ArtistDashboard";
 import VoidSounds from "./pages/VoidSounds";
 import Artists from "./pages/Artists";
-import Upgrade from "./pages/Upgrade";
+
 import OwnerDashboard from "./pages/OwnerDashboard";
 import ModeratorDashboard from "./pages/ModeratorDashboard";
 import AdminDashboard from "./pages/AdminDashboard";
@@ -32,6 +32,7 @@ import InstallPrompt from "./components/InstallPrompt";
 import MobileTabBar from "./components/MobileTabBar";
 import Discover from "./pages/Discover";
 import Apply from "./pages/Apply";
+import MembershipReview from "./pages/MembershipReview";
 
 const queryClient = new QueryClient();
 
@@ -60,7 +61,8 @@ const App = () => (
             <Route path="/owner" element={<OwnerDashboard />} />
             <Route path="/moderator" element={<ModeratorDashboard />} />
             <Route path="/admin-dashboard" element={<AdminDashboard />} />
-            <Route path="/upgrade" element={<Upgrade />} />
+            <Route path="/upgrade" element={<Navigate to="/apply" replace />} />
+            <Route path="/membership-review" element={<MembershipReview />} />
             <Route path="/battles" element={<Navigate to="/showcase" replace />} />
             <Route path="/discover" element={<Discover />} />
             <Route path="/privacy-policy" element={<PrivacyPolicy />} />

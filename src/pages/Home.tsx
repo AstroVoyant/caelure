@@ -122,7 +122,7 @@ const Home = () => {
     { icon: Store, label: 'My Shop', path: '/shop-operate', color: 'text-green-400' },
     { icon: Music, label: 'Élanor Sounds', path: '/voidsounds', color: 'text-blue-400' },
     { icon: GalleryHorizontal, label: 'Atelier', path: '/showcase', color: 'text-amber-300' },
-    { icon: TrendingUp, label: 'Upgrade', path: '/upgrade', color: 'text-amber-400' },
+    
   ];
 
   return (

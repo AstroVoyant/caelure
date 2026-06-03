@@ -77,9 +77,9 @@ const LinkCardStyleSelector = ({
       <div className="flex items-center justify-between">
         <Label className="text-lg font-display font-semibold">Link Card Style</Label>
         {userTier === 'free' && (
-          <Link to="/upgrade" className="text-xs text-primary hover:underline">
-            Unlock more →
-          </Link>
+          <span className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground/70">
+            Reserved for members
+          </span>
         )}
       </div>
 
@@ -116,7 +116,7 @@ const LinkCardStyleSelector = ({
               </TooltipTrigger>
               {isLocked && (
                 <TooltipContent>
-                  <p>Upgrade to {getTierLabel(style.tier)} to unlock</p>
+                  <p>Reserved for {getTierLabel(style.tier)} members</p>
                 </TooltipContent>
               )}
             </Tooltip>
