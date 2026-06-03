@@ -202,12 +202,6 @@ const Admin = () => {
         <div className="flex items-center justify-between mb-8">
           <div>
             <h1 className="text-3xl font-display font-bold text-foreground">Admin Panel</h1>
-            {userTier === 'free' && (
-              <Link to="/upgrade" className="inline-flex items-center gap-1 text-sm text-primary hover:underline mt-1">
-                <Crown className="h-3 w-3" />
-                Upgrade to Premium
-              </Link>
-            )}
           </div>
           <Button
             variant="outline"

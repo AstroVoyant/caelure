@@ -30,7 +30,7 @@ import ArtistApplications from '@/components/admin/ArtistApplications';
 import DiscountCodesManager from '@/components/admin/DiscountCodesManager';
 import LegalPagesEditor from '@/components/admin/LegalPagesEditor';
 import NotificationSender from '@/components/admin/NotificationSender';
-import UpgradeRequestsPanel from '@/components/admin/UpgradeRequestsPanel';
+import MembershipApplicationsPanel from '@/components/admin/MembershipApplicationsPanel';
 import type { UserTier } from '@/types/database';
 import type { AppRole } from '@/hooks/useModeratorRole';
 
@@ -696,9 +696,9 @@ const OwnerDashboard = () => {
               <Bell className="h-4 w-4" />
               Notifications
             </TabsTrigger>
-            <TabsTrigger value="upgrades" className="gap-2">
-              <Gem className="h-4 w-4" />
-              Upgrades
+            <TabsTrigger value="memberships" className="gap-2">
+              <Sparkles className="h-4 w-4" />
+              Memberships
             </TabsTrigger>
             <TabsTrigger value="ateliers" className="gap-2">
               <Sparkles className="h-4 w-4" />
@@ -706,8 +706,16 @@ const OwnerDashboard = () => {
             </TabsTrigger>
           </TabsList>
 
-          <TabsContent value="upgrades">
-            <UpgradeRequestsPanel />
+          <TabsContent value="memberships">
+            <div className="mb-4 flex justify-end">
+              <Link to="/membership-review">
+                <Button variant="outline" size="sm" className="border-[#d4b787]/40 text-[#d4b787] hover:bg-[#d4b787]/10">
+                  <Sparkles className="h-3 w-3 mr-1.5" />
+                  Open Membership Review Dashboard
+                </Button>
+              </Link>
+            </div>
+            <MembershipApplicationsPanel />
           </TabsContent>
 
           <TabsContent value="ateliers">

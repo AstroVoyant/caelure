@@ -131,9 +131,9 @@ const CustomizationPanel = ({ profile, onUpdateProfile, userTier = 'free' }: Cus
             <Label className="text-lg font-display font-semibold">Custom Cursor</Label>
           </div>
           {userTier === 'free' && (
-            <Link to="/upgrade" className="text-xs text-primary hover:underline">
-              Unlock custom upload →
-            </Link>
+            <span className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground/70">
+              Reserved for the House
+            </span>
           )}
         </div>
 

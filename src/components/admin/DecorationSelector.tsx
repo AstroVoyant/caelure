@@ -100,9 +100,9 @@ const DecorationSelector = ({
       <div className="flex items-center justify-between">
         <h3 className="text-lg font-display font-semibold text-foreground">Decorations</h3>
         {userTier === 'free' && (
-          <Link to="/upgrade" className="text-xs text-primary hover:underline">
-            Unlock more →
-          </Link>
+          <span className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground/70">
+            Reserved for members
+          </span>
         )}
       </div>
 
@@ -152,7 +152,7 @@ const DecorationSelector = ({
                 </TooltipTrigger>
                 {isLocked && (
                   <TooltipContent>
-                    <p>Upgrade to {getTierLabel(decoration.tier)} to unlock</p>
+                    <p>Reserved for {getTierLabel(decoration.tier)} members</p>
                   </TooltipContent>
                 )}
               </Tooltip>
@@ -203,7 +203,7 @@ const DecorationSelector = ({
                 </TooltipTrigger>
                 <TooltipContent>
                   {isLocked ? (
-                    <p>Upgrade to {getTierLabel(decoration.tier)} to unlock</p>
+                    <p>Reserved for {getTierLabel(decoration.tier)} members</p>
                   ) : (
                     <p className="flex items-center gap-1">
                       {decoration.label}

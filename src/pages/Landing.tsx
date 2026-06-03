@@ -49,7 +49,7 @@ const Landing = () => {
           </div>
           <div className="hidden md:flex items-center gap-8 text-[13px] tracking-wide text-[#efe8d8]/70">
             <Link to="/showcase" className="hover:text-[#d4b787] transition-colors">Atelier</Link>
-            <Link to="/upgrade" className="hover:text-[#d4b787] transition-colors">Membership</Link>
+            <Link to="/apply" className="hover:text-[#d4b787] transition-colors">Membership</Link>
             <Link to="/artists" className="hover:text-[#d4b787] transition-colors">Artists</Link>
             <Link to="/auth" className="hover:text-[#d4b787] transition-colors">Sign In</Link>
             <Link
@@ -214,22 +214,22 @@ const Landing = () => {
             </div>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-px bg-[#d4b787]/10 border border-[#d4b787]/10">
-            <PriceCell name="Calling Card" price="₹0" period="forever" icon={<Sparkles />}
-              features={['5 considered links', 'Atelier themes', 'Background music & video', 'Quiet analytics']} />
-            <PriceCell name="Premium" price="₹1,000" period="/month" icon={<Gem />} popular
-              features={['20 links', 'All bespoke themes', 'House mark (badge)', 'Hide platform branding', 'Refined analytics']} />
-            <PriceCell name="Premium Plus" price="₹1,800" period="/month" icon={<Crown />}
-              features={['Unlimited links', 'Exclusive decorations', 'Plus mark (badge)', 'Bespoke layouts', 'Personal concierge']} />
+          <div className="max-w-3xl mx-auto text-center py-12">
+            <p className="text-sm tracking-[0.2em] uppercase text-[#d4b787]/70 mb-6" style={{ fontFamily: FONT_MONO_LABEL }}>
+              Membership is by application only
+            </p>
+            <p className="text-lg text-[#efe8d8]/80 leading-relaxed italic" style={{ fontFamily: FONT_DISPLAY }}>
+              The House does not sell tiers. Each member is invited after a quiet review — a single, considered standard of access.
+            </p>
           </div>
 
-          <div className="mt-14 flex justify-center">
+          <div className="mt-10 flex justify-center">
             <Link
-              to="/upgrade"
+              to="/apply"
               className="px-8 py-4 border border-[#d4b787]/40 text-[#d4b787] rounded-full hover:bg-[#d4b787] hover:text-[#0a0a0a] transition-colors inline-flex items-center gap-2 text-sm tracking-[0.15em] uppercase"
               style={{ fontFamily: FONT_MONO_LABEL }}
             >
-              Examine Membership <ArrowRight className="h-4 w-4" />
+              Submit a Letter <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </div>

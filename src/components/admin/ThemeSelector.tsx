@@ -72,9 +72,9 @@ const ThemeSelector = ({ currentTheme, onThemeChange, userTier = 'free' }: Theme
       <div className="flex items-center justify-between">
         <h3 className="text-sm font-medium text-muted-foreground">Select Theme</h3>
         {userTier === 'free' && (
-          <Link to="/upgrade" className="text-xs text-primary hover:underline">
-            Unlock more →
-          </Link>
+          <span className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground/70">
+            Reserved for members
+          </span>
         )}
       </div>
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -119,7 +119,7 @@ const ThemeSelector = ({ currentTheme, onThemeChange, userTier = 'free' }: Theme
               </TooltipTrigger>
               {isLocked && (
                 <TooltipContent>
-                  <p>Upgrade to {getTierLabel(theme.tier)} to unlock</p>
+                  <p>Reserved for {getTierLabel(theme.tier)} members</p>
                 </TooltipContent>
               )}
             </Tooltip>
