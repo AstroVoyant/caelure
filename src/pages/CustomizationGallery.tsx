@@ -272,10 +272,10 @@ const CustomizationGallery = () => {
             <Link to="/auth">
               <Button size="lg" className="bg-gradient-to-r from-primary to-accent">Create Your Page</Button>
             </Link>
-            <Link to="/upgrade">
+            <Link to="/apply">
               <Button size="lg" variant="outline" className="gap-2">
                 <Crown className="h-4 w-4" />
-                View Plans
+                Apply for Membership
               </Button>
             </Link>
           </div>
