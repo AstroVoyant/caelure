@@ -229,6 +229,75 @@ export type Database = {
           },
         ]
       }
+      ateliers: {
+        Row: {
+          accent: string
+          avatar_decoration: string
+          created_at: string
+          cursor: string
+          description: string
+          font_family: string
+          house: string
+          id: string
+          is_active: boolean
+          mood: string
+          name: string
+          name_decoration: string
+          page_effect: string
+          slug: string
+          sort_order: number
+          swatch: string
+          tagline: string
+          theme: string
+          tier: string
+          updated_at: string
+        }
+        Insert: {
+          accent?: string
+          avatar_decoration?: string
+          created_at?: string
+          cursor?: string
+          description?: string
+          font_family?: string
+          house?: string
+          id?: string
+          is_active?: boolean
+          mood?: string
+          name: string
+          name_decoration?: string
+          page_effect?: string
+          slug: string
+          sort_order?: number
+          swatch?: string
+          tagline?: string
+          theme?: string
+          tier?: string
+          updated_at?: string
+        }
+        Update: {
+          accent?: string
+          avatar_decoration?: string
+          created_at?: string
+          cursor?: string
+          description?: string
+          font_family?: string
+          house?: string
+          id?: string
+          is_active?: boolean
+          mood?: string
+          name?: string
+          name_decoration?: string
+          page_effect?: string
+          slug?: string
+          sort_order?: number
+          swatch?: string
+          tagline?: string
+          theme?: string
+          tier?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       badges: {
         Row: {
           color: string
