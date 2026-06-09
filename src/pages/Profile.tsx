@@ -292,8 +292,8 @@ const PublicProfile = () => {
               </div>
             </div>
 
-            {/* Viewer count */}
-            <ViewerCount profileId={profile.id} className="mb-2" />
+            {/* Silent analytics tracker — view counts are reserved for the owner's analytics view */}
+            <ViewerCount profileId={profile.id} />
 
             {profile.bio && (
               <p 
