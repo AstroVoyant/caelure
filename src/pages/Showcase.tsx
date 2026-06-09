@@ -3,12 +3,14 @@ import { Link } from 'react-router-dom';
 import Seo from '@/components/Seo';
 import VoidLogo from '@/components/VoidLogo';
 import { Button } from '@/components/ui/button';
-import { ATELIERS, ATELIER_MOODS, type AtelierMood } from '@/data/ateliers';
+import { ATELIER_MOODS, type AtelierMood } from '@/data/ateliers';
+import { useAteliers } from '@/hooks/useAteliers';
 import { ArrowRight, Lock } from 'lucide-react';
 
 const Showcase = () => {
   const [filter, setFilter] = useState<AtelierMood | 'all'>('all');
-  const visible = ATELIERS.filter((a) => filter === 'all' || a.mood === filter);
+  const { ateliers } = useAteliers();
+  const visible = ateliers.filter((a) => filter === 'all' || a.mood === filter);
 
   return (
     <>

@@ -9,8 +9,9 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { LogOut, Shield, Users, Settings, ArrowLeft, UserPlus, Trash2 } from 'lucide-react';
+import { LogOut, Shield, Users, Settings, ArrowLeft, UserPlus, Trash2, Sparkles } from 'lucide-react';
 import { toast } from 'sonner';
+import AtelierManager from '@/components/admin/AtelierManager';
 
 interface UserRole {
   id: string;
@@ -289,6 +290,19 @@ const AdminDashboard = () => {
                 ))}
               </div>
             )}
+          </CardContent>
+        </Card>
+
+        {/* Atelier Curation */}
+        <Card className="mt-8">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Sparkles className="h-5 w-5" />
+              House Collection — Atelier Curation
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <AtelierManager />
           </CardContent>
         </Card>
       </main>

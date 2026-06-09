@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { ATELIERS, ATELIER_MOODS, type Atelier, type AtelierMood } from '@/data/ateliers';
+import { ATELIER_MOODS, type Atelier, type AtelierMood } from '@/data/ateliers';
+import { useAteliers } from '@/hooks/useAteliers';
 import { Check, Lock, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { toast } from '@/hooks/use-toast';
@@ -16,8 +17,9 @@ const tierRank: Record<UserTier, number> = { free: 0, premium: 1, premium_plus: 
 const AtelierSelector = ({ currentTheme, userTier, onApply }: AtelierSelectorProps) => {
   const [filter, setFilter] = useState<AtelierMood | 'all'>('all');
   const [applyingId, setApplyingId] = useState<string | null>(null);
+  const { ateliers } = useAteliers();
 
-  const visible = ATELIERS.filter((a) => filter === 'all' || a.mood === filter);
+  const visible = ateliers.filter((a) => filter === 'all' || a.mood === filter);
 
   const canAccess = (a: Atelier) => tierRank[userTier] >= tierRank[a.tier as UserTier];
 

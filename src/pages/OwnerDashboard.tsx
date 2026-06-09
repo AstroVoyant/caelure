@@ -20,7 +20,7 @@ import {
   TrendingUp, BarChart3, Calendar, UserPlus, Activity, ShieldCheck, FileCheck,
   Music, Tag, FileText, Bell, Sparkles
 } from 'lucide-react';
-import { ATELIERS } from '@/data/ateliers';
+import AtelierManager from '@/components/admin/AtelierManager';
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart';
 import { AreaChart, Area, XAxis, YAxis, ResponsiveContainer, BarChart, Bar } from 'recharts';
 import ModeratorActions from '@/components/admin/ModeratorActions';
@@ -726,41 +726,11 @@ const OwnerDashboard = () => {
                   House Collection
                 </CardTitle>
                 <CardDescription>
-                  Curated luxury Ateliers — theme + decoration + cursor bundles available across the platform.
+                  Curate the luxury Ateliers — create new compositions, edit, reorder, retire.
                 </CardDescription>
               </CardHeader>
               <CardContent>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                  {ATELIERS.map((a) => (
-                    <div
-                      key={a.id}
-                      className={`relative ${a.swatch} border rounded-2xl p-5 min-h-[200px] flex flex-col justify-between`}
-                    >
-                      <div>
-                        <p className="text-[10px] tracking-[0.3em] uppercase" style={{ color: a.accent }}>
-                          {a.house}
-                        </p>
-                        <h4 className="font-display text-lg mt-1" style={{ color: a.mood === 'ivory' ? '#0d0d0d' : '#f5f3ee' }}>
-                          {a.name}
-                        </h4>
-                        <p className="text-xs italic mt-2" style={{ color: a.mood === 'ivory' ? '#3a3a3a' : '#bdb6ab' }}>
-                          "{a.tagline}"
-                        </p>
-                      </div>
-                      <div className="flex items-center justify-between mt-4 pt-3 border-t" style={{ borderColor: `${a.accent}22` }}>
-                        <span className="text-[9px] tracking-widest uppercase" style={{ color: a.accent }}>
-                          {a.tier.replace('_', ' ')} · {a.mood}
-                        </span>
-                        <span className="text-[9px] tracking-widest uppercase opacity-70" style={{ color: a.accent }}>
-                          {a.theme}
-                        </span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-                <p className="text-xs text-muted-foreground mt-6 text-center">
-                  {ATELIERS.length} Ateliers in the collection · Edit <code className="text-foreground">src/data/ateliers.ts</code> to curate.
-                </p>
+                <AtelierManager />
               </CardContent>
             </Card>
           </TabsContent>
