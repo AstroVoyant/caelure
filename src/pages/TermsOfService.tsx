@@ -59,18 +59,13 @@ const TermsOfService = () => {
           <section className="space-y-4">
             <h2 className="text-xl font-semibold text-foreground">2. Description of Service</h2>
             <p className="text-muted-foreground">
-              Élanor Caelure is a software-as-a-service (SaaS) link-in-bio platform that enables users to create a single, customizable page consolidating multiple links — such as social media profiles, websites, portfolios, and content — into one shareable URL.
+              Caelure is a curated link-in-bio House operated by Élanor. It enables members to compose a single, refined page consolidating multiple links — social profiles, websites, portfolios, and content — into one shareable presence.
             </p>
-            <p className="text-muted-foreground">The Service is offered across three subscription tiers:</p>
-            <ul className="list-disc list-inside text-muted-foreground space-y-1 ml-4">
-              <li><strong className="text-foreground">Free:</strong> Access to core link-in-bio functionality with standard features and Élanor Caelure branding.</li>
-              <li><strong className="text-foreground">Premium:</strong> Expanded features including advanced customization, additional link slots, and basic analytics.</li>
-              <li><strong className="text-foreground">Premium Plus:</strong> Full feature access including priority support, advanced analytics, custom domains (if applicable), and all future Premium Plus features as they are released.</li>
-            </ul>
             <p className="text-muted-foreground">
-              Élanor Caelure reserves the right to modify, expand, or discontinue features at any tier at any time, subject to the notice requirements described in Section 14.
+              Caelure is members-only. Access is granted by application and review at the sole discretion of the House. There are no subscription tiers, no recurring charges, and no purchaseable upgrades — membership itself is the gate. The House may modify, expand, or retire features at any time, subject to the notice provisions in Section 14.
             </p>
           </section>
+
 
           {/* 3. Account Registration & Security */}
           <section className="space-y-4">
@@ -104,72 +99,34 @@ const TermsOfService = () => {
             </ul>
           </section>
 
-          {/* 4. Subscriptions & Payments */}
+          {/* 4. Membership */}
           <section className="space-y-4">
-            <h2 className="text-xl font-semibold text-foreground">4. Subscriptions & Payments</h2>
+            <h2 className="text-xl font-semibold text-foreground">4. Membership</h2>
 
-            <h3 className="text-lg font-medium text-foreground">4.1 Subscription Plans</h3>
+            <h3 className="text-lg font-medium text-foreground">4.1 Application & Admission</h3>
             <p className="text-muted-foreground">
-              Élanor Caelure offers a free tier and paid subscription tiers (Premium and Premium Plus). Paid subscriptions provide access to additional features as described on our pricing page. Feature availability by tier is subject to change with prior notice as described in Section 14.
+              Membership at Caelure is granted by application. The House reviews each application to preserve the quality and character of its members and reserves the absolute right to approve or decline any application at its discretion. No reason need be given.
             </p>
 
-            <h3 className="text-lg font-medium text-foreground">4.2 Billing & Recurring Charges</h3>
+            <h3 className="text-lg font-medium text-foreground">4.2 No Fees, No Tiers</h3>
             <p className="text-muted-foreground">
-              Paid subscriptions are billed on a recurring basis — either monthly or annually, depending on the plan you select at checkout. By subscribing to a paid plan, you authorize Élanor Caelure to charge your designated payment method automatically at the start of each billing cycle until you cancel.
-            </p>
-            <ul className="list-disc list-inside text-muted-foreground space-y-1 ml-4">
-              <li>Monthly plans renew every 30 days from the subscription start date.</li>
-              <li>Annual plans renew every 12 months from the subscription start date.</li>
-              <li>You will receive a billing reminder before each renewal for annual plans.</li>
-            </ul>
-
-            <h3 className="text-lg font-medium text-foreground">4.3 Payment Processing</h3>
-            <p className="text-muted-foreground">
-              All payments are securely processed by Stripe, our third-party payment processor. Élanor Caelure does not store or have access to your full payment card details. By providing payment information, you also agree to Stripe's terms of service (stripe.com/terms). Élanor Caelure is not responsible for errors or failures caused by Stripe's systems.
+              Caelure does not charge for membership and does not operate subscription tiers. There are no recurring charges, no paid upgrades, and no billing cycles. Any access level distinctions (e.g. Atelier, Maison, Founder) are honorary designations within the House and are not for sale.
             </p>
 
-            <h3 className="text-lg font-medium text-foreground">4.4 Pricing Changes</h3>
+            <h3 className="text-lg font-medium text-foreground">4.3 Withdrawal of Membership</h3>
             <p className="text-muted-foreground">
-              Élanor Caelure reserves the right to change subscription pricing at any time. Price changes will be communicated to existing subscribers at least 14 days in advance via email. Continued use of the Service after a price change takes effect constitutes acceptance of the new pricing. If you do not agree to the new pricing, you may cancel your subscription before the next billing cycle.
-            </p>
-
-            <h3 className="text-lg font-medium text-foreground">4.5 Taxes</h3>
-            <p className="text-muted-foreground">
-              Subscription prices listed do not include taxes unless stated. You are responsible for any applicable sales tax, VAT, GST, or other tax obligations imposed by your local jurisdiction on your subscription.
+              Membership is a privilege and not an entitlement. The House may suspend or revoke membership where these Terms or our Acceptable Use Policy are breached, or where continued membership would compromise the integrity of the House.
             </p>
           </section>
 
-          {/* 5. Cancellations & Refunds */}
+          {/* 5. Closing an Account */}
           <section className="space-y-4">
-            <h2 className="text-xl font-semibold text-foreground">5. Cancellations & Refunds</h2>
-
-            <h3 className="text-lg font-medium text-foreground">5.1 Cancellation</h3>
+            <h2 className="text-xl font-semibold text-foreground">5. Closing an Account</h2>
             <p className="text-muted-foreground">
-              You may cancel your paid subscription at any time through your account settings or by contacting support at <a href="mailto:voidlinks.help@gmail.com" className="text-primary hover:underline">voidlinks.help@gmail.com</a>. Upon cancellation:
-            </p>
-            <ul className="list-disc list-inside text-muted-foreground space-y-1 ml-4">
-              <li>Your subscription will remain active and you will retain access to paid features until the end of your current billing period.</li>
-              <li>Your account will automatically downgrade to the Free tier at the end of the billing period.</li>
-              <li>No further charges will be made after the current billing period ends.</li>
-              <li>Cancelling your subscription does not delete your account or Élanor Caelure page.</li>
-            </ul>
-
-            <h3 className="text-lg font-medium text-foreground">5.2 Refund Policy</h3>
-            <p className="text-muted-foreground">Élanor Caelure operates a limited refund policy as follows:</p>
-            <ul className="list-disc list-inside text-muted-foreground space-y-1 ml-4">
-              <li><strong className="text-foreground">Monthly subscriptions:</strong> Refunds are not issued for partial billing periods. You will retain access until the end of your paid period.</li>
-              <li><strong className="text-foreground">Annual subscriptions:</strong> Refund requests submitted within 7 days of the initial purchase or renewal date may be considered at Élanor Caelure' sole discretion. After 7 days, annual subscription fees are non-refundable.</li>
-              <li><strong className="text-foreground">Promotional or discounted plans:</strong> Non-refundable unless required by applicable consumer protection law.</li>
-            </ul>
-            <p className="text-muted-foreground">
-              Nothing in this refund policy limits any statutory rights you may have under the consumer protection laws of your jurisdiction.
-            </p>
-
-            <h3 className="text-lg font-medium text-foreground">5.3 Account Deletion</h3>
-            <p className="text-muted-foreground">
-              Deleting your account is separate from cancelling your subscription. If you delete your account, all your data, links, and page content will be permanently removed subject to our data retention obligations outlined in our Privacy Policy. Deleting your account does not automatically trigger a refund.
+              You may close your member account at any time from your settings or by writing to <a href="mailto:voidlinks.help@gmail.com" className="text-primary hover:underline">voidlinks.help@gmail.com</a>. Closing your account permanently removes your Caelure page and associated content, subject to the retention obligations described in our Privacy Policy. Because membership is not purchased, no refunds arise on closure.
             </p>
           </section>
+
 
           {/* 6. Acceptable Use Policy */}
           <section className="space-y-4">
@@ -253,7 +210,7 @@ const TermsOfService = () => {
 
             <h3 className="text-lg font-medium text-foreground">7.4 Élanor Caelure Intellectual Property</h3>
             <p className="text-muted-foreground">
-              All rights, title, and interest in and to the Élanor Caelure platform — including but not limited to the software, design, logos, trademarks, trade names, and documentation — are and remain the exclusive property of Élanor Caelure. Nothing in these Terms grants you any right to use Élanor Caelure' trademarks, logos, or branding without prior written consent.
+              All rights, title, and interest in and to Caelure — including but not limited to the software, design, logos, trademarks, trade names, and documentation — are and remain the exclusive property of Élanor. Nothing in these Terms grants you any right to use the Élanor or Caelure trademarks, logos, or branding without prior written consent.
             </p>
 
             <h3 className="text-lg font-medium text-foreground">7.5 Copyright, DMCA & Takedown Policy</h3>
@@ -296,8 +253,9 @@ const TermsOfService = () => {
               The inclusion of a third-party link on your Élanor Caelure page does not imply endorsement by Élanor Caelure. You are solely responsible for ensuring that any external sites you direct your audience to comply with applicable laws and do not violate these Terms.
             </p>
             <p className="text-muted-foreground">
-              Élanor Caelure integrates with certain third-party services (such as Stripe for payments) to operate the platform. Your use of such integrated services is also governed by their respective terms and privacy policies.
+              Caelure integrates with select third-party services (such as cloud hosting and transactional email providers) to operate the platform. Your use of such integrated services is also governed by their respective terms and privacy policies.
             </p>
+
           </section>
 
           {/* 9. Privacy */}
@@ -328,8 +286,9 @@ const TermsOfService = () => {
 
             <h3 className="text-lg font-medium text-foreground">10.2 Feature Modifications</h3>
             <p className="text-muted-foreground">
-              Élanor Caelure reserves the right to modify, suspend, or discontinue any feature or aspect of the Service at any time. For material changes that affect paid tier functionality, we will provide at least 14 days' notice. We will not be liable to you or any third party for any modification, suspension, or discontinuation of Service features.
+              The House reserves the right to modify, suspend, or discontinue any feature or aspect of the Service at any time. For material changes affecting member experience, we will provide at least 14 days' notice where reasonably possible. We will not be liable for any modification, suspension, or discontinuation of Service features.
             </p>
+
 
             <h3 className="text-lg font-medium text-foreground">10.3 Beta Features</h3>
             <p className="text-muted-foreground">
@@ -397,7 +356,7 @@ const TermsOfService = () => {
               <li>Violated these Terms or our Acceptable Use Policy</li>
               <li>Engaged in fraudulent, abusive, or illegal activity</li>
               <li>Posed a risk to the security or integrity of the platform or other users</li>
-              <li>Failed to pay applicable subscription fees after reasonable notice</li>
+              <li>Conducted yourself in a manner inconsistent with the character of the House</li>
             </ul>
             <p className="text-muted-foreground">
               Upon termination by Élanor Caelure for cause, you will not be entitled to a refund of any prepaid fees. Élanor Caelure may also pursue any available legal remedies.

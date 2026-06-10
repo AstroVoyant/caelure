@@ -1,5 +1,5 @@
-import wordmarkAsset from '@/assets/elanor-wordmark.png.asset.json';
-import markImg from '@/assets/voidlinks-logo.png';
+import wordmarkAsset from '@/assets/elanor-wordmark-gold.png.asset.json';
+import markAsset from '@/assets/caelure-mark.png.asset.json';
 
 interface VoidLogoProps {
   size?: 'sm' | 'md' | 'lg';
@@ -8,31 +8,32 @@ interface VoidLogoProps {
 
 const VoidLogo = ({ size = 'md', variant = 'wordmark' }: VoidLogoProps) => {
   const sizes = {
-    sm: { mark: 'h-7 w-7', word: 'h-5', sub: 'text-[8px]' },
-    md: { mark: 'h-9 w-9', word: 'h-6', sub: 'text-[9px]' },
-    lg: { mark: 'h-12 w-12', word: 'h-9', sub: 'text-[10px]' },
+    sm: { mark: 'h-7 w-7', word: 'h-6', sub: 'text-[8px]' },
+    md: { mark: 'h-10 w-10', word: 'h-8', sub: 'text-[9px]' },
+    lg: { mark: 'h-14 w-14', word: 'h-12', sub: 'text-[10px]' },
   };
   const s = sizes[size];
 
   if (variant === 'mark') {
     return (
       <img
-        src={markImg}
-        alt="Élanor Caelure"
-        className={`${s.mark} object-contain lux-fade`}
+        src={markAsset.url}
+        alt="Caelure"
+        className={`${s.mark} object-contain lux-fade dark:invert`}
       />
     );
   }
 
   return (
-    <div className="flex flex-col items-start leading-none lux-fade">
+    <div className="flex flex-col items-center leading-none lux-fade">
       <img
         src={wordmarkAsset.url}
         alt="Élanor Caelure"
-        className={`${s.word} w-auto object-contain dark:invert`}
+        className={`${s.word} w-auto object-contain drop-shadow-[0_0_18px_rgba(220,196,140,0.18)]`}
+        loading="eager"
       />
-      <span className={`${s.sub} tracking-[0.4em] uppercase text-muted-foreground mt-1.5 pl-px`}>
-        by VyoMind
+      <span className={`${s.sub} tracking-[0.5em] uppercase text-muted-foreground mt-2`}>
+        by Élanor
       </span>
     </div>
   );

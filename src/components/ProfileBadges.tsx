@@ -35,26 +35,26 @@ const iconMap: Record<string, React.ComponentType<{ className?: string; style?: 
   flask: FlaskConical,
 };
 
-// Tier badge configuration
+// Luxury House tier badges — champagne gold palette
 const tierBadges: Record<UserTier, { name: string; icon: string; color: string; description: string } | null> = {
   free: null,
   premium: {
-    name: 'Premium',
+    name: 'Atelier',
     icon: 'gem',
-    color: '#E91E63',
-    description: 'Premium subscriber with enhanced features and customization options.',
+    color: '#c9a96e',
+    description: 'An Atelier Member of the House — entrusted with curated themes and refined customization.',
   },
   premium_plus: {
-    name: 'Premium Plus',
+    name: 'Maison',
     icon: 'gem',
-    color: '#FFD700',
-    description: 'Premium Plus member with unlimited features and exclusive customization.',
+    color: '#dcc48c',
+    description: 'A Maison Member of the House — privy to the full collection and unreleased compositions.',
   },
   owner: {
-    name: 'Owner',
+    name: 'Founder',
     icon: 'crown',
-    color: '#FFD700',
-    description: 'Platform owner with all features unlocked and admin powers.',
+    color: '#e9d8a6',
+    description: 'Founder of the House of Élanor — keeper of the Caelure standard.',
   },
 };
 
@@ -119,9 +119,9 @@ const ProfileBadges = ({ profileId, tier, className = '' }: ProfileBadgesProps) 
   if (loading || allBadges.length === 0) return null;
 
   const getTierLabel = (badgeName: string): string | null => {
-    if (badgeName === 'owner') return 'Owner Tier';
-    if (badgeName === 'premium_plus') return 'Premium Plus Tier';
-    if (badgeName === 'premium') return 'Premium Tier';
+    if (badgeName === 'owner') return 'Founder of the House';
+    if (badgeName === 'premium_plus') return 'Maison Member';
+    if (badgeName === 'premium') return 'Atelier Member';
     return null;
   };
 

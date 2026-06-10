@@ -39,7 +39,7 @@ const PrivacyPolicy = () => {
           <section className="space-y-3">
             <h2 className="text-xl font-semibold text-foreground">1. About Élanor Caelure</h2>
             <p className="text-muted-foreground leading-relaxed">
-              Élanor Caelure is a link-in-bio platform that allows users to consolidate their online presence by combining multiple links — social profiles, websites, content, and more — into a single shareable page. Élanor Caelure is available in three subscription tiers: Free, Premium, and Premium Plus. Each tier offers different levels of features, customization, and analytics.
+              Caelure is a curated link-in-bio House operated by Élanor. It is a members-only platform — access is granted by application and review, not by purchase. There are no subscription tiers and no recurring payments associated with membership.
             </p>
           </section>
 
@@ -51,12 +51,13 @@ const PrivacyPolicy = () => {
             <div className="space-y-3">
               <h3 className="text-lg font-medium text-foreground/90">2.1 Information You Provide to Us</h3>
               <ul className="list-disc list-inside text-muted-foreground space-y-1 ml-4">
-                <li><strong>Account Information:</strong> When you register, we collect your email address, username, and password. Premium and Premium Plus users may also provide a display name and profile picture.</li>
-                <li><strong>Profile Content:</strong> Links, descriptions, profile bio text, images, and other content you add to your Élanor Caelure page.</li>
-                <li><strong>Subscription & Billing Information:</strong> When upgrading to a paid tier, you provide billing details. Payment processing is handled entirely by Stripe — we do not store payment card information on our servers.</li>
+                <li><strong>Application Information:</strong> When you apply for membership, we collect your full name, email, occupation, and a written letter of introduction.</li>
+                <li><strong>Member Account Information:</strong> Once approved, we maintain your email, username, display name, and profile content.</li>
+                <li><strong>Profile Content:</strong> Links, descriptions, profile bio text, images, and other content you add to your Caelure page.</li>
                 <li><strong>Support Communications:</strong> If you contact us for support, we retain records of that correspondence.</li>
               </ul>
             </div>
+
 
             <div className="space-y-3">
               <h3 className="text-lg font-medium text-foreground/90">2.2 Information Collected Automatically</h3>
@@ -86,10 +87,11 @@ const PrivacyPolicy = () => {
             <div className="space-y-3">
               <h3 className="text-lg font-medium text-foreground/90">3.1 Providing and Operating the Service</h3>
               <ul className="list-disc list-inside text-muted-foreground space-y-1 ml-4">
-                <li>Creating and authenticating your account</li>
-                <li>Displaying and hosting your Élanor Caelure page</li>
-                <li>Processing subscription upgrades, downgrades, and renewals</li>
-                <li>Enforcing tier-based feature access (Free, Premium, Premium Plus)</li>
+                <li>Creating and authenticating your member account</li>
+                <li>Reviewing membership applications</li>
+                <li>Displaying and hosting your Caelure page</li>
+                <li>Maintaining the integrity and curation of the House</li>
+
               </ul>
             </div>
 
@@ -159,15 +161,16 @@ const PrivacyPolicy = () => {
               <p className="text-muted-foreground">We share data with the following categories of trusted third-party service providers solely to operate the Service:</p>
               <ul className="list-disc list-inside text-muted-foreground space-y-2 ml-4">
                 <li>
-                  <strong>Stripe (Payment Processing)</strong> — Purpose: Processing subscription payments for Premium and Premium Plus tiers. Data shared: Transaction details, billing email. Card data goes directly to Stripe and is never seen or stored by Élanor Caelure.
+                  <strong>Cloud Hosting Providers</strong> — Purpose: Hosting the Caelure application and storing member data and profile content. These providers are contractually bound to process data only on our instructions and maintain appropriate security standards.
                 </li>
                 <li>
-                  <strong>Cloud Hosting Providers (e.g. AWS, Vercel)</strong> — Purpose: Hosting the Élanor Caelure application, storing user data and profile content. These providers are contractually bound to process data only on our instructions and maintain appropriate security standards.
+                  <strong>Privacy-respecting Analytics</strong> — Purpose: Understanding aggregate usage patterns and feature adoption. Data shared is anonymized or pseudonymized.
                 </li>
                 <li>
-                  <strong>Analytics Provider (e.g. Google Analytics or equivalent)</strong> — Purpose: Understanding aggregate usage patterns, traffic sources, and feature adoption. Data shared: Anonymized/pseudonymized usage data. You may opt out via our cookie settings or browser-level opt-out tools.
+                  <strong>Transactional Email Provider</strong> — Purpose: Delivering application updates, account notifications, and support replies.
                 </li>
               </ul>
+
             </div>
 
             <div className="space-y-3">
@@ -227,7 +230,7 @@ const PrivacyPolicy = () => {
             <ul className="list-disc list-inside text-muted-foreground space-y-1 ml-4">
               <li><strong>Account data</strong> (email, username, profile): Retained for the lifetime of your account. Deleted within 30 days of account deletion request.</li>
               <li><strong>Usage and analytics data:</strong> Retained for up to 24 months in identifiable form, then aggregated or deleted.</li>
-              <li><strong>Billing and transaction records:</strong> Retained for up to 7 years as required by financial regulations.</li>
+              <li><strong>Application & member records:</strong> Retained for as long as your membership is active, plus a reasonable period thereafter.</li>
               <li><strong>Support communications:</strong> Retained for up to 2 years after resolution.</li>
               <li><strong>Server logs:</strong> Retained for up to 90 days for security and debugging purposes.</li>
             </ul>
