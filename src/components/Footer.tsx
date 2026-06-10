@@ -19,20 +19,19 @@ const Footer = () => {
           </Link>
         </div>
 
-        {/* Powered by badge */}
-        <div className="glass-card px-4 py-2 inline-flex items-center gap-2">
-          <div className="h-2 w-2 rounded-full bg-gradient-glow animate-pulse" />
-          <span className="text-sm text-muted-foreground">
-            Powered by{' '}
-            <span className="font-display font-semibold text-foreground">
-              Élanor Caelure
-            </span>
+        {/* House signature */}
+        <div className="glass-card px-5 py-2.5 inline-flex items-center gap-2.5">
+          <div className="h-1.5 w-1.5 rounded-full bg-[#dcc48c] shadow-[0_0_10px_rgba(220,196,140,0.6)] animate-pulse" />
+          <span className="text-sm text-muted-foreground tracking-wide">
+            <span className="font-display font-semibold text-foreground">Élanor Caelure</span>
+            <span className="mx-2 text-muted-foreground/40">·</span>
+            <span className="tracking-[0.3em] text-[10px] uppercase">by Élanor</span>
           </span>
         </div>
 
         {/* Copyright */}
-        <p className="text-xs text-muted-foreground/60">
-          © {new Date().getFullYear()} Élanor Caelure. All rights reserved.
+        <p className="text-xs text-muted-foreground/60 tracking-wide">
+          © {new Date().getFullYear()} Élanor. Caelure is a House of Élanor.
         </p>
       </div>
     </footer>
