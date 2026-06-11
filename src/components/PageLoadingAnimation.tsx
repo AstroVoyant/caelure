@@ -1,87 +1,90 @@
 import { useState, useEffect } from 'react';
-import VoidLogo from './VoidLogo';
+import markAsset from '@/assets/caelure-mark.png.asset.json';
 
 interface PageLoadingAnimationProps {
   onComplete: () => void;
   minDuration?: number;
 }
 
-const PageLoadingAnimation = ({ onComplete, minDuration = 1500 }: PageLoadingAnimationProps) => {
-  const [progress, setProgress] = useState(0);
+/**
+ * Quiet luxury loader. No spinners, no percentages screamed at the user.
+ * A single hairline draws across the page while the mark breathes.
+ */
+const PageLoadingAnimation = ({ onComplete, minDuration = 1800 }: PageLoadingAnimationProps) => {
   const [fadeOut, setFadeOut] = useState(false);
 
   useEffect(() => {
-    const startTime = Date.now();
-    const interval = setInterval(() => {
-      const elapsed = Date.now() - startTime;
-      const newProgress = Math.min((elapsed / minDuration) * 100, 100);
-      setProgress(newProgress);
-
-      if (newProgress >= 100) {
-        clearInterval(interval);
-        setFadeOut(true);
-        setTimeout(onComplete, 500);
-      }
-    }, 16);
-
-    return () => clearInterval(interval);
+    const t = window.setTimeout(() => {
+      setFadeOut(true);
+      window.setTimeout(onComplete, 700);
+    }, minDuration);
+    return () => window.clearTimeout(t);
   }, [minDuration, onComplete]);
 
   return (
-    <div 
-      className={`fixed inset-0 z-50 flex flex-col items-center justify-center void-pattern transition-all duration-500 ${
+    <div
+      className={`fixed inset-0 z-[60] flex flex-col items-center justify-center bg-[#0a0a0a] text-[#efe8d8] transition-opacity duration-700 ${
         fadeOut ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
+      style={{ fontFamily: "'DM Sans', sans-serif" }}
     >
-      {/* Animated circles */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-primary/10 rounded-full blur-3xl animate-pulse" />
-        <div className="absolute bottom-1/3 right-1/4 w-48 h-48 bg-void-glow/20 rounded-full blur-2xl animate-pulse" style={{ animationDelay: '0.5s' }} />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-gradient-radial from-primary/5 to-transparent rounded-full animate-spin-slow" />
-      </div>
+      {/* Atmospheric halo */}
+      <div
+        aria-hidden
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            'radial-gradient(ellipse at 50% 50%, rgba(212,183,135,0.10) 0%, transparent 55%)',
+        }}
+      />
 
-      {/* Logo with animation */}
-      <div className="relative mb-8 animate-float">
-        <div className="absolute -inset-4 bg-gradient-glow rounded-full opacity-30 blur-xl animate-pulse" />
-        <VoidLogo />
-      </div>
-
-      {/* Loading text */}
-      <div className="flex items-center gap-2 mb-6">
-        {['L', 'O', 'A', 'D', 'I', 'N', 'G'].map((letter, i) => (
-          <span 
-            key={i}
-            className="text-lg font-display text-foreground/80 animate-bounce-letter"
-            style={{ animationDelay: `${i * 0.1}s` }}
-          >
-            {letter}
-          </span>
-        ))}
-      </div>
-
-      {/* Progress bar */}
-      <div className="w-48 h-1 bg-secondary/50 rounded-full overflow-hidden">
-        <div 
-          className="h-full bg-gradient-glow transition-all duration-200 ease-out"
-          style={{ width: `${progress}%` }}
+      {/* Mark with slow gleam */}
+      <div className="relative mb-10 lux-gleam">
+        <div className="absolute inset-[-30%] rounded-full lux-breath" style={{ background: 'radial-gradient(closest-side, rgba(220,196,140,0.22), transparent 70%)' }} />
+        <img
+          src={markAsset.url}
+          alt=""
+          className="relative h-16 w-16 object-contain invert"
+          style={{ animation: 'lux-fade 1.4s cubic-bezier(.2,.7,.2,1) both' }}
         />
       </div>
 
-      {/* Particle effects */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        {Array.from({ length: 12 }).map((_, i) => (
-          <div
-            key={i}
-            className="absolute w-1 h-1 bg-primary/60 rounded-full animate-float-particle"
-            style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-              animationDelay: `${Math.random() * 2}s`,
-              animationDuration: `${3 + Math.random() * 2}s`,
-            }}
-          />
-        ))}
+      {/* Wordmark, hand-set */}
+      <div
+        className="text-[11px] uppercase mb-1"
+        style={{
+          fontFamily: "'Space Grotesk', sans-serif",
+          color: '#d4b787',
+          opacity: 0.85,
+          animation: 'lux-letter 1.6s .2s cubic-bezier(.16,.84,.24,1) both',
+        }}
+      >
+        Élanor&nbsp;Caelure
       </div>
+      <div
+        className="text-[9px] uppercase tracking-[0.5em] text-[#efe8d8]/45"
+        style={{ fontFamily: "'Space Grotesk', sans-serif", animation: 'lux-fade 1.4s .5s both' }}
+      >
+        by Élanor
+      </div>
+
+      {/* Hairline progress — a single line drawing across */}
+      <div className="relative mt-16 h-px w-56 overflow-hidden bg-[#d4b787]/10">
+        <span
+          className="absolute inset-y-0 left-0 w-full origin-left bg-gradient-to-r from-transparent via-[#d4b787] to-transparent"
+          style={{ animation: `lux-hairline ${minDuration}ms cubic-bezier(.4,0,.2,1) forwards` }}
+        />
+      </div>
+      <style>{`
+        @keyframes lux-hairline {
+          0%   { transform: translateX(-100%); }
+          100% { transform: translateX(100%); }
+        }
+      `}</style>
+
+      <p className="mt-8 text-[10px] uppercase tracking-[0.45em] text-[#efe8d8]/35" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
+        a moment, please
+      </p>
     </div>
   );
 };
