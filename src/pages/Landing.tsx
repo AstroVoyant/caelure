@@ -209,7 +209,7 @@ const Landing = () => {
             </div>
             <div className="lg:col-span-8">
               <h2 className="text-4xl lg:text-6xl font-normal text-[#efe8d8] tracking-tight leading-[1.05]" style={{ fontFamily: FONT_DISPLAY }}>
-                Three tiers.<br /><em className="italic text-[#d4b787]">No theatrics.</em>
+                By <em className="italic text-[#d4b787]">letter</em>,<br />not by checkout.
               </h2>
             </div>
           </div>
