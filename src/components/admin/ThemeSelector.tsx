@@ -61,9 +61,9 @@ const ThemeSelector = ({ currentTheme, onThemeChange, userTier = 'free' }: Theme
 
   const getTierLabel = (tier: 'free' | 'premium' | 'premium_plus'): string => {
     switch (tier) {
-      case 'premium': return 'Premium';
-      case 'premium_plus': return 'Premium+';
-      default: return '';
+      case 'premium': return 'Atelier';
+      case 'premium_plus': return 'Maison';
+      default: return 'Open';
     }
   };
 
@@ -109,8 +109,8 @@ const ThemeSelector = ({ currentTheme, onThemeChange, userTier = 'free' }: Theme
                   <p className="text-sm font-medium text-foreground">{theme.name}</p>
                   <p className="text-xs text-muted-foreground">{theme.description}</p>
                   {theme.tier !== 'free' && (
-                    <p className={`text-[10px] mt-1 font-medium ${
-                      theme.tier === 'premium_plus' ? 'text-amber-400' : 'text-pink-400'
+                    <p className={`text-[10px] mt-1 font-medium tracking-[0.25em] uppercase ${
+                      theme.tier === 'premium_plus' ? 'text-[#dcc48c]' : 'text-[#c9a96e]'
                     }`}>
                       {getTierLabel(theme.tier)}
                     </p>

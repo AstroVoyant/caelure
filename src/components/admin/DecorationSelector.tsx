@@ -81,17 +81,17 @@ const DecorationSelector = ({
 
   const getTierLabel = (tier: 'free' | 'premium' | 'premium_plus'): string => {
     switch (tier) {
-      case 'premium': return 'Premium';
-      case 'premium_plus': return 'Premium+';
-      default: return '';
+      case 'premium': return 'Atelier';
+      case 'premium_plus': return 'Maison';
+      default: return 'Open';
     }
   };
 
   const getTierColor = (tier: 'free' | 'premium' | 'premium_plus'): string => {
     switch (tier) {
-      case 'premium': return 'text-pink-400';
-      case 'premium_plus': return 'text-amber-400';
-      default: return 'text-emerald-400';
+      case 'premium': return 'text-[#c9a96e]';
+      case 'premium_plus': return 'text-[#dcc48c]';
+      default: return 'text-muted-foreground';
     }
   };
 
@@ -146,7 +146,7 @@ const DecorationSelector = ({
                       </div>
                     )}
                     {decoration.tier === 'free' && (
-                      <div className="text-[10px] mt-1 text-emerald-400">Free</div>
+                      <div className="text-[10px] mt-1 tracking-[0.25em] uppercase text-muted-foreground/70">Open</div>
                     )}
                   </button>
                 </TooltipTrigger>
