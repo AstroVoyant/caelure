@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import Seo from '@/components/Seo';
 import { useAuth } from '@/contexts/AuthContext';
+import { useAteliers } from '@/hooks/useAteliers';
 import logoImg from '@/assets/voidlinks-logo.png';
 import {
   ArrowRight, Sparkles, Palette, BarChart3, Music, Video, Link as LinkIcon,
@@ -17,6 +18,8 @@ const FONT_MONO_LABEL = "'Space Grotesk', sans-serif";
 
 const Landing = () => {
   const { user, loading } = useAuth();
+  const { ateliers } = useAteliers();
+  const featuredAteliers = ateliers.slice(0, 4);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -180,19 +183,29 @@ const Landing = () => {
             </Link>
           </div>
           <div className="lg:col-span-7 grid grid-cols-2 gap-px bg-[#d4b787]/10 border border-[#d4b787]/10">
-            {[
-              { name: 'Atelier No. 01', tag: 'Editorial' },
-              { name: 'Atelier No. 02', tag: 'Sonic' },
-              { name: 'Atelier No. 03', tag: 'Couture' },
-              { name: 'Atelier No. 04', tag: 'Conceptual' },
-            ].map((p) => (
-              <div key={p.name} className="aspect-[4/5] bg-[#0a0a0a] p-8 flex flex-col justify-between group hover:bg-[#100f0d] transition-colors">
-                <span className="text-[10px] uppercase tracking-[0.3em] text-[#d4b787]/60" style={{ fontFamily: FONT_MONO_LABEL }}>{p.tag}</span>
-                <div>
-                  <div className="h-px bg-[#d4b787]/30 w-12 mb-4 group-hover:w-20 transition-all duration-500" />
-                  <h3 className="text-2xl text-[#efe8d8]" style={{ fontFamily: FONT_DISPLAY }}>{p.name}</h3>
+            {featuredAteliers.map((a, i) => (
+              <Link
+                key={a.id}
+                to="/showcase"
+                className={`relative aspect-[4/5] p-8 flex flex-col justify-between group overflow-hidden transition-all duration-700 ${a.swatch}`}
+                style={{ animation: `lux-veil 1.2s ${0.1 * i}s ease-out both` }}
+              >
+                <div
+                  aria-hidden
+                  className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"
+                  style={{
+                    background: `radial-gradient(ellipse at 50% 30%, ${a.accent}22 0%, transparent 60%)`,
+                  }}
+                />
+                <span className="relative text-[10px] uppercase tracking-[0.3em]" style={{ fontFamily: FONT_MONO_LABEL, color: a.accent, opacity: 0.75 }}>
+                  Atelier № {String(i + 1).padStart(2, '0')}
+                </span>
+                <div className="relative">
+                  <div className="h-px w-12 mb-4 group-hover:w-24 transition-all duration-700" style={{ backgroundColor: a.accent, opacity: 0.6 }} />
+                  <h3 className="text-2xl mb-1.5" style={{ fontFamily: FONT_DISPLAY, color: a.mood === 'ivory' ? '#0d0d0d' : '#efe8d8' }}>{a.name}</h3>
+                  <p className="text-[11px] italic" style={{ fontFamily: FONT_DISPLAY, color: a.mood === 'ivory' ? '#0d0d0d99' : '#efe8d899' }}>{a.tagline}</p>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         </div>
@@ -209,7 +222,7 @@ const Landing = () => {
             </div>
             <div className="lg:col-span-8">
               <h2 className="text-4xl lg:text-6xl font-normal text-[#efe8d8] tracking-tight leading-[1.05]" style={{ fontFamily: FONT_DISPLAY }}>
-                Three tiers.<br /><em className="italic text-[#d4b787]">No theatrics.</em>
+                By <em className="italic text-[#d4b787]">letter</em>,<br />not by checkout.
               </h2>
             </div>
           </div>
