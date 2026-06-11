@@ -18,6 +18,8 @@ const FONT_MONO_LABEL = "'Space Grotesk', sans-serif";
 
 const Landing = () => {
   const { user, loading } = useAuth();
+  const { ateliers } = useAteliers();
+  const featuredAteliers = ateliers.slice(0, 4);
   const navigate = useNavigate();
 
   useEffect(() => {
