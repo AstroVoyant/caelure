@@ -1,0 +1,14 @@
+UPDATE public.badges SET display_name = 'Fondateur',        color = '#e9d8a6', description = 'Founder of the House of Élanor — keeper of the Caelure standard.' WHERE name = 'owner';
+UPDATE public.badges SET display_name = 'Maison',           color = '#dcc48c', description = 'A Maison Member of the House — privy to the full collection.' WHERE name = 'premium_plus';
+UPDATE public.badges SET display_name = 'Atelier',          color = '#c9a96e', description = 'An Atelier Member — entrusted with curated themes and refined customization.' WHERE name = 'premium';
+UPDATE public.badges SET display_name = 'Authentifié',      color = '#e8e6e1', description = 'Identity confirmed by the House.' WHERE name = 'verified';
+UPDATE public.badges SET display_name = 'Héritage',         color = '#b08d57', description = 'Present since the first composition — a keeper of provenance.' WHERE name = 'og';
+UPDATE public.badges SET display_name = 'Cercle d''Or',     color = '#d4af6a', description = 'Of the Golden Circle — afforded the rarest considerations.' WHERE name = 'vip';
+UPDATE public.badges SET display_name = 'Mécène',           color = '#cdb892', description = 'A Patron of the House — sustainer of the craft.' WHERE name = 'supporter';
+UPDATE public.badges SET display_name = 'L''Artisan',       color = '#c9a96e', description = 'A practising Artisan — composer of works within the House.' WHERE name = 'creator';
+UPDATE public.badges SET display_name = 'L''Architecte',    color = '#a8a29e', description = 'Architect of the House — author of its structures.' WHERE name = 'developer';
+UPDATE public.badges SET display_name = 'Le Phare',         color = '#dcc48c', description = 'A Lighthouse of the House — voice that carries the standard.' WHERE name = 'influencer';
+UPDATE public.badges SET display_name = 'La Maison Alliée', color = '#bfa888', description = 'An Allied House — bound to Élanor in shared composition.' WHERE name = 'partner';
+UPDATE public.badges SET display_name = 'L''Observateur',   color = '#9c9690', description = 'The Observer — restorer of quiet detail.' WHERE name = 'bug_hunter';
+UPDATE public.badges SET display_name = 'Cercle Privé',     color = '#a39e95', description = 'Of the Private Circle — first to consider unreleased compositions.' WHERE name = 'beta_tester';
+UPDATE public.badges SET display_name = 'Avant-Garde',      color = '#c0a878', description = 'Of the Avant-Garde — present before the doors opened.' WHERE name = 'early_adopter';
