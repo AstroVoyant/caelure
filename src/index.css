@@ -1550,3 +1550,94 @@
   background-clip: text;
   text-shadow: none;
 }
+
+/* ============================================================
+   ÉLANOR — Quiet Luxury Motion System
+   Slow. Restrained. Never announces itself.
+   ============================================================ */
+
+.font-serif-display {
+  font-family: 'Instrument Serif', 'Cormorant Garamond', Georgia, serif;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+/* Soft fade — used for almost everything that enters */
+@keyframes lux-fade {
+  0%   { opacity: 0; transform: translateY(8px); filter: blur(6px); }
+  100% { opacity: 1; transform: translateY(0);    filter: blur(0); }
+}
+.lux-fade { animation: lux-fade 1.4s cubic-bezier(.2,.7,.2,1) both; }
+
+/* Editorial veil reveal — clip-path drawn open like a curtain */
+@keyframes lux-veil {
+  0%   { opacity: 0; clip-path: inset(0 0 100% 0); transform: translateY(6px); }
+  60%  { opacity: 1; }
+  100% { opacity: 1; clip-path: inset(0 0 0 0);    transform: translateY(0); }
+}
+.lux-veil { animation: lux-veil 1.6s cubic-bezier(.16,.84,.24,1) both; }
+
+/* Slow champagne sweep used behind the mark */
+@keyframes lux-gleam-rotate {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+.lux-gleam { position: relative; }
+.lux-gleam::before {
+  content: '';
+  position: absolute;
+  inset: -40%;
+  border-radius: 999px;
+  background: conic-gradient(from 0deg, transparent 0deg, rgba(220,196,140,0.18) 80deg, transparent 160deg, transparent 360deg);
+  filter: blur(20px);
+  opacity: 0.55;
+  animation: lux-gleam-rotate 18s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Gilded text gradient */
+@keyframes lux-aurum-flow {
+  0%   { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+.lux-aurum {
+  background: linear-gradient(90deg, #b89868 0%, #efe1c1 25%, #d4b787 50%, #efe1c1 75%, #b89868 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: lux-aurum-flow 9s ease-in-out infinite;
+}
+
+/* 6s breath — used for halos */
+@keyframes lux-breath {
+  0%, 100% { transform: scale(1);    opacity: .55; }
+  50%      { transform: scale(1.08); opacity: .85; }
+}
+.lux-breath { animation: lux-breath 6s ease-in-out infinite; }
+
+/* Hairline engrave underline (hover) */
+.lux-engrave { position: relative; }
+.lux-engrave::after {
+  content: '';
+  position: absolute; left: 0; bottom: -3px;
+  height: 1px; width: 100%;
+  background: linear-gradient(90deg, transparent, #d4b787, transparent);
+  transform: scaleX(0); transform-origin: right;
+  transition: transform .9s cubic-bezier(.2,.7,.2,1);
+}
+.lux-engrave:hover::after { transform: scaleX(1); transform-origin: left; }
+
+/* Slow drift for ambient orbs */
+@keyframes lux-drift {
+  0%, 100% { transform: translate(0,0); }
+  50%      { transform: translate(8px,-6px); }
+}
+.lux-drift { animation: lux-drift 14s ease-in-out infinite; }
+
+/* Letter-by-letter wordmark draw */
+@keyframes lux-letter {
+  0%   { opacity: 0; transform: translateY(10px); filter: blur(8px); letter-spacing: 0.5em; }
+  100% { opacity: 1; transform: translateY(0);    filter: blur(0);   letter-spacing: 0.22em; }
+}
