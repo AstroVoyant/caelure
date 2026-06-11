@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import Seo from '@/components/Seo';
 import { useAuth } from '@/contexts/AuthContext';
+import { useAteliers } from '@/hooks/useAteliers';
 import logoImg from '@/assets/voidlinks-logo.png';
 import {
   ArrowRight, Sparkles, Palette, BarChart3, Music, Video, Link as LinkIcon,
