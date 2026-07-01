@@ -45,7 +45,7 @@ const Landing = () => {
       <nav className="w-full border-b border-[#d4b787]/10">
         <div className="max-w-7xl mx-auto px-6 lg:px-12 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <img src={logoImg} alt="" className="h-7 w-7 invert object-contain" />
+            <img src={logoImg.url} alt="" className="h-7 w-7 object-contain" />
             <span className="font-medium tracking-tight text-[#efe8d8] text-lg" style={{ fontFamily: FONT_MONO_LABEL }}>
               Élanor Caelure
             </span>
@@ -84,7 +84,7 @@ const Landing = () => {
         />
         <div className="relative max-w-7xl mx-auto px-6 lg:px-12 pt-24 pb-32 lg:pt-36 lg:pb-44 text-center">
           <div className="flex justify-center mb-10">
-            <img src={logoImg} alt="Élanor Caelure" className="h-20 w-20 invert opacity-95" />
+            <img src={logoImg.url} alt="Élanor Caelure" className="h-20 w-20 opacity-95" />
           </div>
           <span
             className="text-[10px] font-medium uppercase tracking-[0.45em] text-[#d4b787]/70 mb-6 inline-block"
@@ -271,7 +271,7 @@ const Landing = () => {
       <footer className="w-full border-t border-[#d4b787]/10 px-6 lg:px-12 py-12 bg-[#0a0a0a]">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-3">
-            <img src={logoImg} alt="" className="h-6 w-6 invert" />
+            <img src={logoImg.url} alt="" className="h-6 w-6" />
             <span className="text-[#efe8d8] tracking-tight" style={{ fontFamily: FONT_MONO_LABEL }}>Élanor Caelure</span>
             <span className="text-xs text-[#efe8d8]/40 ml-3">© 2026 — A Quiet Maison</span>
           </div>
