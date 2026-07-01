@@ -33,7 +33,7 @@ const VoidLogo = ({ size = 'md', variant = 'wordmark' }: VoidLogoProps) => {
       <img
         src={markAsset.url}
         alt="Caelure mark"
-        className={`${s.mark} object-contain relative drop-shadow-[0_0_14px_rgba(220,196,140,0.28)] invert`}
+        className={`${s.mark} object-contain relative drop-shadow-[0_0_14px_rgba(220,196,140,0.35)]`}
         loading="eager"
         decoding="async"
       />
