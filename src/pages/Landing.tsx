@@ -6,7 +6,7 @@ import { useAteliers } from '@/hooks/useAteliers';
 import logoImg from '@/assets/caelure-mark.png.asset.json';
 import {
   ArrowRight, Sparkles, Palette, BarChart3, Music, Video, Link as LinkIcon,
-  Crown, Gem, Shield, Award, Type, Lock, Eye, Check, GalleryHorizontal
+  Crown, Gem, Shield, Award, Type, Lock, Eye, Check, GalleryHorizontal, ChevronDown
 } from 'lucide-react';
 
 // Dark Luxury — Obsidian + Champagne
