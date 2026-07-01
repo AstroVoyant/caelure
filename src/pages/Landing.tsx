@@ -323,6 +323,7 @@ const Landing = () => {
           <div className="flex flex-wrap items-center justify-center gap-6 text-[11px] uppercase tracking-[0.2em] text-[#efe8d8]/50" style={{ fontFamily: FONT_MONO_LABEL }}>
             <a href="https://discord.gg/xqvJ7ZhSDz" target="_blank" rel="noopener noreferrer" className="hover:text-[#d4b787] transition-colors">Discord</a>
             <Link to="/artists" className="hover:text-[#d4b787] transition-colors">Artists</Link>
+            <a href="#faq" className="hover:text-[#d4b787] transition-colors">Questions</a>
             <Link to="/voidsounds?apply=true" className="hover:text-[#d4b787] transition-colors">Apply</Link>
             <Link to="/privacy-policy" className="hover:text-[#d4b787] transition-colors">Privacy</Link>
             <Link to="/terms-of-service" className="hover:text-[#d4b787] transition-colors">Terms</Link>
