@@ -333,6 +333,34 @@ const Landing = () => {
   );
 };
 
+const FaqItem = ({ question, answer }: { question: string; answer: string }) => {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="border-b border-[#d4b787]/10">
+      <button
+        type="button"
+        onClick={() => setOpen(!open)}
+        className="w-full flex items-center justify-between py-7 text-left group"
+        aria-expanded={open}
+      >
+        <span className="text-lg text-[#efe8d8] tracking-tight pr-8" style={{ fontFamily: FONT_DISPLAY }}>
+          {question}
+        </span>
+        <span className={`shrink-0 text-[#d4b787] transition-transform duration-500 ${open ? 'rotate-180' : ''}`}>
+          <ChevronDown className="h-5 w-5" />
+        </span>
+      </button>
+      <div
+        className={`overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${open ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'}`}
+      >
+        <p className="pb-8 text-sm text-[#efe8d8]/65 leading-relaxed max-w-3xl">
+          {answer}
+        </p>
+      </div>
+    </div>
+  );
+};
+
 const Cell = ({ icon, title, description }: { icon: React.ReactNode; title: string; description: string }) => (
   <div className="relative p-10 bg-[#0a0a0a] hover:bg-[#100f0d] transition-colors group">
     <div className="w-10 h-10 border border-[#d4b787]/30 text-[#d4b787] flex items-center justify-center mb-8 group-hover:border-[#d4b787] transition-colors">
