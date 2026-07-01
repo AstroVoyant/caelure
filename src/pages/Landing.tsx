@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import Seo from '@/components/Seo';
 import { useAuth } from '@/contexts/AuthContext';
@@ -6,7 +6,7 @@ import { useAteliers } from '@/hooks/useAteliers';
 import logoImg from '@/assets/caelure-mark.png.asset.json';
 import {
   ArrowRight, Sparkles, Palette, BarChart3, Music, Video, Link as LinkIcon,
-  Crown, Gem, Shield, Award, Type, Lock, Eye, Check, GalleryHorizontal
+  Crown, Gem, Shield, Award, Type, Lock, Eye, Check, GalleryHorizontal, ChevronDown
 } from 'lucide-react';
 
 // Dark Luxury — Obsidian + Champagne
@@ -54,6 +54,7 @@ const Landing = () => {
             <Link to="/showcase" className="hover:text-[#d4b787] transition-colors">Atelier</Link>
             <Link to="/apply" className="hover:text-[#d4b787] transition-colors">Membership</Link>
             <Link to="/artists" className="hover:text-[#d4b787] transition-colors">Artists</Link>
+            <a href="#faq" className="hover:text-[#d4b787] transition-colors">Questions</a>
             <Link to="/auth" className="hover:text-[#d4b787] transition-colors">Sign In</Link>
             <Link
               to="/apply"
@@ -259,6 +260,39 @@ const Landing = () => {
         </div>
       </section>
 
+      {/* ============== FAQ ============== */}
+      <section id="faq" className="w-full border-t border-[#d4b787]/10 bg-[#0d0c0b]">
+        <div className="max-w-4xl mx-auto px-6 lg:px-12 py-28 lg:py-36">
+          <div className="text-center mb-20">
+            <span className="text-[10px] uppercase tracking-[0.4em] text-[#d4b787]/70" style={{ fontFamily: FONT_MONO_LABEL }}>
+              — Questions of Substance
+            </span>
+            <h2 className="mt-6 text-4xl lg:text-6xl font-normal text-[#efe8d8] tracking-tight leading-[1.05]" style={{ fontFamily: FONT_DISPLAY }}>
+              Matters of <em className="italic text-[#d4b787]">protocol.</em>
+            </h2>
+          </div>
+
+          <div className="space-y-0 border-t border-[#d4b787]/10">
+            <FaqItem
+              question="How does membership pricing work?"
+              answer="Élanor Caelure is not sold in tiers. Membership is extended by application and reviewed by the house. Once accepted, members receive the full atelier experience — every theme, every instrument, every refinement — under one considered standard. There are no hidden upsells, no checkout countdowns."
+            />
+            <FaqItem
+              question="Can I use a video background on my page?"
+              answer="Yes. A cinematic, looped video signature may be set behind your page. We recommend short, soft, and wordless footage — a quiet room, a slow gesture, a held breath — so the page sets the tone before a single link is read."
+            />
+            <FaqItem
+              question="What are the rules around music and rights?"
+              answer="You may attach a discreet score to your page. All tracks must be owned by you, properly licensed, or supplied through the house's cleared sonic library. Élanor Caelure does not permit unlicensed commercial music; pages in violation are quietly suspended until rights are confirmed."
+            />
+            <FaqItem
+              question="How many links can I add?"
+              answer="A page is a composition, not a directory. The house recommends restraint: five links for the curious, twenty for the committed, and unlimited for those who have made their page a true salon. The limit grows with your membership standing."
+            />
+          </div>
+        </div>
+      </section>
+
       {/* ============== INVITATION ============== */}
       <section className="w-full border-t border-[#d4b787]/10">
         <div className="max-w-7xl mx-auto px-6 lg:px-12 py-28 lg:py-36 text-center">
@@ -289,6 +323,7 @@ const Landing = () => {
           <div className="flex flex-wrap items-center justify-center gap-6 text-[11px] uppercase tracking-[0.2em] text-[#efe8d8]/50" style={{ fontFamily: FONT_MONO_LABEL }}>
             <a href="https://discord.gg/xqvJ7ZhSDz" target="_blank" rel="noopener noreferrer" className="hover:text-[#d4b787] transition-colors">Discord</a>
             <Link to="/artists" className="hover:text-[#d4b787] transition-colors">Artists</Link>
+            <a href="#faq" className="hover:text-[#d4b787] transition-colors">Questions</a>
             <Link to="/voidsounds?apply=true" className="hover:text-[#d4b787] transition-colors">Apply</Link>
             <Link to="/privacy-policy" className="hover:text-[#d4b787] transition-colors">Privacy</Link>
             <Link to="/terms-of-service" className="hover:text-[#d4b787] transition-colors">Terms</Link>
@@ -296,6 +331,34 @@ const Landing = () => {
           </div>
         </div>
       </footer>
+    </div>
+  );
+};
+
+const FaqItem = ({ question, answer }: { question: string; answer: string }) => {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="border-b border-[#d4b787]/10">
+      <button
+        type="button"
+        onClick={() => setOpen(!open)}
+        className="w-full flex items-center justify-between py-7 text-left group"
+        aria-expanded={open}
+      >
+        <span className="text-lg text-[#efe8d8] tracking-tight pr-8" style={{ fontFamily: FONT_DISPLAY }}>
+          {question}
+        </span>
+        <span className={`shrink-0 text-[#d4b787] transition-transform duration-500 ${open ? 'rotate-180' : ''}`}>
+          <ChevronDown className="h-5 w-5" />
+        </span>
+      </button>
+      <div
+        className={`overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${open ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'}`}
+      >
+        <p className="pb-8 text-sm text-[#efe8d8]/65 leading-relaxed max-w-3xl">
+          {answer}
+        </p>
+      </div>
     </div>
   );
 };
