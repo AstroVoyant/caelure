@@ -183,12 +183,22 @@ const Landing = () => {
             </Link>
           </div>
           <div className="lg:col-span-7 grid grid-cols-2 gap-px bg-[#d4b787]/10 border border-[#d4b787]/10">
-            {featuredAteliers.map((a, i) => (
+            {featuredAteliers.map((a, i) => {
+              const bg =
+                a.mood === 'ivory'
+                  ? '#f5f3ee'
+                  : a.mood === 'champagne'
+                  ? 'linear-gradient(135deg,#161310 0%,#0d0b09 100%)'
+                  : '#0b0b0c';
+              return (
               <Link
                 key={a.id}
                 to="/showcase"
-                className={`relative aspect-[4/5] p-8 flex flex-col justify-between group overflow-hidden transition-all duration-700 ${a.swatch}`}
-                style={{ animation: `lux-veil 1.2s ${0.1 * i}s ease-out both` }}
+                className="relative aspect-[4/5] p-8 flex flex-col justify-between group overflow-hidden transition-all duration-700"
+                style={{
+                  background: bg,
+                  animation: `lux-veil 1.2s ${0.1 * i}s cubic-bezier(0.22,1,0.36,1) both`,
+                }}
               >
                 <div
                   aria-hidden
