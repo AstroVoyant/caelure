@@ -54,6 +54,7 @@ const Landing = () => {
             <Link to="/showcase" className="hover:text-[#d4b787] transition-colors">Atelier</Link>
             <Link to="/apply" className="hover:text-[#d4b787] transition-colors">Membership</Link>
             <Link to="/artists" className="hover:text-[#d4b787] transition-colors">Artists</Link>
+            <a href="#faq" className="hover:text-[#d4b787] transition-colors">Questions</a>
             <Link to="/auth" className="hover:text-[#d4b787] transition-colors">Sign In</Link>
             <Link
               to="/apply"
