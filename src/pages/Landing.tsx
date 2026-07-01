@@ -216,7 +216,8 @@ const Landing = () => {
                   <p className="text-[11px] italic" style={{ fontFamily: FONT_DISPLAY, color: a.mood === 'ivory' ? '#0d0d0d99' : '#efe8d899' }}>{a.tagline}</p>
                 </div>
               </Link>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
