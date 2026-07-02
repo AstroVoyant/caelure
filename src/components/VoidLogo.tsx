@@ -22,18 +22,30 @@ const VoidLogo = ({ size = 'md', variant = 'wordmark' }: VoidLogoProps) => {
 
   const MarkImg = (
     <span className="relative inline-flex items-center justify-center lux-gleam">
+      {/* Outer champagne aura */}
       <span
         aria-hidden
-        className="absolute inset-[-30%] rounded-full opacity-60 blur-2xl"
+        className="absolute inset-[-35%] rounded-full opacity-70 blur-2xl"
         style={{
           background:
-            'radial-gradient(closest-side, rgba(220,196,140,0.22), transparent 70%)',
+            'radial-gradient(closest-side, rgba(220,196,140,0.28), transparent 70%)',
+        }}
+      />
+      {/* Luminous backing plate — lets a dark mark read on dark surfaces */}
+      <span
+        aria-hidden
+        className="absolute inset-[-14%] rounded-full"
+        style={{
+          background:
+            'radial-gradient(closest-side, hsl(36 32% 94% / 0.96) 0%, hsl(38 40% 80% / 0.9) 55%, hsl(38 42% 64% / 0.72) 85%, transparent 100%)',
+          boxShadow:
+            'inset 0 0 0 1px rgba(220,196,140,0.55), 0 6px 24px rgba(0,0,0,0.35)',
         }}
       />
       <img
         src={markAsset.url}
         alt="Caelure mark"
-        className={`${s.mark} object-contain relative drop-shadow-[0_0_14px_rgba(220,196,140,0.35)]`}
+        className={`${s.mark} object-contain relative`}
         loading="eager"
         decoding="async"
       />
