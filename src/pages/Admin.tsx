@@ -24,8 +24,9 @@ import VoidSoundsTab from '@/components/admin/VoidSoundsTab';
 import VoidShopTab from '@/components/admin/VoidShopTab';
 import CustomizationPanel from '@/components/admin/CustomizationPanel';
 import AtelierSelector from '@/components/admin/AtelierSelector';
-import { LogOut, ExternalLink, Loader2, Eye, EyeOff, Crown, Shield, Music, ShoppingBag, Palette } from 'lucide-react';
+import { LogOut, ExternalLink, Loader2, Eye, EyeOff, Crown, Shield, Music, ShoppingBag, Palette, Compass } from 'lucide-react';
 import NotificationBell from '@/components/NotificationBell';
+import LuxuryTutorial, { hasSeenTutorial } from '@/components/LuxuryTutorial';
 
 import { useModeratorRole } from '@/hooks/useModeratorRole';
 import { supabase } from '@/integrations/supabase/client';
