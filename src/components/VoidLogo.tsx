@@ -25,22 +25,28 @@ const VoidLogo = ({ size = 'md', variant = 'wordmark' }: VoidLogoProps) => {
       {/* Outer champagne aura */}
       <span
         aria-hidden
-        className="absolute inset-[-35%] rounded-full opacity-70 blur-2xl"
+        className="absolute inset-[-40%] rounded-full opacity-80 blur-2xl"
         style={{
           background:
-            'radial-gradient(closest-side, rgba(220,196,140,0.28), transparent 70%)',
+            'radial-gradient(closest-side, rgba(220,196,140,0.32), transparent 70%)',
         }}
       />
-      {/* Luminous backing plate — lets a dark mark read on dark surfaces */}
+      {/* Ivory backing plate — lets a dark mark read on dark surfaces */}
       <span
         aria-hidden
-        className="absolute inset-[-14%] rounded-full"
+        className="absolute inset-[-18%] rounded-full"
         style={{
           background:
-            'radial-gradient(closest-side, hsl(36 32% 94% / 0.96) 0%, hsl(38 40% 80% / 0.9) 55%, hsl(38 42% 64% / 0.72) 85%, transparent 100%)',
+            'radial-gradient(closest-side, hsl(38 40% 96%) 0%, hsl(38 42% 84%) 55%, hsl(38 44% 66%) 88%, transparent 100%)',
           boxShadow:
-            'inset 0 0 0 1px rgba(220,196,140,0.55), 0 6px 24px rgba(0,0,0,0.35)',
+            'inset 0 0 0 1px rgba(220,196,140,0.65), 0 8px 28px rgba(0,0,0,0.45)',
         }}
+      />
+      {/* Hairline gold rim */}
+      <span
+        aria-hidden
+        className="absolute inset-[-18%] rounded-full pointer-events-none"
+        style={{ boxShadow: 'inset 0 0 0 1px rgba(212,183,135,0.55)' }}
       />
       <img
         src={markAsset.url}
