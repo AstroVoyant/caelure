@@ -72,6 +72,14 @@ const Admin = () => {
   const [bio, setBio] = useState('');
   const [activeTab, setActiveTab] = useState<'profile' | 'username' | 'links' | 'media' | 'sounds' | 'shop' | 'templates' | 'share' | 'analytics'>('profile');
   const [showPreview, setShowPreview] = useState(true);
+  const [tourOpen, setTourOpen] = useState(false);
+
+  useEffect(() => {
+    if (!authLoading && user && !hasSeenTutorial()) {
+      const t = window.setTimeout(() => setTourOpen(true), 600);
+      return () => window.clearTimeout(t);
+    }
+  }, [authLoading, user]);
 
   useEffect(() => {
     if (!authLoading && !user) {
