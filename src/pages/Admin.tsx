@@ -199,6 +199,16 @@ const Admin = () => {
                 <span className="hidden sm:inline">View Page</span>
               </Button>
             </Link>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => setTourOpen(true)}
+              className="gap-1 sm:gap-2 text-xs sm:text-sm px-2 sm:px-3 text-[#d4b787] hover:text-[#efe8d8]"
+              aria-label="Replay tour"
+            >
+              <Compass className="h-3 w-3 sm:h-4 sm:w-4" />
+              <span className="hidden sm:inline">Tour</span>
+            </Button>
             <Button variant="ghost" size="sm" onClick={handleSignOut} className="gap-1 sm:gap-2 text-xs sm:text-sm px-2 sm:px-3">
               <LogOut className="h-3 w-3 sm:h-4 sm:w-4" />
               <span className="hidden sm:inline">Sign Out</span>
@@ -206,6 +216,8 @@ const Admin = () => {
           </div>
         </div>
       </header>
+
+      <LuxuryTutorial open={tourOpen} onClose={() => setTourOpen(false)} />
 
       <main className="container mx-auto px-4 py-8">
         <div className="flex items-center justify-between mb-8">
