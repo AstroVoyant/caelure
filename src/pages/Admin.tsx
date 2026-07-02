@@ -24,8 +24,9 @@ import VoidSoundsTab from '@/components/admin/VoidSoundsTab';
 import VoidShopTab from '@/components/admin/VoidShopTab';
 import CustomizationPanel from '@/components/admin/CustomizationPanel';
 import AtelierSelector from '@/components/admin/AtelierSelector';
-import { LogOut, ExternalLink, Loader2, Eye, EyeOff, Crown, Shield, Music, ShoppingBag, Palette } from 'lucide-react';
+import { LogOut, ExternalLink, Loader2, Eye, EyeOff, Crown, Shield, Music, ShoppingBag, Palette, Compass } from 'lucide-react';
 import NotificationBell from '@/components/NotificationBell';
+import LuxuryTutorial, { hasSeenTutorial } from '@/components/LuxuryTutorial';
 
 import { useModeratorRole } from '@/hooks/useModeratorRole';
 import { supabase } from '@/integrations/supabase/client';
@@ -71,6 +72,14 @@ const Admin = () => {
   const [bio, setBio] = useState('');
   const [activeTab, setActiveTab] = useState<'profile' | 'username' | 'links' | 'media' | 'sounds' | 'shop' | 'templates' | 'share' | 'analytics'>('profile');
   const [showPreview, setShowPreview] = useState(true);
+  const [tourOpen, setTourOpen] = useState(false);
+
+  useEffect(() => {
+    if (!authLoading && user && !hasSeenTutorial()) {
+      const t = window.setTimeout(() => setTourOpen(true), 600);
+      return () => window.clearTimeout(t);
+    }
+  }, [authLoading, user]);
 
   useEffect(() => {
     if (!authLoading && !user) {
@@ -190,6 +199,16 @@ const Admin = () => {
                 <span className="hidden sm:inline">View Page</span>
               </Button>
             </Link>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => setTourOpen(true)}
+              className="gap-1 sm:gap-2 text-xs sm:text-sm px-2 sm:px-3 text-[#d4b787] hover:text-[#efe8d8]"
+              aria-label="Replay tour"
+            >
+              <Compass className="h-3 w-3 sm:h-4 sm:w-4" />
+              <span className="hidden sm:inline">Tour</span>
+            </Button>
             <Button variant="ghost" size="sm" onClick={handleSignOut} className="gap-1 sm:gap-2 text-xs sm:text-sm px-2 sm:px-3">
               <LogOut className="h-3 w-3 sm:h-4 sm:w-4" />
               <span className="hidden sm:inline">Sign Out</span>
@@ -197,6 +216,8 @@ const Admin = () => {
           </div>
         </div>
       </header>
+
+      <LuxuryTutorial open={tourOpen} onClose={() => setTourOpen(false)} />
 
       <main className="container mx-auto px-4 py-8">
         <div className="flex items-center justify-between mb-8">
