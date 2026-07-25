@@ -408,7 +408,7 @@ const MusicLibraryWithArtists = ({ onSelectTrack, currentTrackUrl }: MusicLibrar
 
       {/* Non-downloadable notice */}
       <div className="bg-muted/50 rounded-lg p-3 text-xs text-muted-foreground text-center">
-        <p>🔒 VoidSounds tracks are for streaming only and cannot be downloaded</p>
+        <p>🔒 Le Conservatoire tracks are for streaming only and cannot be downloaded</p>
       </div>
     </div>
   );

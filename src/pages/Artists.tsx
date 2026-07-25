@@ -56,7 +56,7 @@ const Artists = () => {
           <div className="flex items-center gap-2">
             <Music className="h-5 w-5 text-primary" />
             <h1 className="text-lg sm:text-xl font-display font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-              VoidSounds Artists
+              Le Conservatoire — Artists
             </h1>
           </div>
           <VoidLogo />
@@ -69,7 +69,7 @@ const Artists = () => {
             Discover Artists
           </h2>
           <p className="text-muted-foreground text-sm sm:text-base">
-            Browse all artists on VoidSounds and subscribe for exclusive music.
+            Browse all artists on Le Conservatoire and subscribe for exclusive music.
           </p>
         </div>
 
@@ -135,7 +135,7 @@ const Artists = () => {
                 </div>
                 <Link to="/voidsounds" className="w-full">
                   <Button variant="outline" size="sm" className="w-full">
-                    View on VoidSounds
+                    View on Le Conservatoire
                   </Button>
                 </Link>
               </div>

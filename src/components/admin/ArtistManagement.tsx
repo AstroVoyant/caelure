@@ -352,7 +352,7 @@ const ArtistManagement = () => {
           </p>
           <p className="text-sm">
             {artists.length === 0 
-              ? 'Add artists to VoidSounds to start earning' 
+              ? 'Add artists to Le Conservatoire to start earning' 
               : 'Try adjusting your search'}
           </p>
         </div>
@@ -462,7 +462,7 @@ const ArtistManagement = () => {
             <DialogDescription>
               {editingArtist 
                 ? 'Update artist details and subscription pricing'
-                : 'Add a new artist to VoidSounds'}
+                : 'Add a new artist to Le Conservatoire'}
             </DialogDescription>
           </DialogHeader>
 
@@ -565,7 +565,7 @@ const ArtistManagement = () => {
             <div className="flex items-center justify-between py-2">
               <div>
                 <Label>Active</Label>
-                <p className="text-xs text-muted-foreground">Available on VoidSounds</p>
+                <p className="text-xs text-muted-foreground">Available on Le Conservatoire</p>
               </div>
               <Switch
                 checked={isActive}

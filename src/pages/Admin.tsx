@@ -141,7 +141,7 @@ const Admin = () => {
     { id: 'username', label: 'Username', icon: null },
     { id: 'links', label: 'Links', icon: null },
     { id: 'media', label: 'Media', icon: null },
-    { id: 'sounds', label: 'VoidSounds', icon: Music },
+    { id: 'sounds', label: 'Le Conservatoire', icon: Music },
     { id: 'shop', label: 'VoidShop', icon: ShoppingBag },
     { id: 'templates', label: 'Templates', icon: null },
     { id: 'share', label: 'Share', icon: null },
