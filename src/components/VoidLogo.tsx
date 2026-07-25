@@ -105,6 +105,7 @@ const VoidLogo = ({ size = 'md', variant = 'wordmark', backdrop = 'auto' }: Void
     none: null,
   } as const;
 
+  const b = backings[resolved];
   const modes = (['ivory', 'obsidian'] as const);
 
   const MarkImg = (
