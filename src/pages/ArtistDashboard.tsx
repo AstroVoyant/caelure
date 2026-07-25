@@ -435,7 +435,7 @@ const ArtistDashboard = () => {
             <Shield className="h-16 w-16 mx-auto mb-4 text-muted-foreground opacity-50" />
             <h3 className="text-xl font-semibold text-foreground mb-2">Artist Access Required</h3>
             <p className="text-muted-foreground mb-4">
-              To upload songs to VoidSounds, you need an artist account. 
+              To upload songs to Le Conservatoire, you need an artist account. 
               Apply to become an artist from the Le Conservatoire page.
             </p>
             <div className="flex gap-2 justify-center">

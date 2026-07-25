@@ -364,7 +364,7 @@ const VoidSounds = () => {
           </div>
           <h1 className="text-lg font-display font-semibold text-foreground flex items-center gap-2">
             <Music className="h-5 w-5 text-primary" />
-            VoidSounds
+            Le Conservatoire
           </h1>
           <div className="flex items-center gap-2">
             {user && isUserArtist && (
