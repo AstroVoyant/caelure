@@ -1623,6 +1623,7 @@ export type Database = {
     }
     Functions: {
       finalize_ended_battles: { Args: never; Returns: undefined }
+      founding_seats_remaining: { Args: never; Returns: number }
       get_role_level: { Args: { _user_id: string }; Returns: number }
       has_artist_role: { Args: { _user_id: string }; Returns: boolean }
       has_artist_subscription: {
