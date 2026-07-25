@@ -105,38 +105,44 @@ const VoidLogo = ({ size = 'md', variant = 'wordmark', backdrop = 'auto' }: Void
     none: null,
   } as const;
 
-  const b = backings[resolved];
+  const modes = (['ivory', 'obsidian'] as const);
 
   const MarkImg = (
     <span ref={wrapRef} className="relative inline-flex items-center justify-center lux-gleam">
-      {b && (
-        <>
-          <span
-            aria-hidden
-            className="absolute inset-[-40%] rounded-full opacity-80 blur-2xl transition-opacity duration-700"
-            style={{ background: `radial-gradient(closest-side, ${b.aura}, transparent 70%)` }}
-          />
-          <span
-            aria-hidden
-            className="absolute inset-[-18%] rounded-full transition-all duration-700"
-            style={{ background: b.plate, boxShadow: `${b.rim}, 0 8px 28px rgba(0,0,0,0.45)` }}
-          />
-          <span
-            aria-hidden
-            className="absolute inset-[-18%] rounded-full pointer-events-none"
-            style={{ boxShadow: b.rim }}
-          />
-        </>
-      )}
-      <img
-        src={markAsset}
-        alt="Caelure mark"
-        className={`${s.mark} object-contain relative transition-[filter] duration-700 ${
-          b && b.invert ? 'invert' : ''
-        }`}
-        loading="eager"
-        decoding="async"
-      />
+      {resolved !== 'none' && modes.map((mode) => {
+        const bb = backings[mode]!;
+        const active = resolved === mode;
+        return (
+          <span key={mode} aria-hidden className="absolute inset-0 pointer-events-none">
+            <span
+              className="absolute inset-[-40%] rounded-full blur-2xl transition-opacity duration-[900ms] ease-[cubic-bezier(0.22,0.61,0.36,1)]"
+              style={{
+                background: `radial-gradient(closest-side, ${bb.aura}, transparent 70%)`,
+                opacity: active ? 0.8 : 0,
+              }}
+            />
+            <span
+              className="absolute inset-[-18%] rounded-full transition-opacity duration-[900ms] ease-[cubic-bezier(0.22,0.61,0.36,1)]"
+              style={{
+                background: bb.plate,
+                boxShadow: `${bb.rim}, 0 8px 28px rgba(0,0,0,0.45)`,
+                opacity: active ? 1 : 0,
+              }}
+            />
+          </span>
+        );
+      })}
+      <span className="relative inline-block">
+        <img
+          src={markAsset}
+          alt="Caelure mark"
+          className={`${s.mark} object-contain block transition-[filter] duration-[900ms] ease-[cubic-bezier(0.22,0.61,0.36,1)] ${
+            b && b.invert ? 'invert' : ''
+          }`}
+          loading="eager"
+          decoding="async"
+        />
+      </span>
     </span>
   );
 
