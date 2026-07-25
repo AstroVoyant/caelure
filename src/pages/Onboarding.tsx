@@ -330,7 +330,7 @@ const Onboarding = () => {
                 boxShadow: 'inset 0 0 0 1px rgba(220,196,140,0.55)',
               }}
             />
-            <img src={markAsset.url} alt="" className="relative h-10 w-10 object-contain" />
+            <img src={markAsset} alt="" className="relative h-10 w-10 object-contain" />
           </div>
           <span className="text-[9px] uppercase tracking-[0.5em] text-[#d4b787]/70" style={{ fontFamily: FONT_LABEL }}>
             Caelure · The Tour

@@ -129,7 +129,7 @@ const VoidLogo = ({ size = 'md', variant = 'wordmark', backdrop = 'auto' }: Void
         </>
       )}
       <img
-        src={markAsset.url}
+        src={markAsset}
         alt="Caelure mark"
         className={`${s.mark} object-contain relative transition-[filter] duration-700 ${
           b && b.invert ? 'invert' : ''

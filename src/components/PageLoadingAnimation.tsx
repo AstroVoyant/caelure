@@ -42,7 +42,7 @@ const PageLoadingAnimation = ({ onComplete, minDuration = 1800 }: PageLoadingAni
       <div className="relative mb-10 lux-gleam">
         <div className="absolute inset-[-30%] rounded-full lux-breath" style={{ background: 'radial-gradient(closest-side, rgba(220,196,140,0.22), transparent 70%)' }} />
         <img
-          src={markAsset.url}
+          src={markAsset}
           alt=""
           className="relative h-16 w-16 object-contain invert"
           style={{ animation: 'lux-fade 1.4s cubic-bezier(.2,.7,.2,1) both' }}
