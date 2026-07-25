@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import markAsset from '@/assets/caelure-mark.png.asset.json';
+import markAsset from '@/assets/caelure-mark.png';
 
 interface VoidLogoProps {
   size?: 'sm' | 'md' | 'lg';
@@ -129,7 +129,7 @@ const VoidLogo = ({ size = 'md', variant = 'wordmark', backdrop = 'auto' }: Void
         </>
       )}
       <img
-        src={markAsset.url}
+        src={markAsset}
         alt="Caelure mark"
         className={`${s.mark} object-contain relative transition-[filter] duration-700 ${
           b && b.invert ? 'invert' : ''

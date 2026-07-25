@@ -6,7 +6,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import ThemeSelector from '@/components/admin/ThemeSelector';
 import type { LinkTheme } from '@/types/database';
-import markAsset from '@/assets/caelure-mark.png.asset.json';
+import markAsset from '@/assets/caelure-mark.png';
 import { ArrowRight, ArrowLeft, Check } from 'lucide-react';
 import LuxLoader from '@/components/LuxLoader';
 import { toast } from '@/hooks/use-toast';
@@ -330,7 +330,7 @@ const Onboarding = () => {
                 boxShadow: 'inset 0 0 0 1px rgba(220,196,140,0.55)',
               }}
             />
-            <img src={markAsset.url} alt="" className="relative h-10 w-10 object-contain" />
+            <img src={markAsset} alt="" className="relative h-10 w-10 object-contain" />
           </div>
           <span className="text-[9px] uppercase tracking-[0.5em] text-[#d4b787]/70" style={{ fontFamily: FONT_LABEL }}>
             Caelure · The Tour
