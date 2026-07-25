@@ -342,7 +342,7 @@ const VoidSounds = () => {
   if (authLoading || loading) {
     return (
       <>
-        <Seo title="VoidSounds | Élanor Caelure" description="Browse and add music to your Élanor Caelure profile from the VoidSounds library." path="/voidsounds" />
+        <Seo title="Le Conservatoire | Élanor Caelure" description="Browse and add music to your Élanor Caelure profile from the Le Conservatoire library." path="/voidsounds" />
         <div className="min-h-screen flex items-center justify-center void-pattern">
           <Loader2 className="h-8 w-8 animate-spin text-primary" />
         </div>
@@ -364,7 +364,7 @@ const VoidSounds = () => {
           </div>
           <h1 className="text-lg font-display font-semibold text-foreground flex items-center gap-2">
             <Music className="h-5 w-5 text-primary" />
-            VoidSounds
+            Le Conservatoire
           </h1>
           <div className="flex items-center gap-2">
             {user && isUserArtist && (
@@ -678,7 +678,7 @@ const VoidSounds = () => {
               Apply to Become an Artist
             </DialogTitle>
             <DialogDescription>
-              Submit your application to upload music to VoidSounds. A platform admin will review it.
+              Submit your application to upload music to Le Conservatoire. A platform admin will review it.
             </DialogDescription>
           </DialogHeader>
 

@@ -368,7 +368,7 @@ const ArtistDashboard = () => {
               </span>
             )}
             <h1 className="text-lg font-display font-semibold text-foreground">
-              {isAdminOrOwner ? 'VoidSounds Management' : 'Artist Dashboard'}
+              {isAdminOrOwner ? 'Le Conservatoire Management' : 'Artist Dashboard'}
             </h1>
           </div>
         </div>
@@ -384,11 +384,11 @@ const ArtistDashboard = () => {
               </div>
               <div>
                 <h2 className="text-2xl font-display font-bold text-foreground">
-                  {isAdminOrOwner ? 'VoidSounds Library' : 'My Tracks'}
+                  {isAdminOrOwner ? 'Le Conservatoire' : 'My Tracks'}
                 </h2>
                 <p className="text-muted-foreground">
                   {isAdminOrOwner
-                    ? 'Manage all tracks in the VoidSounds library' 
+                    ? 'Manage all tracks in the Le Conservatoire library' 
                     : linkedArtist
                     ? `Upload and manage tracks as ${linkedArtist.artist_name}`
                     : 'Upload and manage your music tracks'}
@@ -435,12 +435,12 @@ const ArtistDashboard = () => {
             <Shield className="h-16 w-16 mx-auto mb-4 text-muted-foreground opacity-50" />
             <h3 className="text-xl font-semibold text-foreground mb-2">Artist Access Required</h3>
             <p className="text-muted-foreground mb-4">
-              To upload songs to VoidSounds, you need an artist account. 
-              Apply to become an artist from the VoidSounds page.
+              To upload songs to Le Conservatoire, you need an artist account. 
+              Apply to become an artist from the Le Conservatoire page.
             </p>
             <div className="flex gap-2 justify-center">
               <Button variant="outline" onClick={() => navigate('/voidsounds')}>
-                Apply on VoidSounds
+                Apply on Le Conservatoire
               </Button>
               <Button variant="ghost" onClick={() => navigate('/admin')}>
                 Back to Admin

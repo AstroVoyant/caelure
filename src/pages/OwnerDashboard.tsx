@@ -1076,7 +1076,7 @@ const OwnerDashboard = () => {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <Music className="h-5 w-5 text-primary" />
-                  VoidSounds Artist Management
+                  Le Conservatoire — Artist Management
                 </CardTitle>
                 <CardDescription>
                   Manage artists, set subscription prices, and track earnings. Revenue is split 50-50 between artists and Élanor Caelure.
@@ -1097,7 +1097,7 @@ const OwnerDashboard = () => {
                   Artist Applications
                 </CardTitle>
                 <CardDescription>
-                  Review and approve artist applications from users who want to upload music to VoidSounds.
+                  Review and approve artist applications from users who want to upload music to Le Conservatoire.
                 </CardDescription>
               </CardHeader>
               <CardContent>

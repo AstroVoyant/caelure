@@ -9,12 +9,20 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/90",
-        destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90",
-        outline: "border border-input bg-background hover:bg-accent hover:text-accent-foreground",
-        secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
-        ghost: "hover:bg-accent hover:text-accent-foreground",
-        link: "text-primary underline-offset-4 hover:underline",
+        default:
+          "bg-[linear-gradient(110deg,#d4b787,#b89668)] text-[#0b0b0c] shadow-[0_1px_0_rgba(255,255,255,0.25)_inset,0_10px_28px_-14px_rgba(212,183,135,0.55)] hover:brightness-110 hover:shadow-[0_1px_0_rgba(255,255,255,0.35)_inset,0_14px_36px_-14px_rgba(212,183,135,0.75)] transition-[filter,box-shadow,transform] duration-500 hover:-translate-y-[1px]",
+        destructive:
+          "bg-transparent border border-destructive/50 text-destructive hover:bg-destructive/10 transition-colors duration-500",
+        outline:
+          "border border-[#d4b787]/40 bg-transparent text-foreground hover:border-[#d4b787]/80 hover:bg-[#d4b787]/5 tracking-[0.08em] transition-all duration-500",
+        secondary:
+          "bg-secondary/60 backdrop-blur-sm border border-border/60 text-secondary-foreground hover:bg-secondary/80 transition-colors duration-500",
+        ghost:
+          "text-foreground/80 hover:text-foreground hover:bg-[#d4b787]/5 transition-colors duration-500",
+        link:
+          "text-[#d4b787] underline-offset-8 decoration-[#d4b787]/40 hover:decoration-[#d4b787] tracking-[0.05em]",
+        lux:
+          "relative overflow-hidden bg-[#0b0b0c] text-[#e8dcc0] border border-[#d4b787]/50 tracking-[0.25em] uppercase text-[11px] before:absolute before:inset-0 before:bg-[linear-gradient(110deg,transparent_20%,rgba(212,183,135,0.25)_50%,transparent_80%)] before:translate-x-[-100%] hover:before:translate-x-[100%] before:transition-transform before:duration-[1200ms] hover:border-[#d4b787]",
       },
       size: {
         default: "h-10 px-4 py-2",

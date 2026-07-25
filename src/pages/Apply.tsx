@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { z } from 'zod';
 import { supabase } from '@/integrations/supabase/client';
@@ -43,6 +43,14 @@ const Apply = () => {
   const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({});
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [seatsLeft, setSeatsLeft] = useState<number | null>(null);
+
+  useEffect(() => {
+    (async () => {
+      const { data } = await supabase.rpc('founding_seats_remaining');
+      if (typeof data === 'number') setSeatsLeft(data);
+    })();
+  }, []);
 
   const update = <K extends keyof FormState>(key: K, value: FormState[K]) => {
     setForm((f) => ({ ...f, [key]: value }));
@@ -293,7 +301,12 @@ const Apply = () => {
                     I wish to be considered for Founding Membership
                   </Label>
                   <p className="text-xs text-muted-foreground italic">
-                    Available only to the earliest members of Élanor.
+                    Reserved for the first 100 accepted applications.
+                    {seatsLeft !== null && (
+                      <span className="ml-1 text-[#d4b787] not-italic tracking-[0.1em]">
+                        {seatsLeft} {seatsLeft === 1 ? 'seat' : 'seats'} remaining
+                      </span>
+                    )}
                   </p>
                 </div>
                 <Switch
