@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import markAsset from '@/assets/caelure-mark.png.asset.json';
+import markAsset from '@/assets/caelure-mark.png';
 
 interface PageLoadingAnimationProps {
   onComplete: () => void;

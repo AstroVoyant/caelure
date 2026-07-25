@@ -6,7 +6,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import ThemeSelector from '@/components/admin/ThemeSelector';
 import type { LinkTheme } from '@/types/database';
-import markAsset from '@/assets/caelure-mark.png.asset.json';
+import markAsset from '@/assets/caelure-mark.png';
 import { ArrowRight, ArrowLeft, Check } from 'lucide-react';
 import LuxLoader from '@/components/LuxLoader';
 import { toast } from '@/hooks/use-toast';
