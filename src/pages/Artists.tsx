@@ -144,7 +144,7 @@ const Artists = () => {
         )}
 
         <div className="text-center mt-12">
-          <p className="text-muted-foreground text-sm mb-3">Want to share your music on VoidSounds?</p>
+          <p className="text-muted-foreground text-sm mb-3">Want to share your music on Le Conservatoire?</p>
           <Link to="/voidsounds?apply=true">
             <Button variant="outline" className="gap-2">
               <Music className="h-4 w-4" />

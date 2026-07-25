@@ -388,7 +388,7 @@ const ArtistDashboard = () => {
                 </h2>
                 <p className="text-muted-foreground">
                   {isAdminOrOwner
-                    ? 'Manage all tracks in the VoidSounds library' 
+                    ? 'Manage all tracks in the Le Conservatoire library' 
                     : linkedArtist
                     ? `Upload and manage tracks as ${linkedArtist.artist_name}`
                     : 'Upload and manage your music tracks'}

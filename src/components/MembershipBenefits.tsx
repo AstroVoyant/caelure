@@ -21,7 +21,7 @@ const memberBenefits = [
   'Priority support and concierge assistance',
   'Personalized recommendations and discovery experiences',
   'Access to beta programs and experimental features',
-  'Exclusive VoidSounds content and releases',
+  'Exclusive Le Conservatoire content and releases',
   'Premium creator and publishing tools',
   'Enhanced analytics and insights',
   'Future access to member-exclusive physical experiences',

@@ -61,7 +61,7 @@ interface Subscription {
   expires_at: string;
 }
 
-const VoidSounds = () => {
+const Le Conservatoire = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const { user, loading: authLoading } = useAuth();
@@ -342,7 +342,7 @@ const VoidSounds = () => {
   if (authLoading || loading) {
     return (
       <>
-        <Seo title="VoidSounds | Élanor Caelure" description="Browse and add music to your Élanor Caelure profile from the VoidSounds library." path="/voidsounds" />
+        <Seo title="VoidSounds | Élanor Caelure" description="Browse and add music to your Élanor Caelure profile from the Le Conservatoire library." path="/voidsounds" />
         <div className="min-h-screen flex items-center justify-center void-pattern">
           <Loader2 className="h-8 w-8 animate-spin text-primary" />
         </div>
