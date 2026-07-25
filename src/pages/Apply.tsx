@@ -301,7 +301,12 @@ const Apply = () => {
                     I wish to be considered for Founding Membership
                   </Label>
                   <p className="text-xs text-muted-foreground italic">
-                    Available only to the earliest members of Élanor.
+                    Reserved for the first 100 accepted applications.
+                    {seatsLeft !== null && (
+                      <span className="ml-1 text-[#d4b787] not-italic tracking-[0.1em]">
+                        {seatsLeft} {seatsLeft === 1 ? 'seat' : 'seats'} remaining
+                      </span>
+                    )}
                   </p>
                 </div>
                 <Switch
