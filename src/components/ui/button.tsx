@@ -23,6 +23,7 @@ const buttonVariants = cva(
           "text-[#d4b787] underline-offset-8 decoration-[#d4b787]/40 hover:decoration-[#d4b787] tracking-[0.05em]",
         lux:
           "relative overflow-hidden bg-[#0b0b0c] text-[#e8dcc0] border border-[#d4b787]/50 tracking-[0.25em] uppercase text-[11px] before:absolute before:inset-0 before:bg-[linear-gradient(110deg,transparent_20%,rgba(212,183,135,0.25)_50%,transparent_80%)] before:translate-x-[-100%] hover:before:translate-x-[100%] before:transition-transform before:duration-[1200ms] hover:border-[#d4b787]",
+      },
       size: {
         default: "h-10 px-4 py-2",
         sm: "h-9 rounded-md px-3",
