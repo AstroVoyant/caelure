@@ -293,6 +293,47 @@ const Landing = () => {
         </div>
       </section>
 
+      {/* ============== ATELIER OF THE WEEK ============== */}
+      {featuredAteliers[0] && (
+        <section className="w-full border-t border-[#d4b787]/10 overflow-hidden">
+          <div className="max-w-7xl mx-auto px-6 lg:px-12 pt-20 pb-6 flex items-baseline justify-between gap-6 flex-wrap">
+            <div>
+              <span className="text-[10px] uppercase tracking-[0.45em] text-[#d4b787]/70" style={{ fontFamily: FONT_MONO_LABEL }}>
+                — Atelier of the Week
+              </span>
+              <h2 className="mt-4 text-3xl lg:text-5xl font-normal text-[#efe8d8] tracking-tight" style={{ fontFamily: FONT_DISPLAY }}>
+                <em className="italic text-[#d4b787]">{featuredAteliers[0].name}</em>
+                <span className="text-[#efe8d8]/60"> — {featuredAteliers[0].tagline}</span>
+              </h2>
+            </div>
+            <Link to="/showcase" className="text-[11px] uppercase tracking-[0.3em] text-[#efe8d8]/60 hover:text-[#d4b787] transition-colors">
+              See the Atelier →
+            </Link>
+          </div>
+          <div className="relative py-10 border-y border-[#d4b787]/10 bg-gradient-to-b from-transparent via-[#d4b787]/[0.03] to-transparent">
+            <div className="pointer-events-none absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-[#0a0a0a] to-transparent z-10" />
+            <div className="pointer-events-none absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-[#0a0a0a] to-transparent z-10" />
+            <div className="flex whitespace-nowrap will-change-transform" style={{ animation: 'marquee 60s linear infinite' }}>
+              {[...ateliers, ...ateliers, ...ateliers].map((a, i) => (
+                <span
+                  key={`${a.id}-${i}`}
+                  className="inline-flex items-center gap-5 px-10 text-4xl lg:text-6xl font-normal tracking-tight text-[#efe8d8]/80"
+                  style={{ fontFamily: FONT_DISPLAY }}
+                >
+                  <span
+                    className="inline-block h-3 w-3 rounded-full"
+                    style={{ background: a.accent, boxShadow: `0 0 24px ${a.accent}` }}
+                  />
+                  {a.name}
+                  <em className="text-[#d4b787]/60 italic text-2xl lg:text-3xl">— {a.house}</em>
+                </span>
+              ))}
+            </div>
+            <style>{`@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-33.333%); } }`}</style>
+          </div>
+        </section>
+      )}
+
       {/* ============== INVITATION ============== */}
       <section className="w-full border-t border-[#d4b787]/10">
         <div className="max-w-7xl mx-auto px-6 lg:px-12 py-28 lg:py-36 text-center">
@@ -321,7 +362,7 @@ const Landing = () => {
             <span className="text-xs text-[#efe8d8]/40 ml-3">© 2026 — A Quiet Maison</span>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-6 text-[11px] uppercase tracking-[0.2em] text-[#efe8d8]/50" style={{ fontFamily: FONT_MONO_LABEL }}>
-            <a href="https://discord.gg/xqvJ7ZhSDz" target="_blank" rel="noopener noreferrer" className="hover:text-[#d4b787] transition-colors">Discord</a>
+            
             <Link to="/artists" className="hover:text-[#d4b787] transition-colors">Artists</Link>
             <a href="#faq" className="hover:text-[#d4b787] transition-colors">Questions</a>
             <Link to="/voidsounds?apply=true" className="hover:text-[#d4b787] transition-colors">Apply</Link>

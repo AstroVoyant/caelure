@@ -16,6 +16,7 @@ import GreetingOverlay from '@/components/GreetingOverlay';
 import SuspendedPage from '@/components/SuspendedPage';
 import Seo from '@/components/Seo';
 import ProductShowcase from '@/components/profile/ProductShowcase';
+import Guestbook from '@/components/profile/Guestbook';
 
 import PageEffects from '@/components/PageEffects';
 import { Button } from '@/components/ui/button';
@@ -331,6 +332,11 @@ const PublicProfile = () => {
               username={username} 
               maxItems={3}
             />
+          )}
+
+          {/* Private Correspondence */}
+          {profile.id && profile.user_id && (
+            <Guestbook profileId={profile.id} ownerUserId={profile.user_id} />
           )}
 
 

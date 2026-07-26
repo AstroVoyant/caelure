@@ -590,6 +590,44 @@ export type Database = {
           },
         ]
       }
+      guestbook_entries: {
+        Row: {
+          author_name: string
+          author_user_id: string | null
+          created_at: string
+          id: string
+          message: string
+          profile_id: string
+          status: string
+        }
+        Insert: {
+          author_name: string
+          author_user_id?: string | null
+          created_at?: string
+          id?: string
+          message: string
+          profile_id: string
+          status?: string
+        }
+        Update: {
+          author_name?: string
+          author_user_id?: string | null
+          created_at?: string
+          id?: string
+          message?: string
+          profile_id?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "guestbook_entries_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       legal_pages: {
         Row: {
           content: string
