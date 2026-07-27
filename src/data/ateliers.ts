@@ -4,6 +4,7 @@ export type AtelierMood = 'obsidian' | 'ivory' | 'champagne';
 
 export interface Atelier {
   id: string;
+  dbId?: string;
   name: string;
   house: string;
   mood: AtelierMood;
@@ -18,6 +19,8 @@ export interface Atelier {
   swatch: string; // tailwind classes for preview
   accent: string;
   tier: 'free' | 'premium' | 'premium_plus';
+  capacity?: number;
+  assigned_count?: number;
 }
 
 export const ATELIERS: Atelier[] = [
@@ -75,7 +78,7 @@ export const ATELIERS: Atelier[] = [
   {
     id: 'cabinet-platine',
     name: 'Cabinet Platine',
-    house: 'VyoMind',
+    house: 'Élanor Caelure',
     mood: 'obsidian',
     tagline: 'Mirror finish.',
     description: 'Deep onyx with a single platinum gesture. Engineered minimalism.',
@@ -92,7 +95,7 @@ export const ATELIERS: Atelier[] = [
   {
     id: 'galerie-papier',
     name: 'Galerie Papier',
-    house: 'VyoMind',
+    house: 'Élanor Caelure',
     mood: 'ivory',
     tagline: 'White-cube discipline.',
     description: 'Museum white, hairline rules, restrained typography. The page as gallery wall.',
