@@ -120,9 +120,12 @@ const Guestbook = ({ profileId, ownerUserId }: GuestbookProps) => {
       </div>
 
       <div className="rounded-2xl border border-[#d4b787]/15 bg-black/25 backdrop-blur-sm p-5 space-y-4">
+        <p className="text-center text-[10px] uppercase tracking-[0.4em] text-[#d4b787]/60">
+          {isOwner ? 'Notes addressed to you — visible only to you.' : 'Sealed for the recipient — only you and they will read this.'}
+        </p>
         {visible.length === 0 && (
           <p className="text-center text-sm text-muted-foreground/70 italic">
-            No notes yet — be the first to write.
+            {isOwner ? 'No notes yet.' : 'Leave the first note. It stays between you two.'}
           </p>
         )}
 
