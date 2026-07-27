@@ -15,7 +15,7 @@ const Showcase = () => {
   return (
     <>
       <Seo
-        title="Atelier — Élanor Caelure by VyoMind"
+        title="Atelier — Élanor Caelure"
         description="A curated collection of luxury page Ateliers — theme, decoration, and motif composed as a single gesture."
         path="/showcase"
       />
@@ -48,8 +48,9 @@ const Showcase = () => {
             <span className="italic font-light text-muted-foreground">Composed, never assembled.</span>
           </h1>
           <p className="text-base md:text-lg text-muted-foreground max-w-2xl leading-relaxed">
-            Each Atelier is a curated composition — a theme, a motif, a cursor, a typeface — set by the house
-            of <em>Élanor Caelure</em> in collaboration with <em>VyoMind</em>. One gesture, an entire room.
+            Each Atelier is a curated composition — a theme, a motif, a cursor, a typeface — set by the House
+            of <em>Élanor Caelure</em>. One gesture, an entire room. Each Atelier is reserved for a limited
+            circle of members; once its seats are taken, it retires from circulation.
           </p>
         </section>
 
@@ -170,7 +171,7 @@ const Showcase = () => {
         <footer className="border-t border-border/40 py-12">
           <div className="container mx-auto px-6 flex items-center justify-between flex-wrap gap-4">
             <p className="text-[10px] tracking-[0.3em] uppercase text-muted-foreground">
-              Élanor Caelure · A House by VyoMind
+              Élanor Caelure · A House by Élanor
             </p>
             <Link to="/" className="text-[10px] tracking-[0.3em] uppercase text-muted-foreground hover:text-foreground">
               Return to Maison

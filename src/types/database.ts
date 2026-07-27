@@ -41,6 +41,7 @@ export interface Profile {
   show_product_count: boolean;
   show_featured_first: boolean;
   user_type: UserType;
+  current_atelier_id: string | null;
   created_at: string;
   updated_at: string;
 }

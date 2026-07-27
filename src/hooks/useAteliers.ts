@@ -21,10 +21,13 @@ export interface AtelierRow {
   tier: 'free' | 'premium' | 'premium_plus';
   sort_order: number;
   is_active: boolean;
+  capacity?: number;
+  assigned_count?: number;
 }
 
 const rowToAtelier = (r: AtelierRow): Atelier => ({
   id: r.slug,
+  dbId: r.id,
   name: r.name,
   house: r.house,
   mood: r.mood,
@@ -39,6 +42,8 @@ const rowToAtelier = (r: AtelierRow): Atelier => ({
   swatch: r.swatch,
   accent: r.accent,
   tier: r.tier,
+  capacity: r.capacity ?? 20,
+  assigned_count: r.assigned_count ?? 0,
 });
 
 export const useAteliers = (opts: { includeInactive?: boolean } = {}) => {
