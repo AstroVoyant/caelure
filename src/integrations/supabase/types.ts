@@ -232,7 +232,9 @@ export type Database = {
       ateliers: {
         Row: {
           accent: string
+          assigned_count: number
           avatar_decoration: string
+          capacity: number
           created_at: string
           cursor: string
           description: string
@@ -254,7 +256,9 @@ export type Database = {
         }
         Insert: {
           accent?: string
+          assigned_count?: number
           avatar_decoration?: string
+          capacity?: number
           created_at?: string
           cursor?: string
           description?: string
@@ -276,7 +280,9 @@ export type Database = {
         }
         Update: {
           accent?: string
+          assigned_count?: number
           avatar_decoration?: string
+          capacity?: number
           created_at?: string
           cursor?: string
           description?: string
@@ -1327,6 +1333,7 @@ export type Database = {
           bio: string | null
           bio_font_color: string | null
           created_at: string
+          current_atelier_id: string | null
           custom_cursor: string | null
           custom_font_url: string | null
           custom_gradient: string | null
@@ -1372,6 +1379,7 @@ export type Database = {
           bio?: string | null
           bio_font_color?: string | null
           created_at?: string
+          current_atelier_id?: string | null
           custom_cursor?: string | null
           custom_font_url?: string | null
           custom_gradient?: string | null
@@ -1417,6 +1425,7 @@ export type Database = {
           bio?: string | null
           bio_font_color?: string | null
           created_at?: string
+          current_atelier_id?: string | null
           custom_cursor?: string | null
           custom_font_url?: string | null
           custom_gradient?: string | null
@@ -1454,6 +1463,13 @@ export type Database = {
           video_background_url?: string | null
         }
         Relationships: [
+          {
+            foreignKeyName: "profiles_current_atelier_id_fkey"
+            columns: ["current_atelier_id"]
+            isOneToOne: false
+            referencedRelation: "ateliers"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "profiles_linked_artist_id_fkey"
             columns: ["linked_artist_id"]
