@@ -46,9 +46,14 @@ const Landing = () => {
         <div className="max-w-7xl mx-auto px-6 lg:px-12 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <img src={logoImg} alt="" className="h-7 w-7 object-contain" />
-            <span className="font-medium tracking-tight text-[#efe8d8] text-lg" style={{ fontFamily: FONT_MONO_LABEL }}>
-              Élanor Caelure
-            </span>
+            <div className="flex flex-col leading-none">
+              <span className="font-medium tracking-tight text-[#efe8d8] text-lg" style={{ fontFamily: FONT_MONO_LABEL }}>
+                Élanor Caelure
+              </span>
+              <span className="text-[9px] tracking-[0.4em] uppercase text-[#d4b787]/70 mt-0.5" style={{ fontFamily: FONT_MONO_LABEL }}>
+                A House by Élanor
+              </span>
+            </div>
           </div>
           <div className="hidden md:flex items-center gap-8 text-[13px] tracking-wide text-[#efe8d8]/70">
             <Link to="/showcase" className="hover:text-[#d4b787] transition-colors">Atelier</Link>

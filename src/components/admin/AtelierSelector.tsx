@@ -28,6 +28,12 @@ const AtelierSelector = ({ currentTheme, userTier, onApply }: AtelierSelectorPro
       toast({ title: 'Atelier locked', description: `Requires ${a.tier.replace('_', ' ')}.`, variant: 'destructive' });
       return;
     }
+    const cap = a.capacity ?? 20;
+    const taken = a.assigned_count ?? 0;
+    if (taken >= cap) {
+      toast({ title: 'Atelier fully seated', description: 'This Atelier has retired from circulation.', variant: 'destructive' });
+      return;
+    }
     setApplyingId(a.id);
     try {
       await onApply({
@@ -37,8 +43,11 @@ const AtelierSelector = ({ currentTheme, userTier, onApply }: AtelierSelectorPro
         font_family: a.font_family,
         custom_cursor: a.cursor,
         page_effect: a.page_effect,
-      });
+        current_atelier_id: a.dbId,
+      } as any);
       toast({ title: `${a.name} applied`, description: 'Your page has been re-curated.' });
+    } catch (e: any) {
+      toast({ title: 'Could not apply', description: e?.message ?? 'Unknown error', variant: 'destructive' });
     } finally {
       setApplyingId(null);
     }
@@ -73,11 +82,15 @@ const AtelierSelector = ({ currentTheme, userTier, onApply }: AtelierSelectorPro
         {visible.map((a) => {
           const locked = !canAccess(a);
           const active = currentTheme === a.theme;
+          const cap = a.capacity ?? 20;
+          const taken = a.assigned_count ?? 0;
+          const remaining = Math.max(0, cap - taken);
+          const full = remaining === 0;
           return (
             <div
               key={a.id}
               className={`relative group rounded-2xl border ${a.swatch} p-5 overflow-hidden transition-all ${
-                locked ? 'opacity-60' : 'hover:-translate-y-0.5 hover:shadow-2xl'
+                locked || full ? 'opacity-60' : 'hover:-translate-y-0.5 hover:shadow-2xl'
               }`}
             >
               <div className="absolute inset-x-0 top-0 h-px" style={{ background: `linear-gradient(90deg, transparent, ${a.accent}66, transparent)` }} />
@@ -105,20 +118,30 @@ const AtelierSelector = ({ currentTheme, userTier, onApply }: AtelierSelectorPro
                 {a.description}
               </p>
 
-              <div className="flex items-center justify-between">
-                <span className="text-[10px] tracking-widest uppercase" style={{ color: a.accent }}>
-                  {a.tier.replace('_', ' ')}
+              <div className="flex items-center justify-between mb-3 text-[10px] tracking-[0.25em] uppercase" style={{ color: a.accent }}>
+                <span>{a.tier.replace('_', ' ')}</span>
+                <span>
+                  {full ? 'Retired · fully seated' : `${remaining} of ${cap} seats`}
                 </span>
+              </div>
+              <div className="h-px w-full mb-3" style={{ background: `${a.accent}22` }}>
+                <div
+                  className="h-px transition-all"
+                  style={{ width: `${Math.min(100, (taken / cap) * 100)}%`, background: a.accent }}
+                />
+              </div>
+
+              <div className="flex items-center justify-end">
                 <Button
                   size="sm"
                   variant="ghost"
-                  disabled={locked || applyingId === a.id}
+                  disabled={locked || full || applyingId === a.id}
                   onClick={() => handleApply(a)}
                   className="text-xs gap-1.5 h-8"
                   style={{ color: a.mood === 'ivory' ? '#0d0d0d' : '#f5f3ee' }}
                 >
                   <Sparkles className="h-3 w-3" />
-                  {applyingId === a.id ? 'Applying…' : active ? 'Active' : 'Apply'}
+                  {applyingId === a.id ? 'Applying…' : active ? 'Active' : full ? 'Full' : 'Reserve'}
                 </Button>
               </div>
             </div>
