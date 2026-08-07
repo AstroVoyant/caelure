@@ -37,6 +37,8 @@ const Auth = () => {
   const [loading, setLoading] = useState(false);
   const [errors, setErrors] = useState<{ email?: string; password?: string; confirmPassword?: string }>({});
   const [resetEmailSent, setResetEmailSent] = useState(false);
+  const [claimVerified, setClaimVerified] = useState(false);
+  const [claimSent, setClaimSent] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
   const [appleLoading, setAppleLoading] = useState(false);
   
