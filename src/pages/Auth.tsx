@@ -169,6 +169,60 @@ const Auth = () => {
     }
   };
 
+  const handleClaimCheck = async () => {
+    try {
+      emailSchema.parse(email);
+    } catch (e) {
+      if (e instanceof z.ZodError) {
+        setErrors({ email: e.errors[0].message });
+        return;
+      }
+    }
+    setLoading(true);
+    try {
+      const { data, error } = await supabase.rpc('is_membership_approved', { _email: email });
+      if (error) throw error;
+      if (data) {
+        setClaimVerified(true);
+        toast({ title: 'Your application is approved.', description: 'Choose a password to enter the House.' });
+      } else {
+        toast({
+          title: 'No approved application found for this address.',
+          description: 'Applications are reviewed by hand. You will hear from the House.',
+          variant: 'destructive',
+        });
+      }
+    } catch (err: any) {
+      toast({ title: err.message || 'Could not verify your application', variant: 'destructive' });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleClaimCreate = async () => {
+    if (!validateForm()) return;
+    if (password !== confirmPassword) {
+      setErrors({ confirmPassword: 'Passwords do not match' });
+      return;
+    }
+    setLoading(true);
+    try {
+      const { error } = await signUp(email, password, displayName || undefined);
+      if (error) {
+        if (error.message.includes('already registered')) {
+          toast({ title: 'This address already has an account. Please sign in.', variant: 'destructive' });
+        } else {
+          toast({ title: error.message, variant: 'destructive' });
+        }
+      } else {
+        setClaimSent(true);
+        toast({ title: 'Account created', description: 'Check your email to confirm, then sign in.' });
+      }
+    } finally {
+      setLoading(false);
+    }
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
