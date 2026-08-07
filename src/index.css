@@ -1641,3 +1641,53 @@
   0%   { opacity: 0; transform: translateY(10px); filter: blur(8px); letter-spacing: 0.5em; }
   100% { opacity: 1; transform: translateY(0);    filter: blur(0);   letter-spacing: 0.22em; }
 }
+
+/* ————————————————————————————————————————
+   Quiet luxury motion — understated, unhurried
+   ———————————————————————————————————————— */
+
+/* Ink reveal: text surfaces as if drawn in wet ink */
+@keyframes lux-ink {
+  0%   { opacity: 0; transform: translateY(6px); filter: blur(6px); }
+  100% { opacity: 1; transform: translateY(0);   filter: blur(0); }
+}
+.lux-ink { animation: lux-ink 1.1s cubic-bezier(.16,.84,.24,1) both; }
+
+/* Hairline sweep: a single champagne line drawn left to right */
+@keyframes lux-rule {
+  from { transform: scaleX(0); opacity: 0; }
+  to   { transform: scaleX(1); opacity: 1; }
+}
+.lux-rule { transform-origin: left; animation: lux-rule 1.2s cubic-bezier(.16,.84,.24,1) both; }
+
+/* Lift: the barest rise on hover, no scale, no glow */
+.lux-lift { transition: transform .7s cubic-bezier(.2,.7,.2,1), border-color .7s ease; }
+.lux-lift:hover { transform: translateY(-2px); border-color: hsl(38 38% 62% / 0.45); }
+
+/* Staggered entrance for lists — children reveal in sequence */
+.lux-stagger > * { animation: lux-ink 900ms cubic-bezier(.16,.84,.24,1) both; }
+.lux-stagger > *:nth-child(1) { animation-delay: 60ms; }
+.lux-stagger > *:nth-child(2) { animation-delay: 140ms; }
+.lux-stagger > *:nth-child(3) { animation-delay: 220ms; }
+.lux-stagger > *:nth-child(4) { animation-delay: 300ms; }
+.lux-stagger > *:nth-child(5) { animation-delay: 380ms; }
+.lux-stagger > *:nth-child(6) { animation-delay: 460ms; }
+.lux-stagger > *:nth-child(7) { animation-delay: 540ms; }
+.lux-stagger > *:nth-child(8) { animation-delay: 620ms; }
+.lux-stagger > *:nth-child(n+9) { animation-delay: 700ms; }
+
+/* Patina: an almost-imperceptible warm breathing on surfaces */
+@keyframes lux-patina {
+  0%, 100% { box-shadow: inset 0 0 0 1px hsl(38 38% 62% / 0.10); }
+  50%      { box-shadow: inset 0 0 0 1px hsl(38 38% 62% / 0.22); }
+}
+.lux-patina { animation: lux-patina 9s ease-in-out infinite; }
+
+/* Respect reduced motion — the House never insists */
+@media (prefers-reduced-motion: reduce) {
+  .lux-ink, .lux-rule, .lux-stagger > *, .lux-patina, .lux-breath, .lux-drift,
+  .lux-veil, .lux-fade, .lux-aurum, .lux-gleam::before {
+    animation: none !important;
+  }
+  .lux-lift { transition: none; }
+}
