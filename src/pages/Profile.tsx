@@ -301,7 +301,7 @@ const PublicProfile = () => {
             )}
           </div>
 
-          <div className="space-y-3 stagger-children">
+          <div className="space-y-3 lux-stagger">
             {filteredLinks.map((link, index) => (
               <div 
                 key={link.id} 
