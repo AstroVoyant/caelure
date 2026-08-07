@@ -33,23 +33,7 @@ import type { LinkCardStyle } from '@/components/admin/LinkCardStyleSelector';
 
 // Page effects removed — luxury aesthetic favors stillness over particle ornaments.
 
-// Cursor presets
-const cursorPresets = [
-  { value: 'default', label: 'Default', preview: '🖱️' },
-  { value: 'pointer', label: 'Pointer', preview: '👆' },
-  { value: 'crosshair', label: 'Crosshair', preview: '➕' },
-  { value: 'grab', label: 'Grab', preview: '✊' },
-  { value: 'cell', label: 'Cell', preview: '⊞' },
-];
-
-// Gradient presets
-const gradientPresets = [
-  { value: '', label: 'None' },
-  { value: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)', label: 'Purple' },
-  { value: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)', label: 'Pink' },
-  { value: 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)', label: 'Ocean' },
-  { value: 'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)', label: 'Mint' },
-];
+// Custom cursors and background gradients removed — restraint over ornament.
 
 const tierHierarchy: Record<UserTier, number> = {
   free: 0,
@@ -316,60 +300,7 @@ const Admin = () => {
               onUpdate={updateProfile}
             />
 
-            {/* Inline Customization Section */}
-            <div className="border-t border-border/50 pt-6 space-y-6">
-              <h3 className="text-lg font-display font-semibold text-foreground">Page Customization</h3>
-              
-              {/* Page effects removed — restraint is the new effect. */}
-
-              {/* Custom Cursor */}
-              <div className="space-y-3">
-                <Label className="text-sm font-medium">Custom Cursor</Label>
-                <div className="flex flex-wrap gap-2">
-                  {cursorPresets.map((cursor) => (
-                    <button
-                      key={cursor.value}
-                      onClick={() => updateProfile({ custom_cursor: cursor.value })}
-                      className={`p-2 rounded-lg border transition-all ${
-                        profile.custom_cursor === cursor.value
-                          ? 'border-primary bg-primary/20'
-                          : 'border-border hover:border-primary/50'
-                      }`}
-                      title={cursor.label}
-                    >
-                      <span className="text-lg">{cursor.preview}</span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* Background Gradient */}
-              <div className="space-y-3">
-                <Label className="text-sm font-medium">Background Gradient</Label>
-                <div className="flex flex-wrap gap-2">
-                  {gradientPresets.map((preset) => (
-                    <button
-                      key={preset.label}
-                      onClick={() => updateProfile({ custom_gradient: preset.value || null })}
-                      className={`h-10 w-16 rounded-lg border transition-all overflow-hidden ${
-                        profile.custom_gradient === preset.value
-                          ? 'border-primary ring-2 ring-primary/30'
-                          : 'border-border hover:border-primary/50'
-                      }`}
-                      title={preset.label}
-                    >
-                      {preset.value ? (
-                        <div className="w-full h-full" style={{ background: preset.value }} />
-                      ) : (
-                        <div className="w-full h-full bg-secondary/50 flex items-center justify-center text-[10px] text-muted-foreground">
-                          None
-                        </div>
-                      )}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
+            {/* Custom cursors and gradients removed — the House keeps its surfaces plain. */}
           </div>
         )}
 

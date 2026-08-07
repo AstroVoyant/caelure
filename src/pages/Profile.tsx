@@ -212,16 +212,11 @@ const PublicProfile = () => {
     return <SuspendedPage reason={(profile as any).suspension_reason} />;
   }
 
-  // Custom cursor style
-  const cursorStyle = profile.custom_cursor && profile.custom_cursor !== 'default'
-    ? { cursor: profile.custom_cursor }
-    : {};
-
   return (
     <div 
       ref={containerRef}
-      className={`relative min-h-screen flex flex-col ${themeClass} ${getFontClass(fontFamilySetting)}`}
-      style={{ ...customFontStyle, ...tiltStyle, ...cursorStyle }}
+      className={`relative min-h-screen flex flex-col lux-veil ${themeClass} ${getFontClass(fontFamilySetting)}`}
+      style={{ ...customFontStyle, ...tiltStyle }}
     >
       <Seo
         title={`${profile.display_name}${profile.username ? ` (@${profile.username})` : ''} | Élanor Caelure`}
