@@ -63,7 +63,7 @@ const ProfileCard = ({
         )}
         
         {/* Glow ring */}
-        <div className="absolute -inset-1 rounded-full bg-gradient-glow opacity-30 blur-md -z-10" />
+        <div className="absolute -inset-1 rounded-full bg-primary text-primary-foreground opacity-30 blur-md -z-10" />
       </div>
 
       {/* Name */}

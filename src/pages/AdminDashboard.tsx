@@ -250,7 +250,7 @@ const AdminDashboard = () => {
                   <SelectItem value="owner">Owner</SelectItem>
                 </SelectContent>
               </Select>
-              <Button onClick={handleAddRole} className="bg-gradient-glow">
+              <Button onClick={handleAddRole} className="bg-primary text-primary-foreground">
                 Assign
               </Button>
             </div>

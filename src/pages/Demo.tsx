@@ -46,7 +46,7 @@ const Demo = () => {
       {/* CTA Button */}
       <div className="absolute top-4 right-4 z-20">
         <Link to="/auth">
-          <Button className="bg-gradient-glow hover:opacity-90">
+          <Button className="bg-primary text-primary-foreground hover:bg-primary/90">
             Create Your Own
           </Button>
         </Link>
@@ -82,7 +82,7 @@ const Demo = () => {
 
           <div className="mt-8 text-center">
             <Link to="/auth">
-              <Button className="bg-gradient-glow hover:opacity-90">
+              <Button className="bg-primary text-primary-foreground hover:bg-primary/90">
                 Create your own Void Links page
               </Button>
             </Link>

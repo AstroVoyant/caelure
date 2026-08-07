@@ -202,7 +202,7 @@ const MediaUploader = ({ profile, onUpdateProfile }: MediaUploaderProps) => {
             
             {avatarPreview && (
               <div className="flex gap-2">
-                <Button onClick={handleSaveAvatar} disabled={uploading} className="bg-gradient-glow">
+                <Button onClick={handleSaveAvatar} disabled={uploading} className="bg-primary text-primary-foreground">
                   {uploading ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Save'}
                 </Button>
                 <Button variant="ghost" onClick={() => clearPreview(setAvatarPreview, setAvatarFile)}>
@@ -289,7 +289,7 @@ const MediaUploader = ({ profile, onUpdateProfile }: MediaUploaderProps) => {
             
             {videoPreview && (
               <>
-                <Button onClick={handleSaveVideo} disabled={uploading} className="bg-gradient-glow">
+                <Button onClick={handleSaveVideo} disabled={uploading} className="bg-primary text-primary-foreground">
                   {uploading ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Save'}
                 </Button>
                 <Button variant="ghost" onClick={() => clearPreview(setVideoPreview, setVideoFile)}>
@@ -345,7 +345,7 @@ const MediaUploader = ({ profile, onUpdateProfile }: MediaUploaderProps) => {
             
             {imagePreview && (
               <>
-                <Button onClick={handleSaveImage} disabled={uploading} className="bg-gradient-glow">
+                <Button onClick={handleSaveImage} disabled={uploading} className="bg-primary text-primary-foreground">
                   {uploading ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Save'}
                 </Button>
                 <Button variant="ghost" onClick={() => clearPreview(setImagePreview, setImageFile)}>
@@ -492,7 +492,7 @@ const MediaUploader = ({ profile, onUpdateProfile }: MediaUploaderProps) => {
                   <Button 
                     onClick={handleSaveMusic} 
                     disabled={uploading || !copyrightConfirmed} 
-                    className="bg-gradient-glow"
+                    className="bg-primary text-primary-foreground"
                   >
                     {uploading ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Save'}
                   </Button>

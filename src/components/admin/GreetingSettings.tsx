@@ -90,7 +90,7 @@ const GreetingSettings = ({ greetingEnabled, greetingMessage, onUpdate }: Greeti
             </div>
           </div>
 
-          <Button onClick={handleSaveMessage} className="w-full bg-gradient-glow">
+          <Button onClick={handleSaveMessage} className="w-full bg-primary text-primary-foreground">
             Save Greeting
           </Button>
         </div>

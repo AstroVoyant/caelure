@@ -99,7 +99,7 @@ const AnalyticsDashboard = ({ analytics, totalClicks, loading }: AnalyticsDashbo
                   {/* Progress bar */}
                   <div className="h-2 bg-secondary rounded-full overflow-hidden">
                     <div 
-                      className="h-full bg-gradient-glow transition-all duration-500"
+                      className="h-full bg-primary text-primary-foreground transition-all duration-500"
                       style={{ width: `${Math.max(percentage, 2)}%` }}
                     />
                   </div>

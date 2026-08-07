@@ -41,9 +41,6 @@ const LivePreview = ({ profile, links }: LivePreviewProps) => {
     : {};
 
   const getBackgroundStyle = () => {
-    if (profile.custom_gradient) {
-      return { background: profile.custom_gradient };
-    }
     if (profile.image_background_url) {
       return { 
         backgroundImage: `url(${profile.image_background_url})`,

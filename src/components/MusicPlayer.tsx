@@ -54,7 +54,7 @@ const MusicPlayer = ({ audioUrl, trackName = "Ambient Vibes", artistName = "Unkn
         {/* Play/Pause Button */}
         <button
           onClick={togglePlay}
-          className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-glow text-primary-foreground transition-all duration-300 hover:scale-105 hover:shadow-lg glow-effect"
+          className="flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground text-primary-foreground transition-all duration-300 hover:scale-105 hover:shadow-lg glow-effect"
         >
           {isPlaying ? (
             <Pause className="h-5 w-5" />
@@ -71,7 +71,7 @@ const MusicPlayer = ({ audioUrl, trackName = "Ambient Vibes", artistName = "Unkn
           {/* Progress Bar */}
           <div className="mt-2 h-1 w-full rounded-full bg-muted overflow-hidden">
             <div 
-              className="h-full bg-gradient-glow transition-all duration-200"
+              className="h-full bg-primary text-primary-foreground transition-all duration-200"
               style={{ width: `${progress}%` }}
             />
           </div>

@@ -145,7 +145,7 @@ const LinkManager = ({ links, onAdd, onUpdate, onDelete, onReorder }: LinkManage
             </div>
           </div>
           <div className="flex gap-2">
-            <Button onClick={handleAdd} className="bg-gradient-glow">Save</Button>
+            <Button onClick={handleAdd} className="bg-primary text-primary-foreground">Save</Button>
             <Button variant="ghost" onClick={() => setIsAdding(false)}>Cancel</Button>
           </div>
         </div>

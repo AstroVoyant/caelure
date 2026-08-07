@@ -163,7 +163,7 @@ const PublicProfile = () => {
           The profile you're looking for doesn't exist or hasn't been set up yet.
         </p>
         <Link to="/">
-          <Button className="bg-gradient-glow hover:opacity-90">
+          <Button className="bg-primary text-primary-foreground hover:bg-primary/90">
             Go to Homepage
           </Button>
         </Link>
@@ -212,16 +212,11 @@ const PublicProfile = () => {
     return <SuspendedPage reason={(profile as any).suspension_reason} />;
   }
 
-  // Custom cursor style
-  const cursorStyle = profile.custom_cursor && profile.custom_cursor !== 'default'
-    ? { cursor: profile.custom_cursor }
-    : {};
-
   return (
     <div 
       ref={containerRef}
-      className={`relative min-h-screen flex flex-col ${themeClass} ${getFontClass(fontFamilySetting)}`}
-      style={{ ...customFontStyle, ...tiltStyle, ...cursorStyle }}
+      className={`relative min-h-screen flex flex-col lux-veil ${themeClass} ${getFontClass(fontFamilySetting)}`}
+      style={{ ...customFontStyle, ...tiltStyle }}
     >
       <Seo
         title={`${profile.display_name}${profile.username ? ` (@${profile.username})` : ''} | Élanor Caelure`}
@@ -306,7 +301,7 @@ const PublicProfile = () => {
             )}
           </div>
 
-          <div className="space-y-3 stagger-children">
+          <div className="space-y-3 lux-stagger">
             {filteredLinks.map((link, index) => (
               <div 
                 key={link.id} 

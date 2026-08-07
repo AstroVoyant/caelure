@@ -31,7 +31,7 @@ const GreetingOverlay = ({ message, onEnter }: GreetingOverlayProps) => {
 
       {/* Logo */}
       <div className="relative mb-8 animate-float">
-        <div className="absolute -inset-4 bg-gradient-glow rounded-full opacity-30 blur-xl animate-pulse" />
+        <div className="absolute -inset-4 bg-primary text-primary-foreground rounded-full opacity-30 blur-xl animate-pulse" />
         <VoidLogo />
       </div>
 
