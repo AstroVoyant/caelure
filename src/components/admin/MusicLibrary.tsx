@@ -239,7 +239,7 @@ const MusicLibrary = ({ onSelectTrack, currentTrackUrl }: MusicLibraryProps) => 
           </div>
           
           <div className="flex gap-2">
-            <Button onClick={handleUpload} disabled={uploading} className="bg-gradient-glow">
+            <Button onClick={handleUpload} disabled={uploading} className="bg-primary text-primary-foreground">
               {uploading ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
               Upload to Library
             </Button>

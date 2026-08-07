@@ -22,7 +22,6 @@ import GreetingSettings from '@/components/admin/GreetingSettings';
 import LinkCardStyleSelector from '@/components/admin/LinkCardStyleSelector';
 import VoidSoundsTab from '@/components/admin/VoidSoundsTab';
 import VoidShopTab from '@/components/admin/VoidShopTab';
-import CustomizationPanel from '@/components/admin/CustomizationPanel';
 import AtelierSelector from '@/components/admin/AtelierSelector';
 import { LogOut, ExternalLink, Loader2, Eye, EyeOff, Crown, Shield, Music, ShoppingBag, Palette } from 'lucide-react';
 import NotificationBell from '@/components/NotificationBell';
@@ -264,7 +263,7 @@ const Admin = () => {
                 />
               </div>
 
-              <Button onClick={handleSaveProfile} className="bg-gradient-glow">
+              <Button onClick={handleSaveProfile} className="bg-primary text-primary-foreground">
                 Save Profile
               </Button>
             </div>

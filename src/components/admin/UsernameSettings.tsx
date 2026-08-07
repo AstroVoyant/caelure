@@ -142,7 +142,7 @@ const UsernameSettings = ({ profile, onUpdateProfile }: UsernameSettingsProps) =
             <Button
               onClick={handleSave}
               disabled={!available || saving || username === profile.username}
-              className="bg-gradient-glow"
+              className="bg-primary text-primary-foreground"
             >
               {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Save'}
             </Button>

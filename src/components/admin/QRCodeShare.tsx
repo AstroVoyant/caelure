@@ -179,7 +179,7 @@ const QRCodeShare = ({ profile }: QRCodeShareProps) => {
 
       {/* Actions */}
       <div className="flex gap-2">
-        <Button onClick={handleDownload} className="flex-1 bg-gradient-glow">
+        <Button onClick={handleDownload} className="flex-1 bg-primary text-primary-foreground">
           <Download className="h-4 w-4 mr-2" />
           Download PNG
         </Button>

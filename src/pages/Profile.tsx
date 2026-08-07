@@ -163,7 +163,7 @@ const PublicProfile = () => {
           The profile you're looking for doesn't exist or hasn't been set up yet.
         </p>
         <Link to="/">
-          <Button className="bg-gradient-glow hover:opacity-90">
+          <Button className="bg-primary text-primary-foreground hover:bg-primary/90">
             Go to Homepage
           </Button>
         </Link>

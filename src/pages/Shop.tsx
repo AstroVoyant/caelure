@@ -131,7 +131,7 @@ const Shop = () => {
           This user doesn't have a shop or their profile doesn't exist.
         </p>
         <Link to="/">
-          <Button className="bg-gradient-glow hover:opacity-90">
+          <Button className="bg-primary text-primary-foreground hover:bg-primary/90">
             Go to Homepage
           </Button>
         </Link>

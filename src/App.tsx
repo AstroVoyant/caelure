@@ -33,7 +33,6 @@ import MobileTabBar from "./components/MobileTabBar";
 import Discover from "./pages/Discover";
 import Apply from "./pages/Apply";
 import MembershipReview from "./pages/MembershipReview";
-import CursorSpotlight from "./components/CursorSpotlight";
 import CommandPalette from "./components/CommandPalette";
 
 const queryClient = new QueryClient();
@@ -45,7 +44,6 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <AuthProvider>
-          <CursorSpotlight />
           <CommandPalette />
           <Routes>
             <Route path="/" element={<Landing />} />

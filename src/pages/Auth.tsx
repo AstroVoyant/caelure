@@ -371,7 +371,7 @@ const Auth = () => {
                 </>
               )}
 
-              <Button type="submit" className="w-full bg-gradient-glow hover:opacity-90 transition-opacity" disabled={loading}>
+              <Button type="submit" className="w-full bg-primary text-primary-foreground hover:bg-primary/90 transition-opacity" disabled={loading}>
                 {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : claimVerified ? 'Create Account' : 'Verify Application'}
               </Button>
             </form>
@@ -446,7 +446,7 @@ const Auth = () => {
 
             <Button
               type="submit"
-              className="w-full bg-gradient-glow hover:opacity-90 transition-opacity"
+              className="w-full bg-primary text-primary-foreground hover:bg-primary/90 transition-opacity"
               disabled={loading}
             >
               {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Send Reset Link'}
@@ -519,7 +519,7 @@ const Auth = () => {
 
             <Button
               type="submit"
-              className="w-full bg-gradient-glow hover:opacity-90 transition-opacity"
+              className="w-full bg-primary text-primary-foreground hover:bg-primary/90 transition-opacity"
               disabled={loading}
             >
               {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Update Password'}
@@ -598,7 +598,7 @@ const Auth = () => {
 
           <Button
             type="submit"
-            className="w-full bg-gradient-glow hover:opacity-90 transition-opacity"
+            className="w-full bg-primary text-primary-foreground hover:bg-primary/90 transition-opacity"
             disabled={loading}
           >
             {loading ? (

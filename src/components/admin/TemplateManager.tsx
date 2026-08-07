@@ -390,7 +390,7 @@ const TemplateManager = ({ profile, onApplyTemplate }: TemplateManagerProps) => 
           </div>
         )}
 
-        <Button onClick={saveAsTemplate} disabled={saving} className="bg-gradient-glow">
+        <Button onClick={saveAsTemplate} disabled={saving} className="bg-primary text-primary-foreground">
           {saving ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <Share2 className="h-4 w-4 mr-2" />}
           {isPublic ? 'Save & Share Template' : 'Save as Template'}
         </Button>
