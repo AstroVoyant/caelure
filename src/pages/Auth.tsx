@@ -15,7 +15,7 @@ import { z } from 'zod';
 const emailSchema = z.string().email('Please enter a valid email address');
 const passwordSchema = z.string().min(6, 'Password must be at least 6 characters');
 
-type AuthMode = 'login' | 'signup' | 'forgot-password' | 'reset-password';
+type AuthMode = 'login' | 'signup' | 'forgot-password' | 'reset-password' | 'claim';
 type UserType = 'artist' | 'gamer' | 'casual' | 'business';
 
 const userTypeOptions: { value: UserType; label: string; icon: string; description: string }[] = [
@@ -503,6 +503,15 @@ const Auth = () => {
 
         <div className="mt-6 text-center space-y-1">
           <p className="text-xs text-muted-foreground italic">
+            Application approved?
+          </p>
+          <button
+            onClick={() => { setMode('claim'); setErrors({}); setClaimVerified(false); }}
+            className="text-sm tracking-[0.2em] uppercase text-foreground hover:text-[#d4b787] transition-colors"
+          >
+            Claim your membership →
+          </button>
+          <p className="text-xs text-muted-foreground italic pt-3">
             Not yet a member?
           </p>
           <button
