@@ -1691,3 +1691,8 @@
   }
   .lux-lift { transition: none; }
 }
+
+/* Links and cards inherit the restrained lift */
+.social-link { transition: transform .7s cubic-bezier(.2,.7,.2,1), border-color .7s ease, background-color .7s ease; }
+.social-link:hover { transform: translateY(-2px); }
+.glass-card { transition: border-color .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
