@@ -101,7 +101,7 @@ const LuxLoader = ({ size = 'md', label, className, fullscreen = false }: LuxLoa
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#F6F2EA]/85 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#F2EDE3]/85 backdrop-blur-sm"
       role="status"
       aria-live="polite"
     >

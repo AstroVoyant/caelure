@@ -23,7 +23,7 @@ const PageLoadingAnimation = ({ onComplete, minDuration = 1800 }: PageLoadingAni
 
   return (
     <div
-      className={`fixed inset-0 z-[60] flex flex-col items-center justify-center bg-[#F6F2EA] text-[#2A2622] transition-opacity duration-700 ${
+      className={`fixed inset-0 z-[60] flex flex-col items-center justify-center bg-[#F2EDE3] text-[#2A2622] transition-opacity duration-700 ${
         fadeOut ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
       style={{ fontFamily: "'Work Sans', sans-serif" }}

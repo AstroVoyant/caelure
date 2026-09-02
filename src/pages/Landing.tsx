@@ -11,7 +11,7 @@ import {
 
 // Dark Luxury — Obsidian + Champagne
 // Local tokens (kept on this page so design feels deliberate per-section):
-//   ink #F6F2EA  surface #EFEAE0  line rgba(156,126,78,.12)  gold #9C7E4E  cream #2A2622
+//   ink #F2EDE3  surface #EFEAE0  line rgba(156,126,78,.12)  gold #9C7E4E  cream #2A2622
 const FONT_DISPLAY = "'Instrument Serif', Georgia, serif";
 const FONT_BODY = "'Work Sans', sans-serif";
 const FONT_MONO_LABEL = "'Space Grotesk', sans-serif";
@@ -26,9 +26,24 @@ const Landing = () => {
     if (!loading && user) navigate('/home', { replace: true });
   }, [user, loading, navigate]);
 
+  // Quiet scroll reveal — sections settle in as you read down the page.
+  useEffect(() => {
+    const els = Array.from(document.querySelectorAll<HTMLElement>('.lux-reveal'));
+    if (!('IntersectionObserver' in window)) {
+      els.forEach((el) => el.classList.add('is-in'));
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }),
+      { rootMargin: '0px 0px -12% 0px', threshold: 0.08 },
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [featuredAteliers.length]);
+
   return (
     <div
-      className="min-h-screen w-full bg-[#F6F2EA] text-[#2A2622] selection:bg-[#9C7E4E] selection:text-[#F6F2EA]"
+      className="min-h-screen w-full bg-[#F2EDE3] text-[#2A2622] selection:bg-[#9C7E4E] selection:text-[#F2EDE3]"
       style={{ fontFamily: FONT_BODY }}
     >
       <Seo
@@ -63,7 +78,7 @@ const Landing = () => {
             <Link to="/auth" className="hover:text-[#9C7E4E] transition-colors">Sign In</Link>
             <Link
               to="/apply"
-              className="px-5 py-2 border border-[#9C7E4E]/40 text-[#9C7E4E] rounded-full text-xs uppercase tracking-[0.2em] hover:bg-[#9C7E4E] hover:text-[#F6F2EA] transition-colors"
+              className="px-5 py-2 border border-[#9C7E4E]/40 text-[#9C7E4E] rounded-full text-xs uppercase tracking-[0.2em] hover:bg-[#9C7E4E] hover:text-[#F2EDE3] transition-colors"
             >
               Begin
             </Link>
@@ -78,7 +93,7 @@ const Landing = () => {
       </nav>
 
       {/* ============== HERO ============== */}
-      <section className="relative w-full overflow-hidden">
+      <section className="lux-reveal relative w-full overflow-hidden">
         {/* atmospheric glow */}
         <div
           aria-hidden
@@ -112,7 +127,7 @@ const Landing = () => {
           <div className="mt-14 flex flex-wrap gap-4 justify-center">
             <Link
               to="/apply"
-              className="px-9 py-4 bg-[#9C7E4E] text-[#F6F2EA] font-medium rounded-full hover:bg-[#2A2622] transition-colors inline-flex items-center gap-2 tracking-wide"
+              className="px-9 py-4 bg-[#9C7E4E] text-[#F2EDE3] font-medium rounded-full hover:bg-[#2A2622] transition-colors inline-flex items-center gap-2 tracking-wide"
             >
               Request Membership <ArrowRight className="h-4 w-4" />
             </Link>
@@ -136,7 +151,7 @@ const Landing = () => {
       </section>
 
       {/* ============== CAPABILITIES ============== */}
-      <section className="w-full border-t border-[#9C7E4E]/10">
+      <section className="lux-reveal w-full border-t border-[#9C7E4E]/10">
         <div className="max-w-7xl mx-auto px-6 lg:px-12 py-28 lg:py-36">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 mb-20">
             <div className="lg:col-span-4">
@@ -166,7 +181,7 @@ const Landing = () => {
       </section>
 
       {/* ============== ATELIER (replaces Battles) ============== */}
-      <section className="w-full border-t border-[#9C7E4E]/10 bg-[#0d0c0b]">
+      <section className="lux-reveal w-full border-t border-[#9C7E4E]/10 bg-[#EBE4D6]">
         <div className="max-w-7xl mx-auto px-6 lg:px-12 py-28 lg:py-36 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-5">
             <span className="text-[10px] uppercase tracking-[0.4em] text-[#9C7E4E]/70" style={{ fontFamily: FONT_MONO_LABEL }}>
@@ -218,8 +233,8 @@ const Landing = () => {
                 </span>
                 <div className="relative">
                   <div className="h-px w-12 mb-4 group-hover:w-24 transition-all duration-700" style={{ backgroundColor: a.accent, opacity: 0.6 }} />
-                  <h3 className="text-2xl mb-1.5" style={{ fontFamily: FONT_DISPLAY, color: a.mood === 'ivory' ? '#0d0d0d' : '#2A2622' }}>{a.name}</h3>
-                  <p className="text-[11px] italic" style={{ fontFamily: FONT_DISPLAY, color: a.mood === 'ivory' ? '#0d0d0d99' : '#2A262299' }}>{a.tagline}</p>
+                  <h3 className="text-2xl mb-1.5" style={{ fontFamily: FONT_DISPLAY, color: a.mood === 'ivory' ? '#26221E' : '#EFE7D8' }}>{a.name}</h3>
+                  <p className="text-[11px] italic" style={{ fontFamily: FONT_DISPLAY, color: a.mood === 'ivory' ? '#26221E99' : '#EFE7D899' }}>{a.tagline}</p>
                 </div>
               </Link>
               );
@@ -229,7 +244,7 @@ const Landing = () => {
       </section>
 
       {/* ============== MEMBERSHIP ============== */}
-      <section className="w-full border-t border-[#9C7E4E]/10">
+      <section className="lux-reveal w-full border-t border-[#9C7E4E]/10">
         <div className="max-w-7xl mx-auto px-6 lg:px-12 py-28 lg:py-36">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 mb-20">
             <div className="lg:col-span-4">
@@ -256,7 +271,7 @@ const Landing = () => {
           <div className="mt-10 flex justify-center">
             <Link
               to="/apply"
-              className="px-8 py-4 border border-[#9C7E4E]/40 text-[#9C7E4E] rounded-full hover:bg-[#9C7E4E] hover:text-[#F6F2EA] transition-colors inline-flex items-center gap-2 text-sm tracking-[0.15em] uppercase"
+              className="px-8 py-4 border border-[#9C7E4E]/40 text-[#9C7E4E] rounded-full hover:bg-[#9C7E4E] hover:text-[#F2EDE3] transition-colors inline-flex items-center gap-2 text-sm tracking-[0.15em] uppercase"
               style={{ fontFamily: FONT_MONO_LABEL }}
             >
               Submit a Letter <ArrowRight className="h-4 w-4" />
@@ -266,7 +281,7 @@ const Landing = () => {
       </section>
 
       {/* ============== FAQ ============== */}
-      <section id="faq" className="w-full border-t border-[#9C7E4E]/10 bg-[#0d0c0b]">
+      <section id="faq" className="lux-reveal w-full border-t border-[#9C7E4E]/10 bg-[#EBE4D6]">
         <div className="max-w-4xl mx-auto px-6 lg:px-12 py-28 lg:py-36">
           <div className="text-center mb-20">
             <span className="text-[10px] uppercase tracking-[0.4em] text-[#9C7E4E]/70" style={{ fontFamily: FONT_MONO_LABEL }}>
@@ -300,7 +315,7 @@ const Landing = () => {
 
       {/* ============== ATELIER OF THE WEEK ============== */}
       {featuredAteliers[0] && (
-        <section className="w-full border-t border-[#9C7E4E]/10 overflow-hidden">
+        <section className="lux-reveal w-full border-t border-[#9C7E4E]/10 overflow-hidden">
           <div className="max-w-7xl mx-auto px-6 lg:px-12 pt-20 pb-6 flex items-baseline justify-between gap-6 flex-wrap">
             <div>
               <span className="text-[10px] uppercase tracking-[0.45em] text-[#9C7E4E]/70" style={{ fontFamily: FONT_MONO_LABEL }}>
@@ -316,8 +331,8 @@ const Landing = () => {
             </Link>
           </div>
           <div className="relative py-10 border-y border-[#9C7E4E]/10 bg-gradient-to-b from-transparent via-[#9C7E4E]/[0.03] to-transparent">
-            <div className="pointer-events-none absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-[#F6F2EA] to-transparent z-10" />
-            <div className="pointer-events-none absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-[#F6F2EA] to-transparent z-10" />
+            <div className="pointer-events-none absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-[#F2EDE3] to-transparent z-10" />
+            <div className="pointer-events-none absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-[#F2EDE3] to-transparent z-10" />
             <div className="flex whitespace-nowrap will-change-transform" style={{ animation: 'marquee 60s linear infinite' }}>
               {[...ateliers, ...ateliers, ...ateliers].map((a, i) => (
                 <span
@@ -340,7 +355,7 @@ const Landing = () => {
       )}
 
       {/* ============== INVITATION ============== */}
-      <section className="w-full border-t border-[#9C7E4E]/10">
+      <section className="lux-reveal w-full border-t border-[#9C7E4E]/10">
         <div className="max-w-7xl mx-auto px-6 lg:px-12 py-28 lg:py-36 text-center">
           <span className="text-[10px] uppercase tracking-[0.45em] text-[#9C7E4E]/70" style={{ fontFamily: FONT_MONO_LABEL }}>
             — The Invitation
@@ -351,7 +366,7 @@ const Landing = () => {
           </h2>
           <Link
             to="/apply"
-            className="mt-14 inline-flex items-center gap-3 px-10 py-5 bg-[#9C7E4E] text-[#F6F2EA] rounded-full hover:bg-[#2A2622] transition-colors tracking-wide"
+            className="mt-14 inline-flex items-center gap-3 px-10 py-5 bg-[#9C7E4E] text-[#F2EDE3] rounded-full hover:bg-[#2A2622] transition-colors tracking-wide"
           >
             Begin Your Page <ArrowRight className="h-4 w-4" />
           </Link>
@@ -359,7 +374,7 @@ const Landing = () => {
       </section>
 
       {/* ============== FOOTER ============== */}
-      <footer className="w-full border-t border-[#9C7E4E]/10 px-6 lg:px-12 py-12 bg-[#F6F2EA]">
+      <footer className="w-full border-t border-[#9C7E4E]/10 px-6 lg:px-12 py-12 bg-[#F2EDE3]">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-3">
             <img src={logoImg} alt="" className="h-6 w-6" />
@@ -410,7 +425,7 @@ const FaqItem = ({ question, answer }: { question: string; answer: string }) => 
 };
 
 const Cell = ({ icon, title, description }: { icon: React.ReactNode; title: string; description: string }) => (
-  <div className="relative p-10 bg-[#F6F2EA] hover:bg-[#100f0d] transition-colors group">
+  <div className="relative p-10 bg-[#F2EDE3] hover:bg-[#E9E1D1] transition-colors group">
     <div className="w-10 h-10 border border-[#9C7E4E]/30 text-[#9C7E4E] flex items-center justify-center mb-8 group-hover:border-[#9C7E4E] transition-colors">
       <div className="h-5 w-5 [&>svg]:h-5 [&>svg]:w-5">{icon}</div>
     </div>
@@ -425,25 +440,25 @@ const PriceCell = ({
   name: string; price: string; period: string; features: string[];
   icon: React.ReactNode; popular?: boolean;
 }) => (
-  <div className={`relative p-10 lg:p-12 ${popular ? 'bg-[#9C7E4E] text-[#F6F2EA]' : 'bg-[#F6F2EA] text-[#2A2622]'}`}>
+  <div className={`relative p-10 lg:p-12 ${popular ? 'bg-[#9C7E4E] text-[#F2EDE3]' : 'bg-[#F2EDE3] text-[#2A2622]'}`}>
     {popular && (
-      <span className="absolute top-5 right-5 text-[9px] uppercase tracking-[0.25em] px-3 py-1 border border-[#F6F2EA]/30" style={{ fontFamily: FONT_MONO_LABEL }}>
+      <span className="absolute top-5 right-5 text-[9px] uppercase tracking-[0.25em] px-3 py-1 border border-[#F2EDE3]/30" style={{ fontFamily: FONT_MONO_LABEL }}>
         Recommended
       </span>
     )}
-    <div className={`w-10 h-10 border flex items-center justify-center mb-8 ${popular ? 'border-[#F6F2EA]/40' : 'border-[#9C7E4E]/30 text-[#9C7E4E]'}`}>
+    <div className={`w-10 h-10 border flex items-center justify-center mb-8 ${popular ? 'border-[#F2EDE3]/40' : 'border-[#9C7E4E]/30 text-[#9C7E4E]'}`}>
       <div className="h-5 w-5 [&>svg]:h-5 [&>svg]:w-5">{icon}</div>
     </div>
-    <h3 className={`text-xs uppercase tracking-[0.3em] mb-6 ${popular ? 'text-[#F6F2EA]/70' : 'text-[#9C7E4E]/70'}`} style={{ fontFamily: FONT_MONO_LABEL }}>{name}</h3>
+    <h3 className={`text-xs uppercase tracking-[0.3em] mb-6 ${popular ? 'text-[#F2EDE3]/70' : 'text-[#9C7E4E]/70'}`} style={{ fontFamily: FONT_MONO_LABEL }}>{name}</h3>
     <div className="mb-10 flex items-baseline gap-1">
       <span className="text-6xl font-normal tracking-tight" style={{ fontFamily: FONT_DISPLAY }}>{price}</span>
-      <span className={`text-sm ${popular ? 'text-[#F6F2EA]/60' : 'text-[#2A2622]/50'}`}>{period}</span>
+      <span className={`text-sm ${popular ? 'text-[#F2EDE3]/60' : 'text-[#2A2622]/50'}`}>{period}</span>
     </div>
     <ul className="space-y-3.5">
       {features.map((f, i) => (
         <li key={i} className="flex items-start gap-3 text-sm">
-          <Check className={`h-4 w-4 mt-0.5 shrink-0 ${popular ? 'text-[#F6F2EA]' : 'text-[#9C7E4E]'}`} />
-          <span className={popular ? 'text-[#F6F2EA]/85' : 'text-[#2A2622]/75'}>{f}</span>
+          <Check className={`h-4 w-4 mt-0.5 shrink-0 ${popular ? 'text-[#F2EDE3]' : 'text-[#9C7E4E]'}`} />
+          <span className={popular ? 'text-[#F2EDE3]/85' : 'text-[#2A2622]/75'}>{f}</span>
         </li>
       ))}
     </ul>

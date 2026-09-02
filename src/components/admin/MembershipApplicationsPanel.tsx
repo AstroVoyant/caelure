@@ -226,7 +226,7 @@ const MembershipApplicationsPanel = () => {
                     Decline
                   </Button>
                   <Button
-                    className="bg-[#9C7E4E] text-[#F6F2EA] hover:bg-[#e0c79a]"
+                    className="bg-[#9C7E4E] text-[#F2EDE3] hover:bg-[#e0c79a]"
                     onClick={() => review(selected, 'approved')}
                     disabled={acting === selected.id}
                   >
