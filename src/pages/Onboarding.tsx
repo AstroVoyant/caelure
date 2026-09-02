@@ -110,8 +110,8 @@ const STEPS: Step[] = [
  * ———————————————————————————————————————————— */
 
 const Vignette = ({ variant }: { variant: NonNullable<Step['visual']> }) => {
-  const border = 'border-[#d4b787]/25';
-  const gold = '#d4b787';
+  const border = 'border-[#9C7E4E]/25';
+  const gold = '#9C7E4E';
 
   if (variant === 'ateliers') {
     return (
@@ -125,7 +125,7 @@ const Vignette = ({ variant }: { variant: NonNullable<Step['visual']> }) => {
                 i === 0
                   ? 'linear-gradient(180deg,#0e0d0c,#050505)'
                   : i === 1
-                    ? 'linear-gradient(180deg,#efe8d8,#c9bfa8)'
+                    ? 'linear-gradient(180deg,#2A2622,#c9bfa8)'
                     : 'linear-gradient(180deg,#8a7a5e,#5b4e39)',
               animation: `lux-fade 900ms ${i * 180}ms both`,
             }}
@@ -156,12 +156,12 @@ const Vignette = ({ variant }: { variant: NonNullable<Step['visual']> }) => {
         <div
           className="h-14 w-14 rounded-full"
           style={{
-            background: 'radial-gradient(closest-side,#efe8d8,#c9bfa8 70%,transparent)',
+            background: 'radial-gradient(closest-side,#2A2622,#c9bfa8 70%,transparent)',
             animation: 'lux-breath 4s ease-in-out infinite',
           }}
         />
-        <span className="h-2 w-32 bg-[#d4b787]/60" style={{ animation: 'lux-hairline-in 700ms 200ms both' }} />
-        <span className="h-px w-40 bg-[#efe8d8]/20" style={{ animation: 'lux-hairline-in 700ms 400ms both' }} />
+        <span className="h-2 w-32 bg-[#9C7E4E]/60" style={{ animation: 'lux-hairline-in 700ms 200ms both' }} />
+        <span className="h-px w-40 bg-[#2A2622]/20" style={{ animation: 'lux-hairline-in 700ms 400ms both' }} />
         <div className="mt-3 flex flex-col gap-2 w-full max-w-[240px]">
           {[0, 1, 2].map((i) => (
             <div
@@ -169,7 +169,7 @@ const Vignette = ({ variant }: { variant: NonNullable<Step['visual']> }) => {
               className={`h-9 border ${border} flex items-center px-4`}
               style={{ animation: `lux-fade 700ms ${500 + i * 150}ms both` }}
             >
-              <span className="text-[9px] uppercase tracking-[0.35em] text-[#efe8d8]/60" style={{ fontFamily: FONT_LABEL }}>
+              <span className="text-[9px] uppercase tracking-[0.35em] text-[#2A2622]/60" style={{ fontFamily: FONT_LABEL }}>
                 — link {i + 1}
               </span>
             </div>
@@ -186,7 +186,7 @@ const Vignette = ({ variant }: { variant: NonNullable<Step['visual']> }) => {
         {Array.from({ length: 24 }).map((_, i) => (
           <span
             key={i}
-            className="w-[3px] bg-[#d4b787]/70 rounded-full"
+            className="w-[3px] bg-[#9C7E4E]/70 rounded-full"
             style={{
               height: `${20 + Math.sin(i * 0.7) * 30 + 30}%`,
               animation: `lux-eq 1.6s ${i * 60}ms ease-in-out infinite alternate`,
@@ -207,12 +207,12 @@ const Vignette = ({ variant }: { variant: NonNullable<Step['visual']> }) => {
             className={`border ${border} aspect-[4/5] flex flex-col justify-between p-5`}
             style={{ animation: `lux-fade 800ms ${i * 200}ms both` }}
           >
-            <div className="h-24 border border-[#d4b787]/15" style={{ background: 'linear-gradient(135deg,#1a1815,#0a0a0a)' }} />
+            <div className="h-24 border border-[#9C7E4E]/15" style={{ background: 'linear-gradient(135deg,#1a1815,#F6F2EA)' }} />
             <div className="flex items-baseline justify-between">
-              <span className="text-[9px] uppercase tracking-[0.35em] text-[#efe8d8]/60" style={{ fontFamily: FONT_LABEL }}>
+              <span className="text-[9px] uppercase tracking-[0.35em] text-[#2A2622]/60" style={{ fontFamily: FONT_LABEL }}>
                 Object {i + 1}
               </span>
-              <span className="text-[11px] text-[#d4b787]" style={{ fontFamily: FONT_DISPLAY }}>
+              <span className="text-[11px] text-[#9C7E4E]" style={{ fontFamily: FONT_DISPLAY }}>
                 ₹ —
               </span>
             </div>
@@ -227,16 +227,16 @@ const Vignette = ({ variant }: { variant: NonNullable<Step['visual']> }) => {
     <div className={`border ${border} p-12 flex flex-col items-center justify-center gap-6 relative overflow-hidden`}>
       <div
         className="absolute inset-0 opacity-40"
-        style={{ background: 'radial-gradient(ellipse at 50% 50%, rgba(212,183,135,0.18), transparent 60%)' }}
+        style={{ background: 'radial-gradient(ellipse at 50% 50%, rgba(156,126,78,0.18), transparent 60%)' }}
       />
       <div className="relative flex items-center gap-4">
-        <span className="h-px w-16 bg-[#d4b787]/50" style={{ animation: 'lux-hairline-in 1s 200ms both' }} />
-        <span className="text-[#d4b787] text-lg" style={{ fontFamily: FONT_DISPLAY }}>
+        <span className="h-px w-16 bg-[#9C7E4E]/50" style={{ animation: 'lux-hairline-in 1s 200ms both' }} />
+        <span className="text-[#9C7E4E] text-lg" style={{ fontFamily: FONT_DISPLAY }}>
           ✦
         </span>
-        <span className="h-px w-16 bg-[#d4b787]/50" style={{ animation: 'lux-hairline-in 1s 200ms both' }} />
+        <span className="h-px w-16 bg-[#9C7E4E]/50" style={{ animation: 'lux-hairline-in 1s 200ms both' }} />
       </div>
-      <span className="relative text-[10px] uppercase tracking-[0.5em] text-[#efe8d8]/50" style={{ fontFamily: FONT_LABEL }}>
+      <span className="relative text-[10px] uppercase tracking-[0.5em] text-[#2A2622]/50" style={{ fontFamily: FONT_LABEL }}>
         Sotto voce
       </span>
       <style>{`@keyframes lux-hairline-in{from{transform:scaleX(0)}to{transform:scaleX(1)}}`}</style>
@@ -300,7 +300,7 @@ const Onboarding = () => {
 
   return (
     <div
-      className="min-h-screen w-full bg-[#0a0a0a] text-[#efe8d8] flex flex-col items-center justify-center px-6 py-16 relative overflow-hidden"
+      className="min-h-screen w-full bg-[#F6F2EA] text-[#2A2622] flex flex-col items-center justify-center px-6 py-16 relative overflow-hidden"
       style={{ fontFamily: FONT_BODY }}
     >
       {/* Ambient halo */}
@@ -309,7 +309,7 @@ const Onboarding = () => {
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            'radial-gradient(ellipse at 50% 0%, rgba(212,183,135,0.14) 0%, transparent 55%), radial-gradient(ellipse at 80% 100%, rgba(212,183,135,0.06) 0%, transparent 60%)',
+            'radial-gradient(ellipse at 50% 0%, rgba(156,126,78,0.14) 0%, transparent 55%), radial-gradient(ellipse at 80% 100%, rgba(156,126,78,0.06) 0%, transparent 60%)',
         }}
       />
 
@@ -319,7 +319,7 @@ const Onboarding = () => {
           <div className="relative lux-gleam mb-4">
             <div
               className="absolute inset-[-40%] rounded-full lux-breath"
-              style={{ background: 'radial-gradient(closest-side, rgba(220,196,140,0.28), transparent 70%)' }}
+              style={{ background: 'radial-gradient(closest-side, rgba(176,146,96,0.28), transparent 70%)' }}
             />
             {/* ivory backing so the black mark reads on dark */}
             <div
@@ -327,12 +327,12 @@ const Onboarding = () => {
               style={{
                 background:
                   'radial-gradient(closest-side, hsl(38 40% 96%) 0%, hsl(38 42% 84%) 55%, hsl(38 44% 66%) 88%, transparent 100%)',
-                boxShadow: 'inset 0 0 0 1px rgba(220,196,140,0.55)',
+                boxShadow: 'inset 0 0 0 1px rgba(176,146,96,0.55)',
               }}
             />
             <img src={markAsset} alt="" className="relative h-10 w-10 object-contain" />
           </div>
-          <span className="text-[9px] uppercase tracking-[0.5em] text-[#d4b787]/70" style={{ fontFamily: FONT_LABEL }}>
+          <span className="text-[9px] uppercase tracking-[0.5em] text-[#9C7E4E]/70" style={{ fontFamily: FONT_LABEL }}>
             Caelure · The Tour
           </span>
         </div>
@@ -340,16 +340,16 @@ const Onboarding = () => {
         {/* Hairline progress */}
         <div className="mb-12">
           <div className="flex items-center justify-between mb-3">
-            <span className="text-[9px] uppercase tracking-[0.4em] text-[#efe8d8]/40" style={{ fontFamily: FONT_LABEL }}>
+            <span className="text-[9px] uppercase tracking-[0.4em] text-[#2A2622]/40" style={{ fontFamily: FONT_LABEL }}>
               Chapter {current.chapter}
             </span>
-            <span className="text-[9px] uppercase tracking-[0.4em] text-[#efe8d8]/40" style={{ fontFamily: FONT_LABEL }}>
+            <span className="text-[9px] uppercase tracking-[0.4em] text-[#2A2622]/40" style={{ fontFamily: FONT_LABEL }}>
               {step + 1} / {STEPS.length}
             </span>
           </div>
-          <div className="relative h-px w-full bg-[#d4b787]/10 overflow-hidden">
+          <div className="relative h-px w-full bg-[#9C7E4E]/10 overflow-hidden">
             <span
-              className="absolute inset-y-0 left-0 bg-gradient-to-r from-[#d4b787]/40 via-[#d4b787] to-[#d4b787]/40 transition-all duration-[900ms] ease-[cubic-bezier(.16,.84,.24,1)]"
+              className="absolute inset-y-0 left-0 bg-gradient-to-r from-[#9C7E4E]/40 via-[#9C7E4E] to-[#9C7E4E]/40 transition-all duration-[900ms] ease-[cubic-bezier(.16,.84,.24,1)]"
               style={{ width: `${progress}%` }}
             />
           </div>
@@ -358,21 +358,21 @@ const Onboarding = () => {
         {/* Card */}
         <div
           key={step}
-          className="border border-[#d4b787]/15 bg-[#0d0c0b]/60 backdrop-blur-sm p-10 lg:p-14 lux-veil"
+          className="border border-[#9C7E4E]/15 bg-[#0d0c0b]/60 backdrop-blur-sm p-10 lg:p-14 lux-veil"
           style={{ animation: 'lux-fade 700ms cubic-bezier(.2,.7,.2,1) both' }}
         >
           <div className="text-center mb-10">
-            <span className="text-[10px] uppercase tracking-[0.45em] text-[#d4b787]/70" style={{ fontFamily: FONT_LABEL }}>
+            <span className="text-[10px] uppercase tracking-[0.45em] text-[#9C7E4E]/70" style={{ fontFamily: FONT_LABEL }}>
               — {current.label} —
             </span>
             <h1
-              className="mt-6 text-3xl lg:text-5xl font-normal text-[#efe8d8] leading-[1.05] tracking-tight"
+              className="mt-6 text-3xl lg:text-5xl font-normal text-[#2A2622] leading-[1.05] tracking-tight"
               style={{ fontFamily: FONT_DISPLAY, animation: 'lux-letter 900ms 100ms cubic-bezier(.16,.84,.24,1) both' }}
             >
               {current.title}
             </h1>
             <p
-              className="mt-5 text-[#efe8d8]/60 italic max-w-md mx-auto leading-relaxed"
+              className="mt-5 text-[#2A2622]/60 italic max-w-md mx-auto leading-relaxed"
               style={{ fontFamily: FONT_DISPLAY, animation: 'lux-fade 900ms 250ms both' }}
             >
               {current.note}
@@ -382,14 +382,14 @@ const Onboarding = () => {
           {current.kind === 'prelude' && (
             <div className="flex flex-col items-center gap-8 py-6">
               <div className="flex items-center gap-4">
-                <span className="h-px w-24 bg-[#d4b787]/40" />
-                <span className="text-[#d4b787] text-xl lux-breath" style={{ fontFamily: FONT_DISPLAY }}>
+                <span className="h-px w-24 bg-[#9C7E4E]/40" />
+                <span className="text-[#9C7E4E] text-xl lux-breath" style={{ fontFamily: FONT_DISPLAY }}>
                   ✦
                 </span>
-                <span className="h-px w-24 bg-[#d4b787]/40" />
+                <span className="h-px w-24 bg-[#9C7E4E]/40" />
               </div>
               <p
-                className="text-[10px] uppercase tracking-[0.5em] text-[#efe8d8]/40"
+                className="text-[10px] uppercase tracking-[0.5em] text-[#2A2622]/40"
                 style={{ fontFamily: FONT_LABEL, animation: 'lux-fade 900ms 500ms both' }}
               >
                 Nine chapters. Unhurried.
@@ -405,7 +405,7 @@ const Onboarding = () => {
               onChange={(e) => setDisplayName(e.target.value)}
               placeholder="Your name"
               autoFocus
-              className="bg-transparent border-0 border-b border-[#d4b787]/25 rounded-none text-center text-2xl py-8 focus-visible:ring-0 focus-visible:border-[#d4b787] placeholder:text-[#efe8d8]/20"
+              className="bg-transparent border-0 border-b border-[#9C7E4E]/25 rounded-none text-center text-2xl py-8 focus-visible:ring-0 focus-visible:border-[#9C7E4E] placeholder:text-[#2A2622]/20"
               style={{ fontFamily: FONT_DISPLAY }}
             />
           )}
@@ -415,7 +415,7 @@ const Onboarding = () => {
               value={bio}
               onChange={(e) => setBio(e.target.value)}
               placeholder="A line, a paragraph — whatever suits."
-              className="bg-transparent border border-[#d4b787]/15 rounded-none min-h-[140px] resize-none p-6 focus-visible:ring-0 focus-visible:border-[#d4b787]/40 text-[#efe8d8] placeholder:text-[#efe8d8]/25"
+              className="bg-transparent border border-[#9C7E4E]/15 rounded-none min-h-[140px] resize-none p-6 focus-visible:ring-0 focus-visible:border-[#9C7E4E]/40 text-[#2A2622] placeholder:text-[#2A2622]/25"
             />
           )}
 
@@ -427,21 +427,21 @@ const Onboarding = () => {
 
           {current.kind === 'threshold' && (
             <div className="flex flex-col items-center gap-6 py-6">
-              <div className="lux-breath text-[#d4b787]">
+              <div className="lux-breath text-[#9C7E4E]">
                 <Check className="h-12 w-12" strokeWidth={1} />
               </div>
-              <p className="text-center text-[#efe8d8]/60 max-w-md">
+              <p className="text-center text-[#2A2622]/60 max-w-md">
                 Everything you've set can be reconsidered later. The House never insists.
               </p>
             </div>
           )}
 
           {/* Navigation */}
-          <div className="flex items-center justify-between mt-12 pt-8 border-t border-[#d4b787]/10">
+          <div className="flex items-center justify-between mt-12 pt-8 border-t border-[#9C7E4E]/10">
             {step > 0 ? (
               <button
                 onClick={handleBack}
-                className="text-[11px] uppercase tracking-[0.3em] text-[#efe8d8]/50 hover:text-[#d4b787] transition-colors inline-flex items-center gap-2 lux-engrave"
+                className="text-[11px] uppercase tracking-[0.3em] text-[#2A2622]/50 hover:text-[#9C7E4E] transition-colors inline-flex items-center gap-2 lux-engrave"
                 style={{ fontFamily: FONT_LABEL }}
               >
                 <ArrowLeft className="h-3 w-3" /> Back
@@ -453,7 +453,7 @@ const Onboarding = () => {
             {!isLast ? (
               <button
                 onClick={handleNext}
-                className="px-8 py-3 border border-[#d4b787]/40 text-[#d4b787] rounded-full text-[11px] uppercase tracking-[0.3em] hover:bg-[#d4b787] hover:text-[#0a0a0a] transition-colors inline-flex items-center gap-2"
+                className="px-8 py-3 border border-[#9C7E4E]/40 text-[#9C7E4E] rounded-full text-[11px] uppercase tracking-[0.3em] hover:bg-[#9C7E4E] hover:text-[#F6F2EA] transition-colors inline-flex items-center gap-2"
                 style={{ fontFamily: FONT_LABEL }}
               >
                 Continue <ArrowRight className="h-3 w-3" />
@@ -462,7 +462,7 @@ const Onboarding = () => {
               <button
                 onClick={handleComplete}
                 disabled={saving}
-                className="px-8 py-3 bg-[#d4b787] text-[#0a0a0a] rounded-full text-[11px] uppercase tracking-[0.3em] hover:bg-[#efe8d8] transition-colors inline-flex items-center gap-2 disabled:opacity-50"
+                className="px-8 py-3 bg-[#9C7E4E] text-[#F6F2EA] rounded-full text-[11px] uppercase tracking-[0.3em] hover:bg-[#2A2622] transition-colors inline-flex items-center gap-2 disabled:opacity-50"
                 style={{ fontFamily: FONT_LABEL }}
               >
                 {saving ? <LuxLoader size="sm" /> : <>Enter the House <ArrowRight className="h-3 w-3" /></>}
@@ -477,7 +477,7 @@ const Onboarding = () => {
               updateProfile({ onboarding_completed: true });
               navigate('/admin');
             }}
-            className="text-[10px] uppercase tracking-[0.4em] text-[#efe8d8]/35 hover:text-[#d4b787] transition-colors"
+            className="text-[10px] uppercase tracking-[0.4em] text-[#2A2622]/35 hover:text-[#9C7E4E] transition-colors"
             style={{ fontFamily: FONT_LABEL }}
           >
             Skip the tour

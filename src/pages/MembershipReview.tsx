@@ -40,7 +40,7 @@ const MembershipReview = () => {
   if (authLoading || roleLoading || checking) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
-        <Loader2 className="h-6 w-6 animate-spin text-[#d4b787]" />
+        <Loader2 className="h-6 w-6 animate-spin text-[#9C7E4E]" />
       </div>
     );
   }
@@ -49,18 +49,18 @@ const MembershipReview = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <header className="border-b border-[#d4b787]/15 bg-background/85 backdrop-blur-md sticky top-0 z-50">
+      <header className="border-b border-[#9C7E4E]/15 bg-background/85 backdrop-blur-md sticky top-0 z-50">
         <div className="container mx-auto px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-4">
             <Link to="/owner">
-              <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-[#d4b787]">
+              <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-[#9C7E4E]">
                 <ArrowLeft className="h-4 w-4 mr-2" />
                 Owner Dashboard
               </Button>
             </Link>
             <VoidLogo />
           </div>
-          <Badge variant="outline" className="border-[#d4b787]/40 text-[#d4b787] tracking-widest text-[10px]">
+          <Badge variant="outline" className="border-[#9C7E4E]/40 text-[#9C7E4E] tracking-widest text-[10px]">
             <Sparkles className="h-3 w-3 mr-1.5" />
             Membership Review
           </Badge>
@@ -69,7 +69,7 @@ const MembershipReview = () => {
 
       <main className="container mx-auto px-6 py-12 max-w-6xl">
         <div className="mb-10 text-center">
-          <p className="text-[10px] uppercase tracking-[0.45em] text-[#d4b787]/70 mb-4">— The House Reviews</p>
+          <p className="text-[10px] uppercase tracking-[0.45em] text-[#9C7E4E]/70 mb-4">— The House Reviews</p>
           <h1 className="text-4xl md:text-5xl font-display tracking-tight text-foreground">
             Membership Review Dashboard
           </h1>

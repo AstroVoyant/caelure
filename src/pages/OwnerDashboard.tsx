@@ -709,7 +709,7 @@ const OwnerDashboard = () => {
           <TabsContent value="memberships">
             <div className="mb-4 flex justify-end">
               <Link to="/membership-review">
-                <Button variant="outline" size="sm" className="border-[#d4b787]/40 text-[#d4b787] hover:bg-[#d4b787]/10">
+                <Button variant="outline" size="sm" className="border-[#9C7E4E]/40 text-[#9C7E4E] hover:bg-[#9C7E4E]/10">
                   <Sparkles className="h-3 w-3 mr-1.5" />
                   Open Membership Review Dashboard
                 </Button>

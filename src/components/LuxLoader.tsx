@@ -26,7 +26,7 @@ const LuxLoader = ({ size = 'md', label, className, fullscreen = false }: LuxLoa
           className="absolute inset-[-30%] rounded-full blur-xl opacity-60"
           style={{
             background:
-              'radial-gradient(closest-side, rgba(220,196,140,0.35), transparent 70%)',
+              'radial-gradient(closest-side, rgba(176,146,96,0.35), transparent 70%)',
           }}
         />
         {/* Revolving hairline arc */}
@@ -39,9 +39,9 @@ const LuxLoader = ({ size = 'md', label, className, fullscreen = false }: LuxLoa
         >
           <defs>
             <linearGradient id={`lux-arc-${dim}`} x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="rgba(220,196,140,0)" />
-              <stop offset="55%" stopColor="rgba(220,196,140,0.35)" />
-              <stop offset="100%" stopColor="rgba(220,196,140,1)" />
+              <stop offset="0%" stopColor="rgba(176,146,96,0)" />
+              <stop offset="55%" stopColor="rgba(176,146,96,0.35)" />
+              <stop offset="100%" stopColor="rgba(176,146,96,1)" />
             </linearGradient>
           </defs>
           <circle
@@ -49,7 +49,7 @@ const LuxLoader = ({ size = 'md', label, className, fullscreen = false }: LuxLoa
             cy={dim / 2}
             r={r}
             fill="none"
-            stroke="rgba(220,196,140,0.08)"
+            stroke="rgba(176,146,96,0.08)"
             strokeWidth={stroke}
           />
           <circle
@@ -71,8 +71,8 @@ const LuxLoader = ({ size = 'md', label, className, fullscreen = false }: LuxLoa
             width: Math.max(3, dim * 0.12),
             height: Math.max(3, dim * 0.12),
             background:
-              'radial-gradient(closest-side, #f4e6c2 0%, #d4b787 55%, rgba(212,183,135,0) 100%)',
-            boxShadow: '0 0 12px rgba(220,196,140,0.7)',
+              'radial-gradient(closest-side, #f4e6c2 0%, #9C7E4E 55%, rgba(156,126,78,0) 100%)',
+            boxShadow: '0 0 12px rgba(176,146,96,0.7)',
             animation: 'lux-pulse 2.2s ease-in-out infinite',
           }}
         />
@@ -80,7 +80,7 @@ const LuxLoader = ({ size = 'md', label, className, fullscreen = false }: LuxLoa
 
       {label && (
         <span
-          className="text-[10px] uppercase tracking-[0.45em] text-[#d4b787]/80"
+          className="text-[10px] uppercase tracking-[0.45em] text-[#9C7E4E]/80"
           style={{ fontFamily: "'Space Grotesk', sans-serif" }}
         >
           {label}
@@ -101,7 +101,7 @@ const LuxLoader = ({ size = 'md', label, className, fullscreen = false }: LuxLoa
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0a0a0a]/85 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#F6F2EA]/85 backdrop-blur-sm"
       role="status"
       aria-live="polite"
     >
