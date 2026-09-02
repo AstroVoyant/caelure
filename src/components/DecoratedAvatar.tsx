@@ -18,7 +18,7 @@ const DecoratedAvatar = ({ url, name, decoration = 'none', size = 'lg' }: Decora
     lg: 'h-32 w-32',
   };
 
-  const champagne = '#d4b787';
+  const champagne = '#9C7E4E';
   const platinum = 'rgba(232, 238, 245, 0.55)';
 
   const getDecorationElement = () => {
@@ -148,7 +148,7 @@ const DecoratedAvatar = ({ url, name, decoration = 'none', size = 'lg' }: Decora
             style={{
               padding: '1px',
               background:
-                'conic-gradient(from 0deg, #e8eef5, #d4b787, #e8d5e0, #c8d4e0, #e8eef5)',
+                'conic-gradient(from 0deg, #e8eef5, #9C7E4E, #e8d5e0, #c8d4e0, #e8eef5)',
               WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
               WebkitMaskComposite: 'xor',
               maskComposite: 'exclude',

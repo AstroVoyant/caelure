@@ -112,15 +112,15 @@ const Guestbook = ({ profileId, ownerUserId }: GuestbookProps) => {
   return (
     <section className="mt-10 tilt-element">
       <div className="mb-4 flex items-center gap-3">
-        <span className="h-px flex-1 bg-[#d4b787]/20" />
+        <span className="h-px flex-1 bg-[#9C7E4E]/20" />
         <span className="text-[10px] uppercase tracking-[0.5em] text-muted-foreground/70">
           Private Correspondence
         </span>
-        <span className="h-px flex-1 bg-[#d4b787]/20" />
+        <span className="h-px flex-1 bg-[#9C7E4E]/20" />
       </div>
 
-      <div className="rounded-2xl border border-[#d4b787]/15 bg-black/25 backdrop-blur-sm p-5 space-y-4">
-        <p className="text-center text-[10px] uppercase tracking-[0.4em] text-[#d4b787]/60">
+      <div className="rounded-2xl border border-[#9C7E4E]/15 bg-black/25 backdrop-blur-sm p-5 space-y-4">
+        <p className="text-center text-[10px] uppercase tracking-[0.4em] text-[#9C7E4E]/60">
           {isOwner ? 'Notes addressed to you — visible only to you.' : 'Sealed for the recipient — only you and they will read this.'}
         </p>
         {visible.length === 0 && (
@@ -133,18 +133,18 @@ const Guestbook = ({ profileId, ownerUserId }: GuestbookProps) => {
           {shown.map((e, i) => (
             <li
               key={e.id}
-              className="group relative rounded-xl border border-[#d4b787]/10 bg-black/30 p-4 opacity-0 animate-fade-in"
+              className="group relative rounded-xl border border-[#9C7E4E]/10 bg-black/30 p-4 opacity-0 animate-fade-in"
               style={{ animationDelay: `${i * 60}ms`, animationFillMode: 'forwards' }}
             >
               <div className="flex items-baseline justify-between gap-3">
-                <span className="text-sm font-medium text-[#efe8d8] tracking-wide">
+                <span className="text-sm font-medium text-[#2A2622] tracking-wide">
                   {e.author_name}
                 </span>
                 <span className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground/60">
                   {timeAgo(e.created_at)}
                 </span>
               </div>
-              <p className="mt-2 text-sm text-[#efe8d8]/80 leading-relaxed whitespace-pre-wrap">
+              <p className="mt-2 text-sm text-[#2A2622]/80 leading-relaxed whitespace-pre-wrap">
                 {e.message}
               </p>
               {(isOwner || e.author_user_id === user?.id) && (
@@ -153,7 +153,7 @@ const Guestbook = ({ profileId, ownerUserId }: GuestbookProps) => {
                     <button
                       type="button"
                       onClick={() => setStatus(e.id, e.status === 'hidden' ? 'approved' : 'hidden')}
-                      className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground hover:text-[#d4b787] inline-flex items-center gap-1"
+                      className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground hover:text-[#9C7E4E] inline-flex items-center gap-1"
                     >
                       {e.status === 'hidden' ? <Eye className="h-3 w-3" /> : <EyeOff className="h-3 w-3" />}
                       {e.status === 'hidden' ? 'Show' : 'Hide'}
@@ -181,20 +181,20 @@ const Guestbook = ({ profileId, ownerUserId }: GuestbookProps) => {
           <button
             type="button"
             onClick={() => setExpanded((v) => !v)}
-            className="w-full text-center text-[10px] uppercase tracking-[0.4em] text-muted-foreground hover:text-[#d4b787] transition-colors"
+            className="w-full text-center text-[10px] uppercase tracking-[0.4em] text-muted-foreground hover:text-[#9C7E4E] transition-colors"
           >
             {expanded ? 'Show less' : `Read all (${visible.length})`}
           </button>
         )}
 
         {user ? (
-          <div className="pt-2 border-t border-[#d4b787]/10 space-y-2">
+          <div className="pt-2 border-t border-[#9C7E4E]/10 space-y-2">
             <input
               value={name}
               onChange={(e) => setName(e.target.value)}
               maxLength={60}
               placeholder="Your name"
-              className="w-full bg-transparent border-b border-[#d4b787]/20 py-2 text-sm text-[#efe8d8] placeholder:text-muted-foreground/50 focus:outline-none focus:border-[#d4b787]/60 transition-colors"
+              className="w-full bg-transparent border-b border-[#9C7E4E]/20 py-2 text-sm text-[#2A2622] placeholder:text-muted-foreground/50 focus:outline-none focus:border-[#9C7E4E]/60 transition-colors"
             />
             <textarea
               value={message}
@@ -202,7 +202,7 @@ const Guestbook = ({ profileId, ownerUserId }: GuestbookProps) => {
               maxLength={500}
               rows={3}
               placeholder="Leave a note…"
-              className="w-full bg-transparent border-b border-[#d4b787]/20 py-2 text-sm text-[#efe8d8] placeholder:text-muted-foreground/50 focus:outline-none focus:border-[#d4b787]/60 transition-colors resize-none"
+              className="w-full bg-transparent border-b border-[#9C7E4E]/20 py-2 text-sm text-[#2A2622] placeholder:text-muted-foreground/50 focus:outline-none focus:border-[#9C7E4E]/60 transition-colors resize-none"
             />
             <div className="flex items-center justify-between">
               <span className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground/60">
@@ -221,12 +221,12 @@ const Guestbook = ({ profileId, ownerUserId }: GuestbookProps) => {
             </div>
           </div>
         ) : (
-          <div className="pt-2 border-t border-[#d4b787]/10 text-center">
+          <div className="pt-2 border-t border-[#9C7E4E]/10 text-center">
             <p className="text-xs text-muted-foreground/80">
               Correspondence is reserved for members.{' '}
-              <Link to="/auth" className="text-[#d4b787] hover:underline">Sign in</Link>{' '}
+              <Link to="/auth" className="text-[#9C7E4E] hover:underline">Sign in</Link>{' '}
               or{' '}
-              <Link to="/apply" className="text-[#d4b787] hover:underline">apply</Link>.
+              <Link to="/apply" className="text-[#9C7E4E] hover:underline">apply</Link>.
             </p>
           </div>
         )}

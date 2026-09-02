@@ -45,7 +45,7 @@ const Section = ({ eyebrow, title, items, gilded }: { eyebrow: string; title: st
       <h3
         className="font-display text-2xl md:text-3xl tracking-tight mt-2"
         style={gilded ? {
-          backgroundImage: 'linear-gradient(110deg, #f5f0e6 0%, #d4b787 50%, #f5f0e6 100%)',
+          backgroundImage: 'linear-gradient(110deg, #f5f0e6 0%, #9C7E4E 50%, #f5f0e6 100%)',
           WebkitBackgroundClip: 'text',
           backgroundClip: 'text',
           color: 'transparent',
@@ -59,7 +59,7 @@ const Section = ({ eyebrow, title, items, gilded }: { eyebrow: string; title: st
         <li key={b} className="flex items-start gap-3 text-sm text-foreground/80 leading-relaxed">
           <span
             className="mt-2 h-[1px] w-3 flex-shrink-0"
-            style={{ background: gilded ? '#d4b787' : 'hsl(var(--foreground)/0.5)' }}
+            style={{ background: gilded ? '#9C7E4E' : 'hsl(var(--foreground)/0.5)' }}
           />
           <span>{b}</span>
         </li>
@@ -76,7 +76,7 @@ const MembershipBenefits = ({ className = '' }: MembershipBenefitsProps) => {
       {/* Hairline top gilt */}
       <div
         className="absolute inset-x-0 top-0 h-px"
-        style={{ background: 'linear-gradient(90deg, transparent, #d4b787aa, transparent)' }}
+        style={{ background: 'linear-gradient(90deg, transparent, #9C7E4Eaa, transparent)' }}
       />
 
       {/* Header */}
@@ -96,7 +96,7 @@ const MembershipBenefits = ({ className = '' }: MembershipBenefitsProps) => {
       {/* Divider */}
       <div className="flex items-center gap-4">
         <div className="flex-1 h-px bg-border/60" />
-        <span className="text-[10px] tracking-[0.4em] uppercase text-[#d4b787]">◆ Founding ◆</span>
+        <span className="text-[10px] tracking-[0.4em] uppercase text-[#9C7E4E]">◆ Founding ◆</span>
         <div className="flex-1 h-px bg-border/60" />
       </div>
 

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&family=Instrument+Serif&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@300;400;500&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,65 +6,76 @@
 
 @layer base {
   :root {
-    /* Refined dark luxury — sophisticated near-black, restrained champagne accent */
-    --background: 0 0% 4%;
-    --foreground: 36 12% 92%;
+    /* Warm Parchment — soft ivory paper, ink, muted bronze */
+    --background: 40 33% 94%;
+    --foreground: 30 10% 14%;
 
-    --card: 0 0% 7%;
-    --card-foreground: 36 12% 92%;
+    --card: 38 30% 97%;
+    --card-foreground: 30 10% 14%;
 
-    --popover: 0 0% 6%;
-    --popover-foreground: 36 12% 92%;
+    --popover: 38 32% 97%;
+    --popover-foreground: 30 10% 14%;
 
-    --primary: 38 38% 62%;
-    --primary-foreground: 0 0% 6%;
+    --primary: 36 33% 46%;
+    --primary-foreground: 40 40% 97%;
 
-    --secondary: 0 0% 10%;
-    --secondary-foreground: 36 12% 92%;
+    --secondary: 38 26% 90%;
+    --secondary-foreground: 30 10% 18%;
 
-    --muted: 0 0% 9%;
-    --muted-foreground: 36 8% 62%;
+    --muted: 38 24% 90%;
+    --muted-foreground: 32 8% 42%;
 
-    --accent: 38 38% 62%;
-    --accent-foreground: 0 0% 6%;
+    --accent: 36 30% 88%;
+    --accent-foreground: 30 10% 18%;
 
-    --destructive: 0 62% 52%;
-    --destructive-foreground: 36 12% 96%;
+    --destructive: 6 52% 44%;
+    --destructive-foreground: 40 40% 97%;
 
-    --border: 36 8% 16%;
-    --input: 0 0% 10%;
-    --ring: 38 38% 62%;
+    --border: 36 18% 84%;
+    --input: 36 18% 86%;
+    --ring: 36 33% 46%;
 
-    --radius: 0.5rem;
+    --radius: 0.75rem;
 
-    /* Custom Void Links tokens — refined */
-    --void-glow: 38 38% 62%;
-    --void-accent: 38 50% 70%;
-    --void-glass: 0 0% 8%;
-    --void-glass-border: 36 8% 18%;
+    --void-glow: 36 33% 46%;
+    --void-accent: 36 36% 58%;
+    --void-glass: 38 30% 97%;
+    --void-glass-border: 36 18% 84%;
 
-    /* Gradients — subtle */
-    --gradient-void: linear-gradient(135deg, hsl(0 0% 6% / 0.8), hsl(0 0% 4% / 0.9));
-    --gradient-glow: linear-gradient(135deg, hsl(38 38% 62%), hsl(38 50% 75%));
-    --gradient-glass: linear-gradient(135deg, hsl(0 0% 9% / 0.7), hsl(0 0% 5% / 0.85));
+    --gradient-void: linear-gradient(135deg, hsl(40 33% 96%), hsl(38 26% 92%));
+    --gradient-glow: linear-gradient(135deg, hsl(36 33% 52%), hsl(36 36% 64%));
+    --gradient-glass: linear-gradient(135deg, hsl(38 30% 98% / 0.8), hsl(38 26% 94% / 0.7));
 
-    /* Shadows — editorial, no neon */
-    --shadow-glow: 0 1px 0 hsl(36 8% 20% / 0.6), 0 20px 60px -20px hsl(0 0% 0% / 0.6);
-    --shadow-glow-accent: 0 1px 0 hsl(38 38% 62% / 0.18), 0 12px 40px -12px hsl(38 38% 30% / 0.35);
-    --shadow-card: 0 1px 0 hsl(36 8% 20% / 0.5), 0 10px 40px -10px hsl(0 0% 0% / 0.5);
+    /* Shadows — soft, paper-like, never harsh */
+    --shadow-glow: 0 1px 0 hsl(36 18% 88%), 0 18px 40px -24px hsl(30 20% 30% / 0.22);
+    --shadow-glow-accent: 0 1px 0 hsl(36 33% 60% / 0.25), 0 16px 40px -20px hsl(36 33% 30% / 0.22);
+    --shadow-card: 0 1px 0 hsl(36 18% 90%), 0 12px 32px -20px hsl(30 20% 30% / 0.18);
 
-    /* Theme: Neon */
     --neon-pink: 330 100% 60%;
     --neon-cyan: 180 100% 50%;
     --neon-glow: 0 0 20px hsl(330 100% 60% / 0.6), 0 0 40px hsl(330 100% 60% / 0.3);
 
-    /* Theme: Gradient */
     --gradient-rainbow: linear-gradient(135deg, hsl(270 80% 60%), hsl(330 100% 60%), hsl(30 100% 60%));
   }
 
   .dark {
-    --background: 0 0% 4%;
-    --foreground: 36 12% 92%;
+    --background: 30 6% 10%;
+    --foreground: 40 25% 91%;
+    --card: 30 6% 13%;
+    --card-foreground: 40 25% 91%;
+    --popover: 30 6% 12%;
+    --popover-foreground: 40 25% 91%;
+    --primary: 36 34% 62%;
+    --primary-foreground: 30 8% 10%;
+    --secondary: 30 6% 16%;
+    --secondary-foreground: 40 25% 91%;
+    --muted: 30 6% 16%;
+    --muted-foreground: 38 10% 66%;
+    --accent: 30 6% 18%;
+    --accent-foreground: 40 25% 91%;
+    --border: 34 8% 22%;
+    --input: 30 6% 18%;
+    --ring: 36 34% 62%;
   }
 }
 
@@ -75,13 +86,18 @@
 
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: 'DM Sans', 'Outfit', sans-serif;
-    letter-spacing: -0.005em;
+    font-family: 'Work Sans', system-ui, sans-serif;
+    font-weight: 380;
+    letter-spacing: 0.002em;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Space Grotesk', sans-serif;
-    letter-spacing: -0.022em;
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-weight: 400;
+    letter-spacing: -0.012em;
+    line-height: 1.12;
   }
 
   .font-serif-display {
@@ -164,17 +180,17 @@
       transparent 120deg,
       transparent 360deg);
     border-radius: 50%;
-    animation: lux-gleam-rotate 14s linear infinite;
+    animation: lux-gleam-rotate 22s linear infinite;
     pointer-events: none;
     z-index: -1;
-    mix-blend-mode: screen;
+    opacity: 0.5;
   }
   @keyframes lux-gleam-rotate { to { transform: rotate(360deg); } }
 
   .lux-aurum {
     background: linear-gradient(110deg,
-      hsl(36 30% 88%) 0%, hsl(38 50% 72%) 35%,
-      hsl(36 30% 88%) 70%, hsl(38 50% 72%) 100%);
+      hsl(36 30% 40%) 0%, hsl(36 38% 50%) 35%,
+      hsl(30 12% 22%) 70%, hsl(36 38% 50%) 100%);
     background-size: 220% 100%;
     -webkit-background-clip: text;
     background-clip: text;

@@ -61,7 +61,7 @@ const AnimatedName = ({ name, decoration = 'none', className = '', style }: Anim
         className={base}
         style={{
           ...style,
-          backgroundImage: 'linear-gradient(110deg, #f5f0e6 0%, #d4b787 45%, #f5f0e6 90%)',
+          backgroundImage: 'linear-gradient(110deg, #f5f0e6 0%, #9C7E4E 45%, #f5f0e6 90%)',
           WebkitBackgroundClip: 'text',
           backgroundClip: 'text',
           color: 'transparent',
@@ -133,7 +133,7 @@ const AnimatedName = ({ name, decoration = 'none', className = '', style }: Anim
     return (
       <h1 className={base} style={style}>
         {name}
-        <span className="ml-3" style={{ color: '#d4b787', fontSize: '0.55em' }}>◆</span>
+        <span className="ml-3" style={{ color: '#9C7E4E', fontSize: '0.55em' }}>◆</span>
       </h1>
     );
   }
@@ -145,7 +145,7 @@ const AnimatedName = ({ name, decoration = 'none', className = '', style }: Anim
         className={base}
         style={{
           ...style,
-          backgroundImage: 'linear-gradient(120deg, #e8eef5 0%, #d4b787 40%, #e8d5e0 70%, #e8eef5 100%)',
+          backgroundImage: 'linear-gradient(120deg, #e8eef5 0%, #9C7E4E 40%, #e8d5e0 70%, #e8eef5 100%)',
           WebkitBackgroundClip: 'text',
           backgroundClip: 'text',
           color: 'transparent',

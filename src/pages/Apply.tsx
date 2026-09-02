@@ -107,10 +107,10 @@ const Apply = () => {
           <article className="relative max-w-xl w-full rounded-2xl border border-border/60 bg-card/40 backdrop-blur-sm p-10 md:p-14 text-center space-y-6 overflow-hidden">
             <div
               className="absolute inset-x-0 top-0 h-px"
-              style={{ background: 'linear-gradient(90deg, transparent, #d4b787aa, transparent)' }}
+              style={{ background: 'linear-gradient(90deg, transparent, #9C7E4Eaa, transparent)' }}
             />
-            <div className="h-14 w-14 mx-auto rounded-full border border-[#d4b787]/50 flex items-center justify-center">
-              <Check className="h-6 w-6" style={{ color: '#d4b787' }} />
+            <div className="h-14 w-14 mx-auto rounded-full border border-[#9C7E4E]/50 flex items-center justify-center">
+              <Check className="h-6 w-6" style={{ color: '#9C7E4E' }} />
             </div>
             <p className="text-[10px] tracking-[0.45em] uppercase text-muted-foreground">Application Received</p>
             <h1 className="font-display text-3xl tracking-tight text-foreground">
@@ -164,7 +164,7 @@ const Apply = () => {
           <h1
             className="font-display text-4xl md:text-6xl tracking-tight leading-[1.05]"
             style={{
-              backgroundImage: 'linear-gradient(110deg, #f5f0e6 0%, #d4b787 55%, #f5f0e6 100%)',
+              backgroundImage: 'linear-gradient(110deg, #f5f0e6 0%, #9C7E4E 55%, #f5f0e6 100%)',
               WebkitBackgroundClip: 'text',
               backgroundClip: 'text',
               color: 'transparent',
@@ -191,7 +191,7 @@ const Apply = () => {
           >
             <div
               className="absolute inset-x-0 top-0 h-px"
-              style={{ background: 'linear-gradient(90deg, transparent, #d4b787aa, transparent)' }}
+              style={{ background: 'linear-gradient(90deg, transparent, #9C7E4Eaa, transparent)' }}
             />
 
             <div className="text-center space-y-2">
@@ -295,7 +295,7 @@ const Apply = () => {
                 </div>
               </div>
 
-              <div className="md:col-span-2 flex items-start justify-between gap-4 rounded-lg border border-[#d4b787]/30 bg-[#d4b787]/5 p-4">
+              <div className="md:col-span-2 flex items-start justify-between gap-4 rounded-lg border border-[#9C7E4E]/30 bg-[#9C7E4E]/5 p-4">
                 <div className="space-y-1">
                   <Label htmlFor="founding_interest" className="text-sm text-foreground">
                     I wish to be considered for Founding Membership
@@ -303,7 +303,7 @@ const Apply = () => {
                   <p className="text-xs text-muted-foreground italic">
                     Reserved for the first 100 accepted applications.
                     {seatsLeft !== null && (
-                      <span className="ml-1 text-[#d4b787] not-italic tracking-[0.1em]">
+                      <span className="ml-1 text-[#9C7E4E] not-italic tracking-[0.1em]">
                         {seatsLeft} {seatsLeft === 1 ? 'seat' : 'seats'} remaining
                       </span>
                     )}
@@ -323,7 +323,7 @@ const Apply = () => {
                 disabled={loading}
                 className="w-full h-12 text-xs tracking-[0.3em] uppercase"
                 style={{
-                  background: 'linear-gradient(110deg, #d4b787, #b89668)',
+                  background: 'linear-gradient(110deg, #9C7E4E, #b89668)',
                   color: '#0b0b0c',
                 }}
               >

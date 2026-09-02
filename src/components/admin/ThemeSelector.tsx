@@ -43,7 +43,7 @@ const themes: ThemeOption[] = [
   // ── Luxury collection ──
   { id: 'obsidian', name: 'Obsidian', description: 'Refined black with platinum', preview: 'bg-[#0b0b0c] border-[#3a3631]/70 shadow-[inset_0_1px_0_rgba(220,210,196,0.06)]', tier: 'premium' },
   { id: 'ivory', name: 'Ivory', description: 'Editorial paper, restrained', preview: 'bg-[#f5f3ee] border-[#0d0d0d]/15 shadow-[0_8px_24px_-12px_rgba(0,0,0,0.18)]', tier: 'premium' },
-  { id: 'champagne', name: 'Champagne', description: 'Warm gold, quiet luxury', preview: 'bg-gradient-to-br from-[#161310] to-[#0d0b09] border-[#d4b787]/30 shadow-[0_0_24px_-8px_rgba(212,183,135,0.35)]', tier: 'premium_plus' },
+  { id: 'champagne', name: 'Champagne', description: 'Warm gold, quiet luxury', preview: 'bg-gradient-to-br from-[#161310] to-[#0d0b09] border-[#9C7E4E]/30 shadow-[0_0_24px_-8px_rgba(156,126,78,0.35)]', tier: 'premium_plus' },
 ];
 
 const tierHierarchy: Record<UserTier, number> = {

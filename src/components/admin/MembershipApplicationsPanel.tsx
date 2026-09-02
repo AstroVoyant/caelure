@@ -81,26 +81,26 @@ const MembershipApplicationsPanel = () => {
   };
 
   return (
-    <Card className="border-[#d4b787]/20">
+    <Card className="border-[#9C7E4E]/20">
       <CardHeader>
         <div className="flex items-center justify-between flex-wrap gap-3">
           <div>
             <CardTitle className="flex items-center gap-2 font-display tracking-wide">
-              <Sparkles className="h-4 w-4 text-[#d4b787]" />
+              <Sparkles className="h-4 w-4 text-[#9C7E4E]" />
               Letters of Introduction
             </CardTitle>
             <CardDescription className="mt-1 italic">
               Each application is read in full. The House preserves its character through restraint.
             </CardDescription>
           </div>
-          <div className="flex gap-1 rounded-full border border-[#d4b787]/20 p-1">
+          <div className="flex gap-1 rounded-full border border-[#9C7E4E]/20 p-1">
             {(['pending', 'approved', 'declined'] as const).map((s) => (
               <button
                 key={s}
                 onClick={() => setFilter(s)}
                 className={`px-4 py-1.5 text-[10px] uppercase tracking-[0.25em] rounded-full transition-colors ${
                   filter === s
-                    ? 'bg-[#d4b787]/15 text-[#d4b787]'
+                    ? 'bg-[#9C7E4E]/15 text-[#9C7E4E]'
                     : 'text-muted-foreground hover:text-foreground'
                 }`}
               >
@@ -112,7 +112,7 @@ const MembershipApplicationsPanel = () => {
       </CardHeader>
       <CardContent>
         {loading ? (
-          <div className="flex justify-center py-16"><Loader2 className="h-6 w-6 animate-spin text-[#d4b787]" /></div>
+          <div className="flex justify-center py-16"><Loader2 className="h-6 w-6 animate-spin text-[#9C7E4E]" /></div>
         ) : filtered.length === 0 ? (
           <p className="text-center py-16 text-sm italic text-muted-foreground">
             No {filter} letters at the moment.
@@ -123,7 +123,7 @@ const MembershipApplicationsPanel = () => {
               <button
                 key={app.id}
                 onClick={() => { setSelected(app); setNotes(app.review_notes || ''); }}
-                className="text-left p-5 rounded-2xl border border-[#d4b787]/15 hover:border-[#d4b787]/40 bg-background/40 transition-colors"
+                className="text-left p-5 rounded-2xl border border-[#9C7E4E]/15 hover:border-[#9C7E4E]/40 bg-background/40 transition-colors"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div>
@@ -131,7 +131,7 @@ const MembershipApplicationsPanel = () => {
                     <p className="text-xs text-muted-foreground mt-0.5">{app.email}</p>
                   </div>
                   {app.founding_interest && (
-                    <Badge variant="outline" className="border-[#d4b787]/40 text-[#d4b787] text-[9px] tracking-widest">
+                    <Badge variant="outline" className="border-[#9C7E4E]/40 text-[#9C7E4E] text-[9px] tracking-widest">
                       FOUNDING
                     </Badge>
                   )}
@@ -180,7 +180,7 @@ const MembershipApplicationsPanel = () => {
                     </div>
                   )}
                   {selected.portfolio_url && (
-                    <a href={selected.portfolio_url} target="_blank" rel="noreferrer" className="flex items-center gap-2 text-[#d4b787] hover:underline">
+                    <a href={selected.portfolio_url} target="_blank" rel="noreferrer" className="flex items-center gap-2 text-[#9C7E4E] hover:underline">
                       <Link2 className="h-3.5 w-3.5" /> Portfolio
                     </a>
                   )}
@@ -188,13 +188,13 @@ const MembershipApplicationsPanel = () => {
 
                 <div>
                   <p className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground mb-2">Letter</p>
-                  <p className="text-sm whitespace-pre-wrap italic leading-relaxed border-l-2 border-[#d4b787]/30 pl-4">
+                  <p className="text-sm whitespace-pre-wrap italic leading-relaxed border-l-2 border-[#9C7E4E]/30 pl-4">
                     "{selected.why_join}"
                   </p>
                 </div>
 
                 {selected.founding_interest && (
-                  <Badge variant="outline" className="border-[#d4b787]/40 text-[#d4b787]">
+                  <Badge variant="outline" className="border-[#9C7E4E]/40 text-[#9C7E4E]">
                     <Sparkles className="h-3 w-3 mr-1" /> Interested in Founding Membership
                   </Badge>
                 )}
@@ -226,7 +226,7 @@ const MembershipApplicationsPanel = () => {
                     Decline
                   </Button>
                   <Button
-                    className="bg-[#d4b787] text-[#0a0a0a] hover:bg-[#e0c79a]"
+                    className="bg-[#9C7E4E] text-[#F6F2EA] hover:bg-[#e0c79a]"
                     onClick={() => review(selected, 'approved')}
                     disabled={acting === selected.id}
                   >

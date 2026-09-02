@@ -675,7 +675,7 @@ const Auth = () => {
           </p>
           <button
             onClick={() => { setMode('claim'); setErrors({}); setClaimVerified(false); }}
-            className="text-sm tracking-[0.2em] uppercase text-foreground hover:text-[#d4b787] transition-colors"
+            className="text-sm tracking-[0.2em] uppercase text-foreground hover:text-[#9C7E4E] transition-colors"
           >
             Claim your membership →
           </button>
@@ -684,7 +684,7 @@ const Auth = () => {
           </p>
           <button
             onClick={() => navigate('/apply')}
-            className="text-sm tracking-[0.2em] uppercase text-foreground hover:text-[#d4b787] transition-colors"
+            className="text-sm tracking-[0.2em] uppercase text-foreground hover:text-[#9C7E4E] transition-colors"
           >
             Apply for Membership →
           </button>

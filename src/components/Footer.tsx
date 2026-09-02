@@ -24,13 +24,13 @@ const Footer = () => {
           href="https://elanor1.vercel.app"
           target="_blank"
           rel="noopener noreferrer"
-          className="glass-card px-5 py-2.5 inline-flex items-center gap-2.5 group transition-all hover:border-[#d4b787]/40"
+          className="glass-card px-5 py-2.5 inline-flex items-center gap-2.5 group transition-all hover:border-[#9C7E4E]/40"
         >
-          <div className="h-1.5 w-1.5 rounded-full bg-[#dcc48c] shadow-[0_0_10px_rgba(220,196,140,0.6)] animate-pulse" />
+          <div className="h-1.5 w-1.5 rounded-full bg-[#dcc48c] shadow-[0_0_10px_rgba(176,146,96,0.6)] animate-pulse" />
           <span className="text-sm text-muted-foreground tracking-wide">
             <span className="font-display font-semibold text-foreground">Élanor Caelure</span>
             <span className="mx-2 text-muted-foreground/40">·</span>
-            <span className="tracking-[0.3em] text-[10px] uppercase group-hover:text-[#d4b787] transition-colors">by Élanor</span>
+            <span className="tracking-[0.3em] text-[10px] uppercase group-hover:text-[#9C7E4E] transition-colors">by Élanor</span>
           </span>
         </a>
 
