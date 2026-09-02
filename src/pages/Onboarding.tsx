@@ -12,7 +12,7 @@ import LuxLoader from '@/components/LuxLoader';
 import { toast } from '@/hooks/use-toast';
 
 const FONT_DISPLAY = "'Instrument Serif', Georgia, serif";
-const FONT_BODY = "'DM Sans', sans-serif";
+const FONT_BODY = "'Work Sans', sans-serif";
 const FONT_LABEL = "'Space Grotesk', sans-serif";
 
 type StepKind = 'prelude' | 'tutorial' | 'name' | 'bio' | 'atelier' | 'threshold';

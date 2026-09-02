@@ -180,17 +180,17 @@
       transparent 120deg,
       transparent 360deg);
     border-radius: 50%;
-    animation: lux-gleam-rotate 14s linear infinite;
+    animation: lux-gleam-rotate 22s linear infinite;
     pointer-events: none;
     z-index: -1;
-    mix-blend-mode: screen;
+    opacity: 0.5;
   }
   @keyframes lux-gleam-rotate { to { transform: rotate(360deg); } }
 
   .lux-aurum {
     background: linear-gradient(110deg,
-      hsl(36 30% 88%) 0%, hsl(38 50% 72%) 35%,
-      hsl(36 30% 88%) 70%, hsl(38 50% 72%) 100%);
+      hsl(36 30% 40%) 0%, hsl(36 38% 50%) 35%,
+      hsl(30 12% 22%) 70%, hsl(36 38% 50%) 100%);
     background-size: 220% 100%;
     -webkit-background-clip: text;
     background-clip: text;

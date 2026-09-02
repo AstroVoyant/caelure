@@ -13,7 +13,7 @@ import {
 // Local tokens (kept on this page so design feels deliberate per-section):
 //   ink #F6F2EA  surface #EFEAE0  line rgba(156,126,78,.12)  gold #9C7E4E  cream #2A2622
 const FONT_DISPLAY = "'Instrument Serif', Georgia, serif";
-const FONT_BODY = "'DM Sans', sans-serif";
+const FONT_BODY = "'Work Sans', sans-serif";
 const FONT_MONO_LABEL = "'Space Grotesk', sans-serif";
 
 const Landing = () => {

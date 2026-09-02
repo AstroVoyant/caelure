@@ -26,7 +26,7 @@ const PageLoadingAnimation = ({ onComplete, minDuration = 1800 }: PageLoadingAni
       className={`fixed inset-0 z-[60] flex flex-col items-center justify-center bg-[#F6F2EA] text-[#2A2622] transition-opacity duration-700 ${
         fadeOut ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
-      style={{ fontFamily: "'DM Sans', sans-serif" }}
+      style={{ fontFamily: "'Work Sans', sans-serif" }}
     >
       {/* Atmospheric halo */}
       <div
@@ -44,7 +44,7 @@ const PageLoadingAnimation = ({ onComplete, minDuration = 1800 }: PageLoadingAni
         <img
           src={markAsset}
           alt=""
-          className="relative h-16 w-16 object-contain invert"
+          className="relative h-16 w-16 object-contain"
           style={{ animation: 'lux-fade 1.4s cubic-bezier(.2,.7,.2,1) both' }}
         />
       </div>
