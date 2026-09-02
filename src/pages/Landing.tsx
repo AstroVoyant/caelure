@@ -6,7 +6,7 @@ import { useAteliers } from '@/hooks/useAteliers';
 import logoImg from '@/assets/caelure-mark.png';
 import {
   ArrowRight, Sparkles, Palette, BarChart3, Music, Video, Link as LinkIcon,
-  Crown, Gem, Shield, Award, Type, Lock, Eye, Check, GalleryHorizontal, ChevronDown
+  Crown, Gem, Shield, Award, Type, Lock, Eye, Check, GalleryHorizontal, ChevronDown, Mail
 } from 'lucide-react';
 
 // Dark Luxury — Obsidian + Champagne
@@ -176,6 +176,9 @@ const Landing = () => {
             <Cell icon={<BarChart3 />} title="Quiet Analytics" description="Views, clicks, top links — presented with the same restraint as the rest of the page." />
             <Cell icon={<LinkIcon />} title="Considered Links" description="Five for the curious, twenty for the committed, unlimited for the connoisseur." />
             <Cell icon={<Lock />} title="Anonymity by Default" description="Hide platform branding entirely — your identity, undiluted." />
+            <Cell icon={<Mail />} title="Private Correspondence" description="A guestbook visible only to you and its author — intimacy, not spectacle." />
+            <Cell icon={<Crown />} title="Concierge Access" description="Summon every corner of your page with a single keyboard gesture." />
+            <Cell icon={<Sparkles />} title="Quiet Effects" description="Subtle motion and ambient presence that never competes with your work." />
           </div>
         </div>
       </section>
