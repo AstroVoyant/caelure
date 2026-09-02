@@ -26,6 +26,21 @@ const Landing = () => {
     if (!loading && user) navigate('/home', { replace: true });
   }, [user, loading, navigate]);
 
+  // Quiet scroll reveal — sections settle in as you read down the page.
+  useEffect(() => {
+    const els = Array.from(document.querySelectorAll<HTMLElement>('.lux-reveal'));
+    if (!('IntersectionObserver' in window)) {
+      els.forEach((el) => el.classList.add('is-in'));
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }),
+      { rootMargin: '0px 0px -12% 0px', threshold: 0.08 },
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [featuredAteliers.length]);
+
   return (
     <div
       className="min-h-screen w-full bg-[#F2EDE3] text-[#2A2622] selection:bg-[#9C7E4E] selection:text-[#F2EDE3]"
@@ -78,7 +93,7 @@ const Landing = () => {
       </nav>
 
       {/* ============== HERO ============== */}
-      <section className="relative w-full overflow-hidden">
+      <section className="lux-reveal relative w-full overflow-hidden">
         {/* atmospheric glow */}
         <div
           aria-hidden
@@ -136,7 +151,7 @@ const Landing = () => {
       </section>
 
       {/* ============== CAPABILITIES ============== */}
-      <section className="w-full border-t border-[#9C7E4E]/10">
+      <section className="lux-reveal w-full border-t border-[#9C7E4E]/10">
         <div className="max-w-7xl mx-auto px-6 lg:px-12 py-28 lg:py-36">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 mb-20">
             <div className="lg:col-span-4">
@@ -166,7 +181,7 @@ const Landing = () => {
       </section>
 
       {/* ============== ATELIER (replaces Battles) ============== */}
-      <section className="w-full border-t border-[#9C7E4E]/10 bg-[#EBE4D6]">
+      <section className="lux-reveal w-full border-t border-[#9C7E4E]/10 bg-[#EBE4D6]">
         <div className="max-w-7xl mx-auto px-6 lg:px-12 py-28 lg:py-36 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-5">
             <span className="text-[10px] uppercase tracking-[0.4em] text-[#9C7E4E]/70" style={{ fontFamily: FONT_MONO_LABEL }}>
@@ -229,7 +244,7 @@ const Landing = () => {
       </section>
 
       {/* ============== MEMBERSHIP ============== */}
-      <section className="w-full border-t border-[#9C7E4E]/10">
+      <section className="lux-reveal w-full border-t border-[#9C7E4E]/10">
         <div className="max-w-7xl mx-auto px-6 lg:px-12 py-28 lg:py-36">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 mb-20">
             <div className="lg:col-span-4">
@@ -266,7 +281,7 @@ const Landing = () => {
       </section>
 
       {/* ============== FAQ ============== */}
-      <section id="faq" className="w-full border-t border-[#9C7E4E]/10 bg-[#EBE4D6]">
+      <section id="faq" className="lux-reveal w-full border-t border-[#9C7E4E]/10 bg-[#EBE4D6]">
         <div className="max-w-4xl mx-auto px-6 lg:px-12 py-28 lg:py-36">
           <div className="text-center mb-20">
             <span className="text-[10px] uppercase tracking-[0.4em] text-[#9C7E4E]/70" style={{ fontFamily: FONT_MONO_LABEL }}>
@@ -300,7 +315,7 @@ const Landing = () => {
 
       {/* ============== ATELIER OF THE WEEK ============== */}
       {featuredAteliers[0] && (
-        <section className="w-full border-t border-[#9C7E4E]/10 overflow-hidden">
+        <section className="lux-reveal w-full border-t border-[#9C7E4E]/10 overflow-hidden">
           <div className="max-w-7xl mx-auto px-6 lg:px-12 pt-20 pb-6 flex items-baseline justify-between gap-6 flex-wrap">
             <div>
               <span className="text-[10px] uppercase tracking-[0.45em] text-[#9C7E4E]/70" style={{ fontFamily: FONT_MONO_LABEL }}>
@@ -340,7 +355,7 @@ const Landing = () => {
       )}
 
       {/* ============== INVITATION ============== */}
-      <section className="w-full border-t border-[#9C7E4E]/10">
+      <section className="lux-reveal w-full border-t border-[#9C7E4E]/10">
         <div className="max-w-7xl mx-auto px-6 lg:px-12 py-28 lg:py-36 text-center">
           <span className="text-[10px] uppercase tracking-[0.45em] text-[#9C7E4E]/70" style={{ fontFamily: FONT_MONO_LABEL }}>
             — The Invitation
