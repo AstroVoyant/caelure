@@ -207,7 +207,7 @@ const Vignette = ({ variant }: { variant: NonNullable<Step['visual']> }) => {
             className={`border ${border} aspect-[4/5] flex flex-col justify-between p-5`}
             style={{ animation: `lux-fade 800ms ${i * 200}ms both` }}
           >
-            <div className="h-24 border border-[#9C7E4E]/15" style={{ background: 'linear-gradient(135deg,#1a1815,#F6F2EA)' }} />
+            <div className="h-24 border border-[#9C7E4E]/15" style={{ background: 'linear-gradient(135deg,#1a1815,#F2EDE3)' }} />
             <div className="flex items-baseline justify-between">
               <span className="text-[9px] uppercase tracking-[0.35em] text-[#2A2622]/60" style={{ fontFamily: FONT_LABEL }}>
                 Object {i + 1}
@@ -300,7 +300,7 @@ const Onboarding = () => {
 
   return (
     <div
-      className="min-h-screen w-full bg-[#F6F2EA] text-[#2A2622] flex flex-col items-center justify-center px-6 py-16 relative overflow-hidden"
+      className="min-h-screen w-full bg-[#F2EDE3] text-[#2A2622] flex flex-col items-center justify-center px-6 py-16 relative overflow-hidden"
       style={{ fontFamily: FONT_BODY }}
     >
       {/* Ambient halo */}
@@ -358,7 +358,7 @@ const Onboarding = () => {
         {/* Card */}
         <div
           key={step}
-          className="border border-[#9C7E4E]/15 bg-[#0d0c0b]/60 backdrop-blur-sm p-10 lg:p-14 lux-veil"
+          className="border border-[#9C7E4E]/15 bg-[#EBE4D6]/60 backdrop-blur-sm p-10 lg:p-14 lux-veil"
           style={{ animation: 'lux-fade 700ms cubic-bezier(.2,.7,.2,1) both' }}
         >
           <div className="text-center mb-10">
@@ -453,7 +453,7 @@ const Onboarding = () => {
             {!isLast ? (
               <button
                 onClick={handleNext}
-                className="px-8 py-3 border border-[#9C7E4E]/40 text-[#9C7E4E] rounded-full text-[11px] uppercase tracking-[0.3em] hover:bg-[#9C7E4E] hover:text-[#F6F2EA] transition-colors inline-flex items-center gap-2"
+                className="px-8 py-3 border border-[#9C7E4E]/40 text-[#9C7E4E] rounded-full text-[11px] uppercase tracking-[0.3em] hover:bg-[#9C7E4E] hover:text-[#F2EDE3] transition-colors inline-flex items-center gap-2"
                 style={{ fontFamily: FONT_LABEL }}
               >
                 Continue <ArrowRight className="h-3 w-3" />
@@ -462,7 +462,7 @@ const Onboarding = () => {
               <button
                 onClick={handleComplete}
                 disabled={saving}
-                className="px-8 py-3 bg-[#9C7E4E] text-[#F6F2EA] rounded-full text-[11px] uppercase tracking-[0.3em] hover:bg-[#2A2622] transition-colors inline-flex items-center gap-2 disabled:opacity-50"
+                className="px-8 py-3 bg-[#9C7E4E] text-[#F2EDE3] rounded-full text-[11px] uppercase tracking-[0.3em] hover:bg-[#2A2622] transition-colors inline-flex items-center gap-2 disabled:opacity-50"
                 style={{ fontFamily: FONT_LABEL }}
               >
                 {saving ? <LuxLoader size="sm" /> : <>Enter the House <ArrowRight className="h-3 w-3" /></>}
