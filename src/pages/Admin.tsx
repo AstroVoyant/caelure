@@ -315,7 +315,6 @@ const Admin = () => {
         {/* Links Tab */}
         {activeTab === 'links' && (
           <LinkManager
-          <LinkManager
             links={links}
             analytics={analytics}
             onAdd={addLink}
