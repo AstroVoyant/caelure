@@ -21,6 +21,7 @@ const Landing = () => {
   const { ateliers } = useAteliers();
   const featuredAteliers = ateliers.slice(0, 4);
   const navigate = useNavigate();
+  const [activeAtelier, setActiveAtelier] = useState<string | null>(null);
 
   useEffect(() => {
     if (!loading && user) navigate('/home', { replace: true });
@@ -52,7 +53,7 @@ const Landing = () => {
         path="/"
         jsonLd={{
           '@context': 'https://schema.org', '@type': 'WebSite',
-          name: 'Élanor Caelure', url: 'https://voidlinks.lovable.app/',
+          name: 'Élanor Caelure', url: 'https://voidlinks.netlify.app/',
         }}
       />
 
@@ -208,36 +209,48 @@ const Landing = () => {
           </div>
           <div className="lg:col-span-7 grid grid-cols-2 gap-px bg-[#9C7E4E]/10 border border-[#9C7E4E]/10">
             {featuredAteliers.map((a, i) => {
-              const bg =
-                a.mood === 'ivory'
-                  ? '#f5f3ee'
-                  : a.mood === 'champagne'
-                  ? 'linear-gradient(135deg,#161310 0%,#0d0b09 100%)'
-                  : '#0b0b0c';
+              const isLight = a.mood === 'ivory';
+              const isActive = activeAtelier === a.id;
+              const palette = isLight
+                ? ['#26221E', '#9C7E4E', '#E4DCCB']
+                : ['#EFE7D8', a.accent, '#29241F'];
               return (
               <Link
                 key={a.id}
                 to="/showcase"
-                className="relative aspect-[4/5] p-8 flex flex-col justify-between group overflow-hidden transition-all duration-700"
+                aria-label={`Preview ${a.name}; open the Atelier gallery`}
+                onFocus={() => setActiveAtelier(a.id)}
+                onBlur={() => setActiveAtelier(null)}
+                onMouseEnter={() => setActiveAtelier(a.id)}
+                onMouseLeave={() => setActiveAtelier(null)}
+                onClick={(event) => {
+                  if (window.matchMedia('(hover: none)').matches && !isActive) {
+                    event.preventDefault();
+                    setActiveAtelier(a.id);
+                  }
+                }}
+                className={`atelier-preview relative aspect-[4/5] p-5 sm:p-8 flex flex-col justify-between group overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-[#9C7E4E] focus-visible:ring-inset ${isActive ? 'is-active' : ''}`}
                 style={{
-                  background: bg,
+                  backgroundColor: isLight ? '#f5f3ee' : a.mood === 'champagne' ? '#161310' : '#0b0b0c',
                   animation: `lux-veil 1.2s ${0.1 * i}s cubic-bezier(0.22,1,0.36,1) both`,
                 }}
               >
-                <div
-                  aria-hidden
-                  className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"
-                  style={{
-                    background: `radial-gradient(ellipse at 50% 30%, ${a.accent}22 0%, transparent 60%)`,
-                  }}
-                />
+                <div aria-hidden className="atelier-preview__wash absolute inset-0 pointer-events-none" style={{ backgroundColor: a.accent }} />
                 <span className="relative text-[10px] uppercase tracking-[0.3em]" style={{ fontFamily: FONT_MONO_LABEL, color: a.accent, opacity: 0.75 }}>
                   Atelier № {String(i + 1).padStart(2, '0')}
                 </span>
-                <div className="relative">
-                  <div className="h-px w-12 mb-4 group-hover:w-24 transition-all duration-700" style={{ backgroundColor: a.accent, opacity: 0.6 }} />
-                  <h3 className="text-2xl mb-1.5" style={{ fontFamily: FONT_DISPLAY, color: a.mood === 'ivory' ? '#26221E' : '#EFE7D8' }}>{a.name}</h3>
-                  <p className="text-[11px] italic" style={{ fontFamily: FONT_DISPLAY, color: a.mood === 'ivory' ? '#26221E99' : '#EFE7D899' }}>{a.tagline}</p>
+                <div className="atelier-preview__pane relative border p-4 sm:p-5" style={{ borderColor: `${a.accent}55` }}>
+                  <div className="atelier-preview__rule h-px w-12 mb-4" style={{ backgroundColor: a.accent, opacity: 0.6 }} />
+                  <h3 className="text-2xl sm:text-3xl mb-1.5" style={{ fontFamily: FONT_DISPLAY, color: isLight ? '#26221E' : '#EFE7D8' }}>{a.name}</h3>
+                  <p className="text-[11px] italic" style={{ fontFamily: FONT_DISPLAY, color: isLight ? '#26221E99' : '#EFE7D899' }}>{a.tagline}</p>
+                  <div className="atelier-preview__details mt-5 flex items-end justify-between gap-3">
+                    <span className="text-[9px] uppercase tracking-[0.2em]" style={{ fontFamily: FONT_MONO_LABEL, color: isLight ? '#26221E99' : '#EFE7D899' }}>Touch · Tone · Type</span>
+                    <span className="flex gap-1.5" aria-label="Atelier color palette">
+                      {palette.map((color, swatchIndex) => (
+                        <span key={color} className="atelier-preview__swatch h-3 w-3 rounded-full border border-white/20" style={{ backgroundColor: color, transitionDelay: `${swatchIndex * 70}ms` }} />
+                      ))}
+                    </span>
+                  </div>
                 </div>
               </Link>
               );

@@ -154,18 +154,12 @@ const VoidLogo = ({ size = 'md', variant = 'wordmark', backdrop = 'auto' }: Void
       {MarkImg}
       <span className="flex flex-col leading-none">
         <span
-          className={`${s.title} font-serif-display tracking-[0.22em] uppercase text-foreground`}
-          style={{
-            background:
-              'linear-gradient(180deg, hsl(36 30% 92%) 0%, hsl(38 38% 70%) 100%)',
-            WebkitBackgroundClip: 'text',
-            WebkitTextFillColor: 'transparent',
-            backgroundClip: 'text',
-          }}
+          className={`${s.title} font-serif-display uppercase text-foreground`}
+          style={{ letterSpacing: '0.16em' }}
         >
           Élanor Caelure
         </span>
-        <span className={`${s.sub} tracking-[0.5em] uppercase text-muted-foreground/70 mt-1.5`}>
+        <span className={`${s.sub} uppercase text-muted-foreground mt-1.5`} style={{ letterSpacing: '0.32em' }}>
           by Élanor
         </span>
       </span>
