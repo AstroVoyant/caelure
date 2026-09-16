@@ -316,12 +316,12 @@ const Admin = () => {
         {activeTab === 'links' && (
           <LinkManager
             links={links}
+            analytics={analytics}
             onAdd={addLink}
             onUpdate={updateLink}
             onDelete={deleteLink}
             onReorder={reorderLinks}
           />
-        )}
 
         {/* Media Tab */}
         {activeTab === 'media' && (
