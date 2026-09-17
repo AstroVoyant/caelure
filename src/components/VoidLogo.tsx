@@ -93,6 +93,7 @@ const VoidLogo = ({ size = 'md', variant = 'wordmark', backdrop = 'auto' }: Void
       plate:
         'radial-gradient(closest-side, hsl(38 40% 96%) 0%, hsl(38 42% 84%) 55%, hsl(38 44% 66%) 88%, transparent 100%)',
       rim: 'inset 0 0 0 1px rgba(156,126,78,0.55)',
+      shadow: '0 8px 28px rgba(0,0,0,0.45)',
       invert: false,
     },
     // On light (parchment) surfaces the black mark is already legible — a dark
