@@ -130,7 +130,7 @@ const VoidLogo = ({ size = 'md', variant = 'wordmark', backdrop = 'auto' }: Void
               className="absolute inset-[-18%] rounded-full transition-opacity duration-[900ms] ease-[cubic-bezier(0.22,0.61,0.36,1)]"
               style={{
                 background: bb.plate,
-                boxShadow: `${bb.rim}, 0 8px 28px rgba(0,0,0,0.45)`,
+                boxShadow: `${bb.rim}, ${bb.shadow}`,
                 opacity: active ? 1 : 0,
               }}
             />
