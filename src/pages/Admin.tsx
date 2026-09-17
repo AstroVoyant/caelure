@@ -322,6 +322,7 @@ const Admin = () => {
             onDelete={deleteLink}
             onReorder={reorderLinks}
           />
+        )}
 
         {/* Media Tab */}
         {activeTab === 'media' && (
