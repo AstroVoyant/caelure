@@ -153,17 +153,26 @@ const VoidLogo = ({ size = 'md', variant = 'wordmark', backdrop = 'auto' }: Void
 
   if (variant === 'mark') return MarkImg;
 
+  // Word colours follow the same surface reading as the backing plate, so the
+  // wordmark never sits pale-on-pale.
+  const onDark = resolved === 'ivory';
+  const titleColor = onDark ? '#F3EDE2' : '#241F1A';
+  const subColor = onDark ? 'rgba(243,237,226,0.62)' : 'rgba(36,31,26,0.55)';
+
   return (
     <div className={`inline-flex items-center ${s.gap} lux-fade select-none`}>
       {MarkImg}
       <span className="flex flex-col leading-none">
         <span
-          className={`${s.title} font-serif-display uppercase text-foreground`}
-          style={{ letterSpacing: '0.16em' }}
+          className={`${s.title} font-serif-display uppercase transition-colors duration-[900ms]`}
+          style={{ letterSpacing: '0.16em', color: titleColor }}
         >
           Élanor Caelure
         </span>
-        <span className={`${s.sub} uppercase text-muted-foreground mt-1.5`} style={{ letterSpacing: '0.32em' }}>
+        <span
+          className={`${s.sub} uppercase mt-1.5 transition-colors duration-[900ms]`}
+          style={{ letterSpacing: '0.32em', color: subColor }}
+        >
           by Élanor
         </span>
       </span>
