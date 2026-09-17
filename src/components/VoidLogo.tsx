@@ -95,12 +95,14 @@ const VoidLogo = ({ size = 'md', variant = 'wordmark', backdrop = 'auto' }: Void
       rim: 'inset 0 0 0 1px rgba(156,126,78,0.55)',
       invert: false,
     },
+    // On light (parchment) surfaces the black mark is already legible — a dark
+    // disc only reads as a blot. Use a barely-there warm halo instead.
     obsidian: {
-      aura: 'rgba(176,146,96,0.22)',
+      aura: 'rgba(156,126,78,0.14)',
       plate:
-        'radial-gradient(closest-side, hsl(0 0% 8%) 0%, hsl(0 0% 5%) 55%, hsl(0 0% 3%) 88%, transparent 100%)',
-      rim: 'inset 0 0 0 1px rgba(156,126,78,0.45)',
-      invert: true, // black mark on black plate → invert to ivory
+        'radial-gradient(closest-side, rgba(255,252,246,0.85) 0%, rgba(244,237,226,0.45) 62%, transparent 100%)',
+      rim: 'inset 0 0 0 1px rgba(156,126,78,0.16)',
+      invert: false,
     },
     none: null,
   } as const;
