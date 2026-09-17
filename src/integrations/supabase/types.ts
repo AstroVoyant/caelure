@@ -596,6 +596,50 @@ export type Database = {
           },
         ]
       }
+      enquiries: {
+        Row: {
+          category: string
+          created_at: string
+          id: string
+          message: string
+          organisation: string | null
+          profile_id: string
+          sender_email: string
+          sender_name: string
+          status: string
+        }
+        Insert: {
+          category?: string
+          created_at?: string
+          id?: string
+          message: string
+          organisation?: string | null
+          profile_id: string
+          sender_email: string
+          sender_name: string
+          status?: string
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          id?: string
+          message?: string
+          organisation?: string | null
+          profile_id?: string
+          sender_email?: string
+          sender_name?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "enquiries_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       guestbook_entries: {
         Row: {
           author_name: string
@@ -1325,6 +1369,7 @@ export type Database = {
       }
       profiles: {
         Row: {
+          allow_search_indexing: boolean
           avatar_decoration: string | null
           avatar_url: string | null
           battle_losses: number | null
@@ -1338,12 +1383,16 @@ export type Database = {
           custom_font_url: string | null
           custom_gradient: string | null
           display_name: string
+          enquiries_enabled: boolean
+          enquiries_note: string | null
           font_color: string | null
           font_family: string | null
           greeting_enabled: boolean | null
           greeting_message: string | null
+          hide_view_counts: boolean
           id: string
           image_background_url: string | null
+          invite_only: boolean
           is_suspended: boolean | null
           is_template_public: boolean | null
           link_card_style: string | null
@@ -1352,6 +1401,7 @@ export type Database = {
           name_decoration: string | null
           onboarding_completed: boolean | null
           page_effect: string | null
+          preview_token: string
           shop_accent_color: string | null
           shop_banner_url: string | null
           shop_description: string | null
@@ -1371,6 +1421,7 @@ export type Database = {
           video_background_url: string | null
         }
         Insert: {
+          allow_search_indexing?: boolean
           avatar_decoration?: string | null
           avatar_url?: string | null
           battle_losses?: number | null
@@ -1384,12 +1435,16 @@ export type Database = {
           custom_font_url?: string | null
           custom_gradient?: string | null
           display_name?: string
+          enquiries_enabled?: boolean
+          enquiries_note?: string | null
           font_color?: string | null
           font_family?: string | null
           greeting_enabled?: boolean | null
           greeting_message?: string | null
+          hide_view_counts?: boolean
           id?: string
           image_background_url?: string | null
+          invite_only?: boolean
           is_suspended?: boolean | null
           is_template_public?: boolean | null
           link_card_style?: string | null
@@ -1398,6 +1453,7 @@ export type Database = {
           name_decoration?: string | null
           onboarding_completed?: boolean | null
           page_effect?: string | null
+          preview_token?: string
           shop_accent_color?: string | null
           shop_banner_url?: string | null
           shop_description?: string | null
@@ -1417,6 +1473,7 @@ export type Database = {
           video_background_url?: string | null
         }
         Update: {
+          allow_search_indexing?: boolean
           avatar_decoration?: string | null
           avatar_url?: string | null
           battle_losses?: number | null
@@ -1430,12 +1487,16 @@ export type Database = {
           custom_font_url?: string | null
           custom_gradient?: string | null
           display_name?: string
+          enquiries_enabled?: boolean
+          enquiries_note?: string | null
           font_color?: string | null
           font_family?: string | null
           greeting_enabled?: boolean | null
           greeting_message?: string | null
+          hide_view_counts?: boolean
           id?: string
           image_background_url?: string | null
+          invite_only?: boolean
           is_suspended?: boolean | null
           is_template_public?: boolean | null
           link_card_style?: string | null
@@ -1444,6 +1505,7 @@ export type Database = {
           name_decoration?: string | null
           onboarding_completed?: boolean | null
           page_effect?: string | null
+          preview_token?: string
           shop_accent_color?: string | null
           shop_banner_url?: string | null
           shop_description?: string | null
