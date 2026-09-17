@@ -93,14 +93,18 @@ const VoidLogo = ({ size = 'md', variant = 'wordmark', backdrop = 'auto' }: Void
       plate:
         'radial-gradient(closest-side, hsl(38 40% 96%) 0%, hsl(38 42% 84%) 55%, hsl(38 44% 66%) 88%, transparent 100%)',
       rim: 'inset 0 0 0 1px rgba(156,126,78,0.55)',
+      shadow: '0 8px 28px rgba(0,0,0,0.45)',
       invert: false,
     },
+    // On light (parchment) surfaces the black mark is already legible — a dark
+    // disc only reads as a blot. Use a barely-there warm halo instead.
     obsidian: {
-      aura: 'rgba(176,146,96,0.22)',
+      aura: 'rgba(156,126,78,0.14)',
       plate:
-        'radial-gradient(closest-side, hsl(0 0% 8%) 0%, hsl(0 0% 5%) 55%, hsl(0 0% 3%) 88%, transparent 100%)',
-      rim: 'inset 0 0 0 1px rgba(156,126,78,0.45)',
-      invert: true, // black mark on black plate → invert to ivory
+        'radial-gradient(closest-side, rgba(255,252,246,0.85) 0%, rgba(244,237,226,0.45) 62%, transparent 100%)',
+      rim: 'inset 0 0 0 1px rgba(156,126,78,0.16)',
+      shadow: '0 2px 10px rgba(42,38,34,0.07)',
+      invert: false,
     },
     none: null,
   } as const;
@@ -126,7 +130,7 @@ const VoidLogo = ({ size = 'md', variant = 'wordmark', backdrop = 'auto' }: Void
               className="absolute inset-[-18%] rounded-full transition-opacity duration-[900ms] ease-[cubic-bezier(0.22,0.61,0.36,1)]"
               style={{
                 background: bb.plate,
-                boxShadow: `${bb.rim}, 0 8px 28px rgba(0,0,0,0.45)`,
+                boxShadow: `${bb.rim}, ${bb.shadow}`,
                 opacity: active ? 1 : 0,
               }}
             />
@@ -149,17 +153,26 @@ const VoidLogo = ({ size = 'md', variant = 'wordmark', backdrop = 'auto' }: Void
 
   if (variant === 'mark') return MarkImg;
 
+  // Word colours follow the same surface reading as the backing plate, so the
+  // wordmark never sits pale-on-pale.
+  const onDark = resolved === 'ivory';
+  const titleColor = onDark ? '#F3EDE2' : '#241F1A';
+  const subColor = onDark ? 'rgba(243,237,226,0.62)' : 'rgba(36,31,26,0.55)';
+
   return (
     <div className={`inline-flex items-center ${s.gap} lux-fade select-none`}>
       {MarkImg}
       <span className="flex flex-col leading-none">
         <span
-          className={`${s.title} font-serif-display uppercase text-foreground`}
-          style={{ letterSpacing: '0.16em' }}
+          className={`${s.title} font-serif-display uppercase transition-colors duration-[900ms]`}
+          style={{ letterSpacing: '0.16em', color: titleColor }}
         >
           Élanor Caelure
         </span>
-        <span className={`${s.sub} uppercase text-muted-foreground mt-1.5`} style={{ letterSpacing: '0.32em' }}>
+        <span
+          className={`${s.sub} uppercase mt-1.5 transition-colors duration-[900ms]`}
+          style={{ letterSpacing: '0.32em', color: subColor }}
+        >
           by Élanor
         </span>
       </span>
