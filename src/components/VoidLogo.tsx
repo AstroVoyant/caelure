@@ -103,6 +103,7 @@ const VoidLogo = ({ size = 'md', variant = 'wordmark', backdrop = 'auto' }: Void
       plate:
         'radial-gradient(closest-side, rgba(255,252,246,0.85) 0%, rgba(244,237,226,0.45) 62%, transparent 100%)',
       rim: 'inset 0 0 0 1px rgba(156,126,78,0.16)',
+      shadow: '0 2px 10px rgba(42,38,34,0.07)',
       invert: false,
     },
     none: null,
