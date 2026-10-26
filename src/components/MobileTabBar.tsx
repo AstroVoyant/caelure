@@ -3,6 +3,7 @@ import { Home, Compass, GalleryHorizontal, Store, Settings, Crown } from 'lucide
 import { useAuth } from '@/contexts/AuthContext';
 import { useEffect, useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
+import { haptic } from '@/lib/haptics';
 
 const MobileTabBar = () => {
   const location = useLocation();
@@ -42,14 +43,14 @@ const MobileTabBar = () => {
 
   return (
     <div className="fixed bottom-0 left-0 right-0 z-50 md:hidden">
-      <div className="bg-card/95 backdrop-blur-xl border-t border-border/50 px-1 pb-[env(safe-area-inset-bottom)]">
+      <div className="bg-card/95 backdrop-blur-xl border-t border-border/50 px-1 pb-[calc(env(safe-area-inset-bottom)+2px)]">
         <div className="flex items-center justify-around">
           {tabs.map((tab) => {
             const isActive = location.pathname === tab.path;
             return (
               <button
                 key={tab.path}
-                onClick={() => navigate(tab.path)}
+                onClick={() => { haptic('selection'); navigate(tab.path); }}
                 className={`flex flex-col items-center gap-0.5 py-2 px-3 min-w-0 flex-1 transition-all duration-200 ${
                   isActive ? 'text-primary' : 'text-muted-foreground hover:text-foreground'
                 }`}

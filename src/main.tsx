@@ -17,6 +17,19 @@ if (isPreviewHost || isInIframe) {
   });
 }
 
+// ResizeObserver loop warnings are benign browser noise (a resize observed
+// after the frame was painted); swallow them so they never reach the console.
+const swallowResizeObserverNoise = (e: ErrorEvent) => {
+  if (
+    e.message === 'ResizeObserver loop completed with undelivered notifications.' ||
+    e.message === 'ResizeObserver loop limit exceeded'
+  ) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+  }
+};
+window.addEventListener('error', swallowResizeObserverNoise);
+
 createRoot(document.getElementById("root")!).render(
   <HelmetProvider>
     <App />

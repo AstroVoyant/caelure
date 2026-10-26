@@ -88,6 +88,19 @@
     @apply bg-background text-foreground antialiased;
     font-family: 'Work Sans', system-ui, sans-serif;
     font-weight: 380;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+  }
+
+  /* iOS/Android: the House never scrolls sideways */
+  html, body {
+    overflow-x: clip;
+  }
+  @supports not (overflow: clip) {
+    html, body {
+      overflow-x: hidden;
+    }
+  }
     letter-spacing: 0.002em;
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
