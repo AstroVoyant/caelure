@@ -1738,6 +1738,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      can_preview_profile: {
+        Args: { p_token?: string; p_username: string }
+        Returns: boolean
+      }
       finalize_ended_battles: { Args: never; Returns: undefined }
       founding_seats_remaining: { Args: never; Returns: number }
       get_role_level: { Args: { _user_id: string }; Returns: number }
