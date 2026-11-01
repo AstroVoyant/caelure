@@ -8,6 +8,20 @@
       "when": 1789643092970,
       "tag": "0000_member_discretion_and_enquiries",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1793517061538,
+      "tag": "0001_create_preview_gate_rpcs",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1793517085522,
+      "tag": "0002_create_preview_gate_check",
+      "breakpoints": true
     }
   ]
 }

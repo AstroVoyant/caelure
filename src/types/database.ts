@@ -42,6 +42,12 @@ export interface Profile {
   show_featured_first: boolean;
   user_type: UserType;
   current_atelier_id: string | null;
+  preview_token: string;
+  invite_only: boolean;
+  allow_search_indexing: boolean;
+  hide_view_counts: boolean;
+  enquiries_enabled: boolean;
+  enquiries_note: string | null;
   created_at: string;
   updated_at: string;
 }

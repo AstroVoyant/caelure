@@ -23,6 +23,9 @@ import LinkCardStyleSelector from '@/components/admin/LinkCardStyleSelector';
 import VoidSoundsTab from '@/components/admin/VoidSoundsTab';
 import VoidShopTab from '@/components/admin/VoidShopTab';
 import AtelierSelector from '@/components/admin/AtelierSelector';
+import DiscretionPanel from '@/components/admin/DiscretionPanel';
+import EnquiriesInbox from '@/components/admin/EnquiriesInbox';
+import CallingCard from '@/components/admin/CallingCard';
 import { LogOut, ExternalLink, Loader2, Eye, EyeOff, Crown, Shield, Music, ShoppingBag, Palette } from 'lucide-react';
 import NotificationBell from '@/components/NotificationBell';
 
@@ -53,7 +56,7 @@ const Admin = () => {
   
   const [displayName, setDisplayName] = useState('');
   const [bio, setBio] = useState('');
-  const [activeTab, setActiveTab] = useState<'profile' | 'username' | 'links' | 'media' | 'sounds' | 'shop' | 'templates' | 'share' | 'analytics'>('profile');
+  const [activeTab, setActiveTab] = useState<'profile' | 'username' | 'links' | 'media' | 'sounds' | 'shop' | 'templates' | 'share' | 'discretion' | 'analytics'>('profile');
   const [showPreview, setShowPreview] = useState(true);
 
   useEffect(() => {
@@ -130,6 +133,7 @@ const Admin = () => {
     { id: 'shop', label: 'VoidShop', icon: ShoppingBag },
     { id: 'templates', label: 'Templates', icon: null },
     { id: 'share', label: 'Share', icon: null },
+    { id: 'discretion', label: 'Discretion', icon: null },
     { id: 'analytics', label: 'Analytics', icon: null },
   ] as const;
 
@@ -357,7 +361,18 @@ const Admin = () => {
 
         {/* Share Tab */}
         {activeTab === 'share' && (
-          <QRCodeShare profile={profile} />
+          <div className="space-y-6">
+            <CallingCard profile={profile} />
+            <QRCodeShare profile={profile} />
+          </div>
+        )}
+
+        {/* Discretion Tab */}
+        {activeTab === 'discretion' && (
+          <div className="space-y-6">
+            <DiscretionPanel profile={profile} onUpdate={updateProfile} />
+            <EnquiriesInbox profileId={profile.id} />
+          </div>
         )}
 
         {/* Analytics Tab */}
