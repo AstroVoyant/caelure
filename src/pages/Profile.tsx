@@ -17,6 +17,7 @@ import SuspendedPage from '@/components/SuspendedPage';
 import Seo from '@/components/Seo';
 import ProductShowcase from '@/components/profile/ProductShowcase';
 import Guestbook from '@/components/profile/Guestbook';
+import EnquiryForm from '@/components/profile/EnquiryForm';
 
 import PageEffects from '@/components/PageEffects';
 import { Button } from '@/components/ui/button';
@@ -38,6 +39,10 @@ const PublicProfile = () => {
   const [showLoading, setShowLoading] = useState(true);
   const [showGreeting, setShowGreeting] = useState(false);
   const [notFound, setNotFound] = useState(false);
+  const [accessDenied, setAccessDenied] = useState(false);
+
+  // Private preview key — invite-only pages open for guests carrying ?key=…
+  const previewKey = new URLSearchParams(window.location.search).get('key');
   
   
   // Tilt effect hook
@@ -75,15 +80,30 @@ const PublicProfile = () => {
 
       setProfile(profileData as Profile);
 
-      const { data: linksData, error: linksError } = await supabase
-        .from('social_links')
-        .select('*')
-        .eq('profile_id', profileData.id)
-        .eq('is_active', true)
-        .order('display_order', { ascending: true });
+      if (profileData.invite_only) {
+        const { data: allowed, error: gateError } = await supabase
+          .rpc('can_preview_profile', { p_username: username, p_token: previewKey });
+        if (gateError) throw gateError;
+        if (!allowed) {
+          setAccessDenied(true);
+          setDataLoading(false);
+          return;
+        }
+        const { data: gatedLinks, error: gatedError } = await supabase
+          .rpc('preview_profile_page', { p_username: username, p_token: previewKey });
+        if (gatedError) throw gatedError;
+        setLinks((gatedLinks as SocialLinkType[]) || []);
+      } else {
+        const { data: linksData, error: linksError } = await supabase
+          .from('social_links')
+          .select('*')
+          .eq('profile_id', profileData.id)
+          .eq('is_active', true)
+          .order('display_order', { ascending: true });
 
-      if (linksError) throw linksError;
-      setLinks(linksData as SocialLinkType[]);
+        if (linksError) throw linksError;
+        setLinks(linksData as SocialLinkType[]);
+      }
     } catch (error) {
       console.error('Error fetching profile:', error);
       setNotFound(true);
