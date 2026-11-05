@@ -1,6 +1,6 @@
 # Roadmap
 
-- [ ] Add tactile hover and tap previews to the landing Atelier cards.
-- [ ] Restore clear Élanor Caelure branding contrast in the dashboard header without changing the C✦ mark.
-- [ ] Add the selected high-value product feature without diluting the quiet-luxury experience.
-- [ ] Verify desktop and mobile interactions, contrast, and preview health.
+- [ ] Finish private preview, discretion settings, calling card, and press/enquiry features already selected.
+- [ ] Resolve remaining iPhone layout/runtime issues and refine iOS haptics where supported.
+- [ ] Preserve the landing Atelier preview, clear Élanor branding, and quiet-luxury visual direction.
+- [ ] Verify member flows and desktop/mobile rendering; check preview build health.
