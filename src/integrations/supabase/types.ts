@@ -1782,6 +1782,10 @@ export type Database = {
           isSetofReturn: true
         }
       }
+      read_profile_page: {
+        Args: { p_token?: string; p_username: string }
+        Returns: Json
+      }
     }
     Enums: {
       app_role:
