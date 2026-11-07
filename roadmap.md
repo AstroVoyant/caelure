@@ -2,5 +2,5 @@
 
 - [ ] Finish private preview, discretion settings, calling card, and press/enquiry features already selected.
 - [ ] Resolve remaining iPhone layout/runtime issues and refine iOS haptics where supported.
-- [ ] Preserve the landing Atelier preview, clear Élanor branding, and quiet-luxury visual direction.
+- [x] Preserve the landing Atelier preview, clear Élanor branding, and quiet-luxury visual direction.
 - [ ] Verify member flows and desktop/mobile rendering; check preview build health.
