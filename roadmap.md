@@ -1,5 +1,7 @@
 # Roadmap
 
+- [ ] Fix reported errors and verify the preview is healthy before feature work.
+- [ ] Complete the approved-membership claim flow and clearly explain next steps after acceptance.
 - [ ] Finish private preview, discretion settings, calling card, and press/enquiry features already selected.
 - [ ] Resolve remaining iPhone layout/runtime issues and refine iOS haptics where supported.
 - [x] Preserve the landing Atelier preview, clear Élanor branding, and quiet-luxury visual direction.
