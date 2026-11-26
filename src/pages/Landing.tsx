@@ -4,6 +4,7 @@ import Seo from '@/components/Seo';
 import { useAuth } from '@/contexts/AuthContext';
 import { useAteliers } from '@/hooks/useAteliers';
 import logoImg from '@/assets/caelure-mark.png';
+import { GoldDust, Magnetic, MaisonIntro } from '@/components/maison/MaisonMotion';
 import {
   ArrowRight, Sparkles, Palette, BarChart3, Music, Video, Link as LinkIcon,
   Crown, Gem, Shield, Award, Type, Lock, Eye, Check, GalleryHorizontal, ChevronDown, Mail
@@ -47,6 +48,7 @@ const Landing = () => {
       className="min-h-screen w-full bg-[#F2EDE3] text-[#2A2622] selection:bg-[#9C7E4E] selection:text-[#F2EDE3]"
       style={{ fontFamily: FONT_BODY }}
     >
+      <MaisonIntro logoSrc={logoImg} holdMs={1500} />
       <Seo
         title="Élanor Caelure — A Curated Link-in-Bio for Discerning Creators"
         description="Your entire digital footprint, curated with restraint. Premium themes, video & music backgrounds, refined analytics, and a luxury creator marketplace."
@@ -95,6 +97,7 @@ const Landing = () => {
 
       {/* ============== HERO ============== */}
       <section className="lux-reveal relative w-full overflow-hidden">
+        <GoldDust density={0.65} />
         {/* atmospheric glow */}
         <div
           aria-hidden
@@ -126,18 +129,22 @@ const Landing = () => {
             composed with the care of a private commission.
           </p>
           <div className="mt-14 flex flex-wrap gap-4 justify-center">
-            <Link
-              to="/apply"
-              className="px-9 py-4 bg-[#9C7E4E] text-[#F2EDE3] font-medium rounded-full hover:bg-[#2A2622] transition-colors inline-flex items-center gap-2 tracking-wide"
-            >
-              Request Membership <ArrowRight className="h-4 w-4" />
-            </Link>
-            <Link
-              to="/demo"
-              className="px-9 py-4 border border-[#9C7E4E]/30 text-[#2A2622] rounded-full hover:border-[#9C7E4E]/70 transition-colors tracking-wide"
-            >
-              View the Atelier
-            </Link>
+            <Magnetic strength={0.18} reach={64}>
+              <Link
+                to="/apply"
+                className="px-9 py-4 bg-[#9C7E4E] text-[#F2EDE3] font-medium rounded-full hover:bg-[#2A2622] transition-colors inline-flex items-center gap-2 tracking-wide"
+              >
+                Request Membership <ArrowRight className="h-4 w-4" />
+              </Link>
+            </Magnetic>
+            <Magnetic strength={0.16} reach={64}>
+              <Link
+                to="/demo"
+                className="px-9 py-4 border border-[#9C7E4E]/30 text-[#2A2622] rounded-full hover:border-[#9C7E4E]/70 transition-colors tracking-wide"
+              >
+                View the Atelier
+              </Link>
+            </Magnetic>
           </div>
 
           {/* Hairline trust row */}

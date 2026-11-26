@@ -20,6 +20,7 @@ import Guestbook from '@/components/profile/Guestbook';
 import EnquiryForm from '@/components/profile/EnquiryForm';
 
 import PageEffects from '@/components/PageEffects';
+import { Magnetic, Unveil } from '@/components/maison/MaisonMotion';
 import { Button } from '@/components/ui/button';
 import { toast } from '@/hooks/use-toast';
 import { useGeoLocation } from '@/hooks/useGeoLocation';
@@ -227,9 +228,15 @@ const PublicProfile = () => {
     ? { fontFamily: `"${loadedFontFamily}", sans-serif` }
     : {};
 
-  // Show suspended page if profile is suspended
-  if ((profile as any).is_suspended) {
-    return <SuspendedPage reason={(profile as any).suspension_reason} />;
+  // Keep moderation-only fields typed locally without widening the shared database model.
+  const profileStatus = profile as Profile & {
+    is_suspended?: boolean;
+    suspension_reason?: string | null;
+  };
+
+  // Show suspended page if profile is suspended.
+  if (profileStatus.is_suspended) {
+    return <SuspendedPage reason={profileStatus.suspension_reason} />;
   }
 
   return (
@@ -285,13 +292,15 @@ const PublicProfile = () => {
 
           <div className="flex flex-col items-center text-center animate-scale-in mb-8">
             {/* Avatar */}
-            <div className="mb-6 tilt-element">
-              <DecoratedAvatar
-                url={profile.avatar_url}
-                name={profile.display_name}
-                decoration={profile.avatar_decoration as AvatarDecoration}
-              />
-            </div>
+            <Unveil delay={80}>
+              <div className="mb-6 tilt-element">
+                <DecoratedAvatar
+                  url={profile.avatar_url}
+                  name={profile.display_name}
+                  decoration={profile.avatar_decoration as AvatarDecoration}
+                />
+              </div>
+            </Unveil>
             
             {/* Name - Always centered */}
             <div className="flex flex-col items-center justify-center mb-2 tilt-element">
@@ -328,14 +337,16 @@ const PublicProfile = () => {
                 className="tilt-element"
                 style={{ animationDelay: `${index * 0.1}s` }}
               >
-                <SocialLink
-                  platform={link.platform}
-                  url={link.url}
-                  label={link.label || undefined}
-                  theme={theme}
-                  cardStyle={(profile.link_card_style as LinkCardStyle) || 'default'}
-                  onClick={() => trackClick(link.id)}
-                />
+                <Magnetic strength={0.12} reach={42} className="block">
+                  <SocialLink
+                    platform={link.platform}
+                    url={link.url}
+                    label={link.label || undefined}
+                    theme={theme}
+                    cardStyle={(profile.link_card_style as LinkCardStyle) || 'default'}
+                    onClick={() => trackClick(link.id)}
+                  />
+                </Magnetic>
               </div>
             ))}
           </div>
