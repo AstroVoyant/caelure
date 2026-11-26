@@ -34,6 +34,7 @@ import Discover from "./pages/Discover";
 import Apply from "./pages/Apply";
 import MembershipReview from "./pages/MembershipReview";
 import CommandPalette from "./components/CommandPalette";
+import { CursorHalo, RouteVeil } from "@/components/maison/MaisonMotion";
 
 const queryClient = new QueryClient();
 
@@ -45,6 +46,8 @@ const App = () => (
       <BrowserRouter>
         <AuthProvider>
           <CommandPalette />
+          <RouteVeil />
+          <CursorHalo />
           <Routes>
             <Route path="/" element={<Landing />} />
             <Route path="/home" element={<Home />} />
