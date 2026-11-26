@@ -228,9 +228,15 @@ const PublicProfile = () => {
     ? { fontFamily: `"${loadedFontFamily}", sans-serif` }
     : {};
 
-  // Show suspended page if profile is suspended
-  if ((profile as any).is_suspended) {
-    return <SuspendedPage reason={(profile as any).suspension_reason} />;
+  // Keep moderation-only fields typed locally without widening the shared database model.
+  const profileStatus = profile as Profile & {
+    is_suspended?: boolean;
+    suspension_reason?: string | null;
+  };
+
+  // Show suspended page if profile is suspended.
+  if (profileStatus.is_suspended) {
+    return <SuspendedPage reason={profileStatus.suspension_reason} />;
   }
 
   return (
