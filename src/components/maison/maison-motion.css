@@ -1,0 +1,128 @@
+/* =====================================================================
+   MAISON MOTION PRO — Élanor Caelure
+   Additive and self-contained: it does not depend on any other motion CSS.
+   Rules of the House:
+     • slow, weighted easing — nothing bounces, nothing flashes
+     • transform / opacity / clip-path only (cheap on iPhones)
+     • every effect is switched off under prefers-reduced-motion
+   ===================================================================== */
+
+@property --mxp-angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+
+:root {
+  --mxp-ease: cubic-bezier(.16, .84, .24, 1);      /* settle */
+  --mxp-ease-io: cubic-bezier(.77, 0, .18, 1);     /* curtain */
+  --mxp-ivory: 40 28% 92%;
+  --mxp-gold: 36 33% 46%;
+  --mxp-champagne: 40 62% 84%;
+}
+
+/* ---------- 1. THE OPENING (first visit per session) ---------------- */
+.mxp-intro { position: fixed; inset: 0; z-index: 100; overflow: hidden; cursor: pointer; }
+.mxp-panel { position: absolute; top: 0; bottom: 0; width: 50.2%; background: hsl(var(--mxp-ivory)); will-change: transform; }
+.mxp-panel--l { left: 0; }
+.mxp-panel--r { right: 0; }
+.mxp-panel::after { /* a single gold seam where the doors meet */
+  content: ''; position: absolute; top: 0; bottom: 0; width: 1px;
+  background: linear-gradient(180deg, transparent, hsl(var(--mxp-gold) / .55), transparent);
+}
+.mxp-panel--l::after { right: 0; }
+.mxp-panel--r::after { left: 0; }
+.mxp-intro--open .mxp-panel--l { transform: translate3d(-101%, 0, 0); transition: transform 1.3s var(--mxp-ease-io); }
+.mxp-intro--open .mxp-panel--r { transform: translate3d(101%, 0, 0);  transition: transform 1.3s var(--mxp-ease-io); }
+
+.mxp-intro__center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.6rem; transition: opacity .55s ease, transform 1.3s var(--mxp-ease-io); }
+.mxp-intro--open .mxp-intro__center { opacity: 0; transform: scale(1.06); }
+.mxp-intro__mark { width: 76px; height: auto; animation: mxp-mark 1.6s var(--mxp-ease) both; }
+.mxp-intro__line { height: 1px; width: min(240px, 52vw); background: linear-gradient(90deg, transparent, hsl(var(--mxp-gold)), transparent);
+  transform-origin: center; animation: mxp-draw 1.5s var(--mxp-ease) .55s both; }
+.mxp-intro__word { font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 10px; letter-spacing: .55em; text-indent: .55em; text-transform: uppercase;
+  color: hsl(var(--mxp-gold)); animation: mxp-fade 1.3s var(--mxp-ease) 1s both; }
+@keyframes mxp-mark { from { opacity: 0; transform: scale(.82); filter: blur(8px); } to { opacity: 1; transform: none; filter: blur(0); } }
+
+/* While the opening is playing, the page's own entrance animations wait their turn */
+.mxp-holding .mx-fade, .mxp-holding .mx-logo, .mxp-holding .mx-hairline,
+.mxp-holding .mx-words .mx-w > span { animation-play-state: paused !important; }
+
+/* ---------- shared keyframes --------------------------------------- */
+@keyframes mxp-draw { from { transform: scaleX(0); opacity: 0; } to { transform: scaleX(1); opacity: 1; } }
+@keyframes mxp-fade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* ---------- 2. GOLD DUST (canvas) ---------------------------------- */
+.mxp-dust { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* ---------- 3. MAGNETIC ------------------------------------------- */
+:where(.mxp-magnetic) { display: inline-block; }
+.mxp-magnetic { will-change: transform; }
+
+/* ---------- 4. TILT + GLARE --------------------------------------- */
+.mxp-tilt { position: relative; transform-style: preserve-3d; will-change: transform; }
+.mxp-tilt:hover { z-index: 2; }
+.mxp-tilt__glare { position: absolute; inset: 0; pointer-events: none; opacity: 0; border-radius: inherit; overflow: hidden;
+  background: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 50%), hsl(var(--mxp-champagne) / .38), transparent 62%);
+  transition: opacity .6s var(--mxp-ease); mix-blend-mode: soft-light; }
+.mxp-tilt:hover .mxp-tilt__glare { opacity: 1; }
+
+/* ---------- 5. GOLD FOIL TEXT ------------------------------------- */
+.mxp-foil {
+  background: linear-gradient(100deg, hsl(34 30% 36%) 0%, hsl(37 46% 52%) 24%, hsl(42 72% 86%) 40%, hsl(38 48% 54%) 54%, hsl(34 30% 36%) 76%, hsl(37 44% 50%) 100%);
+  background-size: 280% 100%; background-position: 100% 0;
+  -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+  animation: mxp-foil 9s ease-in-out 1.2s infinite;
+}
+@keyframes mxp-foil { 0% { background-position: 100% 0; } 38% { background-position: 0% 0; } 62% { background-position: 0% 0; } 100% { background-position: 100% 0; } }
+
+/* ---------- 6. SPLIT TEXT REVEAL (on scroll) ----------------------- */
+.mxp-split .mxp-word { display: inline-block; white-space: nowrap; }
+.mxp-split .mxp-w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 .05em .16em; margin: 0 -.05em -.16em; }
+.mxp-split .mxp-w > span { display: inline-block; transform: translateY(112%); filter: blur(6px);
+  transition: transform 1.15s var(--mxp-ease), filter 1.15s var(--mxp-ease);
+  transition-delay: calc(var(--delay, 0ms) + var(--i, 0) * var(--stagger, 70ms)); }
+.mxp-split.is-in .mxp-w > span { transform: none; filter: blur(0); }
+
+/* ---------- 7. UNVEIL (image / card curtain) ----------------------- */
+.mxp-unveil { clip-path: inset(100% 0 0 0); transition: clip-path 1.4s var(--mxp-ease-io); transition-delay: var(--delay, 0ms); }
+.mxp-unveil > * { transform: scale(1.14); transition: transform 2s var(--mxp-ease); transition-delay: var(--delay, 0ms); }
+.mxp-unveil.is-in { clip-path: inset(0 0 0 0); }
+.mxp-unveil.is-in > * { transform: none; }
+
+/* ---------- 8. PARALLAX ------------------------------------------- */
+.mxp-parallax { will-change: transform; }
+
+/* ---------- 9. CURSOR HALO (desktop mouse only) -------------------- */
+.mxp-cursor, .mxp-cursor-dot { position: fixed; top: 0; left: 0; z-index: 200; pointer-events: none; opacity: 0; transition: opacity .4s ease; }
+.mxp-cursor-dot { width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; border-radius: 50%; background: hsl(var(--mxp-gold)); }
+.mxp-cursor { width: 38px; height: 38px; margin: -19px 0 0 -19px; border-radius: 50%; border: 1px solid hsl(var(--mxp-gold) / .55); }
+.mxp-cursor > i { display: block; width: 100%; height: 100%; border-radius: 50%; background: hsl(var(--mxp-gold) / 0);
+  transition: transform .6s var(--mxp-ease), background-color .6s ease; }
+.mxp-cursor.is-link > i { transform: scale(1.7); background: hsl(var(--mxp-gold) / .10); }
+.mxp-cursor.is-down > i { transform: scale(.7); }
+.mxp-cursor.is-on, .mxp-cursor-dot.is-on { opacity: 1; }
+
+/* ---------- 10. ROUTE VEIL (page transitions) ---------------------- */
+.mxp-veil { position: fixed; inset: 0; z-index: 90; pointer-events: none; background: hsl(var(--background, 40 24% 91%));
+  animation: mxp-veil 950ms cubic-bezier(.65, 0, .35, 1) both; }
+.mxp-veil::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1px;
+  background: linear-gradient(90deg, transparent, hsl(var(--mxp-gold)), transparent); transform-origin: left center;
+  animation: mxp-veil-line 950ms cubic-bezier(.65, 0, .35, 1) both; }
+@keyframes mxp-veil { 0% { opacity: 0; } 22% { opacity: 1; } 48% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes mxp-veil-line { 0% { transform: scaleX(0); opacity: 0; } 30% { opacity: 1; } 60% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
+
+/* ---------- 11. GILDED BORDER (living gold hairline) --------------- */
+.mxp-gilded { position: relative; isolation: isolate; }
+.mxp-gilded::before { content: ''; position: absolute; inset: 0; padding: 1px; border-radius: inherit; pointer-events: none; z-index: 1;
+  background: conic-gradient(from var(--mxp-angle), transparent 0deg, hsl(38 55% 60%) 38deg, hsl(42 78% 88%) 70deg, hsl(38 55% 60%) 102deg, transparent 150deg, transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: mxp-spin 8s linear infinite; }
+@keyframes mxp-spin { to { --mxp-angle: 360deg; } }
+
+/* ---------- Reduced motion: everything settles, nothing moves ------- */
+@media (prefers-reduced-motion: reduce) {
+  .mxp-foil, .mxp-gilded::before, .mxp-veil, .mxp-veil::after { animation: none !important; }
+  .mxp-foil { background-position: 38% 0; }
+  .mxp-split .mxp-w > span { transform: none; filter: none; transition: none; }
+  .mxp-unveil { clip-path: none; transition: none; }
+  .mxp-unveil > * { transform: none; transition: none; }
+  .mxp-intro, .mxp-cursor, .mxp-cursor-dot, .mxp-veil { display: none; }
+}
