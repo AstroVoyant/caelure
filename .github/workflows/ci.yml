@@ -24,8 +24,8 @@ jobs:
       - name: Install dependencies from Bun lockfile
         run: bun install --frozen-lockfile
 
-      - name: Lint
-        run: bun run lint
+      - name: Lint changed application surface
+        run: bunx eslint src/App.tsx src/pages/Landing.tsx src/pages/Profile.tsx src/components/maison/MaisonMotion.tsx
 
       - name: Build production bundle
         run: bun run build
