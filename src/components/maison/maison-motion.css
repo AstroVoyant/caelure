@@ -64,11 +64,20 @@
 .mxp-tilt:hover .mxp-tilt__glare { opacity: 1; }
 
 /* ---------- 5. GOLD FOIL TEXT ------------------------------------- */
-.mxp-foil {
-  background: linear-gradient(100deg, hsl(34 30% 36%) 0%, hsl(37 46% 52%) 24%, hsl(42 72% 86%) 40%, hsl(38 48% 54%) 54%, hsl(34 30% 36%) 76%, hsl(37 44% 50%) 100%);
-  background-size: 280% 100%; background-position: 100% 0;
-  -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
-  animation: mxp-foil 9s ease-in-out 1.2s infinite;
+/* The page's own ink is blended with gold as the resting colour, so it reads on light and dark themes alike;
+   a brighter glint then passes across it. (Use .mxp-foil--on-dark on a dark band inside a light page.) */
+.mxp-foil { --foil-fg: var(--foreground); --foil-gold: 36 48% 44%; --foil-glint: 38 66% 58%;
+  background-image: linear-gradient(100deg, hsl(var(--foil-fg)), hsl(var(--foil-fg)));
+  background-size: 100% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+.mxp-foil--on-dark { --foil-fg: 40 30% 92%; --foil-glint: 40 72% 74%; }
+@supports (color: color-mix(in srgb, red, blue)) {
+  .mxp-foil {
+    --foil-base: color-mix(in srgb, hsl(var(--foil-fg)) 34%, hsl(var(--foil-gold)));
+    background-image: linear-gradient(100deg, var(--foil-base) 0%, var(--foil-base) 34%, hsl(var(--foil-gold)) 43%, hsl(var(--foil-glint)) 50%, hsl(var(--foil-gold)) 57%, var(--foil-base) 66%, var(--foil-base) 100%);
+    background-size: 300% 100%; background-position: 100% 0;
+    animation: mxp-foil 9s ease-in-out 1.2s infinite;
+  }
 }
 @keyframes mxp-foil { 0% { background-position: 100% 0; } 38% { background-position: 0% 0; } 62% { background-position: 0% 0; } 100% { background-position: 100% 0; } }
 
@@ -83,7 +92,7 @@
 /* ---------- 7. UNVEIL (image / card curtain) ----------------------- */
 .mxp-unveil { clip-path: inset(100% 0 0 0); transition: clip-path 1.4s var(--mxp-ease-io); transition-delay: var(--delay, 0ms); }
 .mxp-unveil > * { transform: scale(1.14); transition: transform 2s var(--mxp-ease); transition-delay: var(--delay, 0ms); }
-.mxp-unveil.is-in { clip-path: inset(0 0 0 0); }
+.mxp-unveil.is-in { clip-path: inset(-90px -90px -90px -90px); }
 .mxp-unveil.is-in > * { transform: none; }
 
 /* ---------- 8. PARALLAX ------------------------------------------- */
@@ -117,12 +126,38 @@
   animation: mxp-spin 8s linear infinite; }
 @keyframes mxp-spin { to { --mxp-angle: 360deg; } }
 
+/* ---------- 12. MEMBER CARD STYLES (Link Card Style picker) --------- */
+/* Plates carry their own palette, so text is always legible whatever sits behind them */
+.mx-plate-ivory { --foreground: 30 12% 13%; --muted-foreground: 30 9% 30%; color: #241F1A;
+  background: linear-gradient(135deg, #FAF7F0, #EFE8D8) !important; border: 1px solid #D8CCB0 !important; border-radius: 3px !important;
+  box-shadow: 0 1px 0 rgba(255,255,255,.75) inset, 0 14px 34px -16px rgba(0,0,0,.45) !important; backdrop-filter: none !important; }
+.mx-plate-noir { --foreground: 40 30% 93%; --muted-foreground: 38 20% 76%; color: #F3EDE2;
+  background: linear-gradient(135deg, #1B1917, #0E0D0C) !important; border: 1px solid rgba(184,151,90,.55) !important; border-radius: 3px !important;
+  box-shadow: 0 1px 0 rgba(255,255,255,.06) inset, 0 14px 34px -16px rgba(0,0,0,.7) !important; backdrop-filter: none !important; }
+.mx-engraved { background: hsl(var(--background) / .30) !important; border: 0 !important; border-radius: 0 !important;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  box-shadow: inset 0 0 0 1px hsl(var(--foreground) / .38), inset 0 0 0 5px transparent, inset 0 0 0 6px hsl(var(--foreground) / .14) !important; }
+.mx-gilded-card { border: 0 !important; border-radius: 14px !important; background: hsl(var(--background) / .38) !important;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: inset 0 0 0 1px rgba(184,151,90,.28) !important; }
+
+/* ---------- 13. AMBIENCE (page_effect: light-sweep) ----------------- */
+.mx-ambient-sweep::before { content: ''; position: absolute; top: -20%; bottom: -20%; width: 55%; left: -60%;
+  background: linear-gradient(105deg, transparent 30%, hsl(var(--mxp-champagne) / .20) 50%, transparent 70%);
+  transform: skewX(-14deg); animation: mxp-ambient-sweep 16s ease-in-out infinite; }
+@keyframes mxp-ambient-sweep { 0%, 55% { transform: translateX(0) skewX(-14deg); } 100% { transform: translateX(380%) skewX(-14deg); } }
+
+/* ---------- 14. A MEMBER'S TYPEFACE reaches every line of the page -- */
+.mx-font-scope :is(h1, h2, h3, h4, h5, h6, p, span, a, button, div, li, label):not(.mx-keep-font):not(.mx-keep-font *) {
+  font-family: var(--mx-font), sans-serif !important;
+}
+
 /* ---------- Reduced motion: everything settles, nothing moves ------- */
 @media (prefers-reduced-motion: reduce) {
   .mxp-foil, .mxp-gilded::before, .mxp-veil, .mxp-veil::after { animation: none !important; }
-  .mxp-foil { background-position: 38% 0; }
+  .mxp-foil { background-position: 100% 0; }
   .mxp-split .mxp-w > span { transform: none; filter: none; transition: none; }
   .mxp-unveil { clip-path: none; transition: none; }
   .mxp-unveil > * { transform: none; transition: none; }
   .mxp-intro, .mxp-cursor, .mxp-cursor-dot, .mxp-veil { display: none; }
+  .mx-ambient-sweep::before { animation: none; display: none; }
 }
