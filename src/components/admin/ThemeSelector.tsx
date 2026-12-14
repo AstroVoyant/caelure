@@ -1,7 +1,6 @@
 import { LinkTheme, UserTier } from '@/types/database';
 import { Check, Lock } from 'lucide-react';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
-import { Link } from 'react-router-dom';
 
 interface ThemeSelectorProps {
   currentTheme: LinkTheme;
@@ -9,55 +8,47 @@ interface ThemeSelectorProps {
   userTier?: UserTier;
 }
 
+type Tone = 'light' | 'dark';
+
 interface ThemeOption {
   id: LinkTheme;
   name: string;
   description: string;
-  preview: string;
+  /** Tile background — inline so the preview is always exactly what we intend */
+  background: string;
+  /** Hairline colour of the tile */
+  edge: string;
+  /** light = dark text on a pale tile; dark = pale text on a dark tile */
+  tone: Tone;
   tier: 'free' | 'premium' | 'premium_plus';
 }
 
+/**
+ * The House palette — nine considered themes.
+ * (Louder novelty themes were retired from the picker; pages that already use one keep rendering.)
+ */
 const themes: ThemeOption[] = [
-  // Free themes
-  { id: 'void', name: 'Void', description: 'Dark ethereal with purple glow', preview: 'bg-gradient-to-br from-purple-900/50 to-cyan-900/30 border-purple-500/30', tier: 'free' },
-  { id: 'minimalist', name: 'Minimalist', description: 'Clean, simple, no distractions', preview: 'bg-neutral-900 border-neutral-700', tier: 'free' },
-  { id: 'neon', name: 'Neon', description: 'Vibrant cyberpunk glow', preview: 'bg-black border-pink-500 shadow-[0_0_20px_rgba(236,72,153,0.5)]', tier: 'free' },
-  { id: 'ocean', name: 'Ocean', description: 'Deep blue sea waves', preview: 'bg-gradient-to-br from-blue-900/50 to-teal-600/30 border-blue-400/30', tier: 'free' },
-  { id: 'retro', name: 'Retro', description: '80s nostalgic vibes', preview: 'bg-gradient-to-br from-amber-600/40 to-orange-800/30 border-amber-500/50 shadow-[0_0_15px_rgba(245,158,11,0.3)]', tier: 'free' },
-  { id: 'sunset', name: 'Sunset', description: 'Warm orange and pink hues', preview: 'bg-gradient-to-br from-orange-500/40 to-pink-500/30 border-orange-400/50', tier: 'free' },
-  { id: 'forest', name: 'Forest', description: 'Natural earthy greens', preview: 'bg-gradient-to-br from-green-800/40 to-emerald-600/30 border-green-500/30', tier: 'free' },
-  { id: 'marble', name: 'Marble', description: 'Elegant stone texture', preview: 'bg-gradient-to-br from-gray-200/20 via-gray-400/10 to-gray-600/20 border-gray-400/30', tier: 'free' },
-  // Premium themes
-  { id: 'gradient', name: 'Gradient', description: 'Colorful flowing gradients', preview: 'bg-gradient-to-r from-violet-600 via-fuchsia-500 to-pink-500 border-transparent', tier: 'premium' },
-  { id: 'cyberpunk', name: 'Cyberpunk', description: 'Futuristic neon city vibes', preview: 'bg-gradient-to-br from-yellow-400/30 to-cyan-500/30 border-yellow-400/50', tier: 'premium' },
-  { id: 'pastel', name: 'Pastel', description: 'Soft, dreamy colors', preview: 'bg-gradient-to-br from-pink-200/30 to-blue-200/30 border-pink-300/50', tier: 'premium' },
-  { id: 'vaporwave', name: 'Vaporwave', description: 'Retro-futuristic aesthetics', preview: 'bg-gradient-to-br from-pink-500/40 via-purple-500/30 to-cyan-400/40 border-pink-400/50 shadow-[0_0_25px_rgba(236,72,153,0.4)]', tier: 'premium' },
-  { id: 'sakura', name: 'Sakura', description: 'Cherry blossom beauty', preview: 'bg-gradient-to-br from-pink-300/40 via-rose-200/30 to-pink-400/20 border-pink-300/50', tier: 'premium' },
-  { id: 'lavender', name: 'Lavender', description: 'Soft purple tranquility', preview: 'bg-gradient-to-br from-violet-300/30 via-purple-200/20 to-indigo-300/30 border-violet-300/40', tier: 'premium' },
-  // Premium Plus themes
-  { id: 'aurora', name: 'Aurora', description: 'Northern lights magic', preview: 'bg-gradient-to-br from-emerald-500/30 via-cyan-400/40 to-purple-600/30 border-emerald-400/40 shadow-[0_0_30px_rgba(52,211,153,0.3)]', tier: 'premium_plus' },
-  { id: 'midnight', name: 'Midnight', description: 'Deep dark luxury', preview: 'bg-gradient-to-br from-slate-900/80 via-indigo-950/60 to-blue-950/40 border-indigo-500/30 shadow-[0_0_25px_rgba(99,102,241,0.3)]', tier: 'premium_plus' },
-  { id: 'neon_city', name: 'Neon City', description: 'Cyberpunk cityscape', preview: 'bg-gradient-to-br from-fuchsia-600/40 via-violet-900/30 to-cyan-500/30 border-fuchsia-400/50 shadow-[0_0_30px_rgba(192,38,211,0.4)]', tier: 'premium_plus' },
-  { id: 'ember', name: 'Ember', description: 'Burning ember glow', preview: 'bg-gradient-to-br from-red-700/40 via-orange-600/30 to-yellow-500/20 border-red-500/40 shadow-[0_0_25px_rgba(239,68,68,0.3)]', tier: 'premium_plus' },
-
-  // ── Luxury collection ──
-  { id: 'obsidian', name: 'Obsidian', description: 'Refined black with platinum', preview: 'bg-[#0b0b0c] border-[#3a3631]/70 shadow-[inset_0_1px_0_rgba(220,210,196,0.06)]', tier: 'premium' },
-  { id: 'ivory', name: 'Ivory', description: 'Editorial paper, restrained', preview: 'bg-[#f5f3ee] border-[#0d0d0d]/15 shadow-[0_8px_24px_-12px_rgba(0,0,0,0.18)]', tier: 'premium' },
-  { id: 'champagne', name: 'Champagne', description: 'Warm gold, quiet luxury', preview: 'bg-gradient-to-br from-[#161310] to-[#0d0b09] border-[#9C7E4E]/30 shadow-[0_0_24px_-8px_rgba(156,126,78,0.35)]', tier: 'premium_plus' },
+  { id: 'void', name: 'Parchment', description: 'Warm paper, quiet bronze', background: 'linear-gradient(135deg,#F2EDE3,#E3D9C4)', edge: '#C9B78F', tone: 'light', tier: 'free' },
+  { id: 'ivory', name: 'Ivoire', description: 'Editorial paper, restrained', background: 'linear-gradient(135deg,#FAF8F3,#EDE7DA)', edge: '#D8CFBB', tone: 'light', tier: 'premium' },
+  { id: 'marble', name: 'Marble', description: 'Cool stone, soft veining', background: 'linear-gradient(135deg,#ECECEA,#CFCFCB 55%,#E4E4E1)', edge: '#B5B5B0', tone: 'light', tier: 'free' },
+  { id: 'champagne', name: 'Champagne', description: 'Warm gold, hushed light', background: 'linear-gradient(135deg,#2A2218,#15110C)', edge: '#B8975A', tone: 'dark', tier: 'premium_plus' },
+  { id: 'minimalist', name: 'Minimalist', description: 'Clean, still, nothing extra', background: 'linear-gradient(135deg,#1E1E1E,#121212)', edge: '#4A4A4A', tone: 'dark', tier: 'free' },
+  { id: 'obsidian', name: 'Obsidian', description: 'Black glass, platinum edge', background: 'linear-gradient(135deg,#141414,#050505)', edge: '#8E96A0', tone: 'dark', tier: 'premium' },
+  { id: 'midnight', name: 'Midnight', description: 'Deep navy, silver thread', background: 'linear-gradient(135deg,#1B2438,#0D1220)', edge: '#6F7C99', tone: 'dark', tier: 'premium_plus' },
+  { id: 'forest', name: 'Forêt', description: 'Deep moss, old library', background: 'linear-gradient(135deg,#22362B,#142019)', edge: '#6E8A76', tone: 'dark', tier: 'free' },
+  { id: 'ocean', name: 'Océan', description: 'Slate blue, still water', background: 'linear-gradient(135deg,#25354A,#16202F)', edge: '#6F88A6', tone: 'dark', tier: 'free' },
 ];
 
-const tierHierarchy: Record<UserTier, number> = {
-  free: 0,
-  premium: 1,
-  premium_plus: 2,
-  owner: 3,
+/** Names for retired themes, so a member's saved choice is still shown honestly. */
+const retiredNames: Partial<Record<string, string>> = {
+  neon: 'Neon', retro: 'Retro', sunset: 'Sunset', gradient: 'Gradient', cyberpunk: 'Cyberpunk', pastel: 'Pastel',
+  vaporwave: 'Vaporwave', sakura: 'Sakura', lavender: 'Lavender', aurora: 'Aurora', neon_city: 'Neon City', ember: 'Ember',
 };
 
+const tierHierarchy: Record<UserTier, number> = { free: 0, premium: 1, premium_plus: 2, owner: 3 };
+
 const ThemeSelector = ({ currentTheme, onThemeChange, userTier = 'free' }: ThemeSelectorProps) => {
-  
-  const canAccess = (requiredTier: 'free' | 'premium' | 'premium_plus'): boolean => {
-    return tierHierarchy[userTier] >= tierHierarchy[requiredTier];
-  };
+  const canAccess = (required: 'free' | 'premium' | 'premium_plus') => tierHierarchy[userTier] >= tierHierarchy[required];
 
   const getTierLabel = (tier: 'free' | 'premium' | 'premium_plus'): string => {
     switch (tier) {
@@ -67,33 +58,45 @@ const ThemeSelector = ({ currentTheme, onThemeChange, userTier = 'free' }: Theme
     }
   };
 
+  const isRetired = !themes.some((t) => t.id === currentTheme);
+
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <h3 className="text-sm font-medium text-muted-foreground">Select Theme</h3>
         {userTier === 'free' && (
-          <span className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground/70">
-            Reserved for members
-          </span>
+          <span className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">Reserved for members</span>
         )}
       </div>
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+
+      {isRetired && (
+        <p className="text-xs text-muted-foreground">
+          Your page currently uses the retired <span className="text-foreground">{retiredNames[currentTheme as string] ?? currentTheme}</span> theme.
+          Choose one of the House themes below whenever you wish.
+        </p>
+      )}
+
+      <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
         {themes.map((theme) => {
           const isLocked = !canAccess(theme.tier);
           const isSelected = currentTheme === theme.id;
-          
+          const dark = theme.tone === 'dark';
+          const ink = dark ? '#F3EDE2' : '#241F1A';
+          const soft = dark ? 'rgba(243,237,226,0.78)' : 'rgba(36,31,26,0.74)';
+          const accent = dark ? '#E2C98F' : '#7A5F33';
+
           return (
             <Tooltip key={theme.id}>
               <TooltipTrigger asChild>
                 <button
+                  type="button"
                   onClick={() => !isLocked && onThemeChange(theme.id)}
                   disabled={isLocked}
-                  className={`
-                    relative p-4 rounded-xl border-2 transition-all duration-300
-                    ${theme.preview}
-                    ${isSelected ? 'ring-2 ring-primary ring-offset-2 ring-offset-background' : ''}
-                    ${isLocked ? 'opacity-60 cursor-not-allowed' : 'hover:scale-105'}
-                  `}
+                  aria-pressed={isSelected}
+                  style={{ background: theme.background, borderColor: theme.edge }}
+                  className={`relative p-4 rounded-xl border text-left transition-all duration-500 ${
+                    isSelected ? 'ring-2 ring-primary ring-offset-2 ring-offset-background' : ''
+                  } ${isLocked ? 'opacity-60 cursor-not-allowed' : 'hover:-translate-y-0.5 hover:shadow-lg'}`}
                 >
                   {isSelected && (
                     <div className="absolute top-2 right-2 h-5 w-5 bg-primary rounded-full flex items-center justify-center">
@@ -101,17 +104,15 @@ const ThemeSelector = ({ currentTheme, onThemeChange, userTier = 'free' }: Theme
                     </div>
                   )}
                   {isLocked && (
-                    <div className="absolute top-2 right-2 h-5 w-5 bg-muted rounded-full flex items-center justify-center">
-                      <Lock className="h-3 w-3 text-muted-foreground" />
+                    <div className="absolute top-2 right-2 h-5 w-5 rounded-full flex items-center justify-center" style={{ background: 'rgba(0,0,0,0.35)' }}>
+                      <Lock className="h-3 w-3" style={{ color: ink }} />
                     </div>
                   )}
-                  <div className="h-16 mb-3 rounded-lg bg-foreground/10" />
-                  <p className="text-sm font-medium text-foreground">{theme.name}</p>
-                  <p className="text-xs text-muted-foreground">{theme.description}</p>
+                  <div className="h-14 mb-3 rounded-lg" style={{ background: dark ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.06)', border: `1px solid ${dark ? 'rgba(255,255,255,0.10)' : 'rgba(0,0,0,0.08)'}` }} />
+                  <p className="text-sm font-medium" style={{ color: ink }}>{theme.name}</p>
+                  <p className="text-xs" style={{ color: soft }}>{theme.description}</p>
                   {theme.tier !== 'free' && (
-                    <p className={`text-[10px] mt-1 font-medium tracking-[0.25em] uppercase ${
-                      theme.tier === 'premium_plus' ? 'text-[#dcc48c]' : 'text-[#c9a96e]'
-                    }`}>
+                    <p className="text-[10px] mt-1.5 font-medium tracking-[0.25em] uppercase" style={{ color: accent }}>
                       {getTierLabel(theme.tier)}
                     </p>
                   )}
