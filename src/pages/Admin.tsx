@@ -14,7 +14,8 @@ import MediaUploader from '@/components/admin/MediaUploader';
 import AnalyticsDashboard from '@/components/admin/AnalyticsDashboard';
 import UsernameSettings from '@/components/admin/UsernameSettings';
 import DecorationSelector from '@/components/admin/DecorationSelector';
-import FontCustomizer from '@/components/admin/FontCustomizer';
+import TypographyPicker from '@/components/admin/TypographyPicker';
+import AmbienceSelector from '@/components/admin/AmbienceSelector';
 import TemplateManager from '@/components/admin/TemplateManager';
 import LivePreview from '@/components/admin/LivePreview';
 import QRCodeShare from '@/components/admin/QRCodeShare';
@@ -283,14 +284,14 @@ const Admin = () => {
               userTier={userTier}
             />
 
-            <FontCustomizer
+            <TypographyPicker
               fontFamily={profile.font_family}
               fontColor={profile.font_color}
               bioFontColor={profile.bio_font_color}
               customFontUrl={profile.custom_font_url}
               onFontFamilyChange={(font: FontFamily) => updateProfile({ font_family: font })}
-              onFontColorChange={(color: string) => updateProfile({ font_color: color })}
-              onBioFontColorChange={(color: string) => updateProfile({ bio_font_color: color })}
+              onFontColorChange={(color: string | null) => updateProfile({ font_color: color })}
+              onBioFontColorChange={(color: string | null) => updateProfile({ bio_font_color: color })}
               onCustomFontUrlChange={(url: string | null) => updateProfile({ custom_font_url: url })}
             />
 
@@ -298,6 +299,11 @@ const Admin = () => {
               currentStyle={profile.link_card_style}
               onStyleChange={(style: LinkCardStyle) => updateProfile({ link_card_style: style })}
               userTier={userTier}
+            />
+
+            <AmbienceSelector
+              current={profile.page_effect}
+              onChange={(value) => updateProfile({ page_effect: value })}
             />
 
             <GreetingSettings

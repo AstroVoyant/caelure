@@ -225,7 +225,7 @@ const PublicProfile = () => {
 
   // Build custom font style
   const customFontStyle = fontFamilySetting === 'custom' && fontLoaded && loadedFontFamily
-    ? { fontFamily: `"${loadedFontFamily}", sans-serif` }
+    ? ({ fontFamily: `"${loadedFontFamily}", sans-serif`, "--mx-font": `"${loadedFontFamily}"` } as React.CSSProperties)
     : {};
 
   // Keep moderation-only fields typed locally without widening the shared database model.
@@ -242,7 +242,7 @@ const PublicProfile = () => {
   return (
     <div 
       ref={containerRef}
-      className={`relative min-h-screen flex flex-col lux-veil ${themeClass} ${getFontClass(fontFamilySetting)}`}
+      className={`relative min-h-screen flex flex-col lux-veil ${themeClass} ${getFontClass(fontFamilySetting)} ${"--mx-font" in customFontStyle ? "mx-font-scope" : ""}`}
       style={{ ...customFontStyle, ...tiltStyle }}
     >
       <Seo

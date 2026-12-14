@@ -113,7 +113,7 @@ const VoidLogo = ({ size = 'md', variant = 'wordmark', backdrop = 'auto' }: Void
   const modes = (['ivory', 'obsidian'] as const);
 
   const MarkImg = (
-    <span ref={wrapRef} className="relative inline-flex items-center justify-center lux-gleam">
+    <span ref={wrapRef} className="relative inline-flex items-center justify-center lux-gleam mx-keep-font">
       {resolved !== 'none' && modes.map((mode) => {
         const bb = backings[mode]!;
         const active = resolved === mode;

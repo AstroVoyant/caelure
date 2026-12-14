@@ -16,6 +16,7 @@ import {
 import { LinkTheme } from '@/types/database';
 import type { LinkCardStyle } from '@/components/admin/LinkCardStyleSelector';
 import { sanitizeUrl } from '@/lib/validators';
+import '@/components/maison/maison-motion.css';
 
 interface SocialLinkProps {
   platform: string;
@@ -170,6 +171,10 @@ const getGradientStyles = () => ({
 
 const getCardStyleClasses = (cardStyle: LinkCardStyle): string => {
   switch (cardStyle) {
+    case 'engraved': return 'mx-engraved';
+    case 'ivory-plate': return 'mx-plate-ivory';
+    case 'noir-plate': return 'mx-plate-noir';
+    case 'gilded': return 'mx-gilded-card mxp-gilded';
     case 'rounded':
       return 'rounded-xl border border-border/50 bg-secondary/60';
     case 'pill':
@@ -296,9 +301,9 @@ const SocialLink = ({ platform, url, label, customIcon, theme = 'void', cardStyl
       onClick={handleClick}
       className={`
         social-link group flex items-center gap-4 p-4
-        ${cardStyle === 'default' ? `bg-gradient-to-r ${config.gradient}` : ''}
+        ${cardStyle === 'platform' ? `bg-gradient-to-r ${config.gradient}` : cardStyle === 'default' ? 'bg-gradient-to-r from-foreground/[0.07] to-foreground/[0.03]' : ''}
         ${cardStyleClasses}
-        ${config.hoverGlow}
+        ${cardStyle === 'platform' ? config.hoverGlow : ''}
         animate-link-card
       `}
     >

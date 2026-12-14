@@ -35,6 +35,7 @@ import Apply from "./pages/Apply";
 import MembershipReview from "./pages/MembershipReview";
 import CommandPalette from "./components/CommandPalette";
 import { CursorHalo, RouteVeil } from "@/components/maison/MaisonMotion";
+import "@/components/maison/maison-motion.css";
 
 const queryClient = new QueryClient();
 

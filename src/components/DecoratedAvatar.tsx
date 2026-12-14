@@ -1,4 +1,5 @@
 import type { AvatarDecoration } from '@/types/database';
+import '@/components/maison/maison-motion.css';
 
 interface DecoratedAvatarProps {
   url?: string | null;
@@ -31,6 +32,9 @@ const DecoratedAvatar = ({ url, name, decoration = 'none', size = 'lg' }: Decora
             style={{ border: `1px solid ${platinum}` }}
           />
         );
+
+      case 'gilded-ring':
+        return <div className="mxp-gilded absolute -inset-[7px] rounded-full" style={{ boxShadow: `0 0 0 1px ${champagne}33` }} />;
 
       // Halo — soft champagne aura
       case 'glow':

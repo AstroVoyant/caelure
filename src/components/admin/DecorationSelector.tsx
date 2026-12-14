@@ -23,6 +23,7 @@ interface DecorationOption<T> {
 const nameDecorations: DecorationOption<NameDecoration>[] = [
   // Free — quiet, editorial
   { value: 'none', label: 'None', preview: 'Name', tier: 'free' },
+  { value: 'foil', label: 'Gold Foil', preview: 'Name', tier: 'free' },
   { value: 'fade-in', label: 'Fade', preview: 'Name', tier: 'free' },
   { value: 'slide-up', label: 'Rise', preview: 'Name', tier: 'free' },
   { value: 'letter-space', label: 'Spaced', preview: 'N a m e', tier: 'free' },
@@ -45,6 +46,7 @@ const nameDecorations: DecorationOption<NameDecoration>[] = [
 const avatarDecorations: DecorationOption<AvatarDecoration>[] = [
   // Free
   { value: 'none', label: 'None', icon: '○', tier: 'free' },
+  { value: 'gilded-ring', label: 'Gilded', icon: '✧', tier: 'free' },
   { value: 'ring', label: 'Bezel', icon: '◎', tier: 'free' },
   { value: 'glow', label: 'Halo', icon: '◌', tier: 'free' },
   { value: 'pulse', label: 'Breath', icon: '◉', tier: 'free' },
@@ -89,8 +91,8 @@ const DecorationSelector = ({
 
   const getTierColor = (tier: 'free' | 'premium' | 'premium_plus'): string => {
     switch (tier) {
-      case 'premium': return 'text-[#c9a96e]';
-      case 'premium_plus': return 'text-[#dcc48c]';
+      case 'premium': return 'text-[#6A512B]';
+      case 'premium_plus': return 'text-[#6A512B]';
       default: return 'text-muted-foreground';
     }
   };

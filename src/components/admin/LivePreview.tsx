@@ -37,7 +37,7 @@ const LivePreview = ({ profile, links }: LivePreviewProps) => {
   };
 
   const customFontStyle = fontFamily === 'custom' && fontLoaded && loadedFontFamily
-    ? { fontFamily: `"${loadedFontFamily}", sans-serif` }
+    ? ({ fontFamily: `"${loadedFontFamily}", sans-serif`, "--mx-font": `"${loadedFontFamily}"` } as React.CSSProperties)
     : {};
 
   const getBackgroundStyle = () => {
@@ -68,7 +68,7 @@ const LivePreview = ({ profile, links }: LivePreviewProps) => {
       
       {/* Phone Frame */}
       <div 
-        className={`relative aspect-[9/16] w-full max-h-[500px] ${themeClass} ${getFontClass(fontFamily)} overflow-hidden`}
+        className={`relative aspect-[9/16] w-full max-h-[500px] ${themeClass} ${getFontClass(fontFamily)} ${"--mx-font" in customFontStyle ? "mx-font-scope" : ""} overflow-hidden`}
         style={{ ...getBackgroundStyle(), ...customFontStyle }}
       >
         {/* Overlay for readability */}

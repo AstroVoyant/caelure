@@ -1,4 +1,5 @@
 import type { NameDecoration } from '@/types/database';
+import '@/components/maison/maison-motion.css';
 
 interface AnimatedNameProps {
   name: string;
@@ -13,6 +14,10 @@ interface AnimatedNameProps {
  */
 const AnimatedName = ({ name, decoration = 'none', className = '', style }: AnimatedNameProps) => {
   const base = `font-display text-3xl font-medium text-foreground flex items-center justify-center tracking-tight ${className}`;
+
+  if (decoration === 'foil') {
+    return <h1 className={`${base} mxp-foil`} style={{ ...style, WebkitTextFillColor: 'transparent' }}>{name}</h1>;
+  }
 
   // Hairline outline (was: outline) — couture editorial
   if (decoration === 'outline') {
