@@ -28,6 +28,7 @@ export type Database = {
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           artist_name: string
           bio?: string | null
@@ -69,6 +70,7 @@ export type Database = {
           status: string
           subscription_id: string | null
         }
+        ComputedFields: never
         Insert: {
           artist_id: string
           artist_share: number
@@ -124,6 +126,7 @@ export type Database = {
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount_paid: number
           artist_id: string
@@ -185,6 +188,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           artist_name: string
           avatar_url?: string | null
@@ -254,6 +258,7 @@ export type Database = {
           tier: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           accent?: string
           assigned_count?: number
@@ -314,6 +319,7 @@ export type Database = {
           id: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           color?: string
           created_at?: string
@@ -345,6 +351,7 @@ export type Database = {
           reason: string | null
           value: string
         }
+        ComputedFields: never
         Insert: {
           ban_type: string
           banned_at?: string
@@ -375,6 +382,7 @@ export type Database = {
           voted_for: string
           voter_identifier: string
         }
+        ComputedFields: never
         Insert: {
           battle_id: string
           created_at?: string
@@ -417,6 +425,7 @@ export type Database = {
           user_agent: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           confirmed_at?: string
           file_name?: string | null
@@ -463,6 +472,7 @@ export type Database = {
           resolved_by: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           claimant_email: string
           claimant_name: string
@@ -526,6 +536,7 @@ export type Database = {
           updated_at: string
           used_count: number
         }
+        ComputedFields: never
         Insert: {
           applicable_tiers?: string[]
           code: string
@@ -568,6 +579,7 @@ export type Database = {
           tier_upgraded_to: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           discount_code_id: string
           discounted_price: number
@@ -608,6 +620,7 @@ export type Database = {
           sender_name: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           category?: string
           created_at?: string
@@ -650,6 +663,7 @@ export type Database = {
           profile_id: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           author_name: string
           author_user_id?: string | null
@@ -687,6 +701,7 @@ export type Database = {
           title: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           content?: string
           id?: string
@@ -713,6 +728,7 @@ export type Database = {
           referrer: string | null
           user_agent: string | null
         }
+        ComputedFields: never
         Insert: {
           clicked_at?: string
           id?: string
@@ -755,6 +771,7 @@ export type Database = {
           updated_at: string
           why_join: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -801,6 +818,7 @@ export type Database = {
           reason: string | null
           target_profile_id: string
         }
+        ComputedFields: never
         Insert: {
           action_type: string
           created_at?: string
@@ -843,6 +861,7 @@ export type Database = {
           uploaded_by: string | null
           url: string
         }
+        ComputedFields: never
         Insert: {
           artist?: string | null
           artist_id?: string | null
@@ -888,6 +907,7 @@ export type Database = {
           order_id: string
           seller_profile_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -937,6 +957,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           buyer_email: string
@@ -995,6 +1016,7 @@ export type Database = {
           target_audience: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1025,6 +1047,7 @@ export type Database = {
           image_url: string
           product_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_order?: number
@@ -1060,6 +1083,7 @@ export type Database = {
           payment_url: string
           product_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_order?: number
@@ -1108,6 +1132,7 @@ export type Database = {
           stock_quantity: number | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           currency?: string
@@ -1160,6 +1185,7 @@ export type Database = {
           id: string
           profile_id: string
         }
+        ComputedFields: never
         Insert: {
           awarded_at?: string
           awarded_by?: string | null
@@ -1203,6 +1229,7 @@ export type Database = {
           votes_b: number
           winner_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           ends_at?: string
@@ -1275,6 +1302,7 @@ export type Database = {
           uses_count: number | null
           video_background_url: string | null
         }
+        ComputedFields: never
         Insert: {
           avatar_decoration?: string | null
           bio_font_color?: string | null
@@ -1343,6 +1371,7 @@ export type Database = {
           user_agent: string | null
           viewed_at: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           profile_id: string
@@ -1420,6 +1449,7 @@ export type Database = {
           username: string | null
           video_background_url: string | null
         }
+        ComputedFields: never
         Insert: {
           allow_search_indexing?: boolean
           avatar_decoration?: string | null
@@ -1553,6 +1583,7 @@ export type Database = {
           resolved_at: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -1597,6 +1628,7 @@ export type Database = {
           updated_at: string
           url: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_order?: number
@@ -1646,6 +1678,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -1687,6 +1720,7 @@ export type Database = {
           read_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           notification_id: string
@@ -1717,6 +1751,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           assigned_at?: string
           assigned_by?: string | null
@@ -1742,8 +1777,14 @@ export type Database = {
         Args: { p_token?: string; p_username: string }
         Returns: boolean
       }
-      finalize_ended_battles: { Args: never; Returns: undefined }
-      founding_seats_remaining: { Args: never; Returns: number }
+      finalize_ended_battles: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      founding_seats_remaining: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       get_role_level: { Args: { _user_id: string }; Returns: number }
       has_artist_role: { Args: { _user_id: string }; Returns: boolean }
       has_artist_subscription: {
