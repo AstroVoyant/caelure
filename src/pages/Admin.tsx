@@ -296,7 +296,7 @@ const Admin = () => {
             />
 
             <LinkCardStyleSelector
-              currentStyle={profile.link_card_style}
+              currentStyle={(profile.link_card_style as LinkCardStyle) || 'default'}
               onStyleChange={(style: LinkCardStyle) => updateProfile({ link_card_style: style })}
               userTier={userTier}
             />
