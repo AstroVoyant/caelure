@@ -2,7 +2,8 @@
 
 - [x] Fix the reported route-tree error and verify the upgraded preview with build, type, route, SSR, and browser checks.
 - [x] Migrate the web app to TanStack Start.
-- [ ] Add native iOS and Android apps; native-app creation is not available in this project.
+- [ ] Complete the shared Expo app: connect member sign-in, profile dashboard, and account settings to Caelure data.
+- [ ] Finish in-app privacy and account deletion, including the member's choice about order-record retention.
 - [ ] Complete the approved-membership claim flow and explain next steps after acceptance.
 - [ ] Apply the newer uploaded landing/mobile identity refinements and finish private preview, discretion, calling-card, and enquiry features.
 - [ ] Resolve remaining iPhone layout/runtime issues and refine iOS haptics where supported.

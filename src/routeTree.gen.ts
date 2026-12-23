@@ -38,6 +38,8 @@ import { Route as UpgradeRouteImport } from './routes/upgrade'
 import { Route as VoidsoundsRouteImport } from './routes/voidsounds'
 import { Route as UsernameIndexRouteImport } from './routes/$username/index'
 import { Route as UsernameShopRouteImport } from './routes/$username/shop'
+import { Route as ApiPublicMyMemberSummaryRouteImport } from './routes/api/public/my-member-summary'
+import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -184,6 +186,17 @@ const UsernameShopRoute = UsernameShopRouteImport.update({
   path: '/shop',
   getParentRoute: () => UsernameRoute,
 } as any)
+const ApiPublicMyMemberSummaryRoute =
+  ApiPublicMyMemberSummaryRouteImport.update({
+    id: '/api/public/my-member-summary',
+    path: '/api/public/my-member-summary',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
+  id: '/api/public/version',
+  path: '/api/public/version',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -215,6 +228,8 @@ export interface FileRoutesByFullPath {
   '/voidsounds': typeof VoidsoundsRoute
   '/$username/shop': typeof UsernameShopRoute
   '/$username/': typeof UsernameIndexRoute
+  '/api/public/my-member-summary': typeof ApiPublicMyMemberSummaryRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -245,6 +260,8 @@ export interface FileRoutesByTo {
   '/voidsounds': typeof VoidsoundsRoute
   '/$username/shop': typeof UsernameShopRoute
   '/$username': typeof UsernameIndexRoute
+  '/api/public/my-member-summary': typeof ApiPublicMyMemberSummaryRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -277,6 +294,8 @@ export interface FileRoutesById {
   '/voidsounds': typeof VoidsoundsRoute
   '/$username/shop': typeof UsernameShopRoute
   '/$username/': typeof UsernameIndexRoute
+  '/api/public/my-member-summary': typeof ApiPublicMyMemberSummaryRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -310,6 +329,8 @@ export interface FileRouteTypes {
     | '/voidsounds'
     | '/$username/shop'
     | '/$username/'
+    | '/api/public/my-member-summary'
+    | '/api/public/version'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -340,6 +361,8 @@ export interface FileRouteTypes {
     | '/voidsounds'
     | '/$username/shop'
     | '/$username'
+    | '/api/public/my-member-summary'
+    | '/api/public/version'
   id:
     | '__root__'
     | '/'
@@ -371,6 +394,8 @@ export interface FileRouteTypes {
     | '/voidsounds'
     | '/$username/shop'
     | '/$username/'
+    | '/api/public/my-member-summary'
+    | '/api/public/version'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -401,6 +426,8 @@ export interface RootRouteChildren {
   TermsOfServiceRoute: typeof TermsOfServiceRoute
   UpgradeRoute: typeof UpgradeRoute
   VoidsoundsRoute: typeof VoidsoundsRoute
+  ApiPublicMyMemberSummaryRoute: typeof ApiPublicMyMemberSummaryRoute
+  ApiPublicVersionRoute: typeof ApiPublicVersionRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -608,6 +635,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof UsernameShopRouteImport
       parentRoute: typeof UsernameRoute
     }
+    '/api/public/my-member-summary': {
+      id: '/api/public/my-member-summary'
+      path: '/api/public/my-member-summary'
+      fullPath: '/api/public/my-member-summary'
+      preLoaderRoute: typeof ApiPublicMyMemberSummaryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/version': {
+      id: '/api/public/version'
+      path: '/api/public/version'
+      fullPath: '/api/public/version'
+      preLoaderRoute: typeof ApiPublicVersionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -653,6 +694,8 @@ const rootRouteChildren: RootRouteChildren = {
   TermsOfServiceRoute: TermsOfServiceRoute,
   UpgradeRoute: UpgradeRoute,
   VoidsoundsRoute: VoidsoundsRoute,
+  ApiPublicMyMemberSummaryRoute: ApiPublicMyMemberSummaryRoute,
+  ApiPublicVersionRoute: ApiPublicVersionRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
