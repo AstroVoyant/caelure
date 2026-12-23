@@ -99,7 +99,7 @@ const QRCodeShare = ({ profile }: QRCodeShareProps) => {
         <div className="p-4 rounded-lg" style={{ backgroundColor: bgColor }}>
           <QRCodeSVG
             id="profile-qr-code"
-            value={profileUrl}
+            value={profileUrl ?? ''}
             size={size}
             fgColor={qrColor}
             bgColor={bgColor}
@@ -114,7 +114,7 @@ const QRCodeShare = ({ profile }: QRCodeShareProps) => {
         <Label>Profile URL</Label>
         <div className="flex gap-2">
           <Input
-            value={profileUrl}
+            value={profileUrl ?? ''}
             readOnly
             className="bg-secondary text-sm"
           />

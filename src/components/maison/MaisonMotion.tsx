@@ -16,7 +16,7 @@ import {
   Fragment, useEffect, useLayoutEffect, useRef, useState,
   type CSSProperties, type ElementType, type ReactNode,
 } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation } from '@/lib/router-compat';
 import './maison-motion.css';
 
 /* ------------------------------ helpers ------------------------------ */
@@ -52,11 +52,13 @@ function useInView<T extends HTMLElement>(threshold = 0.3, rootMargin = '0px 0px
 export const MaisonIntro = ({
   logoSrc, wordmark = 'Élanor Caelure', storageKey = 'caelure:intro', holdMs = 2300, enabled = true, onDone,
 }: { logoSrc?: string; wordmark?: string; storageKey?: string; holdMs?: number; enabled?: boolean; onDone?: () => void }) => {
-  const [phase, setPhase] = useState<'off' | 'shown' | 'open'>(() => {
-    if (!enabled || typeof window === 'undefined' || prefersReducedMotion()) return 'off';
-    try { if (sessionStorage.getItem(storageKey)) return 'off'; } catch { /* private mode: just play it */ }
-    return 'shown';
-  });
+  const [phase, setPhase] = useState<'off' | 'shown' | 'open'>('off');
+
+  useEffect(() => {
+    if (!enabled || prefersReducedMotion()) return;
+    try { if (sessionStorage.getItem(storageKey)) return; } catch { /* private mode: just play it */ }
+    setPhase('shown');
+  }, [enabled, storageKey]);
 
   // While the doors are closed, page entrance animations wait (see .mxp-holding in the CSS)
   useLayoutEffect(() => {
@@ -160,7 +162,12 @@ export const GoldDust = ({ density = 1, rgb = '156,126,78', className }: { densi
 
     resize();
     const ro = new ResizeObserver(resize); ro.observe(canvas);
-    const io = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; kick(); });
+    const io = new IntersectionObserver((entries) => {
+      const entry = entries[0];
+      if (!entry) return;
+      visible = entry.isIntersecting;
+      kick();
+    });
     io.observe(canvas);
     document.addEventListener('visibilitychange', kick);
     window.addEventListener('pointermove', onMove, { passive: true });
@@ -306,7 +313,12 @@ export const Parallax = ({ children, speed = 0.12, className }: { children: Reac
       layer.style.transform = `translate3d(0,${offset.toFixed(1)}px,0)`;
     };
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
-    const io = new IntersectionObserver(([e]) => { near = e.isIntersecting; onScroll(); }, { rootMargin: '20% 0px' });
+    const io = new IntersectionObserver((entries) => {
+      const entry = entries[0];
+      if (!entry) return;
+      near = entry.isIntersecting;
+      onScroll();
+    }, { rootMargin: '20% 0px' });
     io.observe(box);
     window.addEventListener('scroll', onScroll, { passive: true });
     update();

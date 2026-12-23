@@ -1,6 +1,7 @@
 import { Label } from '@/components/ui/label';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { Lock } from 'lucide-react';
+import type { ReactNode } from 'react';
 import type { UserTier } from '@/types/database';
 
 export type LinkCardStyle =
@@ -17,7 +18,7 @@ interface LinkCardStyleSelectorProps {
 }
 
 type Tier = 'free' | 'premium' | 'premium_plus';
-interface StyleOption { value: LinkCardStyle; label: string; preview: JSX.Element; tier: Tier }
+interface StyleOption { value: LinkCardStyle; label: string; preview: ReactNode; tier: Tier }
 
 const styleOptions: StyleOption[] = [
   // Open to every member
@@ -26,8 +27,8 @@ const styleOptions: StyleOption[] = [
   { value: 'rounded', label: 'Rounded', preview: <div className="w-full h-6 bg-secondary/80 rounded-xl border border-border/60" />, tier: 'free' },
   { value: 'outlined', label: 'Outlined', preview: <div className="w-full h-6 bg-transparent rounded-lg border-2 border-primary/50" />, tier: 'free' },
   { value: 'engraved', label: 'Engraved', preview: <div className="w-full h-6 bg-transparent" style={{ boxShadow: 'inset 0 0 0 1px hsl(var(--foreground)/.4), inset 0 0 0 4px transparent, inset 0 0 0 5px hsl(var(--foreground)/.15)' }} />, tier: 'free' },
-  { value: 'ivory-plate', label: 'Ivory Plate', preview: <div className="w-full h-6 rounded-sm" style={{ background: 'linear-gradient(135deg,#FAF7F0,#EFE8D8)', border: '1px solid #D8CCB0' }} />, tier: 'free' },
-  { value: 'noir-plate', label: 'Noir Plate', preview: <div className="w-full h-6 rounded-sm" style={{ background: 'linear-gradient(135deg,#1A1816,#0E0D0C)', border: '1px solid rgba(184,151,90,.55)' }} />, tier: 'free' },
+  { value: 'ivory-plate', label: 'Ivory Plate', preview: <div className="w-full h-6 rounded-xs" style={{ background: 'linear-gradient(135deg,#FAF7F0,#EFE8D8)', border: '1px solid #D8CCB0' }} />, tier: 'free' },
+  { value: 'noir-plate', label: 'Noir Plate', preview: <div className="w-full h-6 rounded-xs" style={{ background: 'linear-gradient(135deg,#1A1816,#0E0D0C)', border: '1px solid rgba(184,151,90,.55)' }} />, tier: 'free' },
   { value: 'gilded', label: 'Gilded', preview: <div className="w-full h-6 rounded-lg bg-secondary/60" style={{ boxShadow: 'inset 0 0 0 1px #B8975A' }} />, tier: 'free' },
   // Atelier
   { value: 'pill', label: 'Pill', preview: <div className="w-full h-6 bg-secondary/80 rounded-full border border-border/60" />, tier: 'premium' },

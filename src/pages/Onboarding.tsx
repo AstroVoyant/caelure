@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 import { useAuth } from '@/contexts/AuthContext';
 import { useProfile } from '@/hooks/useProfile';
 import { Input } from '@/components/ui/input';
@@ -255,7 +255,9 @@ const Onboarding = () => {
   const { updateProfile } = useProfile();
   const navigate = useNavigate();
 
-  const current = STEPS[step];
+  const firstStep = STEPS[0];
+  if (!firstStep) throw new Error('Onboarding must contain at least one step.');
+  const current = STEPS[step] ?? firstStep;
   const isLast = step === STEPS.length - 1;
 
   // subtle entrance stagger reset on step change

@@ -99,7 +99,7 @@ const DiscountCodesManager = () => {
           applicable_tiers: applicableTiers,
           max_uses: maxUses ? parseInt(maxUses) : null,
           expires_at: expiresAt || null,
-          created_by: user?.id,
+          ...(user?.id ? { created_by: user.id } : {}),
         });
 
       if (error) throw error;

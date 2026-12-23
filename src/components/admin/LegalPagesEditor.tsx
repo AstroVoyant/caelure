@@ -14,7 +14,7 @@ interface LegalPage {
   page_key: string;
   title: string;
   content: string;
-  updated_at: string;
+  updated_at: string | null;
 }
 
 const LegalPagesEditor = () => {
@@ -35,10 +35,10 @@ const LegalPagesEditor = () => {
       .order('page_key');
 
     if (!error && data) {
-      setPages(data as LegalPage[]);
+      setPages(data);
       const contentMap: Record<string, string> = {};
       const titleMap: Record<string, string> = {};
-      data.forEach((p: LegalPage) => {
+      data.forEach((p) => {
         contentMap[p.page_key] = p.content;
         titleMap[p.page_key] = p.title;
       });
@@ -128,9 +128,10 @@ const LegalPagesEditor = () => {
                 </div>
                 <div className="flex items-center justify-between">
                   <p className="text-xs text-muted-foreground">
-                    Last updated: {pages.find(p => p.page_key === key)?.updated_at
-                      ? new Date(pages.find(p => p.page_key === key)!.updated_at).toLocaleString()
-                      : 'Never'}
+                    Last updated: {(() => {
+                      const updatedAt = pages.find((page) => page.page_key === key)?.updated_at;
+                      return updatedAt ? new Date(updatedAt).toLocaleString() : 'Never';
+                    })()}
                   </p>
                   <Button onClick={() => handleSave(key)} disabled={saving === key} className="gap-2">
                     {saving === key ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}

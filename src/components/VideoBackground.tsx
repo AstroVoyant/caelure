@@ -1,11 +1,11 @@
 import { useRef, useState, useEffect } from 'react';
 
 interface VideoBackgroundProps {
-  videoUrl?: string;
-  imageUrl?: string;
-  fallbackImage?: string;
-  muted?: boolean;
-  syncWithAudio?: HTMLAudioElement | null;
+  videoUrl?: string | undefined;
+  imageUrl?: string | undefined;
+  fallbackImage?: string | undefined;
+  muted?: boolean | undefined;
+  syncWithAudio?: HTMLAudioElement | null | undefined;
 }
 
 const VideoBackground = ({ videoUrl, imageUrl, fallbackImage, muted = true, syncWithAudio }: VideoBackgroundProps) => {

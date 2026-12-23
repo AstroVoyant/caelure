@@ -135,7 +135,7 @@ const ProfileBadges = ({ profileId, tier, className = '' }: ProfileBadgesProps) 
               <TooltipTrigger asChild>
                 <button
                   onClick={() => handleBadgeClick(badge)}
-                  className="p-1 rounded-full transition-all hover:scale-125 cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary/50"
+                  className="p-1 rounded-full transition-all hover:scale-125 cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-primary/50"
                   style={{ backgroundColor: `${badge.color}20` }}
                 >
                   <IconComponent 

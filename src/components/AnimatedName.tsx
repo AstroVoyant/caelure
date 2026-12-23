@@ -3,9 +3,9 @@ import '@/components/maison/maison-motion.css';
 
 interface AnimatedNameProps {
   name: string;
-  decoration?: NameDecoration | null;
-  className?: string;
-  style?: React.CSSProperties;
+  decoration?: NameDecoration | null | undefined;
+  className?: string | undefined;
+  style?: React.CSSProperties | undefined;
 }
 
 /**

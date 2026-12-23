@@ -59,7 +59,7 @@ const NotificationSender = () => {
         message: message.trim(),
         notification_type: type,
         target_audience: audience,
-        sent_by: user?.id,
+        ...(user?.id ? { sent_by: user.id } : {}),
       });
       if (error) throw error;
       toast({ title: 'Notification sent!', description: 'All users will see this notification' });

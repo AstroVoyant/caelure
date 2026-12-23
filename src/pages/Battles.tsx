@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 import Seo from '@/components/Seo';
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
@@ -14,8 +14,8 @@ interface BattleProfile {
   username: string | null;
   avatar_url: string | null;
   theme: string;
-  battle_wins: number;
-  battle_rating: number;
+  battle_wins: number | null;
+  battle_rating: number | null;
 }
 
 interface Battle {
@@ -102,6 +102,7 @@ const Battles = () => {
 
       // Pick random battle
       const battle = battles[Math.floor(Math.random() * battles.length)];
+      if (!battle) return;
       
       // Fetch profile details
       const { data: profiles } = await supabase
@@ -110,8 +111,9 @@ const Battles = () => {
         .in('id', [battle.profile_a_id, battle.profile_b_id]);
 
       if (profiles && profiles.length === 2) {
-        const profileA = profiles.find(p => p.id === battle.profile_a_id)!;
-        const profileB = profiles.find(p => p.id === battle.profile_b_id)!;
+        const profileA = profiles.find(p => p.id === battle.profile_a_id);
+        const profileB = profiles.find(p => p.id === battle.profile_b_id);
+        if (!profileA || !profileB) return;
 
         setCurrentBattle({
           id: battle.id,
@@ -182,11 +184,17 @@ const Battles = () => {
           toast({ title: 'Not enough profiles for battles yet!', variant: 'destructive' });
           return;
         }
-        profileB = others[Math.floor(Math.random() * others.length)];
+        const otherProfile = others[Math.floor(Math.random() * others.length)];
+        if (!otherProfile) return;
+        profileB = otherProfile;
       } else {
         // Not logged in - just pick 2 random ones (will fail on insert due to RLS, but shows existing battles)
         const shuffled = profiles.sort(() => 0.5 - Math.random());
-        [profileA, profileB] = shuffled.slice(0, 2);
+        const firstProfile = shuffled[0];
+        const secondProfile = shuffled[1];
+        if (!firstProfile || !secondProfile) return;
+        profileA = firstProfile;
+        profileB = secondProfile;
       }
 
       // Create battle
@@ -200,6 +208,7 @@ const Battles = () => {
         .single();
 
       if (error) throw error;
+      if (!battle) throw new Error('The battle could not be created.');
 
       setCurrentBattle({
         id: battle.id,
@@ -342,9 +351,9 @@ const Battles = () => {
                 </div>
               )}
             </div>
-            {profile.battle_wins > 0 && (
+            {(profile.battle_wins ?? 0) > 0 && (
               <div className="absolute -bottom-2 -right-2 bg-yellow-500 text-black text-xs font-bold px-2 py-0.5 rounded-full">
-                {profile.battle_wins}W
+                {profile.battle_wins ?? 0}W
               </div>
             )}
           </motion.div>
@@ -355,7 +364,7 @@ const Battles = () => {
               <p className="text-sm text-muted-foreground">@{profile.username}</p>
             )}
             <div className="flex items-center justify-center gap-2 mt-2">
-              <span className="px-2 py-0.5 bg-secondary rounded text-xs">{profile.theme}</span>
+              <span className="px-2 py-0.5 bg-secondary rounded-sm text-xs">{profile.theme}</span>
               <span className="text-xs text-muted-foreground flex items-center gap-1">
                 <Zap className="h-3 w-3" />
                 {profile.battle_rating}

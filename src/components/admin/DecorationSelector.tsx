@@ -1,7 +1,7 @@
 import { Label } from '@/components/ui/label';
 import { Lock } from 'lucide-react';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import type { NameDecoration, AvatarDecoration, UserTier } from '@/types/database';
 
 interface DecorationSelectorProps {

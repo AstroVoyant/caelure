@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { z } from 'zod';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
@@ -194,7 +194,7 @@ const Guestbook = ({ profileId, ownerUserId }: GuestbookProps) => {
               onChange={(e) => setName(e.target.value)}
               maxLength={60}
               placeholder="Your name"
-              className="w-full bg-transparent border-b border-[#9C7E4E]/20 py-2 text-sm text-[#2A2622] placeholder:text-muted-foreground/50 focus:outline-none focus:border-[#9C7E4E]/60 transition-colors"
+              className="w-full bg-transparent border-b border-[#9C7E4E]/20 py-2 text-sm text-[#2A2622] placeholder:text-muted-foreground/50 focus:outline-hidden focus:border-[#9C7E4E]/60 transition-colors"
             />
             <textarea
               value={message}
@@ -202,7 +202,7 @@ const Guestbook = ({ profileId, ownerUserId }: GuestbookProps) => {
               maxLength={500}
               rows={3}
               placeholder="Leave a note…"
-              className="w-full bg-transparent border-b border-[#9C7E4E]/20 py-2 text-sm text-[#2A2622] placeholder:text-muted-foreground/50 focus:outline-none focus:border-[#9C7E4E]/60 transition-colors resize-none"
+              className="w-full bg-transparent border-b border-[#9C7E4E]/20 py-2 text-sm text-[#2A2622] placeholder:text-muted-foreground/50 focus:outline-hidden focus:border-[#9C7E4E]/60 transition-colors resize-none"
             />
             <div className="flex items-center justify-between">
               <span className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground/60">

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, Link } from '@/lib/router-compat';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
 import VoidLogo from '@/components/VoidLogo';
@@ -14,6 +14,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/components/ui/dialog';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { toast } from '@/hooks/use-toast';
+import type { Database } from '@/integrations/supabase/types';
 import { 
   ArrowLeft, Users, Shield, AlertTriangle, Award, Loader2, Search, 
   Crown, Gem, User, CheckCircle, XCircle, Clock, Trash2, Plus,
@@ -441,13 +442,13 @@ const OwnerDashboard = () => {
     if (!selectedReport) return;
 
     try {
-      const updates: Record<string, unknown> = {
+      const updates: Database['public']['Tables']['reports']['Update'] = {
         status: reportStatus,
         resolution_notes: resolutionNotes,
       };
 
       if (reportStatus === 'resolved') {
-        updates.resolved_at = new Date().toISOString();
+        updates['resolved_at'] = new Date().toISOString();
       }
 
       const { error } = await supabase
@@ -475,7 +476,7 @@ const OwnerDashboard = () => {
         .insert({
           user_id: selectedRoleUser.user_id,
           role: selectedRole,
-          assigned_by: user?.id,
+          assigned_by: user?.id ?? null,
         });
 
       if (error) throw error;
@@ -1157,7 +1158,7 @@ const OwnerDashboard = () => {
                       {pb.badges.display_name}
                       <button
                         onClick={() => handleRemoveBadge(pb.badge_id)}
-                        className="ml-1 hover:bg-destructive/20 rounded p-0.5"
+                        className="ml-1 hover:bg-destructive/20 rounded-sm p-0.5"
                       >
                         <Trash2 className="h-3 w-3" />
                       </button>

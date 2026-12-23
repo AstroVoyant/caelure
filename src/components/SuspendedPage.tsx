@@ -1,10 +1,10 @@
 import { ShieldX, ArrowLeft } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { Button } from '@/components/ui/button';
 import VoidLogo from './VoidLogo';
 
 interface SuspendedPageProps {
-  reason?: string;
+  reason?: string | null | undefined;
 }
 
 const SuspendedPage = ({ reason }: SuspendedPageProps) => {

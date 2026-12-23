@@ -21,8 +21,8 @@ const readAncestorBg = (el: HTMLElement | null): { r: number; g: number; b: numb
     const bg = getComputedStyle(node).backgroundColor;
     const m = bg.match(/rgba?\(([^)]+)\)/);
     if (m) {
-      const parts = m[1].split(',').map((n) => parseFloat(n.trim()));
-      const [r, g, b, a = 1] = parts;
+      const parts = (m[1] ?? '').split(',').map((n) => parseFloat(n.trim()));
+      const [r = 0, g = 0, b = 0, a = 1] = parts;
       if (a > 0.5) return { r, g, b };
     }
     node = node.parentElement;
@@ -31,7 +31,7 @@ const readAncestorBg = (el: HTMLElement | null): { r: number; g: number; b: numb
   const bodyBg = getComputedStyle(document.body).backgroundColor;
   const m = bodyBg.match(/rgba?\(([^)]+)\)/);
   if (m) {
-    const [r, g, b] = m[1].split(',').map((n) => parseFloat(n.trim()));
+    const [r = 0, g = 0, b = 0] = (m[1] ?? '').split(',').map((n) => parseFloat(n.trim()));
     return { r, g, b };
   }
   return null;

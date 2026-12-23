@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from '@/lib/router-compat';
 import Seo from '@/components/Seo';
 import { useAuth } from '@/contexts/AuthContext';
 import { useAteliers } from '@/hooks/useAteliers';
@@ -236,7 +236,7 @@ const Landing = () => {
                     setActiveAtelier(a.id);
                   }
                 }}
-                className={`atelier-preview relative aspect-[4/5] p-5 sm:p-8 flex flex-col justify-between group overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-[#9C7E4E] focus-visible:ring-inset ${isActive ? 'is-active' : ''}`}
+                className={`atelier-preview relative aspect-[4/5] p-5 sm:p-8 flex flex-col justify-between group overflow-hidden focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#9C7E4E] focus-visible:ring-inset ${isActive ? 'is-active' : ''}`}
                 style={{
                   backgroundColor: isLight ? '#f5f3ee' : a.mood === 'champagne' ? '#161310' : '#0b0b0c',
                   animation: `lux-veil 1.2s ${0.1 * i}s cubic-bezier(0.22,1,0.36,1) both`,

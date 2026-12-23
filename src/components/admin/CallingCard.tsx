@@ -83,8 +83,8 @@ const CallingCard = ({ profile }: CallingCardProps) => {
       </div>
 
       <div className="flex items-center gap-5 rounded-xl border border-border/60 bg-secondary/30 p-5">
-        <div className="rounded-lg bg-[#faf7f2] p-2.5 shadow-sm">
-          <QRCodeSVG value={url} size={96} fgColor="#1a1714" bgColor="#faf7f2" level="M" />
+        <div className="rounded-lg bg-[#faf7f2] p-2.5 shadow-xs">
+          <QRCodeSVG value={url ?? ''} size={96} fgColor="#1a1714" bgColor="#faf7f2" level="M" />
         </div>
         <div className="min-w-0">
           <p className="font-serif-display text-lg text-foreground truncate">{profile.display_name}</p>

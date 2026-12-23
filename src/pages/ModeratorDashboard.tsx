@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, Link } from '@/lib/router-compat';
 import { useAuth } from '@/contexts/AuthContext';
 import { useModeratorRole } from '@/hooks/useModeratorRole';
 import { supabase } from '@/integrations/supabase/client';

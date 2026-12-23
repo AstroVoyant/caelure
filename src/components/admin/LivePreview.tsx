@@ -142,15 +142,15 @@ const LivePreview = ({ profile, links }: LivePreviewProps) => {
       {/* Preview Meta */}
       <div className="p-3 border-t border-border/50 space-y-1">
         <div className="flex flex-wrap gap-2 text-xs text-muted-foreground">
-          <span className="px-2 py-0.5 rounded bg-secondary/50">Theme: {theme}</span>
+          <span className="px-2 py-0.5 rounded-sm bg-secondary/50">Theme: {theme}</span>
           {profile.name_decoration && profile.name_decoration !== 'none' && (
-            <span className="px-2 py-0.5 rounded bg-secondary/50">Name: {profile.name_decoration}</span>
+            <span className="px-2 py-0.5 rounded-sm bg-secondary/50">Name: {profile.name_decoration}</span>
           )}
           {profile.avatar_decoration && profile.avatar_decoration !== 'none' && (
-            <span className="px-2 py-0.5 rounded bg-secondary/50">Avatar: {profile.avatar_decoration}</span>
+            <span className="px-2 py-0.5 rounded-sm bg-secondary/50">Avatar: {profile.avatar_decoration}</span>
           )}
           {fontFamily !== 'default' && (
-            <span className="px-2 py-0.5 rounded bg-secondary/50">Font: {fontFamily}</span>
+            <span className="px-2 py-0.5 rounded-sm bg-secondary/50">Font: {fontFamily}</span>
           )}
         </div>
       </div>

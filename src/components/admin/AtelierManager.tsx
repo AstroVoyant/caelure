@@ -36,7 +36,7 @@ const AtelierManager = () => {
   const [editing, setEditing] = useState<Partial<AtelierRow> | null>(null);
   const [saving, setSaving] = useState(false);
 
-  const save = async () => {
+  const save = async (): Promise<void> => {
     if (!editing) return;
     if (!editing.slug || !editing.name) {
       toast({ title: 'Slug and name required', variant: 'destructive' });
@@ -50,16 +50,22 @@ const AtelierManager = () => {
       : supabase.from('ateliers' as any).insert(rest);
     const { error } = await op;
     setSaving(false);
-    if (error) return toast({ title: 'Save failed', description: error.message, variant: 'destructive' });
+    if (error) {
+      toast({ title: 'Save failed', description: error.message, variant: 'destructive' });
+      return;
+    }
     toast({ title: id ? 'Atelier updated' : 'Atelier created' });
     setEditing(null);
     refetch();
   };
 
-  const remove = async (id: string) => {
+  const remove = async (id: string): Promise<void> => {
     if (!confirm('Delete this atelier permanently?')) return;
     const { error } = await supabase.from('ateliers' as any).delete().eq('id', id);
-    if (error) return toast({ title: 'Delete failed', description: error.message, variant: 'destructive' });
+    if (error) {
+      toast({ title: 'Delete failed', description: error.message, variant: 'destructive' });
+      return;
+    }
     toast({ title: 'Atelier deleted' });
     refetch();
   };
@@ -197,7 +203,7 @@ const AtelierManager = () => {
               <Field label="Accent (hex)">
                 <div className="flex gap-2 items-center">
                   <Input value={editing.accent || ''} onChange={(e) => setEditing({ ...editing, accent: e.target.value })} />
-                  <div className="h-8 w-8 rounded border" style={{ background: editing.accent }} />
+                  <div className="h-8 w-8 rounded-sm border" style={{ background: editing.accent }} />
                 </div>
               </Field>
               <Field label="Active" className="flex items-center gap-3">

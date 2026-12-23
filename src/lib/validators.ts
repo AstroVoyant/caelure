@@ -9,7 +9,7 @@ export const urlSchema = z.string()
   );
 
 // Validate and sanitize URL
-export function validateUrl(url: string): { isValid: boolean; error?: string } {
+export function validateUrl(url: string): { isValid: boolean; error?: string | undefined } {
   const result = urlSchema.safeParse(url);
   if (result.success) {
     return { isValid: true };

@@ -92,7 +92,7 @@ const MusicLibrary = ({ onSelectTrack, currentTrackUrl }: MusicLibraryProps) => 
       const { error } = await supabase
         .from('music_library')
         .insert({
-          uploaded_by: user?.id,
+          ...(user?.id ? { uploaded_by: user.id } : {}),
           name: uploadName,
           artist: uploadArtist || null,
           url,

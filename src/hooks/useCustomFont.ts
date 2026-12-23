@@ -16,7 +16,7 @@ export function useCustomFont(fontUrl: string | null | undefined) {
       try {
         const match = url.match(/family=([^:&]+)/);
         if (match) {
-          return match[1].replace(/\+/g, ' ');
+          return (match[1] ?? '').replace(/\+/g, ' ');
         }
       } catch (e) {
         console.error('Error extracting font name:', e);

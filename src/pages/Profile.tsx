@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, useSearchParams, Link } from '@/lib/router-compat';
 import { supabase } from '@/integrations/supabase/client';
 import VideoBackground from '@/components/VideoBackground';
 import MiniMusicPlayer from '@/components/MiniMusicPlayer';
@@ -32,6 +32,7 @@ import type { LinkCardStyle } from '@/components/admin/LinkCardStyleSelector';
 
 const PublicProfile = () => {
   const { username } = useParams<{ username: string }>();
+  const [searchParams] = useSearchParams();
   
   const [profile, setProfile] = useState<Profile | null>(null);
   const { isIndia } = useGeoLocation();
@@ -43,7 +44,7 @@ const PublicProfile = () => {
   const [accessDenied, setAccessDenied] = useState(false);
 
   // Private preview key — invite-only pages open for guests carrying ?key=…
-  const previewKey = new URLSearchParams(window.location.search).get('key');
+  const previewKey = searchParams.get('key');
   
   
   // Tilt effect hook
@@ -83,7 +84,7 @@ const PublicProfile = () => {
 
       if (profileData.invite_only) {
         const { data: allowed, error: gateError } = await supabase
-          .rpc('can_preview_profile', { p_username: username, p_token: previewKey });
+          .rpc('can_preview_profile', { p_username: username, p_token: previewKey ?? '' });
         if (gateError) throw gateError;
         if (!allowed) {
           setAccessDenied(true);
@@ -91,7 +92,7 @@ const PublicProfile = () => {
           return;
         }
         const { data: gatedLinks, error: gatedError } = await supabase
-          .rpc('preview_profile_page', { p_username: username, p_token: previewKey });
+          .rpc('preview_profile_page', { p_username: username, p_token: previewKey ?? '' });
         if (gatedError) throw gatedError;
         setLinks((gatedLinks as SocialLinkType[]) || []);
       } else {

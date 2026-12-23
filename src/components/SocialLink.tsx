@@ -21,11 +21,11 @@ import '@/components/maison/maison-motion.css';
 interface SocialLinkProps {
   platform: string;
   url: string;
-  label?: string;
-  customIcon?: LucideIcon;
-  theme?: LinkTheme;
-  cardStyle?: LinkCardStyle;
-  onClick?: () => void;
+  label?: string | undefined;
+  customIcon?: LucideIcon | undefined;
+  theme?: LinkTheme | undefined;
+  cardStyle?: LinkCardStyle | undefined;
+  onClick?: (() => void) | undefined;
 }
 
 const platformConfig: Record<string, { icon: LucideIcon; gradient: string; hoverGlow: string }> = {
@@ -207,7 +207,8 @@ const getCardStyleClasses = (cardStyle: LinkCardStyle): string => {
 };
 
 const SocialLink = ({ platform, url, label, customIcon, theme = 'void', cardStyle = 'default', onClick }: SocialLinkProps) => {
-  const config = platformConfig[platform.toLowerCase()] || platformConfig.other;
+  const config = platformConfig[platform.toLowerCase()] || platformConfig["other"];
+  if (!config) return null;
   const Icon = customIcon || config.icon;
   const displayLabel = label || platform.charAt(0).toUpperCase() + platform.slice(1);
   const safeUrl = sanitizeUrl(url);

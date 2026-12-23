@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
@@ -34,7 +34,7 @@ interface MusicTrack {
 
 interface MusicLibraryWithArtistsProps {
   onSelectTrack: (url: string) => void;
-  currentTrackUrl?: string;
+  currentTrackUrl?: string | undefined;
 }
 
 const MusicLibraryWithArtists = ({ onSelectTrack, currentTrackUrl }: MusicLibraryWithArtistsProps) => {

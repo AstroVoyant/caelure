@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams } from '@/lib/router-compat';
 import Seo from '@/components/Seo';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
@@ -35,7 +35,11 @@ const Auth = () => {
   const [userType, setUserType] = useState<UserType>('casual');
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [errors, setErrors] = useState<{ email?: string; password?: string; confirmPassword?: string }>({});
+  const [errors, setErrors] = useState<{
+    email?: string | undefined;
+    password?: string | undefined;
+    confirmPassword?: string | undefined;
+  }>({});
   const [resetEmailSent, setResetEmailSent] = useState(false);
   const [claimVerified, setClaimVerified] = useState(false);
   const [claimSent, setClaimSent] = useState(false);
@@ -94,14 +98,18 @@ const Auth = () => {
   }, [user, navigate, mode]);
 
   const validateForm = () => {
-    const newErrors: { email?: string; password?: string; confirmPassword?: string } = {};
+    const newErrors: {
+      email?: string | undefined;
+      password?: string | undefined;
+      confirmPassword?: string | undefined;
+    } = {};
     
     if (mode !== 'reset-password') {
       try {
         emailSchema.parse(email);
       } catch (e) {
         if (e instanceof z.ZodError) {
-          newErrors.email = e.errors[0].message;
+          newErrors.email = e.errors[0]?.message ?? 'Please enter a valid email address';
         }
       }
     }
@@ -111,7 +119,7 @@ const Auth = () => {
         passwordSchema.parse(password);
       } catch (e) {
         if (e instanceof z.ZodError) {
-          newErrors.password = e.errors[0].message;
+          newErrors.password = e.errors[0]?.message ?? 'Please enter a valid password';
         }
       }
     }
@@ -129,7 +137,7 @@ const Auth = () => {
       emailSchema.parse(email);
     } catch (e) {
       if (e instanceof z.ZodError) {
-        setErrors({ email: e.errors[0].message });
+        setErrors({ email: e.errors[0]?.message ?? 'Please enter a valid email address' });
         return;
       }
     }
@@ -174,7 +182,7 @@ const Auth = () => {
       emailSchema.parse(email);
     } catch (e) {
       if (e instanceof z.ZodError) {
-        setErrors({ email: e.errors[0].message });
+        setErrors({ email: e.errors[0]?.message ?? 'Please enter a valid email address' });
         return;
       }
     }

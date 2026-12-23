@@ -43,7 +43,7 @@ const palette = [
   '#E5E1D9', '#9A958C', '#1D1B19', '#6B2B33', '#2F4A3A', '#1F2A44',
 ];
 
-const Swatches = ({ value, onChange, fallback }: { value?: string | null; onChange: (c: string | null) => void; fallback: string }) => (
+const Swatches = ({ value, onChange, fallback }: { value?: string | null | undefined; onChange: (c: string | null) => void; fallback: string }) => (
   <div className="flex flex-wrap items-center gap-2">
     <button
       type="button"

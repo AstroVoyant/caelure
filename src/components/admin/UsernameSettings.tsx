@@ -163,7 +163,7 @@ const UsernameSettings = ({ profile, onUpdateProfile }: UsernameSettingsProps) =
           <div className="p-4 bg-secondary/50 rounded-lg space-y-3">
             <Label className="text-muted-foreground">Your Profile Link</Label>
             <div className="flex items-center gap-2">
-              <code className="flex-1 text-sm bg-background px-3 py-2 rounded border border-border overflow-hidden text-ellipsis">
+              <code className="flex-1 text-sm bg-background px-3 py-2 rounded-sm border border-border overflow-hidden text-ellipsis">
                 {profileUrl}
               </code>
               <Button variant="ghost" size="icon" onClick={copyToClipboard}>

@@ -537,7 +537,7 @@ const OrderManagement = ({ profile }: OrderManagementProps) => {
               {selectedOrder.payment_intent_id && (
                 <div className="space-y-2">
                   <p className="text-sm font-medium text-foreground">Payment Reference</p>
-                  <p className="text-sm text-muted-foreground font-mono bg-secondary/50 p-2 rounded">
+                  <p className="text-sm text-muted-foreground font-mono bg-secondary/50 p-2 rounded-sm">
                     {selectedOrder.payment_intent_id}
                   </p>
                 </div>

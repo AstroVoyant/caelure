@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { supabase } from '@/integrations/supabase/client';
+import type { Database } from '@/integrations/supabase/types';
 import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -93,14 +94,14 @@ const CopyrightManagement = () => {
 
     setProcessing(true);
     try {
-      const updates: Record<string, unknown> = {
+      const updates: Database['public']['Tables']['copyright_takedowns']['Update'] = {
         status: newStatus,
         resolution_notes: resolutionNotes,
       };
 
       if (newStatus === 'approved' || newStatus === 'rejected') {
-        updates.resolved_at = new Date().toISOString();
-        updates.resolved_by = user.id;
+        updates['resolved_at'] = new Date().toISOString();
+        updates['resolved_by'] = user.id;
       }
 
       // If approved, remove the music from the profile
@@ -312,7 +313,7 @@ const CopyrightManagement = () => {
 
               <div>
                 <p className="text-sm text-muted-foreground mb-1">Music URL</p>
-                <p className="text-xs font-mono bg-secondary p-2 rounded break-all">
+                <p className="text-xs font-mono bg-secondary p-2 rounded-sm break-all">
                   {selectedTakedown.music_url}
                 </p>
               </div>
@@ -334,7 +335,7 @@ const CopyrightManagement = () => {
               {selectedTakedown.description && (
                 <div>
                   <p className="text-sm text-muted-foreground mb-1">Description</p>
-                  <p className="text-sm bg-secondary p-2 rounded">{selectedTakedown.description}</p>
+                  <p className="text-sm bg-secondary p-2 rounded-sm">{selectedTakedown.description}</p>
                 </div>
               )}
 

@@ -306,18 +306,18 @@ const TemplateManager = ({ profile, onApplyTemplate }: TemplateManagerProps) => 
       </div>
 
       <div className="flex flex-wrap gap-2 text-xs">
-        <span className="px-2 py-1 bg-secondary rounded">{template.theme}</span>
+        <span className="px-2 py-1 bg-secondary rounded-sm">{template.theme}</span>
         {template.name_decoration && template.name_decoration !== 'none' && (
-          <span className="px-2 py-1 bg-secondary rounded">{template.name_decoration}</span>
+          <span className="px-2 py-1 bg-secondary rounded-sm">{template.name_decoration}</span>
         )}
         {template.avatar_decoration && template.avatar_decoration !== 'none' && (
-          <span className="px-2 py-1 bg-secondary rounded">{template.avatar_decoration}</span>
+          <span className="px-2 py-1 bg-secondary rounded-sm">{template.avatar_decoration}</span>
         )}
         {template.music_url && (
-          <span className="px-2 py-1 bg-secondary rounded">🎵 Music</span>
+          <span className="px-2 py-1 bg-secondary rounded-sm">🎵 Music</span>
         )}
         {(template.video_background_url || template.image_background_url) && (
-          <span className="px-2 py-1 bg-secondary rounded">🖼 Background</span>
+          <span className="px-2 py-1 bg-secondary rounded-sm">🖼 Background</span>
         )}
       </div>
 
@@ -434,8 +434,8 @@ const TemplateManager = ({ profile, onApplyTemplate }: TemplateManagerProps) => 
             >
               <h4 className="font-semibold text-foreground mb-1">{preset.name}</h4>
               <div className="flex flex-wrap gap-1 text-xs">
-                <span className="px-2 py-0.5 bg-background/50 rounded">{preset.theme}</span>
-                <span className="px-2 py-0.5 bg-background/50 rounded">{preset.name_decoration}</span>
+                <span className="px-2 py-0.5 bg-background/50 rounded-sm">{preset.theme}</span>
+                <span className="px-2 py-0.5 bg-background/50 rounded-sm">{preset.name_decoration}</span>
               </div>
             </button>
           ))}

@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import VideoBackground from '@/components/VideoBackground';
 import Seo from '@/components/Seo';
 import ProfileCard from '@/components/ProfileCard';

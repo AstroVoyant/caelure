@@ -105,16 +105,24 @@ const LinkManager = ({ links, analytics = [], onAdd, onUpdate, onDelete, onReord
   };
 
   const handleMoveUp = (index: number) => {
-    if (index === 0) return;
+    if (index <= 0 || index >= links.length) return;
     const newLinks = [...links];
-    [newLinks[index - 1], newLinks[index]] = [newLinks[index], newLinks[index - 1]];
+    const previous = newLinks[index - 1];
+    const current = newLinks[index];
+    if (!previous || !current) return;
+    newLinks[index - 1] = current;
+    newLinks[index] = previous;
     onReorder(newLinks);
   };
 
   const handleMoveDown = (index: number) => {
-    if (index === links.length - 1) return;
+    if (index < 0 || index >= links.length - 1) return;
     const newLinks = [...links];
-    [newLinks[index], newLinks[index + 1]] = [newLinks[index + 1], newLinks[index]];
+    const current = newLinks[index];
+    const next = newLinks[index + 1];
+    if (!current || !next) return;
+    newLinks[index] = next;
+    newLinks[index + 1] = current;
     onReorder(newLinks);
   };
 

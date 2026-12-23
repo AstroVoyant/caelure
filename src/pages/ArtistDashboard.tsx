@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
@@ -655,7 +655,7 @@ const ArtistDashboard = () => {
                     <div className="flex items-center gap-2">
                       <p className="font-medium text-foreground truncate">{track.name}</p>
                       {track.is_free && (
-                        <span className="text-xs bg-green-500/20 text-green-400 px-1.5 py-0.5 rounded">Free</span>
+                        <span className="text-xs bg-green-500/20 text-green-400 px-1.5 py-0.5 rounded-sm">Free</span>
                       )}
                       {track.is_public ? (
                         <Globe className="h-4 w-4 text-primary" />

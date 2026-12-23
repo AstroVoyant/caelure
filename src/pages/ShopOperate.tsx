@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
@@ -40,8 +40,8 @@ interface OrderNotification {
     status: string;
     product?: {
       name: string;
-    };
-  };
+    } | undefined;
+  } | undefined;
 }
 
 const ShopOperate = () => {
@@ -102,11 +102,15 @@ const ShopOperate = () => {
   }, [user]);
 
   const fetchProfile = async () => {
+    if (!user) {
+      setLoading(false);
+      return;
+    }
     try {
       const { data, error } = await supabase
         .from('profiles')
         .select('*')
-        .eq('user_id', user?.id)
+        .eq('user_id', user.id)
         .single();
 
       if (error) throw error;
