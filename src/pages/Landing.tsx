@@ -5,6 +5,8 @@ import { useAuth } from '@/contexts/AuthContext';
 import { useAteliers } from '@/hooks/useAteliers';
 import logoImg from '@/assets/caelure-mark.png';
 import { GoldDust, Magnetic, MaisonIntro } from '@/components/maison/MaisonMotion';
+import CardStackStory from '@/components/maison/CardStackStory';
+import { useScrollScrub } from '@/components/maison/scroll-scrub';
 import {
   ArrowRight, Sparkles, Palette, BarChart3, Music, Video, Link as LinkIcon,
   Crown, Gem, Shield, Award, Type, Lock, Eye, Check, GalleryHorizontal, ChevronDown, Mail
@@ -23,6 +25,7 @@ const Landing = () => {
   const featuredAteliers = ateliers.slice(0, 4);
   const navigate = useNavigate();
   const [activeAtelier, setActiveAtelier] = useState<string | null>(null);
+  useScrollScrub();
 
   useEffect(() => {
     if (!loading && user) navigate('/home', { replace: true });
@@ -96,7 +99,7 @@ const Landing = () => {
       </nav>
 
       {/* ============== HERO ============== */}
-      <section className="lux-reveal relative w-full overflow-hidden">
+      <section data-scrub className="sx-rise relative w-full overflow-hidden">
         <GoldDust density={0.65} />
         {/* atmospheric glow */}
         <div
@@ -158,8 +161,10 @@ const Landing = () => {
         </div>
       </section>
 
+      <CardStackStory logoSrc={logoImg} cta={<Link to="/apply" className="inline-flex h-12 items-center rounded-md bg-primary px-7 font-medium text-primary-foreground">Request Membership</Link>} />
+
       {/* ============== CAPABILITIES ============== */}
-      <section className="lux-reveal w-full border-t border-[#9C7E4E]/10">
+      <section data-scrub className="sx-rise w-full border-t border-[#9C7E4E]/10">
         <div className="max-w-7xl mx-auto px-6 lg:px-12 py-28 lg:py-36">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 mb-20">
             <div className="lg:col-span-4">
@@ -174,7 +179,7 @@ const Landing = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-[#9C7E4E]/10 border border-[#9C7E4E]/10">
+          <div data-scrub className="sx-stagger grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-[#9C7E4E]/10 border border-[#9C7E4E]/10">
             <Cell icon={<Palette />} title="Atelier Themes" description="A curated wardrobe of dark, light, and bespoke palettes — Obsidian, Ivory, Champagne." />
             <Cell icon={<Video />} title="Cinematic Backgrounds" description="Looped video signatures, soft and unhurried — set the room before a word is read." />
             <Cell icon={<Music />} title="Sonic Identity" description="A discreet score behind your page. On by default, never overbearing." />
@@ -192,7 +197,7 @@ const Landing = () => {
       </section>
 
       {/* ============== ATELIER (replaces Battles) ============== */}
-      <section className="lux-reveal w-full border-t border-[#9C7E4E]/10 bg-[#EBE4D6]">
+      <section data-scrub className="sx-rise w-full border-t border-[#9C7E4E]/10 bg-[#EBE4D6]">
         <div className="max-w-7xl mx-auto px-6 lg:px-12 py-28 lg:py-36 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-5">
             <span className="text-[10px] uppercase tracking-[0.4em] text-[#9C7E4E]/70" style={{ fontFamily: FONT_MONO_LABEL }}>
@@ -267,7 +272,7 @@ const Landing = () => {
       </section>
 
       {/* ============== MEMBERSHIP ============== */}
-      <section className="lux-reveal w-full border-t border-[#9C7E4E]/10">
+      <section data-scrub className="sx-rise w-full border-t border-[#9C7E4E]/10">
         <div className="max-w-7xl mx-auto px-6 lg:px-12 py-28 lg:py-36">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 mb-20">
             <div className="lg:col-span-4">
@@ -304,7 +309,7 @@ const Landing = () => {
       </section>
 
       {/* ============== FAQ ============== */}
-      <section id="faq" className="lux-reveal w-full border-t border-[#9C7E4E]/10 bg-[#EBE4D6]">
+      <section id="faq" data-scrub className="sx-rise w-full border-t border-[#9C7E4E]/10 bg-[#EBE4D6]">
         <div className="max-w-4xl mx-auto px-6 lg:px-12 py-28 lg:py-36">
           <div className="text-center mb-20">
             <span className="text-[10px] uppercase tracking-[0.4em] text-[#9C7E4E]/70" style={{ fontFamily: FONT_MONO_LABEL }}>
@@ -338,7 +343,7 @@ const Landing = () => {
 
       {/* ============== ATELIER OF THE WEEK ============== */}
       {featuredAteliers[0] && (
-        <section className="lux-reveal w-full border-t border-[#9C7E4E]/10 overflow-hidden">
+        <section data-scrub className="sx-rise w-full border-t border-[#9C7E4E]/10 overflow-hidden">
           <div className="max-w-7xl mx-auto px-6 lg:px-12 pt-20 pb-6 flex items-baseline justify-between gap-6 flex-wrap">
             <div>
               <span className="text-[10px] uppercase tracking-[0.45em] text-[#9C7E4E]/70" style={{ fontFamily: FONT_MONO_LABEL }}>
@@ -378,7 +383,7 @@ const Landing = () => {
       )}
 
       {/* ============== INVITATION ============== */}
-      <section className="lux-reveal w-full border-t border-[#9C7E4E]/10">
+      <section data-scrub className="sx-rise w-full border-t border-[#9C7E4E]/10">
         <div className="max-w-7xl mx-auto px-6 lg:px-12 py-28 lg:py-36 text-center">
           <span className="text-[10px] uppercase tracking-[0.45em] text-[#9C7E4E]/70" style={{ fontFamily: FONT_MONO_LABEL }}>
             — The Invitation
