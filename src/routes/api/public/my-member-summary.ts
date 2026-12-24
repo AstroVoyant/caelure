@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod/v4";
 
 import { apiGet, apiHandlers } from "@/lib/api-route";
+import { siteUrl } from "@/lib/site-url.server";
 
 const MemberProfile = z.object({
   id: z.string(),
@@ -11,6 +12,7 @@ const MemberProfile = z.object({
   bio: z.string().nullable(),
   tier: z.string(),
   isSuspended: z.boolean(),
+  profileUrl: z.string().nullable(),
 });
 
 const MemberSummary = z.object({
@@ -31,7 +33,7 @@ export const Route = createFileRoute("/api/public/my-member-summary")({
         name: "getMyMemberSummary",
         summary: "Read the signed-in member's profile and private dashboard totals.",
         output: MemberSummary,
-        handler: async ({ userId, supabase }) => {
+        handler: async ({ userId, supabase, request }) => {
           const { data: profile, error: profileError } = await supabase
             .from("profiles")
             .select("id, display_name, username, avatar_url, bio, tier, is_suspended, battle_wins, battle_rating")
@@ -69,6 +71,7 @@ export const Route = createFileRoute("/api/public/my-member-summary")({
               bio: profile.bio,
               tier: profile.tier,
               isSuspended: profile.is_suspended === true,
+              profileUrl: profile.username ? `${siteUrl(request)}/${encodeURIComponent(profile.username)}` : null,
             },
             stats: {
               profileViews: viewsResult.count ?? 0,

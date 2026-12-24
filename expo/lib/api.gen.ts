@@ -6,6 +6,18 @@ export { ApiError } from "./lovable-api";
 
 setTokenProvider(getAccessToken);
 
+export interface GetAppLinksOutput {
+  privacyPolicyUrl: string;
+  termsUrl: string;
+  applyUrl: string;
+  resetPasswordUrl: string;
+  manageUrl: string;
+}
+/** Web addresses the phone opens in a browser: policies, the membership application and page settings. */
+export function getAppLinks(): Promise<GetAppLinksOutput> {
+  return api.get<GetAppLinksOutput>(`/api/public/app-links`);
+}
+
 export interface GetMyMemberSummaryOutput {
   profile: {
     id: string;
@@ -15,6 +27,7 @@ export interface GetMyMemberSummaryOutput {
     bio: string | null;
     tier: string;
     isSuspended: boolean;
+    profileUrl: string | null;
   } | null;
   stats: {
     profileViews: number;

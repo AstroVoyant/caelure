@@ -3,6 +3,44 @@
   "unknownEnumValue": "__unknown__",
   "operations": [
     {
+      "name": "getAppLinks",
+      "method": "GET",
+      "path": "/api/public/app-links",
+      "file": "src/routes/api/public/app-links.ts",
+      "summary": "Web addresses the phone opens in a browser: policies, the membership application and page settings.",
+      "public": true,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "privacyPolicyUrl": {
+            "type": "string"
+          },
+          "termsUrl": {
+            "type": "string"
+          },
+          "applyUrl": {
+            "type": "string"
+          },
+          "resetPasswordUrl": {
+            "type": "string"
+          },
+          "manageUrl": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "privacyPolicyUrl",
+          "termsUrl",
+          "applyUrl",
+          "resetPasswordUrl",
+          "manageUrl"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "getMyMemberSummary",
       "method": "GET",
       "path": "/api/public/my-member-summary",
@@ -60,6 +98,16 @@
                   },
                   "isSuspended": {
                     "type": "boolean"
+                  },
+                  "profileUrl": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
                   }
                 },
                 "required": [
@@ -69,7 +117,8 @@
                   "avatarUrl",
                   "bio",
                   "tier",
-                  "isSuspended"
+                  "isSuspended",
+                  "profileUrl"
                 ],
                 "additionalProperties": false
               },
@@ -119,7 +168,10 @@
     "expo/lib/lovable-api-version.ts": "sha256:bbc28bb4d07a1e7199dd69f190bbfaac8cdd318c897aebaf1647153f5536ce16",
     "src/lib/api-auth.server.ts": "sha256:d021271dc0a50f3a082f494753c2dd8256bb6a0cfd2b501dc6c5830a55d4ea14",
     "src/lib/api-route.ts": "sha256:329612f84a59df70d8ffd91640bb35d99fb8adaab52d1a785ce5b2f804d4ad9c",
-    "src/routes/api/public/my-member-summary.ts": "sha256:9537b9ace67c379bb6bb649fe1c13b8e97007c07b3c7337392db47a89aaea1fb",
+    "src/lib/site-url.server.ts": "sha256:83aa2bd32b98da264d1f0c87777a24665d25f802fb81faa6a037feea9156be56",
+    "src/lib/supabase-auth-api.server.ts": "sha256:c86f204e028cd834405e3e73045f139f12f423650c89774eb2a4857ccac9904e",
+    "src/routes/api/public/app-links.ts": "sha256:71f154645c41141ec8f287184639b8ff376ad879f5a2e8444f3e009b4f268337",
+    "src/routes/api/public/my-member-summary.ts": "sha256:ac7ffb6ee13c765c23ea567a14dde6b926774ec78ad9601d80079b0d9b7dc5a3",
     "src/routes/api/public/version.ts": "sha256:a0e9680baf0700f6716d068920d21c470034b70aa4461ab38f1d02f25bf5c49b"
   }
 }
