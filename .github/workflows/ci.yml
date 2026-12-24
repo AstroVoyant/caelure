@@ -25,7 +25,7 @@ jobs:
         run: bun install --frozen-lockfile
 
       - name: Lint changed application surface
-        run: bunx eslint src/App.tsx src/pages/Landing.tsx src/pages/Profile.tsx src/components/maison/MaisonMotion.tsx
+        run: bunx eslint src/pages/Landing.tsx src/pages/Profile.tsx src/components/maison/MaisonMotion.tsx src/components/maison/CardStackStory.tsx src/components/maison/CardStack3D.tsx src/components/maison/scroll-scrub.ts
 
       - name: Build production bundle
         run: bun run build
