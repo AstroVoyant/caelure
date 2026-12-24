@@ -1,0 +1,31 @@
+{
+  "configVersion": 0,
+  "apple": {
+    "info": {
+      "en-US": {
+        "title": "Caelure Member Page",
+        "subtitle": "Your private membership space",
+        "description": "Caelure is a members-only app. Sign in with your member account and your personal page opens right on your phone.\n\nYour page lives on the home tab, and your account details are one tap away in the Account tab. If your connection drops, the app tells you plainly and lets you try again.\n\nCaelure is by application. Not a member yet? Apply for membership directly from the sign-in screen. Forgot your password? Reset it from the same screen.\n\nNotifications keep you in the loop, and secure sign-in keeps your membership protected.",
+        "keywords": [
+          "club",
+          "exclusive",
+          "invite",
+          "profile",
+          "login",
+          "access",
+          "community"
+        ],
+        "promoText": ""
+      }
+    }
+  },
+  "play": {
+    "info": {
+      "en-US": {
+        "title": "Caelure Member Page",
+        "shortDescription": "Sign in to your private Caelure membership page and manage your account.",
+        "fullDescription": "Caelure is a members-only app that brings your personal membership page to your phone. Sign in with your member account and your page opens on the home tab.\n\nA simple, focused experience: your page is front and center, and an Account tab keeps your details within reach. If the page does not load, the app lets you know and invites you to check your connection and try again. If a page has not been set up yet or is suspended, you will see a clear message explaining the status.\n\nMembership is by application. If you do not have an account yet, you can apply for membership right from the sign-in screen. Forgot your password? Use the reset link on the same screen to get back in.\n\nThe app supports notifications so members can stay informed, and it stores sign-in details in secure storage on the device to help keep access private.\n\nDownload it, sign in, and open your page whenever you need it."
+      }
+    }
+  }
+}
