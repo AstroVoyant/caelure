@@ -39,6 +39,7 @@ import { Route as VoidsoundsRouteImport } from './routes/voidsounds'
 import { Route as UsernameIndexRouteImport } from './routes/$username/index'
 import { Route as UsernameShopRouteImport } from './routes/$username/shop'
 import { Route as ApiPublicAppLinksRouteImport } from './routes/api/public/app-links'
+import { Route as ApiPublicMyAccountRouteImport } from './routes/api/public/my-account'
 import { Route as ApiPublicMyMemberSummaryRouteImport } from './routes/api/public/my-member-summary'
 import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
 
@@ -192,6 +193,11 @@ const ApiPublicAppLinksRoute = ApiPublicAppLinksRouteImport.update({
   path: '/api/public/app-links',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicMyAccountRoute = ApiPublicMyAccountRouteImport.update({
+  id: '/api/public/my-account',
+  path: '/api/public/my-account',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicMyMemberSummaryRoute =
   ApiPublicMyMemberSummaryRouteImport.update({
     id: '/api/public/my-member-summary',
@@ -235,6 +241,7 @@ export interface FileRoutesByFullPath {
   '/$username/shop': typeof UsernameShopRoute
   '/$username/': typeof UsernameIndexRoute
   '/api/public/app-links': typeof ApiPublicAppLinksRoute
+  '/api/public/my-account': typeof ApiPublicMyAccountRoute
   '/api/public/my-member-summary': typeof ApiPublicMyMemberSummaryRoute
   '/api/public/version': typeof ApiPublicVersionRoute
 }
@@ -268,6 +275,7 @@ export interface FileRoutesByTo {
   '/$username/shop': typeof UsernameShopRoute
   '/$username': typeof UsernameIndexRoute
   '/api/public/app-links': typeof ApiPublicAppLinksRoute
+  '/api/public/my-account': typeof ApiPublicMyAccountRoute
   '/api/public/my-member-summary': typeof ApiPublicMyMemberSummaryRoute
   '/api/public/version': typeof ApiPublicVersionRoute
 }
@@ -303,6 +311,7 @@ export interface FileRoutesById {
   '/$username/shop': typeof UsernameShopRoute
   '/$username/': typeof UsernameIndexRoute
   '/api/public/app-links': typeof ApiPublicAppLinksRoute
+  '/api/public/my-account': typeof ApiPublicMyAccountRoute
   '/api/public/my-member-summary': typeof ApiPublicMyMemberSummaryRoute
   '/api/public/version': typeof ApiPublicVersionRoute
 }
@@ -339,6 +348,7 @@ export interface FileRouteTypes {
     | '/$username/shop'
     | '/$username/'
     | '/api/public/app-links'
+    | '/api/public/my-account'
     | '/api/public/my-member-summary'
     | '/api/public/version'
   fileRoutesByTo: FileRoutesByTo
@@ -372,6 +382,7 @@ export interface FileRouteTypes {
     | '/$username/shop'
     | '/$username'
     | '/api/public/app-links'
+    | '/api/public/my-account'
     | '/api/public/my-member-summary'
     | '/api/public/version'
   id:
@@ -406,6 +417,7 @@ export interface FileRouteTypes {
     | '/$username/shop'
     | '/$username/'
     | '/api/public/app-links'
+    | '/api/public/my-account'
     | '/api/public/my-member-summary'
     | '/api/public/version'
   fileRoutesById: FileRoutesById
@@ -439,6 +451,7 @@ export interface RootRouteChildren {
   UpgradeRoute: typeof UpgradeRoute
   VoidsoundsRoute: typeof VoidsoundsRoute
   ApiPublicAppLinksRoute: typeof ApiPublicAppLinksRoute
+  ApiPublicMyAccountRoute: typeof ApiPublicMyAccountRoute
   ApiPublicMyMemberSummaryRoute: typeof ApiPublicMyMemberSummaryRoute
   ApiPublicVersionRoute: typeof ApiPublicVersionRoute
 }
@@ -655,6 +668,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicAppLinksRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/my-account': {
+      id: '/api/public/my-account'
+      path: '/api/public/my-account'
+      fullPath: '/api/public/my-account'
+      preLoaderRoute: typeof ApiPublicMyAccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/my-member-summary': {
       id: '/api/public/my-member-summary'
       path: '/api/public/my-member-summary'
@@ -715,6 +735,7 @@ const rootRouteChildren: RootRouteChildren = {
   UpgradeRoute: UpgradeRoute,
   VoidsoundsRoute: VoidsoundsRoute,
   ApiPublicAppLinksRoute: ApiPublicAppLinksRoute,
+  ApiPublicMyAccountRoute: ApiPublicMyAccountRoute,
   ApiPublicMyMemberSummaryRoute: ApiPublicMyMemberSummaryRoute,
   ApiPublicVersionRoute: ApiPublicVersionRoute,
 }

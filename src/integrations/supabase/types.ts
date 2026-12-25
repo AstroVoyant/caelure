@@ -951,8 +951,10 @@ export type Database = {
           id: string
           notes: string | null
           payment_intent_id: string | null
-          product_id: string
-          seller_profile_id: string
+          product_id: string | null
+          product_name: string | null
+          seller_name: string | null
+          seller_profile_id: string | null
           shipping_address: Json | null
           status: string
           updated_at: string
@@ -967,8 +969,10 @@ export type Database = {
           id?: string
           notes?: string | null
           payment_intent_id?: string | null
-          product_id: string
-          seller_profile_id: string
+          product_id?: string | null
+          product_name?: string | null
+          seller_name?: string | null
+          seller_profile_id?: string | null
           shipping_address?: Json | null
           status?: string
           updated_at?: string
@@ -982,8 +986,10 @@ export type Database = {
           id?: string
           notes?: string | null
           payment_intent_id?: string | null
-          product_id?: string
-          seller_profile_id?: string
+          product_id?: string | null
+          product_name?: string | null
+          seller_name?: string | null
+          seller_profile_id?: string | null
           shipping_address?: Json | null
           status?: string
           updated_at?: string
@@ -1807,6 +1813,10 @@ export type Database = {
       is_moderator_or_owner: { Args: { _user_id: string }; Returns: boolean }
       is_owner: { Args: { _user_id: string }; Returns: boolean }
       is_profile_owner: { Args: { profile_id: string }; Returns: boolean }
+      prepare_account_deletion: {
+        Args: { _user_id: string }
+        Returns: undefined
+      }
       preview_profile_page: {
         Args: { p_token?: string; p_username: string }
         Returns: {

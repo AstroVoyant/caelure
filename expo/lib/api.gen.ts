@@ -6,6 +6,14 @@ export { ApiError } from "./lovable-api";
 
 setTokenProvider(getAccessToken);
 
+export interface DeleteMyAccountOutput {
+  deleted: boolean;
+}
+/** Permanently delete the signed-in member's account, page and personal records. Shop order history is kept without the member. */
+export function deleteMyAccount(): Promise<DeleteMyAccountOutput> {
+  return api.delete<DeleteMyAccountOutput>(`/api/public/my-account`);
+}
+
 export interface GetAppLinksOutput {
   privacyPolicyUrl: string;
   termsUrl: string;
