@@ -127,16 +127,14 @@ const Battles = () => {
 
         // Check if user already voted
         const voterId = await getVoterIdentifier();
-        const { data: existingVote } = await supabase
-          .from('battle_votes')
-          .select('voted_for')
-          .eq('battle_id', battle.id)
-          .eq('voter_identifier', voterId)
-          .single();
+        const { data: existingVote } = await supabase.rpc('get_my_battle_vote', {
+          p_battle_id: battle.id,
+          p_voter_identifier: voterId,
+        });
 
         if (existingVote) {
           setHasVoted(true);
-          setVotedFor(existingVote.voted_for);
+          setVotedFor(existingVote);
         }
       }
     } catch (error) {

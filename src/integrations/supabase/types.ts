@@ -1785,6 +1785,10 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: number
       }
+      get_my_battle_vote: {
+        Args: { p_battle_id: string; p_voter_identifier: string }
+        Returns: string
+      }
       get_role_level: { Args: { _user_id: string }; Returns: number }
       has_artist_role: { Args: { _user_id: string }; Returns: boolean }
       has_artist_subscription: {
