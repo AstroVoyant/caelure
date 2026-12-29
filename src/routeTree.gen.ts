@@ -23,6 +23,7 @@ import { Route as CustomizeRouteImport } from './routes/customize'
 import { Route as DemoRouteImport } from './routes/demo'
 import { Route as DiscoverRouteImport } from './routes/discover'
 import { Route as HomeRouteImport } from './routes/home'
+import { Route as JoinRouteImport } from './routes/join'
 import { Route as MembershipReviewRouteImport } from './routes/membership-review'
 import { Route as ModeratorRouteImport } from './routes/moderator'
 import { Route as OnboardingRouteImport } from './routes/onboarding'
@@ -111,6 +112,11 @@ const DiscoverRoute = DiscoverRouteImport.update({
 const HomeRoute = HomeRouteImport.update({
   id: '/home',
   path: '/home',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JoinRoute = JoinRouteImport.update({
+  id: '/join',
+  path: '/join',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MembershipReviewRoute = MembershipReviewRouteImport.update({
@@ -225,6 +231,7 @@ export interface FileRoutesByFullPath {
   '/demo': typeof DemoRoute
   '/discover': typeof DiscoverRoute
   '/home': typeof HomeRoute
+  '/join': typeof JoinRoute
   '/membership-review': typeof MembershipReviewRoute
   '/moderator': typeof ModeratorRoute
   '/onboarding': typeof OnboardingRoute
@@ -259,6 +266,7 @@ export interface FileRoutesByTo {
   '/demo': typeof DemoRoute
   '/discover': typeof DiscoverRoute
   '/home': typeof HomeRoute
+  '/join': typeof JoinRoute
   '/membership-review': typeof MembershipReviewRoute
   '/moderator': typeof ModeratorRoute
   '/onboarding': typeof OnboardingRoute
@@ -295,6 +303,7 @@ export interface FileRoutesById {
   '/demo': typeof DemoRoute
   '/discover': typeof DiscoverRoute
   '/home': typeof HomeRoute
+  '/join': typeof JoinRoute
   '/membership-review': typeof MembershipReviewRoute
   '/moderator': typeof ModeratorRoute
   '/onboarding': typeof OnboardingRoute
@@ -332,6 +341,7 @@ export interface FileRouteTypes {
     | '/demo'
     | '/discover'
     | '/home'
+    | '/join'
     | '/membership-review'
     | '/moderator'
     | '/onboarding'
@@ -366,6 +376,7 @@ export interface FileRouteTypes {
     | '/demo'
     | '/discover'
     | '/home'
+    | '/join'
     | '/membership-review'
     | '/moderator'
     | '/onboarding'
@@ -401,6 +412,7 @@ export interface FileRouteTypes {
     | '/demo'
     | '/discover'
     | '/home'
+    | '/join'
     | '/membership-review'
     | '/moderator'
     | '/onboarding'
@@ -437,6 +449,7 @@ export interface RootRouteChildren {
   DemoRoute: typeof DemoRoute
   DiscoverRoute: typeof DiscoverRoute
   HomeRoute: typeof HomeRoute
+  JoinRoute: typeof JoinRoute
   MembershipReviewRoute: typeof MembershipReviewRoute
   ModeratorRoute: typeof ModeratorRoute
   OnboardingRoute: typeof OnboardingRoute
@@ -554,6 +567,13 @@ declare module '@tanstack/react-router' {
       path: '/home'
       fullPath: '/home'
       preLoaderRoute: typeof HomeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/join': {
+      id: '/join'
+      path: '/join'
+      fullPath: '/join'
+      preLoaderRoute: typeof JoinRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/membership-review': {
@@ -721,6 +741,7 @@ const rootRouteChildren: RootRouteChildren = {
   DemoRoute: DemoRoute,
   DiscoverRoute: DiscoverRoute,
   HomeRoute: HomeRoute,
+  JoinRoute: JoinRoute,
   MembershipReviewRoute: MembershipReviewRoute,
   ModeratorRoute: ModeratorRoute,
   OnboardingRoute: OnboardingRoute,

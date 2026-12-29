@@ -43,6 +43,13 @@
       "when": 1798198700394,
       "tag": "0005_account_deletion_keeps_orders",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1798557356374,
+      "tag": "0006_only_approved_applicants_can_create_accounts",
+      "breakpoints": true
     }
   ]
 }
