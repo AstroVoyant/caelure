@@ -161,7 +161,7 @@ const ShopOperate = () => {
           .in('id', orderIds);
         
         if (ordersData) {
-          const productIds = ordersData.map(o => o.product_id);
+          const productIds = ordersData.map(o => o.product_id).filter((id): id is string => id !== null);
           const { data: productsData } = await supabase
             .from('products')
             .select('id, name')
